@@ -230,6 +230,82 @@ def test(args):
     text_anomaly_emb = None
     text_normal_emb = None
 
+    def compute_clip_layer_maps(image):
+        """CLIP-only per-layer anomaly maps (no DINO refinement)."""
+        with torch.no_grad():
+            vision_output = model.encode_image(image, args.features_list)
+            anomaly_features = vision_output['anomaly_features']
+            normal_features = vision_output['normal_features']
+            patch_tokens = vision_output['patch_tokens']
+            patch_start_idx = vision_output['patch_start_idx']
+
+            patch_features_list = [pt[:, patch_start_idx:, :] for pt in patch_tokens]
+
+            if cross_attn is not None:
+                adapted_list = cross_attn(
+                    anomaly_features, normal_features,
+                    patch_features_list, args.features_list
+                )
+                anomaly_features_list = [a['anomaly'] for a in adapted_list]
+                normal_features_list = [a['normal'] for a in adapted_list]
+            else:
+                anomaly_features_list = []
+                normal_features_list = []
+                for idx, layer_id in enumerate(args.features_list):
+                    anom_offset = layer_anomaly_offsets.get(f'layer_{layer_id}', torch.zeros(feature_dim, device=device))
+                    norm_offset = layer_normal_offsets.get(f'layer_{layer_id}', torch.zeros(feature_dim, device=device))
+                    anomaly_features_list.append(anomaly_features + anom_offset)
+                    normal_features_list.append(normal_features + norm_offset)
+
+            anomaly_map_list = []
+            for idx, patch_feature in enumerate(patch_tokens):
+                anomaly_feat_norm = F.normalize(anomaly_features_list[idx], dim=1, eps=1e-8)
+                normal_feat_norm = F.normalize(normal_features_list[idx], dim=1, eps=1e-8)
+
+                transform_key = f'layer_{args.features_list[idx]}'
+                if transform_key in layer_transforms:
+                    B, N, D = patch_feature.shape
+                    patch_feature = layer_transforms[transform_key](patch_feature.view(-1, D)).view(B, N, D)
+
+                anomaly_map = generate_anomaly_map_from_tokens(
+                    anomaly_feat_norm, normal_feat_norm,
+                    patch_feature[:, patch_start_idx:, :],
+                    args.image_size
+                )
+                if spatial_refiner is not None:
+                    anomaly_map = spatial_refiner(anomaly_map)
+                anomaly_map_list.append(anomaly_map)
+
+        return [am[0].cpu() for am in anomaly_map_list], vision_output
+
+    # Optional DINOv3 patch-memory branch with agreement gating (inference only)
+    dual_branch = None
+    if args.dual_branch:
+        from utils.dual_branch_fusion import GatedDualBranch
+
+        mem_path = args.memory_data_path or args.test_data_path
+        mem_dataset_name = args.memory_dataset or args.test_dataset
+        mem_ds = Dataset(root=mem_path, transform=preprocess,
+                         target_transform=target_transform,
+                         dataset_name=mem_dataset_name, mode='train')
+        groups = defaultdict(list)
+        for i, d in enumerate(mem_ds.data_all):
+            groups[d['cls_name']].append(i)
+
+        dual_branch = GatedDualBranch(
+            layers=args.features_list,
+            device=device,
+            gate_w=args.dual_branch_gate_w,
+            gate_a=args.dual_branch_gate_a,
+            gate_tau=args.dual_branch_gate_tau,
+            seed=args.seed,
+        ).build(
+            mem_ds, groups,
+            clip_map_fn=lambda img: consistency_fusion(compute_clip_layer_maps(img)[0]),
+            image_size=args.image_size,
+            logger=logger,
+        )
+
     # Test dataset
     test_data = Dataset(root=args.test_data_path, transform=preprocess,
                        target_transform=target_transform, dataset_name=args.test_dataset)
@@ -262,73 +338,39 @@ def test(args):
         results[cls_name]['gt_sp'].extend(items['anomaly'].detach().cpu())
 
         with torch.no_grad():
-            vision_output = model.encode_image(image, args.features_list)
-            anomaly_features = vision_output['anomaly_features']
-            normal_features = vision_output['normal_features']
-            patch_tokens = vision_output['patch_tokens']
-            patch_start_idx = vision_output['patch_start_idx']
+            anomaly_map_amap_list, vision_output = compute_clip_layer_maps(image)
 
-            # Per-layer token adaptation: cross_attn or token_offsets
-            patch_features_list = [pt[:, patch_start_idx:, :] for pt in patch_tokens]
-
-            if cross_attn is not None:
-                adapted_list = cross_attn(
-                    anomaly_features, normal_features,
-                    patch_features_list, args.features_list
-                )
-                anomaly_features_list = [adapted['anomaly'] for adapted in adapted_list]
-                normal_features_list = [adapted['normal'] for adapted in adapted_list]
-            else:
-                anomaly_features_list = []
-                normal_features_list = []
-                for idx, layer_id in enumerate(args.features_list):
-                    anom_offset = layer_anomaly_offsets.get(f'layer_{layer_id}', torch.zeros(feature_dim, device=device))
-                    norm_offset = layer_normal_offsets.get(f'layer_{layer_id}', torch.zeros(feature_dim, device=device))
-                    anomaly_features_list.append(anomaly_features + anom_offset)
-                    normal_features_list.append(normal_features + norm_offset)
-
-            # Generate anomaly maps using CLIP features with SAF
-            anomaly_map_list = []
-            for idx, patch_feature in enumerate(patch_tokens):
-                anomaly_feat_norm = F.normalize(anomaly_features_list[idx], dim=1, eps=1e-8)
-                normal_feat_norm = F.normalize(normal_features_list[idx], dim=1, eps=1e-8)
-
-                transform_key = f'layer_{args.features_list[idx]}'
-                if transform_key in layer_transforms:
-                    B, N, D = patch_feature.shape
-                    patch_feature = layer_transforms[transform_key](patch_feature.view(-1, D)).view(B, N, D)
-
-                anomaly_map = generate_anomaly_map_from_tokens(
-                    anomaly_feat_norm, normal_feat_norm,
-                    patch_feature[:, patch_start_idx:, :],
-                    args.image_size
-                )
-                # Apply spatial refinement if available
-                if spatial_refiner is not None:
-                    anomaly_map = spatial_refiner(anomaly_map)
-                anomaly_map_list.append(anomaly_map)
-
-            # Extract anomaly maps from GPU and move to CPU
-            anomaly_map_amap_list = [am[0].cpu() for am in anomaly_map_list]
-
-            # DINO graph refinement (one-shot, no normalization — preserves pixel quality)
+            # DINO features are also used by the faithful mutual scoring below
             dino_deepest_saved = None
+            dino_deepest = None
             if dino_teacher is not None:
                 try:
                     dino_feat_maps = dino_teacher.get_feature_maps(image)
                     dino_deepest = dino_feat_maps[-1].cpu()  # deepest layer for affinity
-                    for i in range(len(anomaly_map_amap_list)):
-                        anomaly_map_amap_list[i] = dino_graph_refine(
-                            anomaly_map_amap_list[i], dino_deepest, k=8, alpha=0.3)
                     # Save L2-normalized DINO patches for faithful mutual scoring
                     dino_patches = dino_deepest.squeeze(0)  # [C, h, w]
                     dino_patches = dino_patches.reshape(dino_patches.shape[0], -1).T  # [N, C]
                     dino_deepest_saved = F.normalize(dino_patches.float(), dim=-1).half()
                 except Exception:
-                    pass
-            # Consistency-weighted fusion (replaces CDVM + DINO weighting)
-            final_anomaly_map = consistency_fusion(anomaly_map_amap_list)
-            final_anomaly_map = final_anomaly_map.unsqueeze(0)  # [1, H, W]
+                    dino_deepest = None
+
+            if dual_branch is not None and dual_branch.has_class(cls_name):
+                # DINO patch-memory branch + agreement-gated CLIP contribution
+                clip_fused = consistency_fusion(anomaly_map_amap_list)
+                final_anomaly_map = dual_branch.fuse(
+                    cls_name, clip_fused, image, args.image_size
+                )[0].unsqueeze(0)
+                # Sample detection can keep the CLIP map: the z-scored DINO-dominated
+                # fused map adds high-frequency peaks that corrupt top-k aggregation.
+                sample_map = clip_fused if args.dual_branch_decouple_sample else final_anomaly_map[0]
+            else:
+                # Legacy path: DINO graph refinement on each CLIP layer
+                if dino_deepest is not None:
+                    for i in range(len(anomaly_map_amap_list)):
+                        anomaly_map_amap_list[i] = dino_graph_refine(
+                            anomaly_map_amap_list[i], dino_deepest, k=8, alpha=0.3)
+                final_anomaly_map = consistency_fusion(anomaly_map_amap_list).unsqueeze(0)
+                sample_map = final_anomaly_map[0]
 
             results[cls_name]['anomaly_maps'].append(final_anomaly_map)
 
@@ -340,12 +382,12 @@ def test(args):
             all_img_paths.append(items['img_path'][0])
 
             # Store per-class data for mutual scoring (faithful version)
-            topk_val = reduce_anomaly_map(final_anomaly_map[0], mode="topk_mean", topk_ratio=0.01)
+            topk_val = reduce_anomaly_map(sample_map, mode="topk_mean", topk_ratio=0.01)
             cls_mutual_data[cls_name]['topk_scores'].append(topk_val.item())
             cls_mutual_data[cls_name]['labels'].append(items['anomaly'].item())
             if dino_deepest_saved is not None:
                 cls_mutual_data[cls_name]['dino_features'].append(dino_deepest_saved)
-                cls_mutual_data[cls_name]['fused_maps'].append(final_anomaly_map[0].clone())
+                cls_mutual_data[cls_name]['fused_maps'].append(sample_map.clone())
             # Store CLS token for RsCIN
             if 'class_features' in vision_output:
                 cls_mutual_data[cls_name]['cls_tokens'].append(
@@ -474,6 +516,17 @@ if __name__ == '__main__':
     parser.add_argument("--sigma", type=int, default=4, help="gaussian filter sigma")
     parser.add_argument("--device", type=str, default="cuda:0", help="device to use")
     parser.add_argument("--enable_analysis", action="store_true", help="enable data analysis and visualization")
+    parser.add_argument("--dual_branch", action="store_true",
+                        help="use the DINOv3 patch-memory branch with agreement-gated fusion")
+    parser.add_argument("--memory_data_path", type=str, default=None,
+                        help="dataset root providing normal train images for the DINO memory")
+    parser.add_argument("--memory_dataset", type=str, default=None)
+    parser.add_argument("--dual_branch_gate_w", type=float, default=0.5)
+    parser.add_argument("--dual_branch_gate_a", type=float, default=1.0)
+    parser.add_argument("--dual_branch_gate_tau", type=float, default=0.5)
+    parser.add_argument("--dual_branch_decouple_sample", action="store_true",
+                        help="score sample-level detection from the CLIP map (pre-fusion) "
+                             "while pixel metrics use the fused map")
     parser.add_argument("--seed", type=int, default=42, help="random seed")
 
     args = parser.parse_args()

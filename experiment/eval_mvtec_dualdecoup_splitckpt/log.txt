@@ -1,0 +1,34 @@
+26-11-19 17:44:11.189 - INFO: DualBranch: bottle memory=68 calib=12
+26-11-19 17:44:24.135 - INFO: DualBranch: cable memory=68 calib=12
+26-11-19 17:44:36.346 - INFO: DualBranch: capsule memory=68 calib=12
+26-11-19 17:44:49.351 - INFO: DualBranch: carpet memory=68 calib=12
+26-11-19 17:45:00.993 - INFO: DualBranch: grid memory=68 calib=12
+26-11-19 17:45:16.918 - INFO: DualBranch: hazelnut memory=68 calib=12
+26-11-19 17:45:29.184 - INFO: DualBranch: leather memory=68 calib=12
+26-11-19 17:45:41.089 - INFO: DualBranch: metal_nut memory=68 calib=12
+26-11-19 17:45:52.742 - INFO: DualBranch: pill memory=68 calib=12
+26-11-19 17:46:03.410 - INFO: DualBranch: screw memory=68 calib=12
+26-11-19 17:46:16.075 - INFO: DualBranch: tile memory=68 calib=12
+26-11-19 17:46:25.350 - INFO: DualBranch: toothbrush memory=51 calib=9
+26-11-19 17:46:37.647 - INFO: DualBranch: transistor memory=68 calib=12
+26-11-19 17:46:50.922 - INFO: DualBranch: wood memory=68 calib=12
+26-11-19 17:47:01.859 - INFO: DualBranch: zipper memory=68 calib=12
+26-11-19 18:22:11.953 - INFO: 
+| Class      |   Pixel-AUROC |   Pixel-F1 |   Pixel-AP |   Pixel-AUPRO |   Sample-AUROC |   Sample-F1 |   Sample-AP |
+|:-----------|--------------:|-----------:|-----------:|--------------:|---------------:|------------:|------------:|
+| carpet     |          99.7 |       77.7 |       82.2 |          99.2 |          100   |       100   |       100   |
+| bottle     |          98.8 |       78.2 |       86.1 |          97.5 |           99.5 |        98.4 |        99.9 |
+| hazelnut   |          99.8 |       86.4 |       91.4 |          98.4 |           99.3 |        98.6 |        99.6 |
+| leather    |          99.7 |       63   |       69.5 |          99.5 |          100   |       100   |       100   |
+| cable      |          97.6 |       70.8 |       73   |          93.8 |           94.1 |        90.7 |        96.6 |
+| capsule    |          99.2 |       60.2 |       65.7 |          98   |           95.2 |        94.4 |        99   |
+| grid       |          99.6 |       59.9 |       62.2 |          98.2 |          100   |       100   |       100   |
+| pill       |          95.5 |       58.4 |       58.3 |          97.6 |           90.9 |        95.9 |        98   |
+| transistor |          94.3 |       50.7 |       56.7 |          87.5 |           97.5 |        91.4 |        96.5 |
+| metal_nut  |          98.6 |       87.2 |       88.7 |          97.2 |           74   |        89.4 |        94.4 |
+| screw      |          98.9 |       63.1 |       65   |          95.3 |           96.2 |        94.4 |        98.8 |
+| toothbrush |          99.5 |       70.7 |       71.4 |          98.1 |           97.8 |        94.9 |        99.2 |
+| zipper     |          99.2 |       70.7 |       77.2 |          97.6 |           99.9 |        99.6 |       100   |
+| tile       |          98.9 |       80.8 |       87.5 |          96.9 |          100   |       100   |       100   |
+| wood       |          97.8 |       74.2 |       81.4 |          97.9 |          100   |       100   |       100   |
+| Mean       |          98.5 |       70.1 |       74.4 |          96.8 |           96.3 |        96.5 |        98.8 |

@@ -1,0 +1,25 @@
+26-11-18 23:27:36.631 - ERROR: Failed to load backbone ViT-L/14@336px: CUDA out of memory. Tried to allocate 146.00 MiB. GPU 0 has a total capacity of 23.55 GiB of which 166.50 MiB is free. Process 3379664 has 20.51 GiB memory in use. Including non-PyTorch memory, this process has 1.76 GiB memory in use. Of the allocated memory 1.45 GiB is allocated by PyTorch, and 16.74 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+26-11-19 00:53:01.638 - INFO: Training: visa | Backbone: ViT-L/14@336px | Stage1 Epochs: 3 | Stage2 Epochs: 6 | Total Epochs: 9 | BS: 8 | Image: 518 | Layers: [6, 12, 18, 24]
+26-11-19 00:53:03.560 - INFO: Cross-attention loaded (23,121,940 params)
+26-11-19 00:53:03.562 - INFO: SpatialRefinement module loaded (10 params, identity-init)
+26-11-19 00:53:08.042 - INFO: DINOv3 teacher loaded (frozen, regularity-weighted seg_loss)
+26-11-19 00:53:08.042 - INFO: Tokens initialized randomly (text init removed — proven harmful on MVTec)
+26-11-19 00:53:08.125 - INFO: Epoch 1/9 - Stage 1 (token separation)
+26-11-19 00:54:48.445 - INFO: Epoch [1/9] - Stage 1 (token separation) - seg: 4.0353, cls: 0.0000, sep: 0.2056
+26-11-19 00:54:50.412 - INFO: Epoch 2/9 - Stage 1 (token separation)
+26-11-19 00:56:25.049 - INFO: Epoch [2/9] - Stage 1 (token separation) - seg: 3.8975, cls: 0.0000, sep: 0.0032
+26-11-19 00:56:26.985 - INFO: Epoch 3/9 - Stage 1 (token separation)
+26-11-19 00:58:01.699 - INFO: Epoch [3/9] - Stage 1 (token separation) - seg: 3.6290, cls: 0.0000, sep: 0.0000
+26-11-19 00:58:03.188 - INFO: Epoch 4/9 - Stage 2 (SCA/SAF training)
+26-11-19 00:59:00.692 - INFO: Epoch [4/9] - Stage 2 (SCA/SAF training) - seg: 3.7512, cls: 0.4827, sep: 0.0000
+26-11-19 00:59:03.312 - INFO: Epoch 5/9 - Stage 2 (SCA/SAF training)
+26-11-19 01:00:00.735 - INFO: Epoch [5/9] - Stage 2 (SCA/SAF training) - seg: 3.6294, cls: 0.2321, sep: 0.0000
+26-11-19 01:00:04.128 - INFO: Epoch 6/9 - Stage 2 (SCA/SAF training)
+26-11-19 01:01:01.438 - INFO: Epoch [6/9] - Stage 2 (SCA/SAF training) - seg: 3.5622, cls: 0.1677, sep: 0.0000
+26-11-19 01:01:04.887 - INFO: Epoch 7/9 - Stage 2 (SCA/SAF training)
+26-11-19 01:02:02.189 - INFO: Epoch [7/9] - Stage 2 (SCA/SAF training) - seg: 3.5017, cls: 0.1023, sep: 0.0000
+26-11-19 01:02:06.030 - INFO: Epoch 8/9 - Stage 2 (SCA/SAF training)
+26-11-19 01:03:03.549 - INFO: Epoch [8/9] - Stage 2 (SCA/SAF training) - seg: 3.4588, cls: 0.0632, sep: 0.0000
+26-11-19 01:03:07.559 - INFO: Epoch 9/9 - Stage 2 (SCA/SAF training)
+26-11-19 01:04:04.887 - INFO: Epoch [9/9] - Stage 2 (SCA/SAF training) - seg: 3.4294, cls: 0.0454, sep: 0.0000
+26-11-19 01:04:10.790 - INFO: Training completed! Model saved to /media/lenovo/sda6/data/pz/visualad_dinov3/experiment/train_visa_split_stage3_6/final_model.pth
