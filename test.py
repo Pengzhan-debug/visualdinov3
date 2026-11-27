@@ -279,8 +279,11 @@ def test(args):
         return [am[0].cpu() for am in anomaly_map_list], vision_output
 
     # Optional DINOv3 patch-memory branch with agreement gating (inference only)
+    # mode='memory': external normal images build the patch memory (few-shot)
+    # mode='zero'  : dense leave-one-image-out bank over the test stream itself
+    zero_mode = args.dual_branch and args.dual_branch_mode == 'zero'
     dual_branch = None
-    if args.dual_branch:
+    if args.dual_branch and not zero_mode:
         from utils.dual_branch_fusion import GatedDualBranch
 
         mem_path = args.memory_data_path or args.test_data_path
@@ -326,6 +329,7 @@ def test(args):
     cls_mutual_data = defaultdict(lambda: {
         'topk_scores': [], 'labels': [],
         'dino_features': [], 'fused_maps': [], 'cls_tokens': [],
+        'zero_dino': [], 'zero_clip': [],
     })
 
     for items in tqdm(test_dataloader):
@@ -343,6 +347,7 @@ def test(args):
             # DINO features are also used by the faithful mutual scoring below
             dino_deepest_saved = None
             dino_deepest = None
+            dino_feat_maps = None
             if dino_teacher is not None:
                 try:
                     dino_feat_maps = dino_teacher.get_feature_maps(image)
@@ -354,7 +359,24 @@ def test(args):
                 except Exception:
                     dino_deepest = None
 
-            if dual_branch is not None and dual_branch.has_class(cls_name):
+            if zero_mode:
+                # Pixel map comes from the dense test-stream bank, computed after
+                # the loop (needs every image of the class).  Here we only keep the
+                # raw CLIP map and buffer the DINO patches.
+                clip_fused = consistency_fusion(anomaly_map_amap_list)
+                final_anomaly_map = clip_fused.unsqueeze(0)
+                sample_map = clip_fused
+                if dino_feat_maps is not None:
+                    n_layers = min(args.zero_layers, len(dino_feat_maps))
+                    layer_patches = []
+                    for li in range(n_layers):
+                        fm = dino_feat_maps[li]
+                        c_, h_, w_ = fm.shape[1], fm.shape[2], fm.shape[3]
+                        pt = fm.squeeze(0).reshape(c_, h_ * w_).T
+                        layer_patches.append(F.normalize(pt.float(), dim=-1).half())
+                    cls_mutual_data[cls_name]['zero_dino'].append(layer_patches)
+                    cls_mutual_data[cls_name]['zero_clip'].append(clip_fused.clone())
+            elif dual_branch is not None and dual_branch.has_class(cls_name):
                 # DINO patch-memory branch + agreement-gated CLIP contribution
                 clip_fused = consistency_fusion(anomaly_map_amap_list)
                 final_anomaly_map = dual_branch.fuse(
@@ -469,6 +491,40 @@ def test(args):
         if torch.cuda.is_available():
             torch.cuda.empty_cache()
 
+    # --- Dense test-stream bank: pixel map from the unlabeled test stream ---
+    if zero_mode:
+        from utils.test_stream_bank import score_class, maps_from_scores, batch_z
+        print("\n🔍 Dense test-stream bank (pixel-level MuSc, leave-one-image-out)...")
+        for cls_name in obj_list:
+            data = cls_mutual_data[cls_name]
+            zpatches = data.get('zero_dino', [])
+            zclip = data.get('zero_clip', [])
+            if len(zpatches) < 4 or len(zclip) != len(zpatches):
+                continue  # too few images for a meaningful bank -> keep CLIP map
+            n_layers = len(zpatches[0])
+            per_layer = [[zpatches[i][li] for i in range(len(zpatches))]
+                         for li in range(n_layers)]
+            scores = score_class(per_layer, k=args.zero_k, trim=args.zero_trim,
+                                 degrees=tuple(args.zero_degrees), device=args.device)
+            bank_maps = maps_from_scores(scores, args.image_size)
+            w = args.zero_fuse_w
+            if w > 0:
+                zb = batch_z(bank_maps)
+                zc = batch_z(zclip)
+                final_maps = [(1.0 - w) * b + w * c for b, c in zip(zb, zc)]
+            else:
+                final_maps = bank_maps
+            results[cls_name]['anomaly_maps'] = [m.unsqueeze(0) for m in final_maps]
+            logger.info("  bank %s: %d imgs, k=%d, degrees=%s, fuse_w=%.2f",
+                        cls_name, len(zpatches), args.zero_k, args.zero_degrees, w)
+        # keep visualization/analysis consistent with the replaced maps
+        cls_idx_map = defaultdict(int)
+        all_anomaly_maps = []
+        for cls_name in all_cls_names:
+            i = cls_idx_map[cls_name]
+            all_anomaly_maps.append(results[cls_name]['anomaly_maps'][i])
+            cls_idx_map[cls_name] = i + 1
+
     # Print diagnostic table
     from tabulate import tabulate
     print("\n📊 Score-Label Spearman correlation (per-class):")
@@ -517,7 +573,21 @@ if __name__ == '__main__':
     parser.add_argument("--device", type=str, default="cuda:0", help="device to use")
     parser.add_argument("--enable_analysis", action="store_true", help="enable data analysis and visualization")
     parser.add_argument("--dual_branch", action="store_true",
-                        help="use the DINOv3 patch-memory branch with agreement-gated fusion")
+                        help="use the DINOv3 structural branch with the CLIP branch")
+    parser.add_argument("--dual_branch_mode", type=str, default="memory",
+                        choices=["memory", "zero"],
+                        help="memory: external normal-image patch memory (few-shot); "
+                             "zero: dense leave-one-image-out bank over the test stream")
+    parser.add_argument("--zero_k", type=int, default=3,
+                        help="zero mode: nearest neighbours for bank rarity")
+    parser.add_argument("--zero_trim", type=float, default=0.0,
+                        help="zero mode: fraction of rare donor patches to drop")
+    parser.add_argument("--zero_layers", type=int, default=4,
+                        help="zero mode: DINOv3 layers kept for the bank")
+    parser.add_argument("--zero_degrees", type=int, nargs="+", default=[1],
+                        help="zero mode: LNAMD pooling degrees, e.g. 1 3 5")
+    parser.add_argument("--zero_fuse_w", type=float, default=0.0,
+                        help="zero mode: CLIP weight in the pixel fusion (0 = bank only)")
     parser.add_argument("--memory_data_path", type=str, default=None,
                         help="dataset root providing normal train images for the DINO memory")
     parser.add_argument("--memory_dataset", type=str, default=None)

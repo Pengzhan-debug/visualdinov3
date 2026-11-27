@@ -1,0 +1,17 @@
+{
+ "checkpoint": "experiment/train_visa_split_stage3_6/final_model.pth",
+ "head_ckpt": null,
+ "source_root": "/media/lenovo/sda7/pz/data/visa",
+ "manifest": "zero_shot/manifests/source.json",
+ "z0_mode": "sum",
+ "alpha": 0.3,
+ "edge_bce_weight": 0.2,
+ "hidden": 64,
+ "epochs": 3,
+ "lr": 0.0003,
+ "max_train": 600,
+ "val_limit": 200,
+ "device": "cuda:0",
+ "seed": 42,
+ "out": "experiment/zs_stage3_pilot"
+}

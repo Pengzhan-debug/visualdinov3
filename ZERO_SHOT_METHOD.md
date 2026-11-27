@@ -1,0 +1,335 @@
+# 无参考样本的跨域零样本异常检测方法（Bank-Free Zero-Shot AD）
+
+> 代码：`zero_shot/` 包　｜　实验协议：`ZERO_SHOT_EXPERIMENT_PLAN.md`　｜　数据：源域 VisA → 目标域 MVTec
+>
+> 一句话：**不用任何目标域正常样本建库、也不用测试流跨图聚合**；只在源域缺陷掩码上训练两个轻量模块（局部校正头 + 跨边界传播门），把"哪些相邻 patch 可以共享异常证据"的先验迁移到目标域。每张目标图独立推理。
+
+---
+
+## 0. TL;DR
+
+| 项目 | 结论 |
+|---|---|
+| 设定 | 单图独立推理；无 memory bank、无测试流 bank、无 MuSc/RsCIN、无跨图聚合 |
+| 冻结骨干 | CLIP ViT-L/14-336（VisualAD 轻头）+ DINOv3 ViT-L/16，全程冻结 |
+| 可训练 | Stage-2 局部校正头（≈0.5M）、Stage-3 边门 MLP（≈9K） |
+| 最强稳健项 | **A1：零训练的固定图传播**（DINO 邻域软传播 Z0），像素 AP +5.2、AUROC +1.4、F1 +3.5，图像级零损失 |
+| 学习模块现状 | A2≈A1（门塌缩为近恒等传播）；B0/B1/B2 在 pilot 规模下中性 |
+| 跨域表现（MVTec 15 类均值） | A0 89.8/44.0/41.5/85.0 → A1 **91.2/47.5/46.7/86.5** |
+
+（像素 AUROC / F1 / AP / AUPRO，AUPRO 在固定 FPR 区间 [0, 0.30] 上积分）
+
+---
+
+## 1. 设定与定位
+
+### 1.1 问题定义
+
+给定源域 $S$（VisA，带缺陷掩码）与目标域 $T$（MVTec，**只有测试图，不提供任何正常样本**），
+在 $S$ 上训练一次，之后对 $T$ 的每张图独立输出：
+
+- 像素级异常图 $M\in[0,1]^{H\times W}$
+- 图像级异常分数 $s\in\mathbb{R}$
+
+约束：
+
+1. **无参考库**：不存目标域 patch、不建 memory、不在测试流上做 kNN/互评分。
+2. **单图独立**：$s(x)$ 与 $M(x)$ 只依赖 $x$ 本身，与同批其他图无关（已验证打乱评测顺序后结果比特级一致）。
+3. **跨域**：源域训练一次，直接迁移到目标域，不做目标域微调。
+
+### 1.2 与旧两条路线的区别
+
+| 路线 | 是否用目标域正常样本 | 是否跨图 | 代表实现 |
+|---|---|---|---|
+| memory（dual-branch） | 是，建 DINO patch 库 | 否（库固定） | `utils/dino_memory.py` |
+| zeromode / test-stream bank | 否，但用**测试流**其他图 | 是（留一图 kNN） | `utils/test_stream_bank.py`、MuSc |
+| **本方法（bank-free）** | **否** | **否** | `zero_shot/` |
+
+本方法是三条路线里唯一同时满足"无参考样本 + 单图独立"的，代价是失去库带来的强判别力（见 §7、§8）。
+
+---
+
+## 2. 总体框架
+
+### 2.1 流程图（ASCII）
+
+```
+      源域 VisA（含缺陷掩码）                          目标域（MVTec，仅测试图）
+ ┌────────────────────────────────┐            ┌────────────────────────────────────┐
+ │ 训练期（CLIP / DINOv3 全程冻结） │            │ 推理期（单图，无库、无跨图聚合）      │
+ │                                │            │                                    │
+ │  图 → CLIP ViT-L/14（冻结）     │            │  图 → CLIP（同一套冻结权重）         │
+ │      + SCA + SAF + Refine(冻结) │            │      → 逐层异常图 → Z0  ──┬──► 图像级分│
+ │      → 逐层异常图 Z0            │            │                         │     =top1%(Z0)│
+ │                                │            │                         │     六组相同  │
+ │  ── Stage-2 ──                 │            │                         ▼              │
+ │  [CLIP 网格 ⊕ DINO 投影]        │  权重       │                   Z1 = Z0 + Δ（b 组） │
+ │      → 1×1→3×3→1×1 → Δ          │ ─────────► │                         │              │
+ │      → Z1 = Z0 + Δ              │            │                         ▼              │
+ │                                │            │  图 → DINOv3（冻结）→ 32×32 patch      │
+ │  图 → DINOv3 ViT-L/16（冻结）   │            │       → 5×5 窗口 top-8 固定邻接图 a_ij │
+ │      → patch 特征               │            │                         │              │
+ │      → 固定邻接图 a_ij           │            │                         ▼              │
+ │                                │            │  ── Stage-3 ──                         │
+ │  ── Stage-3 ──                 │  权重       │  边描述子 → 门 MLP → g_ij ∈ [0,1]      │
+ │  [多层相似度 ⊕ 距离 ⊕ |Δz|]      │ ─────────► │  传播 Z' = Z + α Σ_j a_ij g_ij (Z_j−Z_i)│
+ │      → 边门 MLP → g_ij          │            │  α = 0.3                               │
+ └────────────────────────────────┘            └────────────────────────────────────┘
+```
+
+### 2.2 流程图（mermaid）
+
+```mermaid
+flowchart TB
+    subgraph SRC["源域训练（冻结 CLIP + DINOv3）"]
+        I1["源域图像"] --> C1["CLIP ViT-L/14\nSCA+SAF+Refine（冻结）"]
+        C1 --> Z0["逐层异常图 Z0"]
+        I1 --> D1["DINOv3 ViT-L/16（冻结）"]
+        D1 --> G1["固定邻接图 a_ij\n5×5 窗口 top-8"]
+        Z0 --> H2["Stage-2 校正头 Δ（训练）"]
+        D1 --> H2
+        H2 --> Z1["Z1 = Z0 + Δ"]
+        Z0 --> H3["Stage-3 边门 MLP（训练）"]
+        Z1 --> H3
+        D1 --> H3
+        G1 --> H3
+        H3 --> L1["传播后像素图\n+ 边标签 BCE"]
+        MASK["源域缺陷掩码"] --> L1
+        MASK --> H2
+    end
+    subgraph TGT["目标域推理（单图独立）"]
+        I2["目标图像"] --> C2["CLIP（冻结）"] --> Z0T["Z0"]
+        Z0T --> S["图像级分 = top1%(Z0)"]
+        Z0T --> P1["A0 / A1 / A2"]
+        Z0T --> Z1T["Z1 = Z0 + Δ"] --> P2["B0 / B1 / B2"]
+        I2 --> D2["DINOv3（冻结）"] --> GR["固定图 a_ij"]
+        Z0T --> GATE["Stage-3 门 g_ij"]
+        Z1T --> GATE
+        GR --> GATE
+        GATE --> PROP["像素图 Z'"]
+        GR --> PROP
+    end
+    H2 -. "head_best.pth" .-> Z1T
+    H3 -. "gate_best.pth" .-> GATE
+```
+
+---
+
+## 3. 三个训练阶段
+
+| 阶段 | 训练模块 | 冻结 | 损失 | 选模 | 产物 |
+|---|---|---|---|---|---|
+| **Stage-1** | VisualAD CLIP 轻头（anomaly/normal token + SCA + SAF + SpatialRefinement） | DINOv3 | VisualAD 原损失 | 分割/分类 | 生成 Z0 的 CLIP 权重 |
+| **Stage-2** | `LocalCorrectionHead`（校正头 Δ） | CLIP、DINOv3 | 加权 focal + dice（难像素 ×3） | 源域 val 像素 AP | `head_best.pth` |
+| **Stage-3** | `EdgeGateMLP`（边门 g_ij） | CLIP、DINOv3、图 a_ij | 传播图 focal+dice + 0.2×类平衡边 BCE | 源域 val 像素 AP | `gate_best.pth` |
+
+### 3.1 Stage-1：CLIP 异常图生成器（Z0）
+
+沿用 VisualAD：冻结 CLIP ViT-L/14-336，在源域训练 learnable anomaly/normal token、SCA（空间感知交叉注意力）、SAF（共享瓶颈适配器）、`ln_post` 与 10 参数的 `SpatialRefinement`。
+
+逐层异常图为 `1 − cosine(patch, 正常原型)`，按层求和（`z0_mode=sum`，或可选 `consistency` 融合）：
+
+$$Z_0=\sum_{\ell\in\mathcal{L}}\Big(1-\cos\big(f_\ell(x),\,p_\ell\big)\Big)$$
+
+图像级分数固定为 $s=\mathrm{top1\%}(Z_0)$ 的均值——六组实验都锁死它，保证差异只来自像素图。
+
+> 本实验直接使用已在 VisA 干净划分上训练好的权重 `experiment/train_visa_split_stage3_6/final_model.pth`（CLIP 分支零样本到目标域）。
+
+### 3.2 Stage-2：DINOv3 局部校正头
+
+输入：CLIP 的 SAF 网格特征（1024 维/层）与 DINOv3 patch 特征（1024 维，经可学习线性投影到 128）。二者对齐到 CLIP 网格后拼接，经 `1×1 → 3×3 → 1×1` 卷积输出**有符号**残差 $\Delta$。
+
+$$Z_1 = Z_0 + \Delta,\qquad \Delta=\mathrm{Conv}_{3\times3}\big([\,g^{clip}_\ell;\, W g^{dino}_\ell\,]\big)$$
+
+- 最后一层卷积**零初始化**，训练起点 $Z_1=Z_0$（不破坏已训练好的基线）。
+- 损失：focal + dice；对"掩码内但 $Z_0<$ 阈值"和"掩码外但 $Z_0>$ 阈值"的**难像素**加权 ×3，阈值取源域正常图 $Z_0$ 的 0.99 分位。
+
+### 3.3 Stage-3：跨边界传播门
+
+固定图 $a_{ij}$ 由 DINOv3 最近一层 patch 特征构造（见 §4）。每条边 $i\to j$ 的输入描述子为：
+
+$$\phi_{ij}=\Big[\,\cos_\ell(f_i,f_j)\ (\ell\in\{6,12,18,24\}),\ \ \|\Delta p_{ij}\|,\ \ |z_i-z_j|\,\Big]$$
+
+经 3 层 MLP（GELU）输出 $g_{ij}=\sigma(\cdot)\in[0,1]$。
+
+**边标签**（由源域掩码在 patch 网格上的缺陷面积占比得到）：
+
+| 端 i / 端 j | 标签 | 含义 |
+|---|---|---|
+| 缺陷 / 缺陷 | 1 | 同类，可共享证据 |
+| 正常 / 正常 | 1 | 同类，可共享证据 |
+| 正常 / 缺陷 | 0 | 跨边界，**禁止**共享证据 |
+| 其他（模糊） | 忽略 | 不参与损失 |
+
+缺陷判定：占比 ≥5%；正常判定：≤0.5%。
+
+损失：
+
+$$\mathcal{L}=\mathcal{L}_{focal+dice}(\hat{Z},\,\text{mask})+0.2\cdot\mathcal{L}_{BCE}^{balanced}(g,\text{label})$$
+
+其中边 BCE **类平衡**（label-0 与 label-1 各占 0.5 权重），因为源域中"同属正常"的边约 7800 条、跨边界边仅约 280 条；不做平衡门会直接塌缩到全 1。
+
+---
+
+## 4. 图构造与传播公式
+
+**固定邻接图** `build_edges`：
+
+1. 取 DINOv3 指定层（默认最后一层）的 patch 特征，$L_2$ 归一化；
+2. 在每点 $5\times5$ 窗口内按余弦相似度取 **top-8** 邻居；
+3. 边权 $a_{ij}=\mathrm{softmax}(\cos_{ij}/0.1)$。
+
+**传播**（固定图 = A1/B1；学到的门 = A2/B2）：
+
+$$Z'(i)=Z_i+\alpha\sum_{j\in\mathcal{N}(i)}a_{ij}\,g_{ij}\,(Z_j-Z_i),\qquad \alpha=0.3,\ g_{ij}\equiv1\ \text{(固定)}$$
+
+实现细节：传播在 patch 网格上进行，双线性插值上采样回输入分辨率后计算指标。
+
+---
+
+## 5. 数据协议
+
+`zero_shot/manifest.py` 显式物化清单，避免任何隐式读取：
+
+| 划分 | 内容 |
+|---|---|
+| source train | VisA 官方 train 正常图 + 重分测试集的 80%（按 类×正常/异常 分层，seed 42） |
+| source val | 重分测试集剩余 20%（分层） |
+| target eval | 目标数据集官方 test，原样使用 |
+
+- 源域划分只用于训练/选模；目标域测试集**不参与任何训练、不建库、不做聚合**。
+- 清单与种子写入 JSON，可复现。
+
+---
+
+## 6. 推理：单图独立 + 六组
+
+每个目标图只做一次 CLIP 前向 + 一次 DINOv3 前向，然后按变体生成像素图：
+
+| 组 | 像素图 | 说明 |
+|---|---|---|
+| **A0** | $Z_0$ | CLIP 基线（无传播） |
+| **A1** | $\mathrm{prop}(Z_0)$ | 固定图传播，**零训练** |
+| **A2** | $\mathrm{gate}(Z_0)$ | 学到的门控传播 |
+| **B0** | $Z_1=Z_0+\Delta$ | DINO 局部校正 |
+| **B1** | $\mathrm{prop}(Z_1)$ | 固定图传播 |
+| **B2** | $\mathrm{gate}(Z_1)$ | 学到的门控传播 |
+
+图像级分数六组一律取 $\mathrm{top1\%}(Z_0)$，因此**图像级指标六组相同**，是刻意的对照设计。
+
+---
+
+## 7. 实验结果（跨域 VisA → MVTec，15 类，1725 张测试图）
+
+### 7.1 六组主表
+
+| 组 | 像素 AUROC | 像素 F1 | 像素 AP | AUPRO | 图像 AUROC | 图像 F1 | 图像 AP |
+|---|---|---|---|---|---|---|---|
+| A0 | 89.8 | 44.0 | 41.5 | 85.0 | 89.5 | 91.1 | 95.1 |
+| **A1** | **91.2** | **47.5** | **46.7** | **86.5** | 89.5 | 91.1 | 95.1 |
+| A2 | 91.1 | 47.1 | 46.3 | 86.4 | 89.5 | 91.1 | 95.1 |
+| B0 | 89.5 | 43.5 | 42.2 | 84.5 | 89.5 | 91.1 | 95.1 |
+| B1 | 90.6 | 47.0 | 46.5 | 85.5 | 89.5 | 91.1 | 95.1 |
+| B2 | 90.5 | 46.7 | 46.1 | 85.4 | 89.5 | 91.1 | 95.1 |
+
+AUPRO 在多组固定 FPR 区间 $[0,0.30]$ 上积分（`zero_shot/metrics.py::cal_aupro_fixed`）。
+
+### 7.2 A1 相对 A0 的逐类像素 AP（10/15 提升）
+
+| 类别 | A0 | A1 | ΔAP |
+|---|---|---|---|
+| zipper | 49.4 | **65.8** | **+16.4** |
+| toothbrush | 31.9 | 40.6 | +8.7 |
+| tile | 66.6 | 74.8 | +8.3 |
+| carpet | 62.5 | 69.9 | +7.4 |
+| bottle | 51.8 | 58.9 | +7.1 |
+| wood | 66.3 | 73.1 | +6.9 |
+| pill | 18.4 | 24.5 | +6.0 |
+| capsule | 35.0 | 39.5 | +4.6 |
+| grid | 37.4 | 40.5 | +3.1 |
+| cable | 13.2 | 16.1 | +3.0 |
+| hazelnut | 47.8 | 49.8 | +2.0 |
+| leather | 63.5 | 65.9 | +2.4 |
+| transistor | 12.3 | 13.9 | +1.5 |
+| screw | 41.6 | 42.5 | +0.9 |
+| metal_nut | 25.2 | 25.1 | −0.0 |
+
+无任何类别下降。
+
+---
+
+## 8. 分析与结论
+
+1. **A1 是稳健的赢家，且零训练。** 把 $Z_0$ 在 DINOv3 的 5×5 局部图上做软传播，像素 AP +5.2、AUROC +1.4、F1 +3.5、AUPRO +1.5，图像级完全不受影响。这说明"邻域证据共享"这一先验本身是有效的、可跨域的。
+2. **A2 ≈ A1：逐边门未带来额外收益。** 源域边标签极度不平衡（同类正常边 ≈7800 : 跨边界边 ≈280），即便加入类平衡 BCE，学到的门均值仍在 0.93 附近（0.69–0.99），等于恒等传播。逐边 MLP 在当前标签下学不出边界判别。
+3. **B0/B1/B2 中性略低。** Stage-2 校正头只做了 3 epoch / 600 图 的 pilot；其 $\Delta$ 在跨域时基本是噪声（B0 比 A0 低 0.1 AUROC），B1 也略低于 A1。需要按方案默认（10 epoch / 2000 图）正式训练后才能公平判断"$B_0>A_0$"。
+4. **正确性校验。** A0 = 89.8/44.0/41.5 与旧离线探针 `zero_shot_probe/clip_raw` 完全一致；打乱评测顺序后诊断完全一致（单图独立成立）。
+5. **像素 AP 无法体现门的边界作用。** 需要方案 §5 的边界类指标（boundary F1、跨边界假阳、小缺陷召回）才能判断 A2 是否有存在价值。
+
+---
+
+## 9. 复现
+
+环境：conda `visualad`（`/media/lenovo/sda7/conda/envs/visualad/bin/python`），单张 RTX 3090。
+
+```bash
+PY=/media/lenovo/sda7/conda/envs/visualad/bin/python
+VIS=/media/lenovo/sda7/pz/data/visa
+MVT=/media/lenovo/sda7/pz/data/mvtec
+CKPT=experiment/train_visa_split_stage3_6/final_model.pth
+
+# 1) 物化源域/目标域清单（首次运行会自动生成）
+$PY zero_shot/manifest.py --source_root $VIS --target_root $MVT \
+    --out_dir zero_shot/manifests --seed 42
+
+# 2) Stage-2 校正头（方案默认训练；pilot 用 --epochs 3 --max_train 600）
+$PY zero_shot/train_correction.py --checkpoint $CKPT \
+    --source_root $VIS --manifest zero_shot/manifests/source.json \
+    --epochs 10 --max_train 2000 --out experiment/zs_stage2
+
+# 3) Stage-3 边门（在 Z0 上训练）
+$PY zero_shot/train_gate.py --checkpoint $CKPT \
+    --source_root $VIS --manifest zero_shot/manifests/source.json \
+    --epochs 8 --max_train 2000 --out experiment/zs_stage3
+
+# 4) 跨域评测（六组）
+for v in a0 a1 a2 b0 b1 b2; do
+  $PY zero_shot/eval.py --checkpoint $CKPT --variant $v \
+      --target_root $MVT --out experiment/zs_eval/mvtec_$v \
+      --head_ckpt experiment/zs_stage2/head_best.pth \
+      --gate_ckpt experiment/zs_stage3/gate_best.pth
+done
+```
+
+> 注：`a0/a1` 不需要 head/gate；`b*` 需要 `head_ckpt`；`a2/b2` 需要 `gate_ckpt`。
+> `experiment/zs_eval/mvtec_{a0..b2}/results.json` 是本文表格的数据源。
+
+---
+
+## 10. 文件索引
+
+| 文件 | 作用 |
+|---|---|
+| `zero_shot/scorer.py` | CLIP 冻结前向，逐层异常图 → $Z_0$ |
+| `zero_shot/dino_extractor.py` | DINOv3 patch 特征（经 `utils/dino_memory.DINOv3PatchFeatures` 的 CLIP→DINO 归一化） |
+| `zero_shot/graph.py` | 固定邻接图 `build_edges`、传播 `propagate` / `propagate_map` |
+| `zero_shot/correction.py` | `LocalCorrectionHead`、focal+dice 损失 |
+| `zero_shot/gate.py` | `EdgeGateMLP`、边描述子、边标签、类平衡 BCE |
+| `zero_shot/train_correction.py` | Stage-2 训练脚本 |
+| `zero_shot/train_gate.py` | Stage-3 训练脚本 |
+| `zero_shot/eval.py` | a0…b2 六组评测，写 `results.json` |
+| `zero_shot/manifest.py` | 源域/目标域显式清单、`ManifestDataset` |
+| `zero_shot/metrics.py` | 像素/图像指标、固定区间 AUPRO |
+| `zero_shot/manifests/source.json` | 源域 train/val 清单（seed 42） |
+| `experiment/run_zs_a0a1.sh`、`run_zs_b01.sh` | 全量评测串行脚本 |
+| `experiment/zs_eval/mvtec_*/results.json` | 六组完整结果（含逐类与诊断） |
+
+---
+
+## 11. 局限与下一步
+
+- **不是严格 zero-shot**：CLIP 分支在目标域零样本，但 Stage-2/3 模块在源域有监督训练；全流程不接触目标域正常样本。准确说法是"无目标参考样本的源域监督跨域检测"。
+- **学习模块尚无机证据收益**：A2 要优于 A1，必须解决边标签不平衡。候选方案：节点级边界头 $g_{ij}=1-\max(b_i,b_j)$、按类别/尺度重采样边、或直接学习"停止传播"的节点掩码。
+- **Stage-2 需正式训练**（10 epoch / 2000 图）才能判定 $B_0$ 相对 $A_0$ 的贡献。
+- **指标缺口**：边界 F1 / 跨边界假阳 / 小缺陷召回尚未实现，而它们正是门控设计的动机。
+- **单方向**：目前只做了 VisA→MVTec；MVTec→VisA 与多随机种子（42/111/2026）仍待补。

@@ -1,0 +1,28 @@
+name ViT-L/14@336px
+hard-example CLIP threshold (q0.99): -17.2075
+trainable head params: 1,147,905
+INIT (Z0): val px 99.2/59.2/57.0/93.3
+  ep1 100/600 loss 0.5727 (0.23s/img)
+  ep1 200/600 loss 0.3856 (0.23s/img)
+  ep1 300/600 loss 0.5201 (0.23s/img)
+  ep1 400/600 loss 0.6823 (0.23s/img)
+  ep1 500/600 loss 0.3980 (0.23s/img)
+  ep1 600/600 loss 0.5893 (0.23s/img)
+EPOCH 1: val px 99.4/60.6/62.8/94.3  (select AP)
+  saved best (AP 62.8)
+  ep2 100/600 loss 0.3635 (0.22s/img)
+  ep2 200/600 loss 0.5239 (0.22s/img)
+  ep2 300/600 loss 0.4208 (0.22s/img)
+  ep2 400/600 loss 0.4785 (0.22s/img)
+  ep2 500/600 loss 0.4760 (0.22s/img)
+  ep2 600/600 loss 0.3816 (0.22s/img)
+EPOCH 2: val px 99.3/61.5/64.2/93.5  (select AP)
+  saved best (AP 64.2)
+  ep3 100/600 loss 0.3275 (0.31s/img)
+  ep3 200/600 loss 0.4644 (0.31s/img)
+  ep3 300/600 loss 0.4248 (0.31s/img)
+  ep3 400/600 loss 0.5417 (0.31s/img)
+  ep3 500/600 loss 0.4924 (0.31s/img)
+  ep3 600/600 loss 0.3912 (0.32s/img)
+EPOCH 3: val px 99.2/68.4/70.8/91.7  (select AP)
+  saved best (AP 70.8)

@@ -1,0 +1,24 @@
+26-11-23 17:46:50.480 - INFO: === bottle | test 10 ===
+26-11-23 17:47:29.159 - INFO:   bottle: {"clip_raw": 53.77, "intra_selfknn": 29.51, "bank_all": 60.98, "bank_k1": 59.91, "bank_multi": 57.62, "bank_trim3": 59.99, "fus_bank_all_w0.5": 58.91, "fus_bank_k1_w0.5": 59.18, "fus_bank_multi_w0.5": 64.3, "fus_bank_trim3_w0.5": 58.64, "fus_bank_all_w0.75": 56.04, "fus_bank_k1_w0.75": 56.19, "fus_bank_multi_w0.75": 58.56, "fus_bank_trim3_w0.75": 55.97, "fus_bank_all_gate": 62.65, "fus_bank_k1_gate": 62.29, "fus_bank_multi_gate": 65.76, "fus_bank_trim3_gate": 61.55}
+26-11-23 17:47:29.164 - INFO: 
+| Variant              |   px-AUROC |   px-F1 |   px-AP | px-AUPRO   |   smp-AUROC |   smp-F1 |   smp-AP |
+|:---------------------|-----------:|--------:|--------:|:-----------|------------:|---------:|---------:|
+| clip_raw             |       92.8 |    52.4 |    53.8 | 78.6       |         100 |    100   |    100   |
+| intra_selfknn        |       87.1 |    35.5 |    29.5 | -          |         100 |    100   |    100   |
+| bank_all             |       93.2 |    58.8 |    61   | 86.8       |          76 |     80   |     86   |
+| bank_k1              |       93.1 |    58   |    59.9 | -          |          72 |     75   |     83.3 |
+| bank_multi           |       93.4 |    56.5 |    57.6 | -          |         100 |    100   |    100   |
+| bank_trim3           |       93.2 |    58.5 |    60   | 88.1       |          76 |     80   |     86   |
+| fus_bank_all_w0.5    |       95   |    55.1 |    58.9 | -          |         100 |    100   |    100   |
+| fus_bank_k1_w0.5     |       95.1 |    55.2 |    59.2 | -          |         100 |    100   |    100   |
+| fus_bank_multi_w0.5  |       95.7 |    58.3 |    64.3 | -          |         100 |    100   |    100   |
+| fus_bank_trim3_w0.5  |       95   |    55.2 |    58.6 | -          |         100 |    100   |    100   |
+| fus_bank_all_w0.75   |       94   |    53.5 |    56   | -          |         100 |    100   |    100   |
+| fus_bank_k1_w0.75    |       94.1 |    53.5 |    56.2 | -          |         100 |    100   |    100   |
+| fus_bank_multi_w0.75 |       94.5 |    54.8 |    58.6 | -          |         100 |    100   |    100   |
+| fus_bank_trim3_w0.75 |       94.1 |    53.5 |    56   | -          |         100 |    100   |    100   |
+| fus_bank_all_gate    |       94   |    59.1 |    62.7 | -          |          92 |     88.9 |     94.3 |
+| fus_bank_k1_gate     |       93.9 |    58.7 |    62.3 | -          |          92 |     88.9 |     94.3 |
+| fus_bank_multi_gate  |       94.5 |    61.5 |    65.8 | -          |         100 |    100   |    100   |
+| fus_bank_trim3_gate  |       94   |    58.8 |    61.5 | -          |          88 |     88.9 |     92.5 |
+26-11-23 17:47:29.165 - INFO: Saved experiment/test_bank_probe/smoke_v2/results.json

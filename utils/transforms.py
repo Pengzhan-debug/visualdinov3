@@ -11,10 +11,11 @@ def normalize(pred, max_value=None, min_value=None):
     else:
         return (pred - min_value) / (max_value - min_value)
 
-def get_transform(args):
+def get_transform(args, mask_nearest=False):
     preprocess = image_transform(args.image_size, is_train=False, mean = OPENAI_DATASET_MEAN, std = OPENAI_DATASET_STD)
+    mask_interp = transforms.InterpolationMode.NEAREST if mask_nearest else transforms.InterpolationMode.BILINEAR
     target_transform = transforms.Compose([
-        transforms.Resize((args.image_size, args.image_size)),
+        transforms.Resize((args.image_size, args.image_size), interpolation=mask_interp),
         transforms.CenterCrop(args.image_size),
         transforms.ToTensor()
     ])

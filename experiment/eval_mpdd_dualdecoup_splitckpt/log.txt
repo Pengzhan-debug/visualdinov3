@@ -4,3 +4,13 @@
 26-11-19 20:11:44.609 - INFO: DualBranch: connector memory=68 calib=12
 26-11-19 20:11:53.841 - INFO: DualBranch: metal_plate memory=46 calib=8
 26-11-19 20:12:07.740 - INFO: DualBranch: tubes memory=68 calib=12
+26-11-19 20:21:12.941 - INFO: 
+| Class         |   Pixel-AUROC |   Pixel-F1 |   Pixel-AP |   Pixel-AUPRO |   Sample-AUROC |   Sample-F1 |   Sample-AP |
+|:--------------|--------------:|-----------:|-----------:|--------------:|---------------:|------------:|------------:|
+| bracket_black |          99.3 |       43.6 |       37   |          98.3 |           43.6 |        74.6 |        55.5 |
+| bracket_brown |          96   |       24.1 |       14.9 |          93.6 |           53.8 |        79.7 |        68.9 |
+| bracket_white |          99.7 |       36.8 |       28.2 |          95.9 |           40   |        66.7 |        43.4 |
+| connector     |          98.6 |       56   |       59   |          95   |           95.5 |        93.3 |        87.6 |
+| metal_plate   |          99.2 |       88.8 |       94   |          97.6 |           68.5 |        88.1 |        84.8 |
+| tubes         |          99.6 |       81.1 |       87.9 |          98.6 |           99.8 |        99.3 |        99.9 |
+| Mean          |          98.7 |       55.1 |       53.5 |          96.5 |           66.9 |        83.6 |        73.4 |

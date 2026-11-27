@@ -1,0 +1,25 @@
+26-11-22 17:38:07.254 - INFO: Loading CLIP branch from experiment/train_visa_split_stage3_6/final_model.pth
+26-11-22 17:38:15.586 - INFO: Test set: {'bottle': 83, 'cable': 150, 'capsule': 132, 'carpet': 117, 'grid': 78, 'hazelnut': 110, 'leather': 124, 'metal_nut': 115, 'pill': 167, 'screw': 160, 'tile': 117, 'toothbrush': 42, 'transistor': 100, 'wood': 79, 'zipper': 151}
+26-11-22 17:38:15.586 - INFO: Loading frozen DINOv3 ViT-L/16 (layers [6, 12, 18, 24])
+26-11-22 17:38:32.727 - INFO: === bottle | test 20 ===
+26-11-22 17:41:24.972 - INFO:   bottle: {"clip_raw": {"pixel_auroc": 88.47, "pixel_f1": 50.99, "pixel_ap": 50.19, "pixel_aupro": 70.51, "sample_auroc": 100.0, "sample_f1": 100.0, "sample_ap": 100.0}, "clip_z": {"pixel_auroc": 85.25, "pixel_f1": 36.5, "pixel_ap": 22.54, "pixel_aupro": 81.95, "sample_auroc": 50.0, "sample_f1": 66.67, "sample_ap": 50.0}, "dino_rarity": {"pixel_auroc": 69.17, "pixel_f1": 23.54, "pixel_ap": 19.18, "pixel_aupro": 43.4, "sample_auroc": 79.0, "sample_f1": 82.35, "sample_ap": 87.29}, "dino_self_knn": {"pixel_auroc": 88.44, "pixel_f1": 36.55, "pixel_ap": 31.9, "pixel_aupro": null, "sample_auroc": 100.0, "sample_f1": 100.0, "sample_ap": 100.0}, "dino_gram_profile": {"pixel_auroc": 31.98, "pixel_f1": 11.75, "pixel_ap": 4.21, "pixel_aupro": null, "sample_auroc": 61.0, "sample_f1": 72.0, "sample_ap": 66.88}, "dino_local_smooth": {"pixel_auroc": 78.96, "pixel_f1": 25.62, "pixel_ap": 20.43, "pixel_aupro": null, "sample_auroc": 92.0, "sample_f1": 90.0, "sample_ap": 92.35}, "dino_feat_norm": {"pixel_auroc": 31.71, "pixel_f1": 11.74, "pixel_ap": 5.67, "pixel_aupro": null, "sample_auroc": 47.0, "sample_f1": 66.67, "sample_ap": 60.95}, "z_w0.25": {"pixel_auroc": 81.39, "pixel_f1": 37.92, "pixel_ap": 36.26, "pixel_aupro": null, "sample_auroc": 97.0, "sample_f1": 94.74, "sample_ap": 97.69}, "z_w0.5": {"pixel_auroc": 84.23, "pixel_f1": 38.76, "pixel_ap": 37.84, "pixel_aupro": 68.43, "sample_auroc": 97.0, "sample_f1": 94.74, "sample_ap": 97.69}, "z_w0.75": {"pixel_auroc": 85.86, "pixel_f1": 39.01, "pixel_ap": 38.43, "pixel_aupro": null, "sample_auroc": 97.0, "sample_f1": 94.74, "sample_ap": 97.69}, "union_max_rarity": {"pixel_auroc": 83.3, "pixel_f1": 36.5, "pixel_ap": 22.17, "pixel_aupro": null, "sample_auroc": 50.0, "sample_f1": 66.67, "sample_ap": 50.0}, "sum_rarity": {"pixel_auroc": 84.23, "pixel_f1": 38.76, "pixel_ap": 37.84, "pixel_aupro": null, "sample_auroc": 97.0, "sample_f1": 94.74, "sample_ap": 97.69}, "gate_agree_rarity": {"pixel_auroc": 75.13, "pixel_f1": 36.29, "pixel_ap": 32.72, "pixel_aupro": null, "sample_auroc": 97.0, "sample_f1": 94.74, "sample_ap": 97.69}, "gate_reliab_rarity": {"pixel_auroc": 89.1, "pixel_f1": 49.44, "pixel_ap": 48.67, "pixel_aupro": 77.44, "sample_auroc": 100.0, "sample_f1": 100.0, "sample_ap": 100.0}, "route_rarity": {"pixel_auroc": 81.66, "pixel_f1": 33.33, "pixel_ap": 22.92, "pixel_aupro": 56.8, "sample_auroc": 90.0, "sample_f1": 88.89, "sample_ap": 93.74}}
+26-11-22 17:41:24.975 - INFO: 
+| Variant            |   px-AUROC |   px-F1 |   px-AP | px-AUPRO   |   smp-AUROC |   smp-F1 |   smp-AP |
+|:-------------------|-----------:|--------:|--------:|:-----------|------------:|---------:|---------:|
+| clip_raw           |       88.5 |    51   |    50.2 | 70.5       |         100 |    100   |    100   |
+| clip_z             |       85.3 |    36.5 |    22.5 | 82.0       |          50 |     66.7 |     50   |
+| dino_rarity        |       69.2 |    23.5 |    19.2 | 43.4       |          79 |     82.4 |     87.3 |
+| dino_self_knn      |       88.4 |    36.6 |    31.9 | -          |         100 |    100   |    100   |
+| dino_gram_profile  |       32   |    11.8 |     4.2 | -          |          61 |     72   |     66.9 |
+| dino_local_smooth  |       79   |    25.6 |    20.4 | -          |          92 |     90   |     92.4 |
+| dino_feat_norm     |       31.7 |    11.7 |     5.7 | -          |          47 |     66.7 |     61   |
+| z_w0.25            |       81.4 |    37.9 |    36.3 | -          |          97 |     94.7 |     97.7 |
+| z_w0.5             |       84.2 |    38.8 |    37.8 | 68.4       |          97 |     94.7 |     97.7 |
+| z_w0.75            |       85.9 |    39   |    38.4 | -          |          97 |     94.7 |     97.7 |
+| union_max_rarity   |       83.3 |    36.5 |    22.2 | -          |          50 |     66.7 |     50   |
+| sum_rarity         |       84.2 |    38.8 |    37.8 | -          |          97 |     94.7 |     97.7 |
+| gate_agree_rarity  |       75.1 |    36.3 |    32.7 | -          |          97 |     94.7 |     97.7 |
+| gate_reliab_rarity |       89.1 |    49.4 |    48.7 | 77.4       |         100 |    100   |    100   |
+| route_rarity       |       81.7 |    33.3 |    22.9 | 56.8       |          90 |     88.9 |     93.7 |
+26-11-22 17:41:24.976 - INFO: Diagnostics mean: corr=+0.380 top1-IoU=0.031 overlap=0.525 DINO-recall=0.098 CLIP-recall=0.724 union-recall=0.724 DINO-rescue=0.000 CLIP-rescue=0.626
+26-11-22 17:41:24.985 - INFO: Saved experiment/zero_shot_probe/cpu_smoke20/results.json

@@ -146,10 +146,14 @@ def unfreeze_module(module):
 
 
 def set_stage_learning_rates(optimizer, stage_name, args):
+    is_stage1 = stage_name == "Stage 1 (token separation)"
     for param_group in optimizer.param_groups:
         group_name = param_group.get("name", "")
         if group_name == "token":
-            param_group["lr"] = args.stage1_token_lr if stage_name == "Stage 1 (token separation)" else 0.0
+            param_group["lr"] = args.stage1_token_lr if is_stage1 else 0.0
+        elif group_name == "cross_attn":
+            # SCA is frozen in Stage 1 and trained at the dedicated Stage-2 lr.
+            param_group["lr"] = 0.0 if is_stage1 else args.stage2_cross_attn_lr
 
 
 def set_stage_trainability(model, stage_name, cross_attn):

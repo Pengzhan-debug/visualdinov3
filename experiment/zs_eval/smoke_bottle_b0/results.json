@@ -1,0 +1,118 @@
+{
+ "config": {
+  "checkpoint": "experiment/train_visa_split_stage3_6/final_model.pth",
+  "head_ckpt": "experiment/zs_stage2_pilot/head_best.pth",
+  "gate_ckpt": null,
+  "target_root": "/media/lenovo/sda7/pz/data/mvtec",
+  "manifest": null,
+  "variant": "b0",
+  "z0_mode": "sum",
+  "topk_ratio": 0.01,
+  "classes": [
+   "bottle"
+  ],
+  "limit_per_class": 12,
+  "alpha": 0.3,
+  "topk": 8,
+  "window": 5,
+  "dino_layer": -1,
+  "device": "cuda:0",
+  "shuffle_check": false,
+  "out": "experiment/zs_eval/smoke_bottle_b0"
+ },
+ "mean": {
+  "px_auroc": 0.9394994296161425,
+  "px_f1": 0.5693810330463888,
+  "px_ap": 0.6089614769373242,
+  "px_aupro": 0.8587541520459016,
+  "smp_auroc": 1.0,
+  "smp_f1": 0.999999995,
+  "smp_ap": 1.0
+ },
+ "per_class": {
+  "bottle": {
+   "auroc": 0.9394994296161425,
+   "f1": 0.5693810330463888,
+   "ap": 0.6089614769373242,
+   "aupro": 0.8587541520459016,
+   "sample_auroc": 1.0,
+   "sample_f1": 0.999999995,
+   "sample_ap": 1.0,
+   "n": 12,
+   "diag": [
+    {
+     "path": "/media/lenovo/sda7/pz/data/mvtec/bottle/test/broken_large/000.png",
+     "score": 14.147826194763184,
+     "map_sum": -11511532.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/mvtec/bottle/test/broken_large/001.png",
+     "score": 17.042766571044922,
+     "map_sum": -10940802.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/mvtec/bottle/test/broken_large/002.png",
+     "score": 9.87834358215332,
+     "map_sum": -10847441.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/mvtec/bottle/test/broken_large/003.png",
+     "score": 12.247217178344727,
+     "map_sum": -9110576.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/mvtec/bottle/test/broken_large/004.png",
+     "score": 31.150806427001953,
+     "map_sum": -13027370.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/mvtec/bottle/test/broken_large/005.png",
+     "score": 19.517942428588867,
+     "map_sum": -11744111.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/mvtec/bottle/test/good/000.png",
+     "score": -0.6516327857971191,
+     "map_sum": -12060456.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/mvtec/bottle/test/good/001.png",
+     "score": 7.266537666320801,
+     "map_sum": -11845422.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/mvtec/bottle/test/good/002.png",
+     "score": 2.265395164489746,
+     "map_sum": -12795777.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/mvtec/bottle/test/good/003.png",
+     "score": 4.416424751281738,
+     "map_sum": -12334226.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/mvtec/bottle/test/good/004.png",
+     "score": -1.9707590341567993,
+     "map_sum": -12826464.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/mvtec/bottle/test/good/005.png",
+     "score": 5.812837600708008,
+     "map_sum": -12376893.0,
+     "label": 0
+    }
+   ]
+  }
+ }
+}

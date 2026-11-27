@@ -1,0 +1,23 @@
+{
+ "checkpoint": "experiment/train_visa_split_stage3_6/final_model.pth",
+ "source_root": "/media/lenovo/sda7/pz/data/visa",
+ "manifest": "zero_shot/manifests/source.json",
+ "rebuild_manifest": false,
+ "z0_mode": "sum",
+ "layers": [
+  12,
+  18
+ ],
+ "proj_dim": 128,
+ "hidden": 256,
+ "epochs": 3,
+ "lr": 0.0003,
+ "weight_decay": 0.01,
+ "hard_weight": 3.0,
+ "hard_pct": 0.99,
+ "max_train": 600,
+ "val_limit": 200,
+ "device": "cuda:0",
+ "seed": 42,
+ "out": "experiment/zs_stage2_pilot"
+}
