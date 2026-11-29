@@ -1,6 +1,6 @@
 """Single-image CLIP scorer (Z0 baseline, no bank, no cross-image state).
 
-Loads a VisualAD checkpoint exactly like ``test.py`` and produces per-layer CLIP
+Loads a VisualAD checkpoint and produces per-layer CLIP
 anomaly maps for *one* image, then a fused map ``Z0`` and its top-1% score.
 Nothing here touches other images, DINO memory or the test stream.
 """
@@ -30,7 +30,7 @@ def consistency_fusion(anomaly_maps_list, eps=1e-8):
 
 
 class CLIPScorer:
-    def __init__(self, checkpoint_path, device='cuda:0'):
+    def __init__(self, checkpoint_path, device='cuda:0', restore_ln_post=True):
         self.device = torch.device(device)
         ckpt = torch.load(checkpoint_path, map_location=self.device)
         self.backbone = ckpt.get('backbone', 'ViT-L/14@336px')
@@ -44,6 +44,13 @@ class CLIPScorer:
 
         model.visual.anomaly_token.data = ckpt['anomaly_token'].to(self.device)
         model.visual.normal_token.data = ckpt['normal_token'].to(self.device)
+
+        self.restored_ln_post = restore_ln_post and ckpt.get('ln_post_weight') is not None
+        if self.restored_ln_post:
+            model.visual.ln_post.load_state_dict({
+                'weight': ckpt['ln_post_weight'],
+                'bias': ckpt['ln_post_bias'],
+            })
 
         self.layer_transforms = self._load_layer_transforms(ckpt)
 

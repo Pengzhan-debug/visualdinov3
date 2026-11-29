@@ -73,7 +73,7 @@ def cal_aupro_fixed(masks, amaps, expect_fpr=0.30, max_step=200):
     return float(trapz(pro_grid, grid) / expect_fpr)
 
 
-def pixel_metrics(masks, amaps, masks_eval=None):
+def pixel_metrics(masks, amaps, masks_eval=None, *, pro_mode='fixed'):
     """Pixel AUROC / F1 / AP on flattened maps.
 
     ``masks`` and ``amaps`` must share shape; ``masks_eval`` optionally gives the
@@ -87,8 +87,13 @@ def pixel_metrics(masks, amaps, masks_eval=None):
     ap = average_precision_score(gt, pr)
     prec, rec, _ = precision_recall_curve(gt, pr)
     f1 = float(np.max(2 * (prec * rec) / (prec + rec + 1e-8)))
-    aupro = cal_aupro_fixed(
-        masks if masks_eval is None else masks_eval, amaps)
+    pro_masks = masks if masks_eval is None else masks_eval
+    if pro_mode == 'visualad':
+        from utils.metrics import cal_pro_score
+        pro_maps = np.asarray(amaps, dtype=np.float64)
+        aupro = cal_pro_score(np.asarray(pro_masks, dtype=np.uint8), pro_maps) if np.ptp(pro_maps) > 0 else 0.0
+    else:
+        aupro = cal_aupro_fixed(pro_masks, amaps)
     return dict(auroc=float(auroc), f1=f1, ap=float(ap), aupro=float(aupro))
 
 

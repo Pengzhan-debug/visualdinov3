@@ -1,8 +1,8 @@
 """Single-image evaluation for the bank-free six-group study.
 
 Every image is scored independently: no memory, no test-stream bank, no
-cross-image aggregation.  The image-level score is always the top-1% of Z0 (the
-plan keeps it fixed so the six groups differ only in the pixel map).
+cross-image aggregation. The original top-1% of Z0 remains the default
+image-level score. Optional alternatives use only current-image features.
 
 Variants (see ``ZERO_SHOT_EXPERIMENT_PLAN.md`` section 4)::
 
@@ -26,6 +26,12 @@ import torch
 import torch.nn.functional as F
 
 from utils.transforms import get_transform
+from utils.scoring import reduce_anomaly_map
+from zero_shot.graph import build_edges, fixed_map, propagate
+from zero_shot.image_scoring import (
+    IMAGE_HEAD_MODES, add_scoring_args, feature_vector, linear_score, pool_scores,
+    scoring_profile, validate_scoring_args,
+)
 from zero_shot.metrics import pixel_metrics, sample_metrics
 from zero_shot.manifest import ManifestDataset, build_target_manifest, load_manifest
 from zero_shot.scorer import CLIPScorer
@@ -38,19 +44,35 @@ def _parse():
     p.add_argument('--gate_ckpt', default=None, help='Stage-3 gate (needed for a2/b2)')
     p.add_argument('--target_root', required=True)
     p.add_argument('--manifest', default=None, help='prebuilt target manifest json')
+    p.add_argument('--split', default='eval', choices=['eval', 'val'],
+                   help='Use val with a source manifest to select the experiment configuration')
     p.add_argument('--variant', default='a0', choices=['a0', 'a1', 'a2', 'b0', 'b1', 'b2'])
-    p.add_argument('--z0_mode', default='sum', choices=['sum', 'consistency'])
-    p.add_argument('--topk_ratio', type=float, default=0.01)
+    add_scoring_args(p)
+    p.add_argument('--image_score', default='z0_topk',
+                   choices=('z0_topk', 'final_topk', 'final_region_peak', *IMAGE_HEAD_MODES))
+    p.add_argument('--image_head', help='Source-fitted image_head.json from train_image_head.py')
+    p.add_argument('--score_ablation', action='store_true', help='Report alternate image scores from the same forward')
+    p.add_argument('--pro_mode', default='fixed', choices=['fixed', 'visualad'])
     p.add_argument('--classes', nargs='*', default=None)
     p.add_argument('--limit_per_class', type=int, default=0)
-    p.add_argument('--alpha', type=float, default=0.3)
-    p.add_argument('--topk', type=int, default=8)
-    p.add_argument('--window', type=int, default=5)
-    p.add_argument('--dino_layer', type=int, default=-1)
     p.add_argument('--device', default='cuda:0')
     p.add_argument('--shuffle_check', action='store_true')
     p.add_argument('--out', required=True)
-    return p.parse_args()
+    args = p.parse_args()
+    validate_scoring_args(p, args)
+    if args.propagation != 'replace' and args.variant not in ('a1', 'b1'):
+        p.error('--propagation is available for a1/b1')
+    if args.split == 'val' and not args.manifest:
+        p.error('--split val requires a source --manifest')
+    if args.image_score in IMAGE_HEAD_MODES and not args.image_head:
+        p.error('--image_score regional/joint requires --image_head')
+    if args.image_head and args.variant != 'a1':
+        p.error('--image_head is trained for a1')
+    if args.variant.startswith('b') and not args.head_ckpt:
+        p.error('b0/b1/b2 require --head_ckpt')
+    if args.variant in ('a2', 'b2') and not args.gate_ckpt:
+        p.error('a2/b2 require --gate_ckpt')
+    return args
 
 
 def _grouped(entries, classes, limit):
@@ -80,18 +102,30 @@ def main():
         manifest_path = os.path.join(a.out, 'target_manifest.json')
         build_target_manifest(a.target_root, manifest_path)
     manifest = load_manifest(manifest_path)
-    root = manifest.get('root', a.target_root)
+    if a.split not in manifest:
+        raise ValueError(f'No {a.split!r} split in {manifest_path}')
 
-    scorer = CLIPScorer(a.checkpoint, device=a.device)
+    scorer = CLIPScorer(a.checkpoint, device=a.device, restore_ln_post=not a.legacy_ln_post)
     size = scorer.image_size
     preprocess, target_transform = get_transform(SimpleNamespace(image_size=size), mask_nearest=True)
-    groups = _grouped(manifest['eval'], a.classes, a.limit_per_class)
+    groups = _grouped(manifest[a.split], a.classes, a.limit_per_class)
+    if not any(groups.values()):
+        raise ValueError(f'No images selected from {manifest_path}')
+
+    image_heads = {}
+    if a.image_head:
+        with open(a.image_head, encoding='utf-8') as handle:
+            artifact = json.load(handle)
+        profile = scoring_profile(a, scorer)
+        mismatch = [key for key in profile if artifact['profile'].get(key) != profile[key]]
+        if mismatch:
+            raise ValueError('Image head was trained with different settings: ' + ', '.join(mismatch))
+        image_heads = artifact['heads']
 
     need_dino = a.variant != 'a0'
     dino = None
     if need_dino:
         from zero_shot.dino_extractor import DINOExtractor
-        from zero_shot.graph import build_edges, propagate_map, propagate
         from zero_shot.gate import edge_features
         dino = DINOExtractor(layers=scorer.features_list, device=a.device)
 
@@ -127,8 +161,11 @@ def main():
 
     per_class = {}
     for cls, cls_entries in groups.items():
-        ds = ManifestDataset(root, cls_entries, preprocess, target_transform)
+        if not cls_entries:
+            continue
+        ds = ManifestDataset(a.target_root, cls_entries, preprocess, target_transform)
         maps, masks, scores, labels, paths = [], [], [], [], []
+        score_components = {}
         order = list(range(len(ds)))
         if a.shuffle_check:
             import random
@@ -145,11 +182,21 @@ def main():
                     delta = head(out['grids'], feats, head.dino_layers, size)[0, 0].cpu()
                     z = z + delta
                 if a.variant in ('a1', 'b1'):
-                    li = a.dino_layer if a.dino_layer >= 0 else len(feats) + a.dino_layer
-                    idx, aff, grid = build_edges(feats[li], k=a.topk, window=a.window)
-                    z = propagate_map(z, idx, aff, grid, alpha=a.alpha)
+                    z = fixed_map(z, feats[a.dino_layer], mode=a.propagation,
+                                  alpha=a.alpha, k=a.topk, window=a.window)
                 elif a.variant in ('a2', 'b2'):
                     z = gated_map(z, feats)
+
+            if a.score_ablation or a.image_score != 'z0_topk':
+                components = pool_scores(out, z, a.region_window, diagnostics=a.score_ablation)
+                components['final_topk'] = float(reduce_anomaly_map(z, topk_ratio=a.topk_ratio))
+                for mode, fit in image_heads.items():
+                    if a.score_ablation or mode == a.image_score:
+                        cls_token = out['cls_token'] if mode == 'joint' else None
+                        components[mode] = linear_score(fit, feature_vector(components, cls_token))
+                score = components[a.image_score]
+                if a.score_ablation:
+                    score_components[item['img_path']] = components
 
             maps.append(z.numpy())
             mask = item['img_mask']
@@ -159,7 +206,7 @@ def main():
             labels.append(int(item['anomaly']))
             paths.append(item['img_path'])
 
-        pm = pixel_metrics(np.stack(masks), np.stack(maps))
+        pm = pixel_metrics(np.stack(masks), np.stack(maps), pro_mode=a.pro_mode)
         sm = sample_metrics(labels, scores)
         diag = sorted(zip(paths, scores, [float(np.asarray(m).sum()) for m in maps], labels))
         per_class[cls] = {
@@ -167,6 +214,13 @@ def main():
             'diag': [{'path': p, 'score': s, 'map_sum': ms, 'label': lb}
                      for p, s, ms, lb in diag],
         }
+        if a.score_ablation:
+            ordered = [score_components[path] for path in paths]
+            per_class[cls]['image_score_ablation'] = {
+                name: sample_metrics(labels, [row[name] for row in ordered]) for name in ordered[0]
+            }
+            for row in per_class[cls]['diag']:
+                row['score_components'] = score_components[row['path']]
         print(f"[{a.variant}] {cls}: pixel {pm['auroc']*100:.1f}/{pm['f1']*100:.1f}/"
               f"{pm['ap']*100:.1f}/{pm['aupro']*100:.1f}  "
               f"sample {sm['auroc']*100:.1f}/{sm['f1']*100:.1f}/{sm['ap']*100:.1f}  n={len(labels)}")
@@ -184,8 +238,17 @@ def main():
           f"{mean['px_ap']*100:.1f}/{mean['px_aupro']*100:.1f}  "
           f"smp {mean['smp_auroc']*100:.1f}/{mean['smp_f1']*100:.1f}/{mean['smp_ap']*100:.1f}")
 
+    results = {'config': {**vars(a), 'restored_ln_post': scorer.restored_ln_post},
+               'mean': mean, 'per_class': per_class}
+    if a.score_ablation:
+        classes = [row['image_score_ablation'] for row in per_class.values()]
+        results['image_score_ablation'] = {
+            name: {metric: float(np.mean([row[name][metric] for row in classes]))
+                   for metric in ('auroc', 'f1', 'ap')}
+            for name in classes[0]
+        }
     with open(os.path.join(a.out, 'results.json'), 'w') as f:
-        json.dump({'config': vars(a), 'mean': mean, 'per_class': per_class}, f, indent=1)
+        json.dump(results, f, indent=1)
     print(f"saved -> {a.out}/results.json")
 
 

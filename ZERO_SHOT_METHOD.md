@@ -333,3 +333,50 @@ done
 - **Stage-2 需正式训练**（10 epoch / 2000 图）才能判定 $B_0$ 相对 $A_0$ 的贡献。
 - **指标缺口**：边界 F1 / 跨边界假阳 / 小缺陷召回尚未实现，而它们正是门控设计的动机。
 - **单方向**：目前只做了 VisA→MVTec；MVTec→VisA 与多随机种子（42/111/2026）仍待补。
+
+## 12. VisualAD 对标配置
+
+图像级和像素级使用同一张输入图的特征，分别选择评分方式。所有拟合和配置选择在源域完成，目标域评测使用冻结的配置。
+
+![VisualAD + DINOv3 模型框架](docs/visualdinov3-model-framework.png)
+
+- CLIP 推理默认恢复检查点中的 `ln_post`。原六组结果使用 `--legacy_ln_post` 复现。
+- A1 默认保留原图传播方式 `replace`。切换 `--propagation` 可以测试纯重采样 `resample`、相同窗口与邻居数的空间平均增量 `spatial`、DINO 相似度传播增量 `residual`。两个增量模式将网格上的变化量上采样后加回原热图。
+- `--score_ablation` 在同一次前向中记录 Z₀ 与最终热图的 Top 0.25%、1%、4%，以及最终热图的局部窗口峰值。图像分数默认仍为 Z₀ 的 Top 1%。`regional` 融合原始分数与最终热图统计量，`joint` 另外加入 CLIP CLS 特征，二者都通过 `train_image_head` 用源域图像标签拟合。
+- `--pro_mode visualad` 使用对方公开的阈值扫描与 FPR 归一化方式。`fixed` 保留原实验的固定区间 AUPRO。论文基线和候选使用同一份指标实现及掩膜处理。
+
+在仓库根目录运行以下示例。令 `CKPT` 指向仅用 VisA 源域训练划分得到的检查点，`VIS` 和 `MVT` 分别指向数据根目录。官方 VisualAD 检查点可用于单独复跑论文基线。
+
+```bash
+python -m zero_shot.manifest --source_root "$VIS" --out_dir experiment/zs_visualad/manifests
+SOURCE=experiment/zs_visualad/manifests/source.json
+
+python -m zero_shot.eval --checkpoint "$CKPT" --target_root "$VIS" \
+  --manifest "$SOURCE" --split val --variant a0 --pro_mode visualad \
+  --out experiment/zs_visualad/source_a0
+
+# 在源域比较像素传播，然后用源域训练图拟合所选像素方案的图像分数
+for PROP in replace resample spatial residual; do
+  python -m zero_shot.eval --checkpoint "$CKPT" --target_root "$VIS" \
+    --manifest "$SOURCE" --split val --variant a1 --propagation "$PROP" \
+    --score_ablation --pro_mode visualad --out "experiment/zs_visualad/source_$PROP"
+done
+
+# residual 为示例。把 PROP、ALPHA 和 SCORE 换成源域验证选定的值
+PROP=residual
+ALPHA=0.3
+HEAD=experiment/zs_visualad/image_head
+python -m zero_shot.train_image_head --checkpoint "$CKPT" --source_root "$VIS" \
+  --manifest "$SOURCE" --propagation "$PROP" --alpha "$ALPHA" --out "$HEAD"
+python -m zero_shot.eval --checkpoint "$CKPT" --target_root "$VIS" \
+  --manifest "$SOURCE" --split val --variant a1 --propagation "$PROP" --alpha "$ALPHA" \
+  --image_head "$HEAD/image_head.json" --score_ablation --pro_mode visualad \
+  --out experiment/zs_visualad/source_image_scores
+
+SCORE=joint
+python -m zero_shot.eval --checkpoint "$CKPT" --target_root "$MVT" \
+  --variant a1 --propagation "$PROP" --alpha "$ALPHA" --image_score "$SCORE" \
+  --image_head "$HEAD/image_head.json" --pro_mode visualad --out experiment/zs_visualad/mvtec_candidate
+```
+
+对标时报告同一次目标评估的图像 AUROC、F1-max、AP 和像素 AUROC、F1-max、AP、PRO。上述配置的目标域指标待运行。

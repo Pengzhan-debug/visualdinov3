@@ -24,7 +24,7 @@ def _offset_table(r, device):
 
 
 @torch.no_grad()
-def build_edges(feat_map, k=8, window=5, temp=0.1):
+def build_edges(feat_map, k=8, window=5, temp=0.1, spatial=False):
     """Build top-k local affinity edges.
 
     Args:
@@ -37,8 +37,6 @@ def build_edges(feat_map, k=8, window=5, temp=0.1):
     C, h, w = feat_map.shape
     N = h * w
     device = feat_map.device
-    feats = F.normalize(feat_map.reshape(C, N).transpose(0, 1).float(), dim=-1)  # [N,C]
-
     r = window // 2
     offs = _offset_table(r, device)  # [M,2]
     ys = torch.arange(h, device=device).repeat_interleave(w)  # [N]
@@ -49,11 +47,18 @@ def build_edges(feat_map, k=8, window=5, temp=0.1):
     valid = (cand_y >= 0) & (cand_y < h) & (cand_x >= 0) & (cand_x < w)
     cand_idx = (cand_y.clamp(0, h - 1) * w + cand_x.clamp(0, w - 1))  # [N,M]
 
-    neigh = feats[cand_idx]  # [N,M,C]
-    sim = (feats[:, None, :] * neigh).sum(-1)  # [N,M]
-    sim = sim.masked_fill(~valid, -2.0)
+    k = min(k, offs.shape[0])
+    if spatial:
+        distance = offs.square().sum(-1).expand(N, -1)
+        nearest = distance.masked_fill(~valid, torch.iinfo(distance.dtype).max)
+        topi = nearest.topk(k, largest=False, dim=-1).indices
+        weights = valid.gather(1, topi).float()
+        weights /= weights.sum(dim=-1, keepdim=True).clamp_min(1)
+        return cand_idx.gather(1, topi), weights, (h, w)
 
-    k = min(k, sim.shape[1])
+    feats = F.normalize(feat_map.reshape(C, N).transpose(0, 1).float(), dim=-1)
+    neigh = feats[cand_idx]
+    sim = (feats[:, None, :] * neigh).sum(-1).masked_fill(~valid, -2.0)
     topv, topi = torch.topk(sim, k, dim=-1)  # [N,k]
     idx = cand_idx.gather(1, topi)            # [N,k]
     a = F.softmax(topv / temp, dim=-1)        # [N,k]
@@ -69,15 +74,32 @@ def propagate(z, idx, a, alpha=0.3, gate=None):
     return z + alpha * (w * delta).sum(-1)
 
 
-def propagate_map(z_map, idx, a, grid_hw, alpha=0.3, gate=None):
+def propagate_map(z_map, idx, a, grid_hw, alpha=0.3, gate=None, residual=False):
     """Down/up-sample a ``[H,W]`` map around a propagation on the grid ``grid_hw``."""
     H, W = z_map.shape
     h, w = grid_hw
-    dev = idx.device
+    dev = z_map.device if idx is None else idx.device
     g = F.interpolate(z_map.float()[None, None].to(dev), size=(h, w), mode='bilinear',
-                      align_corners=False)[0, 0].reshape(-1)
-    out = propagate(g, idx, a, alpha=alpha, gate=gate).view(1, 1, h, w)
-    return F.interpolate(out, size=(H, W), mode='bilinear', align_corners=False)[0, 0].cpu()
+                      align_corners=False)
+    out = g if idx is None else propagate(g, idx, a, alpha=alpha, gate=gate).view_as(g)
+    correction = out - g if residual else out
+    output = F.interpolate(correction, size=(H, W), mode='bilinear',
+                           align_corners=False)[0, 0].cpu()
+    return z_map.float().cpu() + output if residual else output
 
 
-__all__ = ['build_edges', 'propagate', 'propagate_map']
+FIXED_PROPAGATION_MODES = ('replace', 'resample', 'spatial', 'residual')
+
+
+def fixed_map(z_map, feat_map, *, mode='replace', alpha=0.3, k=8, window=5):
+    """Evaluate the fixed graph or a control on the same DINO patch grid."""
+    if mode not in FIXED_PROPAGATION_MODES:
+        raise ValueError(f'Unknown fixed propagation mode: {mode}')
+    if mode == 'resample':
+        return propagate_map(z_map.to(feat_map.device), None, None, feat_map.shape[-2:])
+    idx, weights, grid = build_edges(feat_map, k=k, window=window, spatial=mode == 'spatial')
+    return propagate_map(z_map, idx, weights, grid, alpha=alpha,
+                         residual=mode in ('residual', 'spatial'))
+
+
+__all__ = ['build_edges', 'propagate', 'propagate_map', 'fixed_map', 'FIXED_PROPAGATION_MODES']

@@ -39,7 +39,10 @@ def cal_pro_score(masks, amaps, max_step=200, expect_fpr=0.3):
     pro_valid = pros[valid]
     if len(fpr_valid) < 2:
         return 0.0
-    fpr_norm = (fpr_valid - fpr_valid.min()) / (fpr_valid.max() - fpr_valid.min())
+    span = fpr_valid.max() - fpr_valid.min()
+    if span == 0:
+        return 0.0
+    fpr_norm = (fpr_valid - fpr_valid.min()) / span
     return auc(fpr_norm, pro_valid)
 
 def _has_two_classes(y):
