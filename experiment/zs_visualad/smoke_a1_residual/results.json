@@ -1,0 +1,217 @@
+{
+ "config": {
+  "checkpoint": "experiment/train_visa_split_stage3_6/final_model.pth",
+  "head_ckpt": null,
+  "gate_ckpt": null,
+  "target_root": "/media/lenovo/sda7/pz/data/visa",
+  "manifest": "zero_shot/manifests/source.json",
+  "split": "val",
+  "variant": "a1",
+  "legacy_ln_post": false,
+  "z0_mode": "sum",
+  "topk_ratio": 0.01,
+  "propagation": "residual",
+  "alpha": 0.3,
+  "topk": 8,
+  "window": 5,
+  "dino_layer": -1,
+  "region_window": 29,
+  "image_score": "z0_topk",
+  "image_head": null,
+  "score_ablation": true,
+  "pro_mode": "visualad",
+  "classes": [
+   "capsules"
+  ],
+  "limit_per_class": 4,
+  "device": "cuda:0",
+  "shuffle_check": false,
+  "out": "experiment/zs_visualad/smoke_a1_residual",
+  "restored_ln_post": true
+ },
+ "mean": {
+  "px_auroc": 0.9992887457374796,
+  "px_f1": 0.9001025591035371,
+  "px_ap": 0.9598574923936182,
+  "px_aupro": 0.9984762894628638,
+  "smp_auroc": 1.0,
+  "smp_f1": 0.999999995,
+  "smp_ap": 1.0
+ },
+ "per_class": {
+  "capsules": {
+   "auroc": 0.9992887457374796,
+   "f1": 0.9001025591035371,
+   "ap": 0.9598574923936182,
+   "aupro": 0.9984762894628638,
+   "sample_auroc": 1.0,
+   "sample_f1": 0.999999995,
+   "sample_ap": 1.0,
+   "n": 4,
+   "diag": [
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/capsules/Data/Images/Anomaly/018.JPG",
+     "score": 12.088829040527344,
+     "map_sum": -9844473.0,
+     "label": 1,
+     "score_components": {
+      "z0_topk": 12.088829040527344,
+      "final_top_0.25pct": 27.42713165283203,
+      "z0_top_0.25pct": 33.182533264160156,
+      "final_top_1pct": 8.870634078979492,
+      "z0_top_1pct": 12.088829040527344,
+      "final_top_4pct": -8.468024253845215,
+      "z0_top_4pct": -5.990384578704834,
+      "final_region_peak": 23.56756591796875,
+      "final_topk": 8.870634078979492
+     }
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/capsules/Data/Images/Anomaly/073.JPG",
+     "score": 37.62778091430664,
+     "map_sum": -9529247.0,
+     "label": 1,
+     "score_components": {
+      "z0_topk": 37.62778091430664,
+      "final_top_0.25pct": 40.12993240356445,
+      "z0_top_0.25pct": 40.726173400878906,
+      "final_top_1pct": 37.42832565307617,
+      "z0_top_1pct": 37.62778091430664,
+      "final_top_4pct": 5.335186958312988,
+      "z0_top_4pct": 6.696022987365723,
+      "final_region_peak": 39.11121368408203,
+      "final_topk": 37.42832565307617
+     }
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/capsules/Data/Images/Normal/196.JPG",
+     "score": -4.854124546051025,
+     "map_sum": -9781503.0,
+     "label": 0,
+     "score_components": {
+      "z0_topk": -4.854124546051025,
+      "final_top_0.25pct": -3.6946794986724854,
+      "z0_top_0.25pct": -0.5883336663246155,
+      "final_top_1pct": -7.7795634269714355,
+      "z0_top_1pct": -4.854124546051025,
+      "final_top_4pct": -13.533910751342773,
+      "z0_top_4pct": -11.187922477722168,
+      "final_region_peak": -13.263275146484375,
+      "final_topk": -7.7795634269714355
+     }
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/capsules/Data/Images/Normal/427.JPG",
+     "score": -1.9107285737991333,
+     "map_sum": -9849644.0,
+     "label": 0,
+     "score_components": {
+      "z0_topk": -1.9107285737991333,
+      "final_top_0.25pct": -0.6868312358856201,
+      "z0_top_0.25pct": 4.509649753570557,
+      "final_top_1pct": -6.220288276672363,
+      "z0_top_1pct": -1.9107285737991333,
+      "final_top_4pct": -12.685678482055664,
+      "z0_top_4pct": -9.768484115600586,
+      "final_region_peak": -11.11383056640625,
+      "final_topk": -6.220288276672363
+     }
+    }
+   ],
+   "image_score_ablation": {
+    "z0_topk": {
+     "auroc": 1.0,
+     "f1": 0.999999995,
+     "ap": 1.0
+    },
+    "final_top_0.25pct": {
+     "auroc": 1.0,
+     "f1": 0.999999995,
+     "ap": 1.0
+    },
+    "z0_top_0.25pct": {
+     "auroc": 1.0,
+     "f1": 0.999999995,
+     "ap": 1.0
+    },
+    "final_top_1pct": {
+     "auroc": 1.0,
+     "f1": 0.999999995,
+     "ap": 1.0
+    },
+    "z0_top_1pct": {
+     "auroc": 1.0,
+     "f1": 0.999999995,
+     "ap": 1.0
+    },
+    "final_top_4pct": {
+     "auroc": 1.0,
+     "f1": 0.999999995,
+     "ap": 1.0
+    },
+    "z0_top_4pct": {
+     "auroc": 1.0,
+     "f1": 0.999999995,
+     "ap": 1.0
+    },
+    "final_region_peak": {
+     "auroc": 1.0,
+     "f1": 0.999999995,
+     "ap": 1.0
+    },
+    "final_topk": {
+     "auroc": 1.0,
+     "f1": 0.999999995,
+     "ap": 1.0
+    }
+   }
+  }
+ },
+ "image_score_ablation": {
+  "z0_topk": {
+   "auroc": 1.0,
+   "f1": 0.999999995,
+   "ap": 1.0
+  },
+  "final_top_0.25pct": {
+   "auroc": 1.0,
+   "f1": 0.999999995,
+   "ap": 1.0
+  },
+  "z0_top_0.25pct": {
+   "auroc": 1.0,
+   "f1": 0.999999995,
+   "ap": 1.0
+  },
+  "final_top_1pct": {
+   "auroc": 1.0,
+   "f1": 0.999999995,
+   "ap": 1.0
+  },
+  "z0_top_1pct": {
+   "auroc": 1.0,
+   "f1": 0.999999995,
+   "ap": 1.0
+  },
+  "final_top_4pct": {
+   "auroc": 1.0,
+   "f1": 0.999999995,
+   "ap": 1.0
+  },
+  "z0_top_4pct": {
+   "auroc": 1.0,
+   "f1": 0.999999995,
+   "ap": 1.0
+  },
+  "final_region_peak": {
+   "auroc": 1.0,
+   "f1": 0.999999995,
+   "ap": 1.0
+  },
+  "final_topk": {
+   "auroc": 1.0,
+   "f1": 0.999999995,
+   "ap": 1.0
+  }
+ }
+}
