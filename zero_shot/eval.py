@@ -20,6 +20,8 @@ import argparse
 import json
 import math
 import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
 import numpy as np
@@ -60,6 +62,8 @@ def _parse():
     regions = p.add_mutually_exclusive_group()
     regions.add_argument('--calibrate_regions', action='store_true', help='Fit region thresholds on source validation normals')
     regions.add_argument('--region_thresholds', help='Source results.json with region thresholds')
+    p.add_argument('--audit_calibrated_regions', action='store_true',
+                   help='Audit source regions with the thresholds fitted during the same evaluation')
     p.add_argument('--score_ablation', action='store_true', help='Report alternate image scores from the same forward')
     p.add_argument('--pro_mode', default='fixed', choices=['fixed', 'visualad'])
     p.add_argument('--classes', nargs='*', default=None)
@@ -92,6 +96,8 @@ def _parse():
         p.error('--image_score evidence requires a nonzero patch or relation weight')
     if (args.oracle_boundary or args.calibrate_regions) and args.split != 'val':
         p.error('Oracle and region calibration are available on the source validation split only')
+    if args.audit_calibrated_regions and not args.calibrate_regions:
+        p.error('--audit_calibrated_regions requires --calibrate_regions')
     if args.oracle_boundary and (args.variant != 'a1' or args.propagation not in ('replace', 'residual')):
         p.error('--oracle_boundary requires a1 with replace or residual propagation')
     return args
@@ -118,7 +124,14 @@ def _grouped(entries, classes, limit):
 def main():
     a = _parse()
     os.makedirs(a.out, exist_ok=True)
+    if a.audit_calibrated_regions:
+        with TemporaryDirectory(prefix='region-maps-', dir=a.out) as cache:
+            evaluate(a, region_cache=Path(cache))
+    else:
+        evaluate(a)
 
+
+def evaluate(a, region_cache=None):
     manifest_path = a.manifest
     if manifest_path is None:
         manifest_path = os.path.join(a.out, 'target_manifest.json')
@@ -226,6 +239,7 @@ def main():
             continue
         ds = ManifestDataset(a.target_root, cls_entries, preprocess, target_transform)
         maps, masks, scores, labels, paths = [], [], [], [], []
+        base_maps = []
         score_components = {}
         order = list(range(len(ds)))
         if a.shuffle_check:
@@ -294,11 +308,18 @@ def main():
                 calibration_maps['candidate'].append(z[::4, ::4].numpy().copy())
             if region_audit is not None:
                 region_audit.update(mask, out['map'].numpy(), maps[-1])
+            if region_cache is not None:
+                base_maps.append(out['map'].numpy())
             scores.append(score)
             labels.append(int(item['anomaly']))
             paths.append(item['img_path'])
 
-        pm = pixel_metrics(np.stack(masks), np.stack(maps), pro_mode=a.pro_mode)
+        masks_array, maps_array = np.stack(masks), np.stack(maps)
+        pm = pixel_metrics(masks_array, maps_array, pro_mode=a.pro_mode)
+        if region_cache is not None:
+            np.savez(region_cache / f'{len(per_class)}.npz', masks=masks_array,
+                     baseline=np.stack(base_maps), candidate=maps_array)
+        del masks_array, maps_array
         sm = sample_metrics(labels, scores)
         diag = sorted(zip(paths, scores, [float(np.asarray(m).sum()) for m in maps], labels))
         per_class[cls] = {
@@ -339,6 +360,14 @@ def main():
             **{key: float(np.quantile(np.stack(maps), 0.99)) for key, maps in calibration_maps.items()},
             'normal_images': len(calibration_maps['baseline']), 'quantile': 0.99,
         }
+        if region_cache is not None:
+            from zero_shot.region_audit import RegionAudit
+
+            region_audit = RegionAudit(results['region_thresholds'])
+            for path in sorted(region_cache.glob('*.npz')):
+                with np.load(path, allow_pickle=False) as data:
+                    for mask, baseline, candidate in zip(data['masks'], data['baseline'], data['candidate']):
+                        region_audit.update(mask, baseline, candidate)
     if region_audit is not None:
         results['region_audit'] = region_audit.summary()
     if a.score_ablation:

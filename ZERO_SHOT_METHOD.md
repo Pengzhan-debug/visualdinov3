@@ -460,3 +460,32 @@ python -m zero_shot.eval --checkpoint "$CKPT" --target_root "$MVT" --variant a1 
 - `--holdout_classes` 可让新头排除指定源域类别，再用 `eval --classes` 做留类验证。完全留类实验还需要阶段一检查点排除相同类别。
 
 实现状态和实验数值分别记录。提交上述实现后用 GPU 训练并评估，才能判断 `flip`、`misplaced` 等子型的改善以及图像级和像素级是否同时提升。
+
+## 14. 固定双头图像分数后的像素消融
+
+上一轮 VisA → MVTec 在局部和关系权重各为 0.25 时，图像 AUROC / F1-max / AP 为 92.51 / 93.52 / 96.92。像素端沿用原 A1，AP 46.71，PRO 86.43。本轮复用同一份 VisualAD 检查点和 `evidence.pth`，只比较像素传播方式与局部残差权重。
+
+### 运行与选型
+
+默认在 VisA 验证集上比较 `replace`、`residual` 与权重 0、0.10、0.25、0.50 的八组组合。基准为 `replace + 0`。每组用该验证集正常图的 99% 分位数校准区域阈值，并在同一次模型前向后计算区域指标。校准时每张图按步长 4 采样分数，计算诊断时使用完整热图。中间热图按类别暂存，运行结束后清理。
+
+1. 允许源域像素 AP 相对基准最多下降 0.10 个百分点，要求 PRO 至少达到基准。
+2. 在距最佳 PRO 不超过 0.10 个百分点的候选中，优先选边界附近背景误报率最低的。误报率相同再看小缺陷召回、PRO 和 AP。
+3. 记录源域全部候选与选中配置，然后在 MVTec 上评估基准与选中项。两次评估逐图核对双头图像分数。阈值沿用各自的 VisA 校准结果。
+
+在仓库根目录运行。沿用上轮的 Python 环境、数据路径和 VisA 检查点：
+
+```bash
+python -m zero_shot.pixel_sweep \
+  --checkpoint "$CKPT" \
+  --evidence_ckpt experiment/zs_evidence/dino/evidence.pth \
+  --source_root "$VIS" --source_manifest zero_shot/manifests/source.json \
+  --target_root "$MVT" --out experiment/zs_pixel_sweep
+```
+
+`--source_only` 只跑源域并写出选型，随后使用同一命令且省略该参数即可接着跑目标域。重复运行会检查检查点与源域清单的哈希，复用配置匹配且记录完整的结果。`selection.json` 保存源域决定，`target_comparison.json` 保存目标域配对差值。图像级差值应为 0，像素比较重点看 PRO、AP、小缺陷召回和边界误报。改动 `--weights`、`--ap_slack_pp` 或 `--pro_tie_pp` 时使用独立输出目录，并在目标域运行前确定取值。
+
+### 完成这一轮之后
+
+- **如果 PRO 上升且 AP、小缺陷召回保持**，固定最终方法，在同一评估口径下复跑 VisualAD 官方检查点，并做独立的 MVTec → VisA 反向实验。反向要重新用 MVTec 源域训练两头、校准阈值及选型。随后至少用三个源域训练种子报告均值与标准差。
+- **如果 PRO 仍受边界外溢限制**，用 `--oracle_boundary --calibrate_regions --audit_calibrated_regions` 在源域完整比较原传播与理想跨界阻断。根据边界误报和丢失的小缺陷，决定是限制跨界传播，还是改进高分辨率局部异常头的补漏能力。图像级双头分数继续作为固定对照。
