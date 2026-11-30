@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 from types import SimpleNamespace
 
@@ -27,7 +28,7 @@ import torch.nn.functional as F
 
 from utils.transforms import get_transform
 from utils.scoring import reduce_anomaly_map
-from zero_shot.graph import build_edges, fixed_map, propagate
+from zero_shot.graph import build_edges, fixed_map, propagate, propagate_map
 from zero_shot.image_scoring import (
     IMAGE_HEAD_MODES, add_scoring_args, feature_vector, linear_score, pool_scores,
     scoring_profile, validate_scoring_args,
@@ -49,8 +50,16 @@ def _parse():
     p.add_argument('--variant', default='a0', choices=['a0', 'a1', 'a2', 'b0', 'b1', 'b2'])
     add_scoring_args(p)
     p.add_argument('--image_score', default='z0_topk',
-                   choices=('z0_topk', 'final_topk', 'final_region_peak', *IMAGE_HEAD_MODES))
+                   choices=('z0_topk', 'final_topk', 'final_region_peak', 'evidence', *IMAGE_HEAD_MODES))
     p.add_argument('--image_head', help='Source-fitted image_head.json from train_image_head.py')
+    p.add_argument('--evidence_ckpt', help='Source-trained evidence.pth from train_evidence.py')
+    p.add_argument('--patch_weight', type=float, default=0.0)
+    p.add_argument('--relation_weight', type=float, default=0.0)
+    p.add_argument('--pixel_weight', type=float, default=0.0)
+    p.add_argument('--oracle_boundary', action='store_true', help='Source validation only; block annotated cross-mask edges')
+    regions = p.add_mutually_exclusive_group()
+    regions.add_argument('--calibrate_regions', action='store_true', help='Fit region thresholds on source validation normals')
+    regions.add_argument('--region_thresholds', help='Source results.json with region thresholds')
     p.add_argument('--score_ablation', action='store_true', help='Report alternate image scores from the same forward')
     p.add_argument('--pro_mode', default='fixed', choices=['fixed', 'visualad'])
     p.add_argument('--classes', nargs='*', default=None)
@@ -72,6 +81,19 @@ def _parse():
         p.error('b0/b1/b2 require --head_ckpt')
     if args.variant in ('a2', 'b2') and not args.gate_ckpt:
         p.error('a2/b2 require --gate_ckpt')
+    weights = (args.patch_weight, args.relation_weight, args.pixel_weight)
+    if any(not math.isfinite(w) or w < 0 for w in weights):
+        p.error('Evidence weights must be finite and non-negative')
+    if (args.image_score == 'evidence' or any(weights)) and not args.evidence_ckpt:
+        p.error('Evidence scoring and weights require --evidence_ckpt')
+    if args.evidence_ckpt and args.variant not in ('a0', 'a1'):
+        p.error('--evidence_ckpt is supported with a0/a1')
+    if args.image_score == 'evidence' and not (args.patch_weight or args.relation_weight):
+        p.error('--image_score evidence requires a nonzero patch or relation weight')
+    if (args.oracle_boundary or args.calibrate_regions) and args.split != 'val':
+        p.error('Oracle and region calibration are available on the source validation split only')
+    if args.oracle_boundary and (args.variant != 'a1' or args.propagation not in ('replace', 'residual')):
+        p.error('--oracle_boundary requires a1 with replace or residual propagation')
     return args
 
 
@@ -104,6 +126,8 @@ def main():
     manifest = load_manifest(manifest_path)
     if a.split not in manifest:
         raise ValueError(f'No {a.split!r} split in {manifest_path}')
+    if (a.oracle_boundary or a.calibrate_regions) and manifest.get('source') is not True:
+        raise ValueError('Oracle and region threshold calibration require a source manifest')
 
     scorer = CLIPScorer(a.checkpoint, device=a.device, restore_ln_post=not a.legacy_ln_post)
     size = scorer.image_size
@@ -122,12 +146,49 @@ def main():
             raise ValueError('Image head was trained with different settings: ' + ', '.join(mismatch))
         image_heads = artifact['heads']
 
-    need_dino = a.variant != 'a0'
+    evidence = None
+    if a.evidence_ckpt:
+        from zero_shot.evidence import (
+            PatchRelationHead, evidence_profile, patch_score, prepare_features, resize_logits, standardize,
+        )
+        artifact = torch.load(a.evidence_ckpt, map_location='cpu')
+        if artifact['profile'] != evidence_profile(a, scorer):
+            raise ValueError('Evidence head was trained with a different base checkpoint or scoring configuration')
+        evidence = PatchRelationHead(**artifact['model']).to(a.device)
+        evidence.load_state_dict(artifact['state_dict'])
+        evidence.eval()
+        evidence_cfg = artifact['config']
+        calibration = artifact['calibration']
+
+    need_dino = a.variant != 'a0' or evidence is not None
     dino = None
     if need_dino:
         from zero_shot.dino_extractor import DINOExtractor
         from zero_shot.gate import edge_features
         dino = DINOExtractor(layers=scorer.features_list, device=a.device)
+
+    if a.oracle_boundary:
+        from zero_shot.gate import edge_labels, mask_to_grid
+
+    region_audit = None
+    calibration_maps = {'baseline': [], 'candidate': []}
+    if a.region_thresholds:
+        from zero_shot.region_audit import RegionAudit
+
+        with open(a.region_thresholds, encoding='utf-8') as handle:
+            source = json.load(handle)
+        keys = ('variant', 'propagation', 'alpha', 'topk', 'window', 'dino_layer', 'z0_mode',
+                'oracle_boundary', 'pixel_weight', 'checkpoint', 'head_ckpt', 'gate_ckpt')
+        if a.pixel_weight:
+            keys += ('evidence_ckpt',)
+        if (source['config'].get('split') != 'val'
+                or source['config'].get('restored_ln_post') != scorer.restored_ln_post
+                or any(source['config'].get(key) != getattr(a, key) for key in keys)):
+            raise ValueError('Region thresholds must come from source validation with the same pixel configuration')
+        thresholds = source['region_thresholds']
+        if not all(math.isfinite(thresholds[key]) for key in calibration_maps):
+            raise ValueError('Region thresholds must be finite')
+        region_audit = RegionAudit(thresholds)
 
     head = None
     if a.variant.startswith('b'):
@@ -173,6 +234,9 @@ def main():
         for i in order:
             item = ds[i]
             image = item['img'].unsqueeze(0)
+            mask = item['img_mask']
+            mask = mask.reshape(size, size).numpy() if torch.is_tensor(mask) else np.zeros((size, size))
+            mask = mask > 0.5
             out = scorer.predict(image, z0_mode=a.z0_mode, topk_ratio=a.topk_ratio)
             score, z = out['score'], out['map']
             feats = dino.extract(image) if need_dino else None
@@ -181,15 +245,40 @@ def main():
                 if a.variant.startswith('b'):
                     delta = head(out['grids'], feats, head.dino_layers, size)[0, 0].cpu()
                     z = z + delta
-                if a.variant in ('a1', 'b1'):
+                if a.oracle_boundary:
+                    feat = feats[a.dino_layer]
+                    idx, aff, grid = build_edges(feat, k=a.topk, window=a.window)
+                    mask_grid = mask_to_grid(torch.from_numpy(mask).to(idx.device), grid)
+                    gate_mask = (edge_labels(mask_grid, idx) != 0).float()
+                    z = propagate_map(z, idx, aff, grid, alpha=a.alpha, gate=gate_mask,
+                                      residual=a.propagation == 'residual')
+                elif a.variant in ('a1', 'b1'):
                     z = fixed_map(z, feats[a.dino_layer], mode=a.propagation,
                                   alpha=a.alpha, k=a.topk, window=a.window)
                 elif a.variant in ('a2', 'b2'):
                     z = gated_map(z, feats)
 
+                evidence_scores = {}
+                if evidence is not None:
+                    local, regions = prepare_features(out, feats, scorer.features_list,
+                                                      evidence_cfg['patch_layers'], evidence_cfg['patch_input'])
+                    logits = evidence.patch_map(local)
+                    local_score = standardize(float(patch_score(logits, evidence_cfg['patch_ratio'])[0]),
+                                              calibration['patch'])
+                    relation = standardize(float(evidence.relation_score(regions)[0]), calibration['relation'])
+                    base_score = standardize(score, calibration['z0'])
+                    evidence_scores = {
+                        'patch_evidence': local_score, 'relation_evidence': relation,
+                        'evidence': base_score + a.patch_weight * local_score + a.relation_weight * relation,
+                    }
+                    if a.pixel_weight:
+                        correction = resize_logits(logits, z.shape)[0, 0].cpu()
+                        z = z + a.pixel_weight * standardize(correction, calibration['pixel'])
+
             if a.score_ablation or a.image_score != 'z0_topk':
                 components = pool_scores(out, z, a.region_window, diagnostics=a.score_ablation)
                 components['final_topk'] = float(reduce_anomaly_map(z, topk_ratio=a.topk_ratio))
+                components.update(evidence_scores)
                 for mode, fit in image_heads.items():
                     if a.score_ablation or mode == a.image_score:
                         cls_token = out['cls_token'] if mode == 'joint' else None
@@ -199,9 +288,12 @@ def main():
                     score_components[item['img_path']] = components
 
             maps.append(z.numpy())
-            mask = item['img_mask']
-            mask = mask.squeeze().numpy() if torch.is_tensor(mask) else np.zeros((size, size))
-            masks.append(mask > 0.5)
+            masks.append(mask)
+            if a.calibrate_regions and int(item['anomaly']) == 0:
+                calibration_maps['baseline'].append(out['map'][::4, ::4].numpy().copy())
+                calibration_maps['candidate'].append(z[::4, ::4].numpy().copy())
+            if region_audit is not None:
+                region_audit.update(mask, out['map'].numpy(), maps[-1])
             scores.append(score)
             labels.append(int(item['anomaly']))
             paths.append(item['img_path'])
@@ -240,6 +332,15 @@ def main():
 
     results = {'config': {**vars(a), 'restored_ln_post': scorer.restored_ln_post},
                'mean': mean, 'per_class': per_class}
+    if a.calibrate_regions:
+        if not calibration_maps['baseline']:
+            raise ValueError('Region threshold calibration requires normal source validation images')
+        results['region_thresholds'] = {
+            **{key: float(np.quantile(np.stack(maps), 0.99)) for key, maps in calibration_maps.items()},
+            'normal_images': len(calibration_maps['baseline']), 'quantile': 0.99,
+        }
+    if region_audit is not None:
+        results['region_audit'] = region_audit.summary()
     if a.score_ablation:
         classes = [row['image_score_ablation'] for row in per_class.values()]
         results['image_score_ablation'] = {

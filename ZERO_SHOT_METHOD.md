@@ -380,3 +380,83 @@ python -m zero_shot.eval --checkpoint "$CKPT" --target_root "$MVT" \
 ```
 
 对标时报告同一次目标评估的图像 AUROC、F1-max、AP 和像素 AUROC、F1-max、AP、PRO。上述配置的目标域指标待运行。
+
+## 13. 独立局部异常证据与图像关系评分实现
+
+### 训练与推理
+
+| 组件 | 实现 | 监督 |
+|---|---|---|
+| 局部异常头 | 默认取冻结 DINOv3 第 12、18 层，各用 `1×1 → GELU → 1×1` 预测同网格异常 logits 后求均值。它产生单独的热图和 Top 1% patch 分数。 | 图像分数用源域同类正常／异常对训练。像素损失用完整分辨率掩膜，CLIP 低分缺陷和高分正常像素在 Focal 项默认权重为 3，Dice 等权。缺失有效掩膜的异常图只参与排序。 |
+| 等规模 CLIP 对照 | `--patch_input clip` 将同层 CLIP SAF 网格对齐到 DINO 网格，再用相同的局部头与损失。ViT-L 两支通道都是 1024。 | 同一训练预算与种子。比较局部贡献时只启用局部分数或局部像素残差。 |
+| 关系评分头 | 将 DINOv3 最深一层汇聚为有序的 4×4 区域 token，加入可训练位置编码和汇聚 token，经一层 Transformer 输出整图 logit。 | 同类真实异常图应排在正常图前。正常图的区域 token 做交换或复制后，扰动图也应排在原图前。扰动在特征上完成。 |
+
+`train_evidence` 按类从源域 train 留出正常图用于阈值及分数校准，默认最多每类 8 张。其余图按类均匀采样正常／异常对。冻结两支骨干，默认训练 5 轮，每轮 400 对。归一化统计和权重一起保存到 `evidence.pth`。源域 val 用来比较候选，目标端没有拟合步骤。
+
+设 `z0` 是原始图像分数，`patch` 和 `relation` 是两个新头分数，波浪线表示用源域正常统计标准化。新图像分数为 `~z0 + patch_weight × ~patch + relation_weight × ~relation`。像素分数为 A1 热图加上 `pixel_weight ×` 标准化后的局部热图，关系分数只用于图像级。默认所有新权重为 0；选择新评分需显式指定 `--image_score evidence`。保存的检查点校验 CLIP 权重哈希和基础评分配置。
+
+### 源域消融
+
+以下命令在仓库根目录执行。`VIS`、`MVT`、`CKPT` 分别指向 VisA、MVTec AD 和使用 VisA 源域 train 拟合的 VisualAD 权重。运行环境使用原项目的 PyTorch、timm、torchvision、SciPy 和 scikit-image。
+
+```bash
+OUT=experiment/zs_evidence
+python -m zero_shot.manifest --source_root "$VIS" --out_dir "$OUT/manifests"
+MAN="$OUT/manifests/source.json"
+
+for INPUT in dino clip; do
+  python -m zero_shot.train_evidence --checkpoint "$CKPT" --source_root "$VIS" \
+    --manifest "$MAN" --patch_input "$INPUT" --out "$OUT/$INPUT"
+done
+
+SRC=(--checkpoint "$CKPT" --target_root "$VIS" --manifest "$MAN" --split val \
+     --variant a1 --propagation replace --pro_mode visualad)
+HEAD="$OUT/dino/evidence.pth"
+
+# 单次前向同时记录原始 Top 1%、Top 0.25%、独立局部分数和独立关系分数
+python -m zero_shot.eval "${SRC[@]}" --evidence_ckpt "$HEAD" \
+  --score_ablation --out "$OUT/source_components"
+
+# 图像分数消融示例。权重只是源域候选，不代表最终选型
+python -m zero_shot.eval "${SRC[@]}" --evidence_ckpt "$HEAD" --image_score evidence \
+  --patch_weight 0.25 --out "$OUT/source_patch"
+python -m zero_shot.eval "${SRC[@]}" --evidence_ckpt "$HEAD" --image_score evidence \
+  --relation_weight 0.25 --out "$OUT/source_relation"
+python -m zero_shot.eval "${SRC[@]}" --evidence_ckpt "$HEAD" --image_score evidence \
+  --patch_weight 0.25 --relation_weight 0.25 --out "$OUT/source_both"
+
+# 同参数量的 CLIP-only 局部证据对照；关系权重保持为 0
+python -m zero_shot.eval "${SRC[@]}" --evidence_ckpt "$OUT/clip/evidence.pth" \
+  --image_score evidence --patch_weight 0.25 --out "$OUT/source_clip_patch"
+
+# 像素消融。对照原 A1、resample、spatial、residual，并独立改变 pixel_weight
+python -m zero_shot.eval "${SRC[@]}" --evidence_ckpt "$HEAD" --pixel_weight 0.5 \
+  --calibrate_regions --out "$OUT/source_pixel_calibration"
+
+# 理想边界诊断，只允许在源域 val 上启用
+python -m zero_shot.eval "${SRC[@]}" --oracle_boundary --calibrate_regions \
+  --out "$OUT/source_oracle_calibration"
+python -m zero_shot.eval "${SRC[@]}" --oracle_boundary \
+  --region_thresholds "$OUT/source_oracle_calibration/results.json" --out "$OUT/source_oracle"
+```
+
+边界诊断把真值掩膜下采样到 DINO 网格，只关闭明确跨越正常与缺陷 patch 的边。与同传播模式、同 \(\alpha\) 的 A1 比较。普通 A1 也可用 `--calibrate_regions` 和 `--region_thresholds` 依次得到相同格式的诊断。
+
+### 冻结后评估目标域
+
+按源域验证选择图像权重与像素权重。下例假定源域选中了上面示例的 `replace`、局部和关系权重各 0.25、像素权重 0.5。若实际选择不同的像素配置，用它重做源域阈值校准。
+
+```bash
+python -m zero_shot.eval --checkpoint "$CKPT" --target_root "$MVT" --variant a1 \
+  --propagation replace --pro_mode visualad --evidence_ckpt "$HEAD" --image_score evidence \
+  --patch_weight 0.25 --relation_weight 0.25 --pixel_weight 0.5 \
+  --region_thresholds "$OUT/source_pixel_calibration/results.json" \
+  --out "$OUT/mvtec_selected"
+```
+
+- `mean` 为已有类别宏平均指标。首先比较同一配置的图像 AUROC/AP、像素 AP/PRO。
+- `image_score_ablation` 记录候选分数的指标。用于源域比较，避免按目标结果重新选权重。
+- `region_audit` 在固定源域阈值下统计八连通缺陷的召回、A0 漏检找回率、已检出区域丢失率和面积小于图像 0.5% 的缺陷召回。缺陷覆盖达到 25% 算检出。边界 F1 使用 2 像素容差，统计 A0 已检出区域的外接框向外扩 8 像素，另报告该范围内的背景误报率。
+- `--holdout_classes` 可让新头排除指定源域类别，再用 `eval --classes` 做留类验证。完全留类实验还需要阶段一检查点排除相同类别。
+
+实现状态和实验数值分别记录。提交上述实现后用 GPU 训练并评估，才能判断 `flip`、`misplaced` 等子型的改善以及图像级和像素级是否同时提升。

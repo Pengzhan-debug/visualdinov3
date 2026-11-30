@@ -59,12 +59,12 @@ class LocalCorrectionHead(nn.Module):
 
 
 def focal_dice_loss(z1, mask, weight=None, focal_gamma=2.0):
-    """Weighted binary focal + dice on a raw score map.
+    """Weighted binary focal and unweighted Dice on a raw score map.
 
     Args:
         z1: [1,1,H,W] logits.
         mask: [1,1,H,W] in {0,1}.
-        weight: optional per-pixel weight map [1,1,H,W] (defaults to 1).
+        weight: optional per-pixel focal weight map [1,1,H,W] (defaults to 1).
     """
     z1 = z1.reshape(-1)
     target = mask.reshape(-1).float()
@@ -76,10 +76,8 @@ def focal_dice_loss(z1, mask, weight=None, focal_gamma=2.0):
     focal = (1 - pt).clamp_min(1e-6) ** focal_gamma * ce
     focal = (focal * w).sum() / w.sum().clamp_min(1e-6)
 
-    p2 = torch.sigmoid(z1) * w
-    t2 = target * w
-    inter = (p2 * t2).sum()
-    dice = 1 - (2 * inter + 1.0) / (p2.sum() + t2.sum() + 1.0)
+    inter = (p * target).sum()
+    dice = 1 - (2 * inter + 1.0) / (p.sum() + target.sum() + 1.0)
     return focal + dice
 
 
