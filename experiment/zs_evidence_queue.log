@@ -1,0 +1,224 @@
+[2026-11-30 16:12:25] === Section-13 evidence queue start ===
+24576 MiB, 703 MiB, 23414 MiB, 14 %
+[2026-11-30 16:12:25] GPU free 23414 MiB (>= 8000)
+[2026-11-30 16:12:25] === train_evidence dino start ===
+name ViT-L/14@336px
+Epoch 1/5 source training loss 1.8930
+Epoch 2/5 source training loss 1.2975
+Epoch 3/5 source training loss 1.1471
+Epoch 4/5 source training loss 1.2473
+Epoch 5/5 source training loss 0.9948
+Saved experiment/zs_evidence/dino/evidence.pth
+[2026-11-30 16:28:17] === train_evidence dino rc=0 ===
+[2026-11-30 16:28:17] === train_evidence clip start ===
+name ViT-L/14@336px
+Epoch 1/5 source training loss 1.3657
+Epoch 2/5 source training loss 1.2286
+Epoch 3/5 source training loss 1.1448
+Epoch 4/5 source training loss 1.2178
+Epoch 5/5 source training loss 0.9985
+Saved experiment/zs_evidence/clip/evidence.pth
+[2026-11-30 16:43:23] === train_evidence clip rc=0 ===
+[2026-11-30 16:43:23] === source_components start ===
+name ViT-L/14@336px
+[a1] candle: pixel 99.7/62.9/61.0/97.2  sample 100.0/100.0/100.0  n=40
+[a1] capsules: pixel 99.8/77.2/84.7/90.6  sample 100.0/100.0/100.0  n=32
+[a1] cashew: pixel 99.3/67.0/68.8/94.7  sample 100.0/100.0/100.0  n=30
+[a1] chewinggum: pixel 99.8/82.7/89.6/95.9  sample 100.0/100.0/100.0  n=30
+[a1] fryum: pixel 97.7/50.7/41.4/92.2  sample 100.0/100.0/100.0  n=30
+[a1] macaroni1: pixel 99.1/30.5/22.0/98.7  sample 99.5/97.4/99.5  n=40
+[a1] macaroni2: pixel 99.9/34.0/26.0/99.2  sample 99.2/97.6/99.2  n=40
+[a1] pcb1: pixel 99.6/66.5/71.4/97.5  sample 100.0/100.0/100.0  n=40
+[a1] pcb2: pixel 93.6/33.8/25.3/88.1  sample 100.0/100.0/100.0  n=40
+[a1] pcb3: pixel 90.7/37.6/24.5/90.9  sample 100.0/100.0/100.0  n=40
+[a1] pcb4: pixel 97.2/58.3/57.5/94.3  sample 100.0/100.0/100.0  n=40
+[a1] pipe_fryum: pixel 99.8/80.9/82.7/98.6  sample 100.0/100.0/100.0  n=30
+MEAN[a1] px 98.0/56.8/54.6/94.8  smp 99.9/99.6/99.9
+saved -> experiment/zs_evidence/source_components/results.json
+[2026-11-30 16:49:41] === source_components rc=0 ===
+[2026-11-30 16:49:41] === source_patch start ===
+name ViT-L/14@336px
+[a1] candle: pixel 99.7/62.9/61.0/97.2  sample 100.0/100.0/100.0  n=40
+[a1] capsules: pixel 99.8/77.2/84.7/90.6  sample 100.0/100.0/100.0  n=32
+[a1] cashew: pixel 99.3/67.0/68.8/94.7  sample 100.0/100.0/100.0  n=30
+[a1] chewinggum: pixel 99.8/82.7/89.6/95.9  sample 100.0/100.0/100.0  n=30
+[a1] fryum: pixel 97.7/50.7/41.4/92.2  sample 100.0/100.0/100.0  n=30
+[a1] macaroni1: pixel 99.1/30.5/22.0/98.7  sample 100.0/100.0/100.0  n=40
+[a1] macaroni2: pixel 99.9/34.0/26.0/99.2  sample 99.2/97.6/99.2  n=40
+[a1] pcb1: pixel 99.6/66.5/71.4/97.5  sample 100.0/100.0/100.0  n=40
+[a1] pcb2: pixel 93.6/33.8/25.3/88.1  sample 100.0/100.0/100.0  n=40
+[a1] pcb3: pixel 90.7/37.6/24.5/90.9  sample 100.0/100.0/100.0  n=40
+[a1] pcb4: pixel 97.2/58.3/57.5/94.3  sample 100.0/100.0/100.0  n=40
+[a1] pipe_fryum: pixel 99.8/80.9/82.7/98.6  sample 100.0/100.0/100.0  n=30
+MEAN[a1] px 98.0/56.8/54.6/94.8  smp 99.9/99.8/99.9
+saved -> experiment/zs_evidence/source_patch/results.json
+[2026-11-30 16:55:47] === source_patch rc=0 ===
+[2026-11-30 16:55:47] === source_relation start ===
+name ViT-L/14@336px
+[a1] candle: pixel 99.7/62.9/61.0/97.2  sample 100.0/100.0/100.0  n=40
+[a1] capsules: pixel 99.8/77.2/84.7/90.6  sample 100.0/100.0/100.0  n=32
+[a1] cashew: pixel 99.3/67.0/68.8/94.7  sample 100.0/100.0/100.0  n=30
+[a1] chewinggum: pixel 99.8/82.7/89.6/95.9  sample 100.0/100.0/100.0  n=30
+[a1] fryum: pixel 97.7/50.7/41.4/92.2  sample 100.0/100.0/100.0  n=30
+[a1] macaroni1: pixel 99.1/30.5/22.0/98.7  sample 99.8/97.6/99.8  n=40
+[a1] macaroni2: pixel 99.9/34.0/26.0/99.2  sample 100.0/100.0/100.0  n=40
+[a1] pcb1: pixel 99.6/66.5/71.4/97.5  sample 100.0/100.0/100.0  n=40
+[a1] pcb2: pixel 93.6/33.8/25.3/88.1  sample 100.0/100.0/100.0  n=40
+[a1] pcb3: pixel 90.7/37.6/24.5/90.9  sample 100.0/100.0/100.0  n=40
+[a1] pcb4: pixel 97.2/58.3/57.5/94.3  sample 100.0/100.0/100.0  n=40
+[a1] pipe_fryum: pixel 99.8/80.9/82.7/98.6  sample 100.0/100.0/100.0  n=30
+MEAN[a1] px 98.0/56.8/54.6/94.8  smp 100.0/99.8/100.0
+saved -> experiment/zs_evidence/source_relation/results.json
+[2026-11-30 17:01:53] === source_relation rc=0 ===
+[2026-11-30 17:01:53] === source_both start ===
+name ViT-L/14@336px
+[a1] candle: pixel 99.7/62.9/61.0/97.2  sample 100.0/100.0/100.0  n=40
+[a1] capsules: pixel 99.8/77.2/84.7/90.6  sample 100.0/100.0/100.0  n=32
+[a1] cashew: pixel 99.3/67.0/68.8/94.7  sample 100.0/100.0/100.0  n=30
+[a1] chewinggum: pixel 99.8/82.7/89.6/95.9  sample 100.0/100.0/100.0  n=30
+[a1] fryum: pixel 97.7/50.7/41.4/92.2  sample 100.0/100.0/100.0  n=30
+[a1] macaroni1: pixel 99.1/30.5/22.0/98.7  sample 100.0/100.0/100.0  n=40
+[a1] macaroni2: pixel 99.9/34.0/26.0/99.2  sample 100.0/100.0/100.0  n=40
+[a1] pcb1: pixel 99.6/66.5/71.4/97.5  sample 100.0/100.0/100.0  n=40
+[a1] pcb2: pixel 93.6/33.8/25.3/88.1  sample 100.0/100.0/100.0  n=40
+[a1] pcb3: pixel 90.7/37.6/24.5/90.9  sample 100.0/100.0/100.0  n=40
+[a1] pcb4: pixel 97.2/58.3/57.5/94.3  sample 100.0/100.0/100.0  n=40
+[a1] pipe_fryum: pixel 99.8/80.9/82.7/98.6  sample 100.0/100.0/100.0  n=30
+MEAN[a1] px 98.0/56.8/54.6/94.8  smp 100.0/100.0/100.0
+saved -> experiment/zs_evidence/source_both/results.json
+[2026-11-30 17:07:58] === source_both rc=0 ===
+[2026-11-30 17:07:58] === source_clip_patch start ===
+name ViT-L/14@336px
+[a1] candle: pixel 99.7/62.9/61.0/97.2  sample 100.0/100.0/100.0  n=40
+[a1] capsules: pixel 99.8/77.2/84.7/90.6  sample 100.0/100.0/100.0  n=32
+[a1] cashew: pixel 99.3/67.0/68.8/94.7  sample 100.0/100.0/100.0  n=30
+[a1] chewinggum: pixel 99.8/82.7/89.6/95.9  sample 100.0/100.0/100.0  n=30
+[a1] fryum: pixel 97.7/50.7/41.4/92.2  sample 99.0/97.6/99.5  n=30
+[a1] macaroni1: pixel 99.1/30.5/22.0/98.7  sample 99.8/97.6/99.8  n=40
+[a1] macaroni2: pixel 99.9/34.0/26.0/99.2  sample 98.8/97.6/98.7  n=40
+[a1] pcb1: pixel 99.6/66.5/71.4/97.5  sample 100.0/100.0/100.0  n=40
+[a1] pcb2: pixel 93.6/33.8/25.3/88.1  sample 100.0/100.0/100.0  n=40
+[a1] pcb3: pixel 90.7/37.6/24.5/90.9  sample 100.0/100.0/100.0  n=40
+[a1] pcb4: pixel 97.2/58.3/57.5/94.3  sample 100.0/100.0/100.0  n=40
+[a1] pipe_fryum: pixel 99.8/80.9/82.7/98.6  sample 100.0/100.0/100.0  n=30
+MEAN[a1] px 98.0/56.8/54.6/94.8  smp 99.8/99.4/99.8
+saved -> experiment/zs_evidence/source_clip_patch/results.json
+[2026-11-30 17:13:51] === source_clip_patch rc=0 ===
+[2026-11-30 17:13:51] === source_calib start ===
+name ViT-L/14@336px
+[a1] candle: pixel 99.7/62.9/61.0/97.2  sample 100.0/100.0/100.0  n=40
+[a1] capsules: pixel 99.8/77.2/84.7/90.6  sample 100.0/100.0/100.0  n=32
+[a1] cashew: pixel 99.3/67.0/68.8/94.7  sample 100.0/100.0/100.0  n=30
+[a1] chewinggum: pixel 99.8/82.7/89.6/95.9  sample 100.0/100.0/100.0  n=30
+[a1] fryum: pixel 97.7/50.7/41.4/92.2  sample 100.0/100.0/100.0  n=30
+[a1] macaroni1: pixel 99.1/30.5/22.0/98.7  sample 99.5/97.4/99.5  n=40
+[a1] macaroni2: pixel 99.9/34.0/26.0/99.2  sample 99.2/97.6/99.2  n=40
+[a1] pcb1: pixel 99.6/66.5/71.4/97.5  sample 100.0/100.0/100.0  n=40
+[a1] pcb2: pixel 93.6/33.8/25.3/88.1  sample 100.0/100.0/100.0  n=40
+[a1] pcb3: pixel 90.7/37.6/24.5/90.9  sample 100.0/100.0/100.0  n=40
+[a1] pcb4: pixel 97.2/58.3/57.5/94.3  sample 100.0/100.0/100.0  n=40
+[a1] pipe_fryum: pixel 99.8/80.9/82.7/98.6  sample 100.0/100.0/100.0  n=30
+MEAN[a1] px 98.0/56.8/54.6/94.8  smp 99.9/99.6/99.9
+saved -> experiment/zs_evidence/source_calib/results.json
+[2026-11-30 17:19:51] === source_calib rc=0 ===
+[2026-11-30 17:19:51] === source_pixel_calibration start ===
+name ViT-L/14@336px
+[a1] candle: pixel 99.7/63.1/60.9/97.4  sample 100.0/100.0/100.0  n=40
+[a1] capsules: pixel 99.8/77.5/85.1/90.3  sample 100.0/100.0/100.0  n=32
+[a1] cashew: pixel 99.3/66.5/67.6/95.4  sample 100.0/100.0/100.0  n=30
+[a1] chewinggum: pixel 99.8/82.7/89.7/96.6  sample 100.0/100.0/100.0  n=30
+[a1] fryum: pixel 97.7/50.7/41.0/92.9  sample 100.0/100.0/100.0  n=30
+[a1] macaroni1: pixel 99.2/30.9/22.8/98.8  sample 99.5/97.4/99.5  n=40
+[a1] macaroni2: pixel 99.9/34.6/27.5/99.3  sample 99.2/97.6/99.2  n=40
+[a1] pcb1: pixel 99.6/65.7/70.0/97.5  sample 100.0/100.0/100.0  n=40
+[a1] pcb2: pixel 93.3/34.3/26.0/88.4  sample 100.0/100.0/100.0  n=40
+[a1] pcb3: pixel 90.3/38.4/25.6/91.4  sample 100.0/100.0/100.0  n=40
+[a1] pcb4: pixel 97.4/58.1/56.9/94.3  sample 100.0/100.0/100.0  n=40
+[a1] pipe_fryum: pixel 99.8/80.4/81.2/98.9  sample 100.0/100.0/100.0  n=30
+MEAN[a1] px 98.0/56.9/54.5/95.1  smp 99.9/99.6/99.9
+saved -> experiment/zs_evidence/source_pixel_calibration/results.json
+[2026-11-30 17:25:56] === source_pixel_calibration rc=0 ===
+[2026-11-30 17:25:56] === source_oracle_calibration start ===
+name ViT-L/14@336px
+[a1] candle: pixel 99.7/64.2/61.4/96.9  sample 100.0/100.0/100.0  n=40
+[a1] capsules: pixel 99.8/77.5/84.8/90.7  sample 100.0/100.0/100.0  n=32
+[a1] cashew: pixel 99.3/66.4/66.2/95.0  sample 100.0/100.0/100.0  n=30
+[a1] chewinggum: pixel 99.9/82.8/90.0/96.4  sample 100.0/100.0/100.0  n=30
+[a1] fryum: pixel 97.8/51.2/41.6/92.6  sample 100.0/100.0/100.0  n=30
+[a1] macaroni1: pixel 99.3/32.3/24.6/98.7  sample 99.5/97.4/99.5  n=40
+[a1] macaroni2: pixel 99.9/35.6/28.7/99.3  sample 99.2/97.6/99.2  n=40
+[a1] pcb1: pixel 99.6/66.0/69.2/97.6  sample 100.0/100.0/100.0  n=40
+[a1] pcb2: pixel 93.6/34.4/25.8/88.3  sample 100.0/100.0/100.0  n=40
+[a1] pcb3: pixel 90.7/40.2/27.2/91.4  sample 100.0/100.0/100.0  n=40
+[a1] pcb4: pixel 97.2/58.7/58.1/94.7  sample 100.0/100.0/100.0  n=40
+[a1] pipe_fryum: pixel 99.7/80.5/79.8/98.6  sample 100.0/100.0/100.0  n=30
+MEAN[a1] px 98.0/57.5/54.8/95.0  smp 99.9/99.6/99.9
+saved -> experiment/zs_evidence/source_oracle_calibration/results.json
+[2026-11-30 17:31:59] === source_oracle_calibration rc=0 ===
+[2026-11-30 17:31:59] === source_oracle start ===
+name ViT-L/14@336px
+[a1] candle: pixel 99.7/64.2/61.4/96.9  sample 100.0/100.0/100.0  n=40
+[a1] capsules: pixel 99.8/77.5/84.8/90.7  sample 100.0/100.0/100.0  n=32
+[a1] cashew: pixel 99.3/66.4/66.2/95.0  sample 100.0/100.0/100.0  n=30
+[a1] chewinggum: pixel 99.9/82.8/90.0/96.4  sample 100.0/100.0/100.0  n=30
+[a1] fryum: pixel 97.8/51.2/41.6/92.6  sample 100.0/100.0/100.0  n=30
+[a1] macaroni1: pixel 99.3/32.3/24.6/98.7  sample 99.5/97.4/99.5  n=40
+[a1] macaroni2: pixel 99.9/35.6/28.7/99.3  sample 99.2/97.6/99.2  n=40
+[a1] pcb1: pixel 99.6/66.0/69.2/97.6  sample 100.0/100.0/100.0  n=40
+[a1] pcb2: pixel 93.6/34.4/25.8/88.3  sample 100.0/100.0/100.0  n=40
+[a1] pcb3: pixel 90.7/40.2/27.2/91.4  sample 100.0/100.0/100.0  n=40
+[a1] pcb4: pixel 97.2/58.7/58.1/94.7  sample 100.0/100.0/100.0  n=40
+[a1] pipe_fryum: pixel 99.7/80.5/79.8/98.6  sample 100.0/100.0/100.0  n=30
+MEAN[a1] px 98.0/57.5/54.8/95.0  smp 99.9/99.6/99.9
+saved -> experiment/zs_evidence/source_oracle/results.json
+[2026-11-30 17:38:02] === source_oracle rc=0 ===
+  image z0_topk  smp_AP 99.90  wp 0.00 wr 0.00 dino
+  image evidence smp_AP 99.94  wp 0.25 wr 0.00 dino
+  image evidence smp_AP 99.98  wp 0.00 wr 0.25 dino
+  image evidence smp_AP 100.00  wp 0.25 wr 0.25 dino
+  image evidence smp_AP 99.83  wp 0.25 wr 0.00 clip
+[2026-11-30 17:38:02] selected image: MODE=evidence WP=0.25 WR=0.25 HEAD=dino
+  pixel   w0   54.57  w0.5 54.53 (source_pixel_calibration)
+[2026-11-30 17:38:02] selected pixel: PIXEL_W=0 THR=experiment/zs_evidence/source_calib/results.json
+[2026-11-30 17:38:02] === mvtec_a1_audit start ===
+name ViT-L/14@336px
+[a1] bottle: pixel 91.2/53.8/57.9/84.2  sample 89.4/89.1/96.9  n=83
+[a1] cable: pixel 75.0/23.1/15.8/60.9  sample 78.7/77.9/87.9  n=150
+[a1] capsule: pixel 95.6/40.6/38.6/94.2  sample 90.4/93.2/97.9  n=132
+[a1] carpet: pixel 98.1/67.1/70.7/96.9  sample 99.4/98.3/99.8  n=117
+[a1] grid: pixel 97.1/42.5/40.5/87.7  sample 99.3/98.2/99.8  n=78
+[a1] hazelnut: pixel 96.9/46.6/50.4/88.7  sample 88.0/86.5/93.0  n=110
+[a1] leather: pixel 99.5/60.2/66.3/99.2  sample 100.0/100.0/100.0  n=124
+[a1] metal_nut: pixel 72.0/35.1/25.1/74.3  sample 71.3/89.4/93.6  n=115
+[a1] pill: pixel 86.4/28.3/25.3/93.9  sample 74.6/91.6/94.6  n=167
+[a1] screw: pixel 98.1/44.6/40.5/92.3  sample 84.0/88.0/93.7  n=160
+[a1] tile: pixel 92.9/70.7/74.9/89.5  sample 96.0/95.3/98.3  n=117
+[a1] toothbrush: pixel 95.7/42.8/41.7/91.3  sample 100.0/100.0/100.0  n=42
+[a1] transistor: pixel 76.6/24.7/13.8/57.0  sample 73.1/68.0/70.6  n=100
+[a1] wood: pixel 96.8/68.2/74.0/95.1  sample 98.9/98.4/99.6  n=79
+[a1] zipper: pixel 97.4/61.6/65.3/91.1  sample 96.2/95.0/99.1  n=151
+MEAN[a1] px 91.3/47.3/46.7/86.4  smp 89.3/91.3/95.0
+saved -> experiment/zs_evidence/mvtec_a1_audit/results.json
+[2026-11-30 18:04:54] === mvtec_a1_audit rc=0 ===
+[2026-11-30 18:04:54] === mvtec_selected start ===
+name ViT-L/14@336px
+[a1] bottle: pixel 91.2/53.8/57.9/84.2  sample 92.4/90.5/97.8  n=83
+[a1] cable: pixel 75.0/23.1/15.8/60.9  sample 80.8/80.9/89.4  n=150
+[a1] capsule: pixel 95.6/40.6/38.6/94.2  sample 94.9/94.5/99.0  n=132
+[a1] carpet: pixel 98.1/67.1/70.7/96.9  sample 99.8/98.9/99.9  n=117
+[a1] grid: pixel 97.1/42.5/40.5/87.7  sample 100.0/100.0/100.0  n=78
+[a1] hazelnut: pixel 96.9/46.6/50.4/88.7  sample 96.3/94.0/98.2  n=110
+[a1] leather: pixel 99.5/60.2/66.3/99.2  sample 100.0/100.0/100.0  n=124
+[a1] metal_nut: pixel 72.0/35.1/25.1/74.3  sample 74.3/89.4/94.5  n=115
+[a1] pill: pixel 86.4/28.3/25.3/93.9  sample 79.8/91.6/95.9  n=167
+[a1] screw: pixel 98.1/44.6/40.5/92.3  sample 89.9/91.7/96.2  n=160
+[a1] tile: pixel 92.9/70.7/74.9/89.5  sample 97.2/96.5/98.9  n=117
+[a1] toothbrush: pixel 95.7/42.8/41.7/91.3  sample 100.0/100.0/100.0  n=42
+[a1] transistor: pixel 76.6/24.7/13.8/57.0  sample 85.0/79.1/84.7  n=100
+[a1] wood: pixel 96.8/68.2/74.0/95.1  sample 99.3/99.2/99.8  n=79
+[a1] zipper: pixel 97.4/61.6/65.3/91.1  sample 98.1/96.6/99.5  n=151
+MEAN[a1] px 91.3/47.3/46.7/86.4  smp 92.5/93.5/96.9
+saved -> experiment/zs_evidence/mvtec_selected/results.json
+[2026-11-30 18:31:06] === mvtec_selected rc=0 ===
+[2026-11-30 18:31:06] selected: MODE=evidence WP=0.25 WR=0.25 HEAD=dino PIXEL_W=0
+[2026-11-30 18:31:06] === ALL DONE ===
