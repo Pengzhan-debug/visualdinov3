@@ -7,6 +7,7 @@ from torch import nn
 import torch.nn.functional as F
 
 from utils.scoring import reduce_anomaly_map
+from zero_shot.graph import build_edges
 from zero_shot.image_scoring import scoring_profile
 
 
@@ -83,3 +84,13 @@ def evidence_profile(args, scorer):
 
 def standardize(value, statistics):
     return (value - statistics['mean']) / statistics['std']
+
+
+def gate_positive_residual(residual, patch_residual, feature, strength):
+    """Attenuate positive residuals that lack support from similar nearby patches."""
+    idx, affinity, grid = build_edges(feature, k=4, window=3)
+    positive = patch_residual.reshape(-1).clamp_min(0)
+    support = (affinity * positive[idx]).sum(-1) / positive.clamp_min(1e-6)
+    gate = 1 - strength * (1 - support.clamp(0, 1))
+    gate = resize_logits(gate.reshape(1, 1, *grid), residual.shape)[0, 0].to(residual.device)
+    return residual.clamp_max(0) + gate * residual.clamp_min(0)

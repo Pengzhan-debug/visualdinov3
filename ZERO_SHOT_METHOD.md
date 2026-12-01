@@ -531,3 +531,65 @@ python -m zero_shot.cross_domain "${EVAL[@]}" --relation_selection "$OUT/relatio
 ```
 
 若多尺度关系头在留类的宏平均 AUROC 上提升且 AP 持平或提升，才用它评估目标域，否则保留现有模型。`selection.json` 记录留类逐类指标和选型。第二次统一评测复用相同输入下的官方与当前基线结果，并校验仅改关系头时逐类像素图的 SHA-256 一致。换目标域时改 `--target_root` 和 `--out`，也可用 `--target_manifest` 提供现有的 `eval` 清单。边界门和最终组合消融按源域等 FPR 结果决定。
+
+## 16. 结构难例关系头与正向像素残差门控
+
+本轮从 MVTec AD 的图像 AUROC 92.51、像素 AUROC 91.75、像素 AP 47.89、PRO 87.46 出发。图像端保留 `4×4` 关系特征。像素端把 VisA 中选中的门控强度用于跨域推理。目标数据集只提供测试数据。
+
+### 模型框架
+
+```mermaid
+flowchart TB
+    subgraph Source["源域 VisA 训练和选型"]
+        normal["VisA 正常图"] --> synth["局部翻转 · 邻块换位 · 相似区域替换"]
+        synth --> train["冻结 DINOv3 提取特征，训练 4×4 关系头"]
+        real["同类正常和真实异常图"] --> train
+        train --> selectR["留类验证选关系头"]
+        vis["VisA 验证图和掩码"] --> selectG["等 FPR 选门控强度 λ"]
+    end
+    subgraph Target["目标域单图推理"]
+        x["输入图像"] --> clip["冻结 VisualAD / CLIP"]
+        x --> dino["冻结 DINOv3"]
+        clip --> z0["基础异常图 Z0"]
+        dino --> rel["4×4 关系头"]
+        dino --> local["冻结局部头"]
+        z0 --> image["图像分数 · Top 1% Z0 + 双头证据"]
+        rel --> image
+        local --> image
+        z0 --> prop["A1 图传播"]
+        dino --> prop
+        dino --> gate["邻域支持门 · 仅衰减正残差"]
+        local --> gate
+        prop --> pixel["像素图 · A1 + 0.50 × 门控残差"]
+        gate --> pixel
+    end
+    selectR -.-> rel
+    selectG -.-> gate
+```
+
+**图像端。** 两个 `4×4` 关系头共享初始化、真实训练对、排序损失和校准方法。对照沿用随机特征区域交换或复制，候选改为图像空间的结构扰动，并用冻结 DINOv3 重新编码扰动图。锚点从四个中央网格随机选取，替换供体从 DINOv3 余弦相似度最高的三个非自身区域抽取，边缘做渐变融合。排序损失要求真实异常、扰动正常图均高于其正常对照。留类 AUROC 上升且 AP 持平或上升时选候选。局部头、像素校准和 `0.25 / 0.25` 图像融合权重继续使用当前版本。
+
+**像素端。** 记标准化局部残差为 `R`，从 DINOv3 的 `3×3` 邻域取四个最相似 patch，按相似度加权计算邻居正残差与中心正残差之比，将比值限制在 `[0,1]` 得到支持度 `s`。门控强度为 `λ`，高分辨率门值 `g` 由 `1 − λ(1 − s)` 双线性上采样而来。最终热图为 `A1 + 0.50 × [min(R,0) + g × max(R,0)]`。
+
+VisA 比较 `λ=0 / 0.25 / 0.50`。相对无门的 `0.50` 残差，像素 AUROC、AP 和 PRO 各允许最多下降 0.10 个百分点，小缺陷召回在 1% 和 4% FPR 附近各允许最多下降 0.50 个百分点。1% 工作点要求边界 F1 提升且边界背景误报率持平或下降。合格候选优先取 1% 工作点边界 F1 最高者。无候选通过时使用 `λ=0`。等 FPR 阈值只用于离线诊断。
+
+### GPU 运行顺序
+
+从上一轮命令复用 `CKPT`、`HEAD`、`MAN`、`VIS` 和 `TARGET`，以下使用新的输出目录。
+
+```bash
+RUN=experiment/zs_structured_residual
+EVAL=(--checkpoint "$CKPT" --evidence_ckpt "$HEAD" --target_root "$TARGET" --out "$RUN/mvtec")
+
+python -m zero_shot.train_relation --evidence_ckpt "$HEAD" --source_root "$VIS" \
+  --manifest "$MAN" --holdout_classes capsules macaroni2 pcb2 --structured_negatives \
+  --out "$RUN/relation"
+python -m zero_shot.cross_domain "${EVAL[@]}" --relation_selection "$RUN/relation/selection.json"
+
+python -m zero_shot.gate_sweep --checkpoint "$CKPT" --evidence_ckpt "$HEAD" \
+  --source_root "$VIS" --source_manifest "$MAN" --out "$RUN/pixel"
+python -m zero_shot.cross_domain "${EVAL[@]}" --relation_selection "$RUN/relation/selection.json" \
+  --pixel_selection "$RUN/pixel/selection.json"
+```
+
+`comparison.json` 记录与当前模型的配对差值。仅更新关系头时核对逐类像素图哈希，加像素门时逐图核对图像分数。换目标数据集时复用两份源域 `selection.json`，更新目标路径与输出路径。正式对照可另加 `--official_checkpoint "$OFFICIAL" --official_sha256 fed8ed5e0973e9adb53a2c91e066eb5ba3f9a42fbf80f115a26998629d1f0a5b`，这会在评估前校验公开的 [VisualAD VisA 权重](https://github.com/7HHHHH/VisualAD/blob/main/weight/train_on_visa/CLIP.pth)。

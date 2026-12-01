@@ -59,6 +59,8 @@ def _parse():
     p.add_argument('--patch_weight', type=float, default=0.0)
     p.add_argument('--relation_weight', type=float, default=0.0)
     p.add_argument('--pixel_weight', type=float, default=0.0)
+    p.add_argument('--pixel_gate_strength', type=float, default=0.0,
+                   help='Attenuate unsupported positive pixel residuals by up to this fraction')
     p.add_argument('--oracle_boundary', action='store_true', help='Source validation only; block annotated cross-mask edges')
     regions = p.add_mutually_exclusive_group()
     regions.add_argument('--calibrate_regions', action='store_true', help='Fit region thresholds on source validation normals')
@@ -66,7 +68,9 @@ def _parse():
     p.add_argument('--audit_calibrated_regions', action='store_true',
                    help='Audit source regions with the thresholds fitted during the same evaluation')
     p.add_argument('--matched_fpr', type=float, nargs='+',
-                   help='Offline region diagnostics at matched background FPRs, versus pixel_weight=0')
+                   help='Offline region diagnostics at matched background FPRs')
+    p.add_argument('--matched_fpr_reference', choices=('no_residual', 'ungated'), default='no_residual',
+                   help='Compare either to zero residual or to the ungated residual at the same weight')
     p.add_argument('--visualad_baseline', action='store_true',
                    help='Use the official VisualAD map smoothing and top-1%% rule with variant a0')
     p.add_argument('--score_ablation', action='store_true', help='Report alternate image scores from the same forward')
@@ -96,6 +100,8 @@ def _parse():
         p.error('Evidence weights must be finite and non-negative')
     if (args.image_score == 'evidence' or any(weights)) and not args.evidence_ckpt:
         p.error('Evidence scoring and weights require --evidence_ckpt')
+    if not 0 <= args.pixel_gate_strength <= 1 or (args.pixel_gate_strength and not args.pixel_weight):
+        p.error('--pixel_gate_strength must be in [0, 1] and needs a positive pixel weight when enabled')
     if args.evidence_ckpt and args.variant not in ('a0', 'a1'):
         p.error('--evidence_ckpt is supported with a0/a1')
     if args.image_score == 'evidence' and not (args.patch_weight or args.relation_weight):
@@ -108,6 +114,8 @@ def _parse():
         p.error('--oracle_boundary requires a1 with replace or residual propagation')
     if args.matched_fpr and (not args.pixel_weight or any(not 0 < fpr < 1 for fpr in args.matched_fpr)):
         p.error('--matched_fpr needs a positive pixel weight and FPRs in (0, 1)')
+    if args.matched_fpr_reference == 'ungated' and not args.matched_fpr:
+        p.error('--matched_fpr_reference ungated requires --matched_fpr')
     if args.visualad_baseline and (args.variant != 'a0' or args.evidence_ckpt or args.legacy_ln_post
                                    or args.z0_mode != 'sum' or args.topk_ratio != 0.01
                                    or args.image_score != 'z0_topk'):
@@ -179,7 +187,8 @@ def evaluate(a, region_cache=None):
     evidence = None
     if a.evidence_ckpt:
         from zero_shot.evidence import (
-            PatchRelationHead, evidence_profile, patch_score, prepare_features, resize_logits, standardize,
+            PatchRelationHead, evidence_profile, gate_positive_residual, patch_score, prepare_features,
+            resize_logits, standardize,
         )
         artifact = torch.load(a.evidence_ckpt, map_location='cpu')
         if artifact['profile'] != evidence_profile(a, scorer):
@@ -214,6 +223,7 @@ def evaluate(a, region_cache=None):
         if (source['config'].get('split') != 'val'
                 or source['config'].get('restored_ln_post') != scorer.restored_ln_post
                 or source['config'].get('visualad_baseline', False) != a.visualad_baseline
+                or source['config'].get('pixel_gate_strength', 0.0) != a.pixel_gate_strength
                 or any(source['config'].get(key) != getattr(a, key) for key in keys)):
             raise ValueError('Region thresholds must come from source validation with the same pixel configuration')
         thresholds = source['region_thresholds']
@@ -295,8 +305,7 @@ def evaluate(a, region_cache=None):
                 elif a.variant in ('a2', 'b2'):
                     z = gated_map(z, feats)
 
-                if a.matched_fpr:
-                    reference_maps.append(z.numpy())
+                reference = z
                 evidence_scores = {}
                 if evidence is not None:
                     local, regions = prepare_features(out, feats, scorer.features_list,
@@ -312,8 +321,16 @@ def evaluate(a, region_cache=None):
                         'evidence': base_score + a.patch_weight * local_score + a.relation_weight * relation,
                     }
                     if a.pixel_weight:
-                        correction = resize_logits(logits, z.shape)[0, 0].cpu()
-                        z = z + a.pixel_weight * standardize(correction, calibration['pixel'])
+                        correction = standardize(resize_logits(logits, z.shape)[0, 0].cpu(), calibration['pixel'])
+                        if a.matched_fpr_reference == 'ungated':
+                            reference = z + a.pixel_weight * correction
+                        if a.pixel_gate_strength:
+                            patch_residual = standardize(logits, calibration['pixel'])
+                            correction = gate_positive_residual(correction, patch_residual, feats[-1], a.pixel_gate_strength)
+                        z = z + a.pixel_weight * correction
+
+                if a.matched_fpr:
+                    reference_maps.append(reference.numpy())
 
             if a.score_ablation or a.image_score != 'z0_topk':
                 components = pool_scores(out, z, a.region_window, diagnostics=a.score_ablation)

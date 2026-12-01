@@ -1,4 +1,4 @@
-"""Evaluate the official VisualAD weights and a frozen source model on one target manifest."""
+"""Compare frozen source models on one target manifest, optionally with official VisualAD."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from zero_shot.pixel_sweep import IMAGE_WEIGHTS, _digest, _read, _write
+from zero_shot.pixel_sweep import IMAGE_WEIGHTS, _assert_fixed_scores, _digest, _read, _write
 
 
 def compare(reference, candidate, *, frozen_pixels=False):
@@ -53,46 +53,75 @@ def _evaluate(out, common, options, signatures):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--official_checkpoint', required=True, type=Path)
+    p.add_argument('--official_checkpoint', type=Path)
+    p.add_argument('--official_sha256', help='Required SHA-256 for the optional official checkpoint')
     p.add_argument('--checkpoint', required=True, type=Path)
     p.add_argument('--evidence_ckpt', required=True, type=Path)
     p.add_argument('--target_root', required=True, type=Path)
     p.add_argument('--target_manifest', type=Path, help='Optional existing manifest with an eval split')
     p.add_argument('--relation_selection', type=Path, help='Source-only selection.json from train_relation')
+    p.add_argument('--pixel_selection', type=Path, help='Source-only selection.json from gate_sweep')
     p.add_argument('--out', required=True, type=Path)
     p.add_argument('--device', default='cuda:0')
     p.add_argument('--matched_fpr', nargs='+', type=float, default=[0.01, 0.04])
     a = p.parse_args()
     for key in ('official_checkpoint', 'checkpoint', 'evidence_ckpt', 'target_root',
-                'target_manifest', 'relation_selection', 'out'):
+                'target_manifest', 'relation_selection', 'pixel_selection', 'out'):
         path = getattr(a, key)
         if path is not None:
             setattr(a, key, path.resolve())
     if any(not 0 < rate < 1 for rate in a.matched_fpr):
         p.error('Matched FPRs must be in (0, 1)')
-    if not a.target_root.is_dir() or not all(path.is_file() for path in
-                                           (a.official_checkpoint, a.checkpoint, a.evidence_ckpt)):
-        p.error('Expected a target dataset directory and three checkpoint files')
+    if not a.target_root.is_dir() or not all(path.is_file() for path in (a.checkpoint, a.evidence_ckpt)):
+        p.error('Expected a target dataset directory and deployed checkpoint files')
+    if a.official_sha256 and not a.official_checkpoint:
+        p.error('--official_sha256 requires --official_checkpoint')
+    if a.official_checkpoint and not a.official_checkpoint.is_file():
+        p.error(f'Official checkpoint missing: {a.official_checkpoint}')
+    official_sha = _digest(a.official_checkpoint) if a.official_checkpoint else None
+    if a.official_sha256 and a.official_sha256.lower() != official_sha:
+        p.error('Official checkpoint SHA-256 does not match')
 
     source_selection = _read(a.relation_selection) if a.relation_selection else None
     chosen = None
     chosen_sha = None
+    relation_name = None
     evidence_sha = _digest(a.evidence_ckpt)
+    checkpoint_sha = _digest(a.checkpoint)
     if source_selection is not None:
         if source_selection['evidence_sha256'] != evidence_sha:
             p.error('Source relation selection was trained against a different deployed evidence checkpoint')
         if Path(source_selection['config']['source_root']).resolve() == a.target_root:
             p.error('Source and target dataset roots must differ')
-        if source_selection['selected'] == '4x4_8x8':
-            candidate = source_selection['candidates']['4x4_8x8']
+        selected = source_selection['selected']
+        if selected in ('4x4_8x8', '4x4_structured'):
+            relation_name = 'structured' if selected == '4x4_structured' else 'multiscale'
+            candidate = source_selection['candidates'][selected]
             chosen = a.relation_selection.parent / candidate['checkpoint']
             if not chosen.is_file():
                 p.error(f'Selected relation checkpoint missing: {chosen}')
             chosen_sha = _digest(chosen)
             if chosen_sha != candidate['sha256']:
                 p.error('Selected relation checkpoint differs from the source selection')
-        elif source_selection['selected'] != 'deployed':
+        elif selected != 'deployed':
             p.error('Unknown source relation selection')
+
+    gate_strength = 0.0
+    if a.pixel_selection:
+        pixel = _read(a.pixel_selection)
+        if (pixel['split'] != 'val' or pixel['checkpoint_sha256'] != checkpoint_sha
+                or pixel['evidence_sha256'] != evidence_sha):
+            p.error('Pixel selection must use source validation and the deployed checkpoints')
+        if Path(pixel['source_root']).resolve() == a.target_root:
+            p.error('Source and target dataset roots must differ')
+        if source_selection and pixel['source_manifest_sha256'] != source_selection['source_manifest_sha256']:
+            p.error('Relation and pixel selections use different source manifests')
+        gate_strength = pixel['selected_strength']
+        if gate_strength not in (0.0, 0.25, 0.5):
+            p.error('Unknown source-selected pixel gate strength')
+        if gate_strength and not any(row['strength'] == gate_strength and not row['rejection_reasons']
+                                     for row in pixel['candidates']):
+            p.error('Selected gate did not pass the source checks')
 
     a.out.mkdir(parents=True, exist_ok=True)
     if a.target_manifest is None:
@@ -107,26 +136,47 @@ def main():
     common = {'target_root': str(a.target_root), 'manifest': str(a.target_manifest),
               'device': a.device, 'pro_mode': 'visualad'}
     data = {'manifest_sha256': _digest(a.target_manifest)}
-    official = _evaluate(a.out / 'official', common,
-                         {'checkpoint': str(a.official_checkpoint), 'visualad_baseline': True},
-                         {**data, 'checkpoint_sha256': _digest(a.official_checkpoint)})
+    official = None
+    if a.official_checkpoint:
+        official = _evaluate(a.out / 'official', common,
+                             {'checkpoint': str(a.official_checkpoint), 'visualad_baseline': True},
+                             {**data, 'checkpoint_sha256': official_sha})
     options = {'checkpoint': str(a.checkpoint), 'evidence_ckpt': str(a.evidence_ckpt),
                'variant': 'a1', 'image_score': 'evidence', **IMAGE_WEIGHTS,
                'pixel_weight': 0.5, 'map_digest': True}
-    inputs = {**data, 'checkpoint_sha256': _digest(a.checkpoint), 'evidence_sha256': evidence_sha}
+    inputs = {**data, 'checkpoint_sha256': checkpoint_sha, 'evidence_sha256': evidence_sha}
     baseline = _evaluate(a.out / 'deployed', common, {**options, 'matched_fpr': a.matched_fpr}, inputs)
-    report = {'official': official['mean'], 'deployed': baseline['mean'],
-              'deployed_vs_official_pp': compare(official, baseline),
-              'pixel_diagnostics': baseline['matched_fpr_audit']}
+    report = {'deployed': baseline['mean'], 'pixel_diagnostics': baseline['matched_fpr_audit']}
+    if official is not None:
+        report['official'] = official['mean']
+        report['deployed_vs_official_pp'] = compare(official, baseline)
     if source_selection is not None:
         report['source_relation_selection'] = source_selection['selected']
         report['source_relation_selection_sha256'] = _digest(a.relation_selection)
+    ungated = baseline
     if chosen is not None:
-        candidate = _evaluate(a.out / 'multiscale', common, {**options, 'evidence_ckpt': str(chosen)},
-                              {**inputs, 'evidence_sha256': chosen_sha})
-        report['multiscale'] = candidate['mean']
-        report['multiscale_vs_deployed_pp'] = compare(baseline, candidate, frozen_pixels=True)
-        report['multiscale_vs_official_pp'] = compare(official, candidate)
+        options = {**options, 'evidence_ckpt': str(chosen)}
+        inputs = {**inputs, 'evidence_sha256': chosen_sha}
+        ungated = _evaluate(a.out / relation_name, common, options, inputs)
+        report[relation_name] = ungated['mean']
+        report[f'{relation_name}_vs_deployed_pp'] = compare(baseline, ungated, frozen_pixels=True)
+        if official is not None:
+            report[f'{relation_name}_vs_official_pp'] = compare(official, ungated)
+    if a.pixel_selection:
+        report['source_pixel_selection_sha256'] = _digest(a.pixel_selection)
+        report['pixel_gate_strength'] = gate_strength
+    if gate_strength:
+        name = f'{relation_name}_gated' if relation_name else 'gated'
+        gated = _evaluate(a.out / name, common,
+                          {**options, 'pixel_gate_strength': gate_strength, 'matched_fpr': a.matched_fpr,
+                           'matched_fpr_reference': 'ungated'}, inputs)
+        _assert_fixed_scores(ungated, gated)
+        report[name] = gated['mean']
+        report[f'{name}_vs_deployed_pp'] = compare(baseline, gated)
+        report[f'{name}_vs_ungated_pp'] = compare(ungated, gated)
+        report['gate_diagnostics'] = gated['matched_fpr_audit']
+        if official is not None:
+            report[f'{name}_vs_official_pp'] = compare(official, gated)
     path = a.out / 'comparison.json'
     _write(path, report)
     print(f'Saved cross-domain comparison -> {path}')
