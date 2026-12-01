@@ -1,0 +1,98 @@
+{
+  "selected": "deployed",
+  "candidates": {
+    "4x4": {
+      "checkpoint": "4x4.pth",
+      "sha256": "9ff9ffc2142f9478d839620bad4f78e76bba402eb562f4edbd2792871afd3dc9",
+      "mean": {
+        "auroc": 0.7838888888888889,
+        "ap": 0.8124308677545077,
+        "f1": 0.7893217843856389
+      },
+      "per_class": {
+        "capsules": {
+          "n": 32,
+          "auroc": 0.8416666666666667,
+          "f1": 0.8333333284722222,
+          "ap": 0.9169978039389804
+        },
+        "macaroni2": {
+          "n": 40,
+          "auroc": 0.72,
+          "f1": 0.7619047569160999,
+          "ap": 0.7123139152595621
+        },
+        "pcb2": {
+          "n": 40,
+          "auroc": 0.7899999999999999,
+          "f1": 0.772727267768595,
+          "ap": 0.8079808840649803
+        }
+      }
+    },
+    "4x4_8x8": {
+      "checkpoint": "4x4_8x8.pth",
+      "sha256": "9bd1c5c9d2ca0ae930a9d3fe1d11d4bd7d7c07e8cf7015ad8e18a90710bf1ee5",
+      "mean": {
+        "auroc": 0.7775,
+        "ap": 0.8072142780513781,
+        "f1": 0.788509259092192
+      },
+      "per_class": {
+        "capsules": {
+          "n": 32,
+          "auroc": 0.8125,
+          "f1": 0.8108108058436816,
+          "ap": 0.9053642708054472
+        },
+        "macaroni2": {
+          "n": 40,
+          "auroc": 0.795,
+          "f1": 0.7999999950000002,
+          "ap": 0.7434446161527404
+        },
+        "pcb2": {
+          "n": 40,
+          "auroc": 0.7250000000000001,
+          "f1": 0.7547169764328944,
+          "ap": 0.7728339471959467
+        }
+      }
+    }
+  },
+  "config": {
+    "evidence_ckpt": "/media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_evidence/dino/evidence.pth",
+    "source_root": "/media/lenovo/sda7/pz/data/visa",
+    "manifest": "/media/lenovo/sda6/data/pz/visualad_dinov3/zero_shot/manifests/source.json",
+    "holdout_classes": [
+      "capsules",
+      "macaroni2",
+      "pcb2"
+    ],
+    "out": "experiment/zs_cross_domain/relation",
+    "device": "cuda:0",
+    "epochs": 5,
+    "pairs_per_epoch": 400,
+    "calibration_per_class": 8,
+    "seed": 42
+  },
+  "training_classes": [
+    "candle",
+    "cashew",
+    "chewinggum",
+    "fryum",
+    "macaroni1",
+    "pcb1",
+    "pcb3",
+    "pcb4",
+    "pipe_fryum"
+  ],
+  "holdout_classes": [
+    "capsules",
+    "macaroni2",
+    "pcb2"
+  ],
+  "relation_calibration_count": 72,
+  "evidence_sha256": "8df66ddb6cb68fabf99ad926ae5c8efe6a4e7450ddc829bfe35316904817f53d",
+  "source_manifest_sha256": "1e2148fd1604a3e4b9c2f52e263e80ca83868242aab4036af211ade91fcafb89"
+}
