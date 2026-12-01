@@ -1,0 +1,66 @@
+{
+  "reference": {
+    "results": "/media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_pixel_sweep/target/baseline/results.json",
+    "mean": {
+      "px_auroc": 0.9129200555885524,
+      "px_f1": 0.4733138106494625,
+      "px_ap": 0.46709277719161263,
+      "px_aupro": 0.8642852117159614,
+      "smp_auroc": 0.9251373134705297,
+      "smp_f1": 0.9352490768206406,
+      "smp_ap": 0.9691894699427592
+    },
+    "region_audit": {
+      "candidate_boundary_f1": 0.13179785397933488,
+      "candidate_boundary_background_fpr": 0.24608258096744623,
+      "small_region_recall": 0.8674846625766871,
+      "region_recall": 0.7800105764145955,
+      "recovered_rate": 0.11389521640091116,
+      "lost_rate": 0.01859504132231405,
+      "background_fpr": 0.037790142566132535
+    },
+    "images": 1725,
+    "classes": 15
+  },
+  "selected": {
+    "results": "/media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_pixel_sweep/target/selected/results.json",
+    "mean": {
+      "px_auroc": 0.9175117866672413,
+      "px_f1": 0.4808687198802524,
+      "px_ap": 0.4789151634569274,
+      "px_aupro": 0.8745981967434996,
+      "smp_auroc": 0.9251373134705297,
+      "smp_f1": 0.9352490768206406,
+      "smp_ap": 0.9691894699427592
+    },
+    "region_audit": {
+      "candidate_boundary_f1": 0.12473889094421113,
+      "candidate_boundary_background_fpr": 0.26065736314271887,
+      "small_region_recall": 0.8822085889570552,
+      "region_recall": 0.8001057641459545,
+      "recovered_rate": 0.1776765375854214,
+      "lost_rate": 0.011707988980716254,
+      "background_fpr": 0.040343148469344774
+    },
+    "images": 1725,
+    "classes": 15
+  },
+  "delta_percentage_points": {
+    "px_auroc": 0.4591731078688932,
+    "px_f1": 0.7554909230789941,
+    "px_ap": 1.1822386265314788,
+    "px_aupro": 1.031298502753819,
+    "smp_auroc": 0.0,
+    "smp_f1": 0.0,
+    "smp_ap": 0.0
+  },
+  "region_delta_percentage_points": {
+    "candidate_boundary_f1": -0.7058963035123753,
+    "candidate_boundary_background_fpr": 1.4574782175272638,
+    "small_region_recall": 1.4723926380368124,
+    "region_recall": 2.0095187731358988,
+    "recovered_rate": 6.378132118451024,
+    "lost_rate": -0.6887052341597797,
+    "background_fpr": 0.2553005903212238
+  }
+}
