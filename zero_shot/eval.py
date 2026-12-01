@@ -17,6 +17,7 @@ Variants (see ``ZERO_SHOT_EXPERIMENT_PLAN.md`` section 4)::
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -64,7 +65,12 @@ def _parse():
     regions.add_argument('--region_thresholds', help='Source results.json with region thresholds')
     p.add_argument('--audit_calibrated_regions', action='store_true',
                    help='Audit source regions with the thresholds fitted during the same evaluation')
+    p.add_argument('--matched_fpr', type=float, nargs='+',
+                   help='Offline region diagnostics at matched background FPRs, versus pixel_weight=0')
+    p.add_argument('--visualad_baseline', action='store_true',
+                   help='Use the official VisualAD map smoothing and top-1%% rule with variant a0')
     p.add_argument('--score_ablation', action='store_true', help='Report alternate image scores from the same forward')
+    p.add_argument('--map_digest', action='store_true', help='Record a pixel map checksum per class')
     p.add_argument('--pro_mode', default='fixed', choices=['fixed', 'visualad'])
     p.add_argument('--classes', nargs='*', default=None)
     p.add_argument('--limit_per_class', type=int, default=0)
@@ -100,6 +106,12 @@ def _parse():
         p.error('--audit_calibrated_regions requires --calibrate_regions')
     if args.oracle_boundary and (args.variant != 'a1' or args.propagation not in ('replace', 'residual')):
         p.error('--oracle_boundary requires a1 with replace or residual propagation')
+    if args.matched_fpr and (not args.pixel_weight or any(not 0 < fpr < 1 for fpr in args.matched_fpr)):
+        p.error('--matched_fpr needs a positive pixel weight and FPRs in (0, 1)')
+    if args.visualad_baseline and (args.variant != 'a0' or args.evidence_ckpt or args.legacy_ln_post
+                                   or args.z0_mode != 'sum' or args.topk_ratio != 0.01
+                                   or args.image_score != 'z0_topk'):
+        p.error('--visualad_baseline uses a0, restored LayerNorm, sum fusion and Top 1% of the smoothed map')
     return args
 
 
@@ -124,7 +136,7 @@ def _grouped(entries, classes, limit):
 def main():
     a = _parse()
     os.makedirs(a.out, exist_ok=True)
-    if a.audit_calibrated_regions:
+    if a.audit_calibrated_regions or a.matched_fpr:
         with TemporaryDirectory(prefix='region-maps-', dir=a.out) as cache:
             evaluate(a, region_cache=Path(cache))
     else:
@@ -143,6 +155,11 @@ def evaluate(a, region_cache=None):
         raise ValueError('Oracle and region threshold calibration require a source manifest')
 
     scorer = CLIPScorer(a.checkpoint, device=a.device, restore_ln_post=not a.legacy_ln_post)
+    if a.visualad_baseline:
+        from scipy.ndimage import gaussian_filter
+
+        if not scorer.restored_ln_post:
+            raise ValueError('The official VisualAD checkpoint must provide the trained LayerNorm')
     size = scorer.image_size
     preprocess, target_transform = get_transform(SimpleNamespace(image_size=size), mask_nearest=True)
     groups = _grouped(manifest[a.split], a.classes, a.limit_per_class)
@@ -196,6 +213,7 @@ def evaluate(a, region_cache=None):
             keys += ('evidence_ckpt',)
         if (source['config'].get('split') != 'val'
                 or source['config'].get('restored_ln_post') != scorer.restored_ln_post
+                or source['config'].get('visualad_baseline', False) != a.visualad_baseline
                 or any(source['config'].get(key) != getattr(a, key) for key in keys)):
             raise ValueError('Region thresholds must come from source validation with the same pixel configuration')
         thresholds = source['region_thresholds']
@@ -240,6 +258,7 @@ def evaluate(a, region_cache=None):
         ds = ManifestDataset(a.target_root, cls_entries, preprocess, target_transform)
         maps, masks, scores, labels, paths = [], [], [], [], []
         base_maps = []
+        reference_maps = []
         score_components = {}
         order = list(range(len(ds)))
         if a.shuffle_check:
@@ -253,6 +272,10 @@ def evaluate(a, region_cache=None):
             mask = mask > 0.5
             out = scorer.predict(image, z0_mode=a.z0_mode, topk_ratio=a.topk_ratio)
             score, z = out['score'], out['map']
+            if a.visualad_baseline:
+                z = torch.from_numpy(gaussian_filter(z.numpy(), sigma=4))
+                score = float(reduce_anomaly_map(z, topk_ratio=a.topk_ratio))
+                out = {**out, 'score': score, 'map': z}
             feats = dino.extract(image) if need_dino else None
 
             with torch.no_grad():
@@ -272,10 +295,13 @@ def evaluate(a, region_cache=None):
                 elif a.variant in ('a2', 'b2'):
                     z = gated_map(z, feats)
 
+                if a.matched_fpr:
+                    reference_maps.append(z.numpy())
                 evidence_scores = {}
                 if evidence is not None:
                     local, regions = prepare_features(out, feats, scorer.features_list,
-                                                      evidence_cfg['patch_layers'], evidence_cfg['patch_input'])
+                                                      evidence_cfg['patch_layers'], evidence_cfg['patch_input'],
+                                                      evidence.relation_grids)
                     logits = evidence.patch_map(local)
                     local_score = standardize(float(patch_score(logits, evidence_cfg['patch_ratio'])[0]),
                                               calibration['patch'])
@@ -308,7 +334,7 @@ def evaluate(a, region_cache=None):
                 calibration_maps['candidate'].append(z[::4, ::4].numpy().copy())
             if region_audit is not None:
                 region_audit.update(mask, out['map'].numpy(), maps[-1])
-            if region_cache is not None:
+            if a.audit_calibrated_regions:
                 base_maps.append(out['map'].numpy())
             scores.append(score)
             labels.append(int(item['anomaly']))
@@ -316,9 +342,16 @@ def evaluate(a, region_cache=None):
 
         masks_array, maps_array = np.stack(masks), np.stack(maps)
         pm = pixel_metrics(masks_array, maps_array, pro_mode=a.pro_mode)
+        if a.map_digest:
+            pm['map_sha256'] = hashlib.sha256(np.ascontiguousarray(maps_array)).hexdigest()
         if region_cache is not None:
-            np.savez(region_cache / f'{len(per_class)}.npz', masks=masks_array,
-                     baseline=np.stack(base_maps), candidate=maps_array)
+            cached_maps = {'masks': masks_array, 'candidate': maps_array}
+            if a.audit_calibrated_regions:
+                cached_maps['baseline'] = np.stack(base_maps)
+            if a.matched_fpr:
+                cached_maps['reference'] = np.stack(reference_maps)
+            np.savez(region_cache / f'{len(per_class)}.npz', **cached_maps)
+            del cached_maps
         del masks_array, maps_array
         sm = sample_metrics(labels, scores)
         diag = sorted(zip(paths, scores, [float(np.asarray(m).sum()) for m in maps], labels))
@@ -351,7 +384,7 @@ def evaluate(a, region_cache=None):
           f"{mean['px_ap']*100:.1f}/{mean['px_aupro']*100:.1f}  "
           f"smp {mean['smp_auroc']*100:.1f}/{mean['smp_f1']*100:.1f}/{mean['smp_ap']*100:.1f}")
 
-    results = {'config': {**vars(a), 'restored_ln_post': scorer.restored_ln_post},
+    results = {'config': {**vars(a), 'restored_ln_post': scorer.restored_ln_post, 'image_size': size},
                'mean': mean, 'per_class': per_class}
     if a.calibrate_regions:
         if not calibration_maps['baseline']:
@@ -360,7 +393,7 @@ def evaluate(a, region_cache=None):
             **{key: float(np.quantile(np.stack(maps), 0.99)) for key, maps in calibration_maps.items()},
             'normal_images': len(calibration_maps['baseline']), 'quantile': 0.99,
         }
-        if region_cache is not None:
+        if a.audit_calibrated_regions:
             from zero_shot.region_audit import RegionAudit
 
             region_audit = RegionAudit(results['region_thresholds'])
@@ -370,6 +403,10 @@ def evaluate(a, region_cache=None):
                         region_audit.update(mask, baseline, candidate)
     if region_audit is not None:
         results['region_audit'] = region_audit.summary()
+    if a.matched_fpr:
+        from zero_shot.region_audit import matched_fpr_audit
+
+        results['matched_fpr_audit'] = matched_fpr_audit(sorted(region_cache.glob('*.npz')), a.matched_fpr)
     if a.score_ablation:
         classes = [row['image_score_ablation'] for row in per_class.values()]
         results['image_score_ablation'] = {
@@ -377,9 +414,12 @@ def evaluate(a, region_cache=None):
                    for metric in ('auroc', 'f1', 'ap')}
             for name in classes[0]
         }
-    with open(os.path.join(a.out, 'results.json'), 'w') as f:
+    path = Path(a.out) / 'results.json'
+    temporary = path.with_suffix('.tmp')
+    with temporary.open('w', encoding='utf-8') as f:
         json.dump(results, f, indent=1)
-    print(f"saved -> {a.out}/results.json")
+    temporary.replace(path)
+    print(f'saved -> {path}')
 
 
 if __name__ == '__main__':

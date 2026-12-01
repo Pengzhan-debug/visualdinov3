@@ -38,6 +38,7 @@ class RegionAudit:
             self.counts['detected'] += int(pred_hit)
             if pixels.sum() < 0.005 * mask.size:
                 self.counts['small_regions'] += 1
+                self.counts['small_baseline_detected'] += int(base_hit)
                 self.counts['small_detected'] += int(pred_hit)
             if not base_hit:
                 self.counts['baseline_missed'] += 1
@@ -76,3 +77,45 @@ class RegionAudit:
             'candidate_boundary_background_fpr': divide('candidate_boundary_fp', 'boundary_background_pixels'),
             'background_fpr': divide('background_false_positives', 'background_pixels'),
         }
+
+
+def matched_fpr_audit(cache_paths, rates, stride=4):
+    """Estimate pooled background quantiles, then audit full-resolution paired maps."""
+    cuts = {}
+    for key in ('reference', 'candidate'):
+        samples = []
+        for path in cache_paths:
+            with np.load(path, allow_pickle=False) as maps:
+                background = ~maps['masks'][:, ::stride, ::stride]
+                samples.append(maps[key][:, ::stride, ::stride][background])
+        scores = np.concatenate(samples)
+        if not scores.size or not np.isfinite(scores).all():
+            raise ValueError('Matched FPR requires finite background scores')
+        cuts[key] = np.quantile(scores, [1 - rate for rate in rates], overwrite_input=True)
+        del samples, scores
+
+    audits = [RegionAudit({'baseline': float(reference), 'candidate': float(candidate)})
+              for reference, candidate in zip(cuts['reference'], cuts['candidate'])]
+    reference_fp = [0] * len(audits)
+    for path in cache_paths:
+        with np.load(path, allow_pickle=False) as maps:
+            for mask, reference, candidate in zip(maps['masks'], maps['reference'], maps['candidate']):
+                background = reference[~mask]
+                for i, audit in enumerate(audits):
+                    reference_fp[i] += int((background > audit.thresholds['baseline']).sum())
+                    audit.update(mask, reference, candidate)
+
+    rows = []
+    for rate, fp, audit in zip(rates, reference_fp, audits):
+        summary = audit.summary()
+        counts = audit.counts
+        rows.append({
+            'requested_fpr': rate,
+            'thresholds': audit.thresholds,
+            'reference_background_fpr': fp / counts['background_pixels'],
+            'reference_region_recall': counts['baseline_detected'] / counts['regions'] if counts['regions'] else None,
+            'reference_small_region_recall': (counts['small_baseline_detected'] / counts['small_regions']
+                                              if counts['small_regions'] else None),
+            **summary,
+        })
+    return {'background_sampling_stride': stride, 'operating_points': rows}

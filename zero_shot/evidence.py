@@ -11,15 +11,16 @@ from zero_shot.image_scoring import scoring_profile
 
 
 class PatchRelationHead(nn.Module):
-    def __init__(self, patch_dim, layer_count, hidden=64):
+    def __init__(self, patch_dim, layer_count, hidden=64, relation_grids=(4,)):
         super().__init__()
+        self.relation_grids = tuple(relation_grids)
         self.local_heads = nn.ModuleList(
             nn.Sequential(nn.Conv2d(patch_dim, hidden, 1), nn.GELU(), nn.Conv2d(hidden, 1, 1))
             for _ in range(layer_count)
         )
         self.region_projection = nn.Linear(1024, hidden)
         self.query = nn.Parameter(torch.zeros(1, 1, hidden))
-        self.positions = nn.Parameter(torch.zeros(1, 17, hidden))
+        self.positions = nn.Parameter(torch.zeros(1, 1 + sum(g * g for g in self.relation_grids), hidden))
         nn.init.normal_(self.positions, std=0.02)
         self.relations = nn.TransformerEncoderLayer(
             hidden, nhead=4, dim_feedforward=2 * hidden, dropout=0.0,
@@ -38,10 +39,14 @@ class PatchRelationHead(nn.Module):
         return self.image_logit(self.relations(tokens + self.positions)[:, 0]).squeeze(-1)
 
 
-def prepare_features(clip_out, dino_features, layer_ids, patch_layers, patch_input):
+def pool_relation_regions(feature, grids=(4,)):
+    return torch.cat([F.adaptive_avg_pool2d(feature, (g, g)).flatten(2).transpose(1, 2) for g in grids], dim=1)
+
+
+def prepare_features(clip_out, dino_features, layer_ids, patch_layers, patch_input, relation_grids=(4,)):
     """Align both local controls to the same DINO grid and retain spatial order."""
     last = dino_features[-1]
-    regions = F.adaptive_avg_pool2d(last, (4, 4)).flatten(2).transpose(1, 2)
+    regions = pool_relation_regions(last, relation_grids)
     if patch_input == 'dino':
         return [dino_features[layer_ids.index(layer)] for layer in patch_layers], regions
     local = [

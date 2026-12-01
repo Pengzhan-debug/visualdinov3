@@ -489,3 +489,45 @@ python -m zero_shot.pixel_sweep \
 
 - **如果 PRO 上升且 AP、小缺陷召回保持**，固定最终方法，在同一评估口径下复跑 VisualAD 官方检查点，并做独立的 MVTec → VisA 反向实验。反向要重新用 MVTec 源域训练两头、校准阈值及选型。随后至少用三个源域训练种子报告均值与标准差。
 - **如果 PRO 仍受边界外溢限制**，用 `--oracle_boundary --calibrate_regions --audit_calibrated_regions` 在源域完整比较原传播与理想跨界阻断。根据边界误报和丢失的小缺陷，决定是限制跨界传播，还是改进高分辨率局部异常头的补漏能力。图像级双头分数继续作为固定对照。
+
+## 15. 跨域对照与多尺度关系头
+
+固定 VisA 源域训练的检查点和 `replace + 0.50` 像素配置。当前 MVTec AD 基线的图像 AUROC、像素 AUROC、像素 AP 和 PRO 分别为 92.51、91.75、47.89、87.46。下列流程用同一评估器评估官方 VisualAD、当前模型以及经源域验证选出的关系头。换目标数据集时复用同一份 VisA 选型与权重。
+
+### 统一评测与等误报率诊断
+
+在 GPU 机器的仓库根目录执行。`OFFICIAL` 指向 [VisualAD 官方仓库](https://github.com/7HHHHH/VisualAD#3-pre-trained-weights)发布的 VisA → 其他数据集 CLIP 权重。
+
+```bash
+CKPT=experiment/train_visa_split_stage3_6/final_model.pth
+HEAD=experiment/zs_evidence/dino/evidence.pth
+MAN=zero_shot/manifests/source.json
+OFFICIAL=/path/to/VisualAD/weight/train_on_visa/CLIP.pth
+VIS=/path/to/visa
+TARGET=/path/to/mvtec
+OUT=experiment/zs_cross_domain
+
+EVAL=(--official_checkpoint "$OFFICIAL" --checkpoint "$CKPT" --evidence_ckpt "$HEAD"
+      --target_root "$TARGET" --out "$OUT/mvtec")
+python -m zero_shot.cross_domain "${EVAL[@]}"
+```
+
+两组使用同一测试清单、最近邻掩码缩放和指标实现，脚本核对分辨率和逐图路径。官方权重一组沿用官方推理的四层热图求和、`sigma=4` 平滑及平滑后 Top 1% 图像分数。`comparison.json` 中的 `pixel_diagnostics` 比较关闭与开启 `0.50` 残差。它在每种热图的背景像素上用步长 4 采样估计 1% 和 4% FPR 的阈值，再在完整分辨率上报告实际 FPR、大小缺陷召回和同一批参考区域的边界 F1。这里的目标域阈值只用于离线诊断。后续若测试边界门，在 VisA 上选型，可用同一功能比较源域工作点：
+
+```bash
+python -m zero_shot.eval --checkpoint "$CKPT" --evidence_ckpt "$HEAD" \
+  --target_root "$VIS" --manifest "$MAN" --split val --variant a1 --pro_mode visualad \
+  --pixel_weight 0.50 --matched_fpr 0.01 0.04 --out "$OUT/source_pixel_diagnostics"
+```
+
+### 源域留类消融与跨域复测
+
+对照 `4×4` 与 `4×4 + 8×8`，共用冻结 DINOv3 特征、训练配对和训练损失。两个关系头从同一组基础参数初始化，并用相同的粗区域交换或复制扰动训练。两组保留现有局部头参数及其校准值，只重新拟合关系头及其分数校准。示例的三个 VisA 类别在新关系头的训练和校准中均留出。复用的检查点来自之前的完整源域训练，留类衡量新关系头在冻结特征上的泛化。
+
+```bash
+python -m zero_shot.train_relation --evidence_ckpt "$HEAD" --source_root "$VIS" \
+  --manifest "$MAN" --holdout_classes capsules macaroni2 pcb2 --out "$OUT/relation"
+python -m zero_shot.cross_domain "${EVAL[@]}" --relation_selection "$OUT/relation/selection.json"
+```
+
+若多尺度关系头在留类的宏平均 AUROC 上提升且 AP 持平或提升，才用它评估目标域，否则保留现有模型。`selection.json` 记录留类逐类指标和选型。第二次统一评测复用相同输入下的官方与当前基线结果，并校验仅改关系头时逐类像素图的 SHA-256 一致。换目标域时改 `--target_root` 和 `--out`，也可用 `--target_manifest` 提供现有的 `eval` 清单。边界门和最终组合消融按源域等 FPR 结果决定。
