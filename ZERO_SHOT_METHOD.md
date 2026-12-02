@@ -593,3 +593,49 @@ python -m zero_shot.cross_domain "${EVAL[@]}" --relation_selection "$RUN/relatio
 ```
 
 `comparison.json` 记录与当前模型的配对差值。仅更新关系头时核对逐类像素图哈希，加像素门时逐图核对图像分数。换目标数据集时复用两份源域 `selection.json`，更新目标路径与输出路径。正式对照可另加 `--official_checkpoint "$OFFICIAL" --official_sha256 fed8ed5e0973e9adb53a2c91e066eb5ba3f9a42fbf80f115a26998629d1f0a5b`，这会在评估前校验公开的 [VisualAD VisA 权重](https://github.com/7HHHHH/VisualAD/blob/main/weight/train_on_visa/CLIP.pth)。
+
+## 17. 重叠窗口与同折关系分数融合
+
+本轮使用 VisA 已训练的权重，在 MVTec AD 进行第一轮跨域复测。基线为结构难例 `4×4` 关系头、A1 图传播和权重为 0.50 的整图局部残差。上轮同口径 MVTec AD 基线为图像 AUROC **92.6544%**、像素 AUROC **91.7512%**、像素 AP **47.8915%**、PRO **87.4598%**。本轮在同一测试清单上重跑基线。
+
+```mermaid
+flowchart LR
+    X["原始输入图"] --> Full["整图视觉特征"]
+    X --> Crop["四个重叠窗口"]
+    Full --> CLIP["VisualAD 基础热图 Z0"]
+    Full --> Local["DINOv3 + 冻结局部头"]
+    Full --> Relations["DINOv3 + 两个 4×4 关系头"]
+    Crop --> Tile["同一 DINOv3 和局部头"]
+    Tile --> Stitch["回投、中心加权拼接、源域标准化"]
+    CLIP --> A1["A1 图传播"]
+    A1 --> Pixel["像素热图"]
+    Local --> Pixel
+    Stitch --> Pixel
+    CLIP --> Image["图像分数"]
+    Local --> Image
+    Relations --> Image
+```
+
+1. **像素窗口。** 从原始图像四角裁切，每个窗口的宽和高约为原图的 2/3。窗口分别缩放到模型输入大小，用冻结 DINOv3 和冻结局部头得到 logits，回投到整图热图坐标后按窗口中心加权平均。用 VisA 训练集每类最多 8 张正常图拟合窗口残差的均值和标准差。像素热图为 `A1 + 0.50 × [(1 − β) R_global + β R_window]`。保持正向残差门关闭。VisA 验证比较 `β=0 / 0.25 / 0.50`，要求像素 AUROC 上升且像素 AP、PRO 均持平或上升，无合格候选时保留 `β=0`。记录 1% 和 4% 背景 FPR 下的小缺陷召回，阈值用于离线诊断。
+2. **图像关系融合。** 同一组 `4×4` DINO 区域特征输入同折训练的随机扰动头和结构难例头。两个输出用各自在 VisA 正常图上拟合的统计量标准化，再按 `Q = (1 − α) Q_random + α Q_structured` 加权。图像分数为 `S0 + 0.25 × P + 0.25 × Q`。在 VisA 留类 `capsules / macaroni2 / pcb2` 上对关系分数比较 `α=0 / 0.25 / 0.50 / 0.75 / 1`。留类宏平均 AUROC 上升且 AP 持平或上升才采用新权重，无合格候选时保留 `α=1`。
+3. **目标域验收。** 应用源域选出的权重，配对比较基线和通过源域筛选的分支。两项均启用时额外评估组合版。逐图核对窗口分支保持图像分数，逐类用 SHA-256 核对关系分支保持热图。组合版图像和像素 AUROC 都需严格上升，像素 AP 和 PRO 均需持平或上升。MVTec 指标用于验收和诊断。
+
+### GPU 运行顺序
+
+在上轮 GPU 仓库的根目录执行。沿用第 15 节中的 `CKPT`、`VIS`、`TARGET`、`MAN`。保留第 16 节同一次训练的 `4x4.pth` 和 `4x4_structured.pth`，放在对应的 `selection.json` 旁。脚本会核对两个权重的 SHA-256。Git 跟踪了选型 JSON 和测试清单，权重文件沿用 GPU 机器上的副本。
+
+```bash
+PREV=experiment/zs_structured_residual
+RUN=experiment/zs_window_relation
+ARGS=(--checkpoint "$CKPT" --relation_selection "$PREV/relation/selection.json"
+      --source_root "$VIS" --source_manifest "$MAN" --source_out "$RUN/source"
+      --target_root "$TARGET" --target_manifest "$PREV/mvtec/target_manifest.json"
+      --out "$RUN/mvtec")
+
+python -m zero_shot.iterate "${ARGS[@]}" --window_only
+python -m zero_shot.iterate "${ARGS[@]}"
+```
+
+第一条先在 MVTec 跑像素阶段，第二条复用已有结果，补全图像融合和组合结果。主要结果写入 `experiment/zs_window_relation/mvtec/comparison.json`，包含宏平均、百分点差值、等 FPR 诊断和最终验收结论 `passed`。各变体的 `results.json` 保存逐类指标和逐图分数，源域校准及选型写入 `experiment/zs_window_relation/source/`。
+
+后续跨到医学数据时，沿用 `--source_out` 中的 VisA 选型，另传医学数据的 `--target_root`、独立 `--out` 和自备的 `--target_manifest`。清单的 `eval` 条目沿用 `img_path`、`mask_path`、`anomaly` 和 `cls_name`。图像与像素联合评估需要异常图的像素掩码，本轮只执行 MVTec 路线。

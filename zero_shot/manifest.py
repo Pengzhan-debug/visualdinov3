@@ -113,11 +113,12 @@ def load_manifest(path):
 class ManifestDataset(data.Dataset):
     """Dataset over an explicit entry list (no cross-image state)."""
 
-    def __init__(self, root, entries, transform, target_transform, cls_names=None):
+    def __init__(self, root, entries, transform, target_transform, cls_names=None, *, return_original=False):
         self.root = root
         self.entries = list(entries)
         self.transform = transform
         self.target_transform = target_transform
+        self.return_original = return_original
         self.length = len(self.entries)
         if cls_names is None:
             cls_names = sorted({e['cls_name'] for e in self.entries})
@@ -158,16 +159,19 @@ class ManifestDataset(data.Dataset):
                     m = cv > 0
                 img_mask = Image.fromarray(m.astype(np.uint8) * 255, mode='L')
 
-        img = self.transform(img) if self.transform is not None else img
+        image = self.transform(img) if self.transform is not None else img
         if self.target_transform is not None:
             img_mask = self.target_transform(img_mask)
-        return {
-            'img': img,
+        item = {
+            'img': image,
             'img_mask': img_mask,
             'cls_name': cls_name,
             'anomaly': anomaly,
             'img_path': full,
         }
+        if self.return_original:
+            item['original_img'] = img
+        return item
 
 
 if __name__ == '__main__':

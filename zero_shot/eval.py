@@ -58,7 +58,13 @@ def _parse():
     p.add_argument('--evidence_ckpt', help='Source-trained evidence.pth from train_evidence.py')
     p.add_argument('--patch_weight', type=float, default=0.0)
     p.add_argument('--relation_weight', type=float, default=0.0)
+    p.add_argument('--alternate_evidence_ckpt', help='Same-fold random-negative relation checkpoint')
+    p.add_argument('--relation_mix', type=float, default=1.0,
+                   help='Fraction of the primary relation score in the image score blend')
     p.add_argument('--pixel_weight', type=float, default=0.0)
+    p.add_argument('--window_weight', type=float, default=0.0,
+                   help='Fraction of the window residual in the pixel residual blend')
+    p.add_argument('--window_calibration', help='Window residual statistics from source training normals')
     p.add_argument('--pixel_gate_strength', type=float, default=0.0,
                    help='Attenuate unsupported positive pixel residuals by up to this fraction')
     p.add_argument('--oracle_boundary', action='store_true', help='Source validation only; block annotated cross-mask edges')
@@ -70,7 +76,7 @@ def _parse():
     p.add_argument('--matched_fpr', type=float, nargs='+',
                    help='Offline region diagnostics at matched background FPRs')
     p.add_argument('--matched_fpr_reference', choices=('no_residual', 'ungated'), default='no_residual',
-                   help='Compare either to zero residual or to the ungated residual at the same weight')
+                   help='Compare to zero residual or to the unmodified full-image residual at the same weight')
     p.add_argument('--visualad_baseline', action='store_true',
                    help='Use the official VisualAD map smoothing and top-1%% rule with variant a0')
     p.add_argument('--score_ablation', action='store_true', help='Report alternate image scores from the same forward')
@@ -102,6 +108,12 @@ def _parse():
         p.error('Evidence scoring and weights require --evidence_ckpt')
     if not 0 <= args.pixel_gate_strength <= 1 or (args.pixel_gate_strength and not args.pixel_weight):
         p.error('--pixel_gate_strength must be in [0, 1] and needs a positive pixel weight when enabled')
+    if not 0 <= args.window_weight <= 1 or (args.window_weight and
+            (not args.pixel_weight or not args.window_calibration or args.pixel_gate_strength)):
+        p.error('--window_weight must be in [0, 1] and needs pixel weight, window calibration and no pixel gate')
+    if not 0 <= args.relation_mix <= 1 or (args.relation_mix < 1 and
+            (not args.alternate_evidence_ckpt or not args.relation_weight or args.image_score != 'evidence')):
+        p.error('--relation_mix must be in [0, 1] and needs an alternate head and evidence image scoring when below 1')
     if args.evidence_ckpt and args.variant not in ('a0', 'a1'):
         p.error('--evidence_ckpt is supported with a0/a1')
     if args.image_score == 'evidence' and not (args.patch_weight or args.relation_weight):
@@ -184,7 +196,7 @@ def evaluate(a, region_cache=None):
             raise ValueError('Image head was trained with different settings: ' + ', '.join(mismatch))
         image_heads = artifact['heads']
 
-    evidence = None
+    evidence = alternate = None
     if a.evidence_ckpt:
         from zero_shot.evidence import (
             PatchRelationHead, evidence_profile, gate_positive_residual, patch_score, prepare_features,
@@ -198,6 +210,22 @@ def evaluate(a, region_cache=None):
         evidence.eval()
         evidence_cfg = artifact['config']
         calibration = artifact['calibration']
+        if a.window_weight:
+            from zero_shot.window_residual import load_window_calibration, window_logits
+
+            if evidence_cfg['patch_input'] != 'dino':
+                raise ValueError('Window inference requires a DINO local head')
+            window_stats = load_window_calibration(a.window_calibration, artifact['profile'], a.evidence_ckpt)
+            patch_indices = [list(scorer.features_list).index(layer) for layer in evidence_cfg['patch_layers']]
+        if a.relation_mix < 1:
+            alternate_artifact = torch.load(a.alternate_evidence_ckpt, map_location='cpu')
+            if (alternate_artifact['profile'] != artifact['profile']
+                    or alternate_artifact['model'] != artifact['model']):
+                raise ValueError('The alternate relation head must share the evidence architecture and profile')
+            alternate = PatchRelationHead(**alternate_artifact['model']).to(a.device)
+            alternate.load_state_dict(alternate_artifact['state_dict'])
+            alternate.eval()
+            alternate_stats = alternate_artifact['calibration']['relation']
 
     need_dino = a.variant != 'a0' or evidence is not None
     dino = None
@@ -224,6 +252,8 @@ def evaluate(a, region_cache=None):
                 or source['config'].get('restored_ln_post') != scorer.restored_ln_post
                 or source['config'].get('visualad_baseline', False) != a.visualad_baseline
                 or source['config'].get('pixel_gate_strength', 0.0) != a.pixel_gate_strength
+                or source['config'].get('window_weight', 0.0) != a.window_weight
+                or (a.window_weight and source['config'].get('window_calibration') != a.window_calibration)
                 or any(source['config'].get(key) != getattr(a, key) for key in keys)):
             raise ValueError('Region thresholds must come from source validation with the same pixel configuration')
         thresholds = source['region_thresholds']
@@ -265,7 +295,8 @@ def evaluate(a, region_cache=None):
     for cls, cls_entries in groups.items():
         if not cls_entries:
             continue
-        ds = ManifestDataset(a.target_root, cls_entries, preprocess, target_transform)
+        ds = ManifestDataset(a.target_root, cls_entries, preprocess, target_transform,
+                             return_original=bool(a.window_weight))
         maps, masks, scores, labels, paths = [], [], [], [], []
         base_maps = []
         reference_maps = []
@@ -316,10 +347,15 @@ def evaluate(a, region_cache=None):
                                               calibration['patch'])
                     relation = standardize(float(evidence.relation_score(regions)[0]), calibration['relation'])
                     base_score = standardize(score, calibration['z0'])
-                    evidence_scores = {
+                    if alternate is not None:
+                        other = standardize(float(alternate.relation_score(regions)[0]), alternate_stats)
+                        evidence_scores['relation_primary'] = relation
+                        evidence_scores['relation_alternate'] = other
+                        relation = a.relation_mix * relation + (1 - a.relation_mix) * other
+                    evidence_scores.update({
                         'patch_evidence': local_score, 'relation_evidence': relation,
                         'evidence': base_score + a.patch_weight * local_score + a.relation_weight * relation,
-                    }
+                    })
                     if a.pixel_weight:
                         correction = standardize(resize_logits(logits, z.shape)[0, 0].cpu(), calibration['pixel'])
                         if a.matched_fpr_reference == 'ungated':
@@ -327,6 +363,11 @@ def evaluate(a, region_cache=None):
                         if a.pixel_gate_strength:
                             patch_residual = standardize(logits, calibration['pixel'])
                             correction = gate_positive_residual(correction, patch_residual, feats[-1], a.pixel_gate_strength)
+                        if a.window_weight:
+                            raw_windows = window_logits(item['original_img'], preprocess, dino, evidence,
+                                                        patch_indices, z.shape)
+                            correction = (1 - a.window_weight) * correction + a.window_weight * standardize(
+                                raw_windows, window_stats)
                         z = z + a.pixel_weight * correction
 
                 if a.matched_fpr:
