@@ -1,0 +1,197 @@
+{
+  "checkpoint_sha256": "5a97de387c00984be6727dbb1d3c458f33acd4827bc0f57a67fd71fb058c26af",
+  "evidence_sha256": "8df66ddb6cb68fabf99ad926ae5c8efe6a4e7450ddc829bfe35316904817f53d",
+  "source_manifest_sha256": "1e2148fd1604a3e4b9c2f52e263e80ca83868242aab4036af211ade91fcafb89",
+  "source_root": "/media/lenovo/sda7/pz/data/visa",
+  "split": "val",
+  "selected_strength": 0.5,
+  "ungated": {
+    "px_auroc": 0.9798530522887151,
+    "px_f1": 0.5692266151445707,
+    "px_ap": 0.5452530003271622,
+    "px_aupro": 0.950840616823258,
+    "smp_auroc": 1.0,
+    "smp_f1": 0.9999999949999999,
+    "smp_ap": 1.0
+  },
+  "candidates": [
+    {
+      "strength": 0.25,
+      "mean": {
+        "px_auroc": 0.9798579704779592,
+        "px_f1": 0.5690148334173059,
+        "px_ap": 0.545036528322422,
+        "px_aupro": 0.9506286886382217,
+        "smp_auroc": 1.0,
+        "smp_f1": 0.9999999949999999,
+        "smp_ap": 1.0
+      },
+      "rejection_reasons": [],
+      "operating_points": [
+        {
+          "requested_fpr": 0.01,
+          "thresholds": {
+            "baseline": -7.380269393920974,
+            "candidate": -7.416069879531985
+          },
+          "reference_background_fpr": 0.010073349341580136,
+          "reference_region_recall": 0.7141148325358851,
+          "reference_small_region_recall": 0.7006369426751592,
+          "counts": {
+            "background_pixels": 115345548,
+            "background_false_positives": 1161814,
+            "regions": 836,
+            "detected": 597,
+            "small_regions": 785,
+            "small_baseline_detected": 550,
+            "small_detected": 550,
+            "baseline_detected": 597,
+            "lost": 0,
+            "base_boundary_f1": 72.77871941460235,
+            "candidate_boundary_f1": 73.40116167552915,
+            "boundary_background_pixels": 922256,
+            "base_boundary_fp": 330206,
+            "candidate_boundary_fp": 329493,
+            "baseline_missed": 239,
+            "recovered": 0
+          },
+          "region_recall": 0.7141148325358851,
+          "small_region_recall": 0.7006369426751592,
+          "recovered_rate": 0.0,
+          "lost_rate": 0.0,
+          "baseline_boundary_f1": 0.12190740270452655,
+          "candidate_boundary_f1": 0.12295001955700026,
+          "baseline_boundary_background_fpr": 0.35804158498291144,
+          "candidate_boundary_background_fpr": 0.3572684807688971,
+          "background_fpr": 0.010072465042170504
+        },
+        {
+          "requested_fpr": 0.04,
+          "thresholds": {
+            "baseline": -20.968809738159223,
+            "candidate": -20.996106796264662
+          },
+          "reference_background_fpr": 0.04028880247723128,
+          "reference_region_recall": 0.9055023923444976,
+          "reference_small_region_recall": 0.9006369426751593,
+          "counts": {
+            "background_pixels": 115345548,
+            "background_false_positives": 4647091,
+            "regions": 836,
+            "detected": 756,
+            "small_regions": 785,
+            "small_baseline_detected": 707,
+            "small_detected": 706,
+            "baseline_detected": 757,
+            "lost": 1,
+            "base_boundary_f1": 34.495549182950505,
+            "candidate_boundary_f1": 34.60368198876682,
+            "boundary_background_pixels": 1031176,
+            "base_boundary_fp": 626250,
+            "candidate_boundary_fp": 625712,
+            "baseline_missed": 79,
+            "recovered": 0
+          },
+          "region_recall": 0.9043062200956937,
+          "small_region_recall": 0.8993630573248408,
+          "recovered_rate": 0.0,
+          "lost_rate": 0.001321003963011889,
+          "baseline_boundary_f1": 0.04556875717694915,
+          "candidate_boundary_f1": 0.045711601041964096,
+          "baseline_boundary_background_fpr": 0.6073163068186226,
+          "candidate_boundary_background_fpr": 0.6067945724105294,
+          "background_fpr": 0.04028842968434291
+        }
+      ]
+    },
+    {
+      "strength": 0.5,
+      "mean": {
+        "px_auroc": 0.9798629178200026,
+        "px_f1": 0.56883979220656,
+        "px_ap": 0.544816184496193,
+        "px_aupro": 0.9504574702282391,
+        "smp_auroc": 1.0,
+        "smp_f1": 0.9999999949999999,
+        "smp_ap": 1.0
+      },
+      "rejection_reasons": [],
+      "operating_points": [
+        {
+          "requested_fpr": 0.01,
+          "thresholds": {
+            "baseline": -7.380269393920974,
+            "candidate": -7.450734424591131
+          },
+          "reference_background_fpr": 0.010073349341580136,
+          "reference_region_recall": 0.7141148325358851,
+          "reference_small_region_recall": 0.7006369426751592,
+          "counts": {
+            "background_pixels": 115345548,
+            "background_false_positives": 1161530,
+            "regions": 836,
+            "detected": 596,
+            "small_regions": 785,
+            "small_baseline_detected": 550,
+            "small_detected": 549,
+            "baseline_detected": 597,
+            "lost": 1,
+            "base_boundary_f1": 72.77871941460235,
+            "candidate_boundary_f1": 74.01641381429903,
+            "boundary_background_pixels": 922256,
+            "base_boundary_fp": 330206,
+            "candidate_boundary_fp": 328736,
+            "baseline_missed": 239,
+            "recovered": 0
+          },
+          "region_recall": 0.7129186602870813,
+          "small_region_recall": 0.6993630573248407,
+          "recovered_rate": 0.0,
+          "lost_rate": 0.0016750418760469012,
+          "baseline_boundary_f1": 0.12190740270452655,
+          "candidate_boundary_f1": 0.12398059265376722,
+          "baseline_boundary_background_fpr": 0.35804158498291144,
+          "candidate_boundary_background_fpr": 0.3564476674589268,
+          "background_fpr": 0.010070002875186826
+        },
+        {
+          "requested_fpr": 0.04,
+          "thresholds": {
+            "baseline": -20.968809738159223,
+            "candidate": -21.02325454711915
+          },
+          "reference_background_fpr": 0.04028880247723128,
+          "reference_region_recall": 0.9055023923444976,
+          "reference_small_region_recall": 0.9006369426751593,
+          "counts": {
+            "background_pixels": 115345548,
+            "background_false_positives": 4646781,
+            "regions": 836,
+            "detected": 756,
+            "small_regions": 785,
+            "small_baseline_detected": 707,
+            "small_detected": 706,
+            "baseline_detected": 757,
+            "lost": 1,
+            "base_boundary_f1": 34.495549182950505,
+            "candidate_boundary_f1": 34.56497791266286,
+            "boundary_background_pixels": 1031176,
+            "base_boundary_fp": 626250,
+            "candidate_boundary_fp": 625154,
+            "baseline_missed": 79,
+            "recovered": 0
+          },
+          "region_recall": 0.9043062200956937,
+          "small_region_recall": 0.8993630573248408,
+          "recovered_rate": 0.0,
+          "lost_rate": 0.001321003963011889,
+          "baseline_boundary_f1": 0.04556875717694915,
+          "candidate_boundary_f1": 0.04566047280404605,
+          "baseline_boundary_background_fpr": 0.6073163068186226,
+          "candidate_boundary_background_fpr": 0.6062534426712801,
+          "background_fpr": 0.040285742107705795
+        }
+      ]
+    }
+  ]
+}

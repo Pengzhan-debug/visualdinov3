@@ -1,0 +1,27 @@
+{
+  "config": {
+    "target_root": "/media/lenovo/sda7/pz/data/mvtec",
+    "manifest": "/media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_structured_residual/mvtec/target_manifest.json",
+    "device": "cuda:0",
+    "pro_mode": "visualad",
+    "checkpoint": "/media/lenovo/sda6/data/pz/visualad_dinov3/experiment/train_visa_split_stage3_6/final_model.pth",
+    "evidence_ckpt": "/media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_structured_residual/relation/4x4_structured.pth",
+    "variant": "a1",
+    "image_score": "evidence",
+    "patch_weight": 0.25,
+    "relation_weight": 0.25,
+    "pixel_weight": 0.5,
+    "map_digest": true,
+    "pixel_gate_strength": 0.5,
+    "matched_fpr": [
+      0.01,
+      0.04
+    ],
+    "matched_fpr_reference": "ungated"
+  },
+  "inputs": {
+    "manifest_sha256": "f4192bb794e8ee99248598fa445c9eed388f1df328b303a780cab369c94ffd83",
+    "checkpoint_sha256": "5a97de387c00984be6727dbb1d3c458f33acd4827bc0f57a67fd71fb058c26af",
+    "evidence_sha256": "5f5d696f4975a8f371005fa5889901e2157ebd0e7ed83caae865eee3f5a21ab5"
+  }
+}

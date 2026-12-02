@@ -1,0 +1,104 @@
+{
+  "selected": "4x4_structured",
+  "candidates": {
+    "4x4": {
+      "checkpoint": "4x4.pth",
+      "sha256": "981bfdc9973f222b878dfd2abf5aadb2a66ff1fcdf5c43bc57ae7e1764ef083e",
+      "mean": {
+        "auroc": 0.7838888888888889,
+        "ap": 0.8124308677545077,
+        "f1": 0.7893217843856389
+      },
+      "per_class": {
+        "capsules": {
+          "n": 32,
+          "auroc": 0.8416666666666667,
+          "f1": 0.8333333284722222,
+          "ap": 0.9169978039389804
+        },
+        "macaroni2": {
+          "n": 40,
+          "auroc": 0.72,
+          "f1": 0.7619047569160999,
+          "ap": 0.7123139152595621
+        },
+        "pcb2": {
+          "n": 40,
+          "auroc": 0.7899999999999999,
+          "f1": 0.772727267768595,
+          "ap": 0.8079808840649803
+        }
+      }
+    },
+    "4x4_structured": {
+      "checkpoint": "4x4_structured.pth",
+      "sha256": "5f5d696f4975a8f371005fa5889901e2157ebd0e7ed83caae865eee3f5a21ab5",
+      "mean": {
+        "auroc": 0.8044444444444444,
+        "ap": 0.8262301823341582,
+        "f1": 0.7996774558020011
+      },
+      "per_class": {
+        "capsules": {
+          "n": 32,
+          "auroc": 0.8958333333333333,
+          "f1": 0.8888888839506174,
+          "ap": 0.9442251317523056
+        },
+        "macaroni2": {
+          "n": 40,
+          "auroc": 0.7374999999999999,
+          "f1": 0.7441860415359655,
+          "ap": 0.732734671943768
+        },
+        "pcb2": {
+          "n": 40,
+          "auroc": 0.7799999999999999,
+          "f1": 0.7659574419194206,
+          "ap": 0.8017307433064012
+        }
+      }
+    }
+  },
+  "config": {
+    "evidence_ckpt": "/media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_evidence/dino/evidence.pth",
+    "source_root": "/media/lenovo/sda7/pz/data/visa",
+    "manifest": "/media/lenovo/sda6/data/pz/visualad_dinov3/zero_shot/manifests/source.json",
+    "holdout_classes": [
+      "capsules",
+      "macaroni2",
+      "pcb2"
+    ],
+    "out": "experiment/zs_structured_residual/relation",
+    "device": "cuda:0",
+    "epochs": 5,
+    "pairs_per_epoch": 400,
+    "calibration_per_class": 8,
+    "seed": 42,
+    "structured_negatives": true
+  },
+  "training_classes": [
+    "candle",
+    "cashew",
+    "chewinggum",
+    "fryum",
+    "macaroni1",
+    "pcb1",
+    "pcb3",
+    "pcb4",
+    "pipe_fryum"
+  ],
+  "holdout_classes": [
+    "capsules",
+    "macaroni2",
+    "pcb2"
+  ],
+  "relation_calibration_count": 72,
+  "evidence_sha256": "8df66ddb6cb68fabf99ad926ae5c8efe6a4e7450ddc829bfe35316904817f53d",
+  "source_manifest_sha256": "1e2148fd1604a3e4b9c2f52e263e80ca83868242aab4036af211ade91fcafb89",
+  "structure_operation_counts": {
+    "flip": 622,
+    "displace": 662,
+    "replace": 716
+  }
+}
