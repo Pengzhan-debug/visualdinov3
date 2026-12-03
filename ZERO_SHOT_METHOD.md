@@ -639,3 +639,46 @@ python -m zero_shot.iterate "${ARGS[@]}"
 第一条先在 MVTec 跑像素阶段，第二条复用已有结果，补全图像融合和组合结果。主要结果写入 `experiment/zs_window_relation/mvtec/comparison.json`，包含宏平均、百分点差值、等 FPR 诊断和最终验收结论 `passed`。各变体的 `results.json` 保存逐类指标和逐图分数，源域校准及选型写入 `experiment/zs_window_relation/source/`。
 
 后续跨到医学数据时，沿用 `--source_out` 中的 VisA 选型，另传医学数据的 `--target_root`、独立 `--out` 和自备的 `--target_manifest`。清单的 `eval` 条目沿用 `img_path`、`mask_path`、`anomaly` 和 `cls_name`。图像与像素联合评估需要异常图的像素掩码，本轮只执行 MVTec 路线。
+
+## 18. 带位置监督的结构异常热图
+
+第 17 节保留的 MVTec AD 基线为图像 AUROC 92.6544%、像素 AUROC 91.7512%、像素 AP 47.8915%、PRO 87.4598%。本轮冻结原有 VisualAD、DINOv3、整图局部头、结构关系头和 A1 图传播，新增一个结构定位头。
+
+### 新结构定位头
+
+定位头读取冻结 DINOv3 的第 18、24 层。各层归一化后投影，融合局部特征及其与整图均值的差，再用普通和空洞卷积预测每个 patch 的结构异常 logit。在 VisA 训练正常图上按 `4×4` 或 `6×6` 网格生成局部翻转、相邻块互换及相似块替换。编辑边缘渐变融合，逐像素比较编辑前后的图像以生成掩码。训练同时使用 VisA 真实异常掩码、合成编辑掩码和干净正常图。Focal + Dice 学习位置，Top 1% patch 分数的排序损失帮助整图区分。
+
+同一张热图派生两条输出。图像端把热图 Top 1% 标准化后，以 `w_image` 加到原双头图像分数。像素端把上采样后的热图标准化，取正值后以 `w_pixel` 加到原 A1 + 0.50 整图局部残差热图。两套标准化统计量独立在 VisA 训练集预留的正常图上拟合。
+
+### VisA 留类与选型
+
+本轮沿用结构关系头的源域划分。脚本从上轮 `relation/selection.json` 读取类别清单并核对 VisA 清单及结构关系头权重的 SHA-256。
+
+| 阶段 | 使用的数据 |
+|---|---|
+| 训练新结构头 | VisA `train` 中其余 9 类的正常图、真实异常图，以及仅由这些正常图合成的编辑图 |
+| 拟合均值和标准差 | 从这 9 类预留每类 8 张正常图，共 72 张，与新头的训练样本分开 |
+| 选择融合权重 | `capsules`、`macaroni2`、`pcb2` 的 `val`，真实图分别为 32、40、40 张 |
+| 最终跨域复测 | 上轮同一 MVTec AD 测试清单，使用 VisA 选定的权重 |
+
+三个留出类在新头的训练与校准中完全排除。原有 VisualAD 和整图局部头来自更早的 VisA 训练，新分支的留类结论以这些固定权重为前提。
+
+- **图像权重。** 比较 `0 / 0.10 / 0.25 / 0.50`。真实留类图像的 AUROC 和 AP 需持平或上升。对留类正常图，用独立的固定随机规则和训练未用的 `5×5` 网格生成结构编辑，与同类正常图计算压力测试 AUROC 和 AP。合格候选要求压力测试 AUROC 上升且 AP 持平或上升。无合格候选时使用 0。压力测试是合成验证，真实跨域增益由 MVTec 验收。
+- **像素权重。** 比较 `0 / 0.25 / 0.50`，只用真实留类掩码计算像素指标。候选要求像素 AUROC 上升且 AP 和 PRO 持平或上升。无合格候选时使用 0。额外记录约 1% 和 4% 背景 FPR 下的小缺陷召回。
+- **MVTec 验收。** 评估基线及 VisA 锁定的权重配置。图像和像素 AUROC 都须严格上升，像素 AP 和 PRO 都须持平或上升。单路通过 VisA 时评估该路，仍按同一目标域验收要求记录。
+
+### GPU 运行命令
+
+使用第 15 节的 `CKPT`、`VIS`、`MAN` 和 `TARGET`。保留第 16 节的 `4x4_structured.pth` 在选型清单旁。复用上轮 MVTec 基线时，脚本核对数据清单和两份权重的哈希及模型评估配置。省略 `--target_baseline` 可以现场重跑基线。
+
+```bash
+PREV=experiment/zs_structured_residual
+RUN=experiment/zs_structural_map
+python -m zero_shot.structure_study \
+  --checkpoint "$CKPT" --relation_selection "$PREV/relation/selection.json" \
+  --source_root "$VIS" --source_manifest "$MAN" --source_out "$RUN/source" \
+  --target_root "$TARGET" --target_manifest "$PREV/mvtec/target_manifest.json" \
+  --target_baseline experiment/zs_window_relation/mvtec/baseline --out "$RUN/mvtec"
+```
+
+只做 VisA 训练和选型时加 `--source_only`。同一输入下会复用训练完成的权重和已记录的评估。上传 `source/training.json`、`source/selection.json`、`mvtec/comparison.json` 和候选的 `results.json` 即可分析指标和分支收益。后续跨医学数据时继续用同一份 `--source_out`，替换目标路径与 `eval` 清单，使用独立输出路径。

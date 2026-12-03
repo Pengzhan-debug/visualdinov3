@@ -21,6 +21,7 @@ import hashlib
 import json
 import math
 import os
+import random
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -65,6 +66,11 @@ def _parse():
     p.add_argument('--window_weight', type=float, default=0.0,
                    help='Fraction of the window residual in the pixel residual blend')
     p.add_argument('--window_calibration', help='Window residual statistics from source training normals')
+    p.add_argument('--structure_ckpt', help='Dense structural map head and its source calibration')
+    p.add_argument('--structure_image_weight', type=float, default=0.0)
+    p.add_argument('--structure_pixel_weight', type=float, default=0.0)
+    p.add_argument('--audit_structure_pairs', action='store_true',
+                   help='Score held-out source normal images with deterministic structural edits')
     p.add_argument('--pixel_gate_strength', type=float, default=0.0,
                    help='Attenuate unsupported positive pixel residuals by up to this fraction')
     p.add_argument('--oracle_boundary', action='store_true', help='Source validation only; block annotated cross-mask edges')
@@ -114,6 +120,15 @@ def _parse():
     if not 0 <= args.relation_mix <= 1 or (args.relation_mix < 1 and
             (not args.alternate_evidence_ckpt or not args.relation_weight or args.image_score != 'evidence')):
         p.error('--relation_mix must be in [0, 1] and needs an alternate head and evidence image scoring when below 1')
+    structure_weights = (args.structure_image_weight, args.structure_pixel_weight)
+    if any(not math.isfinite(w) or w < 0 for w in structure_weights):
+        p.error('Structural weights must be finite and non-negative')
+    if (any(structure_weights) or args.audit_structure_pairs) and not args.structure_ckpt:
+        p.error('Structural weights and audits require --structure_ckpt')
+    if args.structure_ckpt and (args.image_score != 'evidence' or args.variant != 'a1'):
+        p.error('--structure_ckpt requires A1 and evidence image scoring')
+    if args.audit_structure_pairs and (args.split != 'val' or not args.classes or not args.score_ablation):
+        p.error('--audit_structure_pairs requires a source validation split, explicit classes and --score_ablation')
     if args.evidence_ckpt and args.variant not in ('a0', 'a1'):
         p.error('--evidence_ckpt is supported with a0/a1')
     if args.image_score == 'evidence' and not (args.patch_weight or args.relation_weight):
@@ -171,8 +186,8 @@ def evaluate(a, region_cache=None):
     manifest = load_manifest(manifest_path)
     if a.split not in manifest:
         raise ValueError(f'No {a.split!r} split in {manifest_path}')
-    if (a.oracle_boundary or a.calibrate_regions) and manifest.get('source') is not True:
-        raise ValueError('Oracle and region threshold calibration require a source manifest')
+    if (a.oracle_boundary or a.calibrate_regions or a.audit_structure_pairs) and manifest.get('source') is not True:
+        raise ValueError('Oracle, structure audits and region calibration require a source manifest')
 
     scorer = CLIPScorer(a.checkpoint, device=a.device, restore_ln_post=not a.legacy_ln_post)
     if a.visualad_baseline:
@@ -196,7 +211,7 @@ def evaluate(a, region_cache=None):
             raise ValueError('Image head was trained with different settings: ' + ', '.join(mismatch))
         image_heads = artifact['heads']
 
-    evidence = alternate = None
+    evidence = alternate = structure = None
     if a.evidence_ckpt:
         from zero_shot.evidence import (
             PatchRelationHead, evidence_profile, gate_positive_residual, patch_score, prepare_features,
@@ -210,6 +225,12 @@ def evaluate(a, region_cache=None):
         evidence.eval()
         evidence_cfg = artifact['config']
         calibration = artifact['calibration']
+        if a.structure_ckpt:
+            from zero_shot.structural_map import STRUCTURE_OPERATIONS, load_structural_map, structure_edit
+
+            structure, structure_stats, structure_ratio = load_structural_map(
+                a.structure_ckpt, artifact['profile'], a.device,
+                audit_classes=a.classes if a.audit_structure_pairs else ())
         if a.window_weight:
             from zero_shot.window_residual import load_window_calibration, window_logits
 
@@ -254,6 +275,8 @@ def evaluate(a, region_cache=None):
                 or source['config'].get('pixel_gate_strength', 0.0) != a.pixel_gate_strength
                 or source['config'].get('window_weight', 0.0) != a.window_weight
                 or (a.window_weight and source['config'].get('window_calibration') != a.window_calibration)
+                or source['config'].get('structure_pixel_weight', 0.0) != a.structure_pixel_weight
+                or (a.structure_pixel_weight and source['config'].get('structure_ckpt') != a.structure_ckpt)
                 or any(source['config'].get(key) != getattr(a, key) for key in keys)):
             raise ValueError('Region thresholds must come from source validation with the same pixel configuration')
         thresholds = source['region_thresholds']
@@ -291,6 +314,33 @@ def evaluate(a, region_cache=None):
         out = propagate(z_grid, idx, aff, alpha=a.alpha, gate=g).view(1, 1, h, w)
         return F.interpolate(out, size=(size, size), mode='bilinear', align_corners=False)[0, 0].cpu()
 
+    def evidence_predictions(out, feats):
+        local, regions = prepare_features(out, feats, scorer.features_list, evidence_cfg['patch_layers'],
+                                          evidence_cfg['patch_input'], evidence.relation_grids)
+        logits = evidence.patch_map(local)
+        local_score = standardize(float(patch_score(logits, evidence_cfg['patch_ratio'])[0]), calibration['patch'])
+        relation = standardize(float(evidence.relation_score(regions)[0]), calibration['relation'])
+        base_score = standardize(out['score'], calibration['z0'])
+        scores = {}
+        if alternate is not None:
+            other = standardize(float(alternate.relation_score(regions)[0]), alternate_stats)
+            scores['relation_primary'] = relation
+            scores['relation_alternate'] = other
+            relation = a.relation_mix * relation + (1 - a.relation_mix) * other
+        scores.update({
+            'patch_evidence': local_score, 'relation_evidence': relation,
+            'evidence': base_score + a.patch_weight * local_score + a.relation_weight * relation,
+        })
+        structure_logits = None
+        if structure is not None:
+            structure_logits = structure(feats, scorer.features_list)
+            structural_score = standardize(float(patch_score(structure_logits, structure_ratio)[0]),
+                                           structure_stats['image'])
+            scores['structure_evidence'] = structural_score
+            scores['evidence_baseline'] = scores['evidence']
+            scores['evidence'] += a.structure_image_weight * structural_score
+        return logits, structure_logits, scores
+
     per_class = {}
     for cls, cls_entries in groups.items():
         if not cls_entries:
@@ -301,9 +351,9 @@ def evaluate(a, region_cache=None):
         base_maps = []
         reference_maps = []
         score_components = {}
+        structure_pairs = []
         order = list(range(len(ds)))
         if a.shuffle_check:
-            import random
             random.Random(0).shuffle(order)
         for i in order:
             item = ds[i]
@@ -339,23 +389,7 @@ def evaluate(a, region_cache=None):
                 reference = z
                 evidence_scores = {}
                 if evidence is not None:
-                    local, regions = prepare_features(out, feats, scorer.features_list,
-                                                      evidence_cfg['patch_layers'], evidence_cfg['patch_input'],
-                                                      evidence.relation_grids)
-                    logits = evidence.patch_map(local)
-                    local_score = standardize(float(patch_score(logits, evidence_cfg['patch_ratio'])[0]),
-                                              calibration['patch'])
-                    relation = standardize(float(evidence.relation_score(regions)[0]), calibration['relation'])
-                    base_score = standardize(score, calibration['z0'])
-                    if alternate is not None:
-                        other = standardize(float(alternate.relation_score(regions)[0]), alternate_stats)
-                        evidence_scores['relation_primary'] = relation
-                        evidence_scores['relation_alternate'] = other
-                        relation = a.relation_mix * relation + (1 - a.relation_mix) * other
-                    evidence_scores.update({
-                        'patch_evidence': local_score, 'relation_evidence': relation,
-                        'evidence': base_score + a.patch_weight * local_score + a.relation_weight * relation,
-                    })
+                    logits, structure_logits, evidence_scores = evidence_predictions(out, feats)
                     if a.pixel_weight:
                         correction = standardize(resize_logits(logits, z.shape)[0, 0].cpu(), calibration['pixel'])
                         if a.matched_fpr_reference == 'ungated':
@@ -369,6 +403,25 @@ def evaluate(a, region_cache=None):
                             correction = (1 - a.window_weight) * correction + a.window_weight * standardize(
                                 raw_windows, window_stats)
                         z = z + a.pixel_weight * correction
+                    if a.structure_pixel_weight:
+                        dense = resize_logits(structure_logits, z.shape)[0, 0].cpu()
+                        residual = standardize(dense, structure_stats['pixel']).clamp_min(0)
+                        z = z + a.structure_pixel_weight * residual
+                    if a.audit_structure_pairs and int(item['anomaly']) == 0:
+                        seed = 'structure-audit-v1:' + cls_entries[i]['img_path']
+                        rng = random.Random(seed)
+                        for operation in STRUCTURE_OPERATIONS:
+                            edited, edit_mask = structure_edit(item['img'], feats[-1], operation, rng, grid=5)
+                            if edit_mask.sum().item() < 64:
+                                continue
+                            edited = edited.unsqueeze(0)
+                            clip_out = scorer.predict(edited, z0_mode=a.z0_mode, topk_ratio=a.topk_ratio)
+                            _, _, edited_scores = evidence_predictions(clip_out, dino.extract(edited))
+                            structure_pairs.append({
+                                'path': item['img_path'], 'operation': operation,
+                                'evidence_baseline': edited_scores['evidence_baseline'],
+                                'structure_evidence': edited_scores['structure_evidence'],
+                            })
 
                 if a.matched_fpr:
                     reference_maps.append(reference.numpy())
@@ -425,6 +478,8 @@ def evaluate(a, region_cache=None):
             }
             for row in per_class[cls]['diag']:
                 row['score_components'] = score_components[row['path']]
+        if a.audit_structure_pairs:
+            per_class[cls]['structure_pairs'] = structure_pairs
         print(f"[{a.variant}] {cls}: pixel {pm['auroc']*100:.1f}/{pm['f1']*100:.1f}/"
               f"{pm['ap']*100:.1f}/{pm['aupro']*100:.1f}  "
               f"sample {sm['auroc']*100:.1f}/{sm['f1']*100:.1f}/{sm['ap']*100:.1f}  n={len(labels)}")

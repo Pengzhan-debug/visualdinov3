@@ -13,7 +13,7 @@ from zero_shot.gate_sweep import FPRS
 from zero_shot.pixel_sweep import IMAGE_WEIGHTS, _assert_fixed_scores, _digest, _read, _write
 
 
-def _checkpoint_pair(selection_path, manifest_path, manifest_sha):
+def _checkpoint_pair(selection_path, manifest_path, manifest_sha, roles=('structured', 'random')):
     selection = _read(selection_path)
     if selection['selected'] != '4x4_structured' or selection['config'].get('structured_negatives') is not True:
         raise ValueError('Expected the source selection of the structured 4x4 checkpoint on this manifest')
@@ -27,7 +27,9 @@ def _checkpoint_pair(selection_path, manifest_path, manifest_sha):
     if not holdout or set(holdout) & set(selection['training_classes']):
         raise ValueError('Expected relation-training classes disjoint from the holdout classes')
     paths, hashes = {}, {}
-    for role, candidate in (('structured', '4x4_structured'), ('random', '4x4')):
+    candidates = {'structured': '4x4_structured', 'random': '4x4'}
+    for role in roles:
+        candidate = candidates[role]
         row = selection['candidates'][candidate]
         paths[role] = selection_path.parent / row['checkpoint']
         hashes[role + '_sha256'] = _digest(paths[role])

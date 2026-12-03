@@ -9,7 +9,6 @@ import random
 from types import SimpleNamespace
 
 import torch
-import torch.nn.functional as F
 
 from utils.transforms import get_transform
 from zero_shot.dino_extractor import DINOExtractor
@@ -17,43 +16,12 @@ from zero_shot.evidence import PatchRelationHead, pool_relation_regions
 from zero_shot.manifest import ManifestDataset, load_manifest
 from zero_shot.metrics import sample_metrics
 from zero_shot.pixel_sweep import _digest
+from zero_shot.structural_map import STRUCTURE_OPERATIONS, structure_edit
 from zero_shot.train_evidence import _rank, _training_split
 
 
-STRUCTURE_OPERATIONS = ('flip', 'displace', 'replace')
-
-
 def structured_negative(image, feature, operation, rng):
-    """Change a source image locally, with a feathered seam at the crop boundary."""
-    height, width = image.shape[-2] // 4, image.shape[-1] // 4
-    anchor = rng.choice((5, 6, 9, 10))
-
-    def tile(index):
-        y, x = divmod(index, 4)
-        return (..., slice(y * height, (y + 1) * height), slice(x * width, (x + 1) * width))
-
-    def fade(length):
-        axis = torch.arange(length, device=image.device)
-        return (torch.minimum(axis, axis.flip(0)) / max(length // 10, 1)).clamp(max=1)
-
-    weight = (fade(height)[:, None] * fade(width)[None, :]).to(image.dtype)
-    changed = image.clone()
-    roi = tile(anchor)
-    if operation == 'flip':
-        changed[roi] = torch.lerp(image[roi], image[roi].flip((rng.choice((-2, -1)),)), weight)
-    elif operation == 'displace':
-        neighbor = tile(anchor + rng.choice((-4, -1, 1, 4)))
-        changed[roi] = torch.lerp(image[roi], image[neighbor], weight)
-        changed[neighbor] = torch.lerp(image[neighbor], image[roi], weight)
-    elif operation == 'replace':
-        regions = F.normalize(pool_relation_regions(feature)[0].float(), dim=-1)
-        similarity = regions @ regions[anchor]
-        similarity[anchor] = -torch.inf
-        donor = tile(rng.choice(similarity.topk(3).indices.tolist()))
-        changed[roi] = torch.lerp(image[roi], image[donor], weight)
-    else:
-        raise ValueError(f'Unknown structure perturbation: {operation}')
-    return changed
+    return structure_edit(image, feature, operation, rng)[0]
 
 
 def perturb_grid(feature, rng):
