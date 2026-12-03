@@ -1,0 +1,32 @@
+{
+  "config": {
+    "checkpoint": "/media/lenovo/sda6/data/pz/visualad_dinov3/experiment/train_visa_split_stage3_6/final_model.pth",
+    "evidence_ckpt": "/media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_structured_residual/relation/4x4_structured.pth",
+    "variant": "a1",
+    "propagation": "replace",
+    "image_score": "evidence",
+    "patch_weight": 0.25,
+    "relation_weight": 0.25,
+    "pixel_weight": 0.5,
+    "device": "cuda:0",
+    "pro_mode": "visualad",
+    "map_digest": true,
+    "target_root": "/media/lenovo/sda7/pz/data/visa",
+    "manifest": "/media/lenovo/sda6/data/pz/visualad_dinov3/zero_shot/manifests/source.json",
+    "split": "val",
+    "window_weight": 0.5,
+    "window_calibration": "/media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_window_relation/source/window_calibration.json",
+    "matched_fpr": [
+      0.01,
+      0.04
+    ],
+    "matched_fpr_reference": "ungated"
+  },
+  "inputs": {
+    "source_root": "/media/lenovo/sda7/pz/data/visa",
+    "source_manifest_sha256": "1e2148fd1604a3e4b9c2f52e263e80ca83868242aab4036af211ade91fcafb89",
+    "checkpoint_sha256": "5a97de387c00984be6727dbb1d3c458f33acd4827bc0f57a67fd71fb058c26af",
+    "evidence_sha256": "5f5d696f4975a8f371005fa5889901e2157ebd0e7ed83caae865eee3f5a21ab5",
+    "window_calibration_sha256": "ac57d4696ed2a0aa2de54a9d635f6c80c0b0445cc61b4a1a808d41919d53dd1f"
+  }
+}

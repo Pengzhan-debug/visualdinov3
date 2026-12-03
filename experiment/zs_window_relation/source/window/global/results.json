@@ -1,0 +1,2807 @@
+{
+ "config": {
+  "checkpoint": "/media/lenovo/sda6/data/pz/visualad_dinov3/experiment/train_visa_split_stage3_6/final_model.pth",
+  "head_ckpt": null,
+  "gate_ckpt": null,
+  "target_root": "/media/lenovo/sda7/pz/data/visa",
+  "manifest": "/media/lenovo/sda6/data/pz/visualad_dinov3/zero_shot/manifests/source.json",
+  "split": "val",
+  "variant": "a1",
+  "legacy_ln_post": false,
+  "z0_mode": "sum",
+  "topk_ratio": 0.01,
+  "propagation": "replace",
+  "alpha": 0.3,
+  "topk": 8,
+  "window": 5,
+  "dino_layer": -1,
+  "region_window": 29,
+  "image_score": "evidence",
+  "image_head": null,
+  "evidence_ckpt": "/media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_structured_residual/relation/4x4_structured.pth",
+  "patch_weight": 0.25,
+  "relation_weight": 0.25,
+  "alternate_evidence_ckpt": null,
+  "relation_mix": 1.0,
+  "pixel_weight": 0.5,
+  "window_weight": 0.0,
+  "window_calibration": null,
+  "pixel_gate_strength": 0.0,
+  "oracle_boundary": false,
+  "calibrate_regions": false,
+  "region_thresholds": null,
+  "audit_calibrated_regions": false,
+  "matched_fpr": null,
+  "matched_fpr_reference": "no_residual",
+  "visualad_baseline": false,
+  "score_ablation": false,
+  "map_digest": true,
+  "pro_mode": "visualad",
+  "classes": null,
+  "limit_per_class": 0,
+  "device": "cuda:0",
+  "shuffle_check": false,
+  "out": "/media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_window_relation/source/window/global",
+  "restored_ln_post": true,
+  "image_size": 518
+ },
+ "mean": {
+  "px_auroc": 0.9798530522887151,
+  "px_f1": 0.5692266151445707,
+  "px_ap": 0.5452530003271622,
+  "px_aupro": 0.950840616823258,
+  "smp_auroc": 0.9995833333333334,
+  "smp_f1": 0.9978632428635218,
+  "smp_ap": 0.9996212121212121
+ },
+ "per_class": {
+  "candle": {
+   "auroc": 0.9974002712566408,
+   "f1": 0.6311311850318858,
+   "ap": 0.6085498814474046,
+   "aupro": 0.9738663814749052,
+   "map_sha256": "257959e0e69370643018f0e3a47cfc1b4a54deb3a42605fc469b8266baf0d274",
+   "sample_auroc": 1.0,
+   "sample_f1": 0.999999995,
+   "sample_ap": 1.0,
+   "n": 40,
+   "diag": [
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Anomaly/002.JPG",
+     "score": 5.974210178095866,
+     "map_sum": -10558830.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Anomaly/004.JPG",
+     "score": 6.7530579739288115,
+     "map_sum": -10444820.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Anomaly/005.JPG",
+     "score": 9.526711076134776,
+     "map_sum": -10139588.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Anomaly/013.JPG",
+     "score": 4.283380322982614,
+     "map_sum": -10519598.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Anomaly/022.JPG",
+     "score": 3.3879954274503943,
+     "map_sum": -10545562.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Anomaly/024.JPG",
+     "score": 3.039219776768703,
+     "map_sum": -10607671.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Anomaly/025.JPG",
+     "score": 4.50302323768638,
+     "map_sum": -10581584.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Anomaly/026.JPG",
+     "score": 5.307131655146887,
+     "map_sum": -10425258.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Anomaly/030.JPG",
+     "score": 7.176145012363948,
+     "map_sum": -10234039.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Anomaly/038.JPG",
+     "score": 3.20222452236126,
+     "map_sum": -10364012.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Anomaly/042.JPG",
+     "score": 6.995042551771212,
+     "map_sum": -10390758.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Anomaly/044.JPG",
+     "score": 3.3973847123293774,
+     "map_sum": -10432216.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Anomaly/052.JPG",
+     "score": 3.423651563418229,
+     "map_sum": -10344260.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Anomaly/057.JPG",
+     "score": 2.980942305469572,
+     "map_sum": -10343012.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Anomaly/061.JPG",
+     "score": 7.862975182338121,
+     "map_sum": -10229976.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Anomaly/067.JPG",
+     "score": 9.499932694930573,
+     "map_sum": -10228911.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Anomaly/069.JPG",
+     "score": 7.109661670319856,
+     "map_sum": -10409734.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Anomaly/077.JPG",
+     "score": 8.766922569720473,
+     "map_sum": -10330370.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Anomaly/079.JPG",
+     "score": 8.392407622984933,
+     "map_sum": -10562450.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Anomaly/085.JPG",
+     "score": 8.741072524019081,
+     "map_sum": -10406558.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Normal/0013.JPG",
+     "score": 0.35108719392122195,
+     "map_sum": -10411604.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Normal/0159.JPG",
+     "score": -0.7007799568872037,
+     "map_sum": -10360344.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Normal/0168.JPG",
+     "score": -1.3062109773342516,
+     "map_sum": -10607272.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Normal/0187.JPG",
+     "score": -0.8248271050101812,
+     "map_sum": -10664560.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Normal/0457.JPG",
+     "score": 0.023212450605619342,
+     "map_sum": -10478184.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Normal/0484.JPG",
+     "score": 0.8437471730255857,
+     "map_sum": -10511786.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Normal/0488.JPG",
+     "score": 1.987706267599499,
+     "map_sum": -10566046.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Normal/0518.JPG",
+     "score": -0.7913745236371497,
+     "map_sum": -10603122.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Normal/0545.JPG",
+     "score": -0.6588199143013626,
+     "map_sum": -10544332.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Normal/0569.JPG",
+     "score": -1.031284555288679,
+     "map_sum": -10480278.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Normal/0629.JPG",
+     "score": -1.5788498952044758,
+     "map_sum": -10536161.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Normal/0631.JPG",
+     "score": -1.2945274745148885,
+     "map_sum": -10553835.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Normal/0690.JPG",
+     "score": -0.9021765864923446,
+     "map_sum": -10523232.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Normal/0735.JPG",
+     "score": 0.2747571194220825,
+     "map_sum": -10434366.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Normal/0751.JPG",
+     "score": 0.16501684680108275,
+     "map_sum": -10533047.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Normal/0755.JPG",
+     "score": 1.0560130235951437,
+     "map_sum": -10395670.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Normal/0779.JPG",
+     "score": 1.6882802377185069,
+     "map_sum": -10441024.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Normal/0790.JPG",
+     "score": -0.8297545699474886,
+     "map_sum": -10486762.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Normal/0935.JPG",
+     "score": 0.6518842781458809,
+     "map_sum": -10528438.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/candle/Data/Images/Normal/0952.JPG",
+     "score": -0.18329867937211253,
+     "map_sum": -10572806.0,
+     "label": 0
+    }
+   ]
+  },
+  "capsules": {
+   "auroc": 0.9982122239237659,
+   "f1": 0.7752751698346025,
+   "ap": 0.8507651810742817,
+   "aupro": 0.9026962796106431,
+   "map_sha256": "ab0ed70a9f0cfae0de0727945d5bab6c43d5e31b732439c026a51d08fdcf7759",
+   "sample_auroc": 1.0,
+   "sample_f1": 0.999999995,
+   "sample_ap": 1.0,
+   "n": 32,
+   "diag": [
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/capsules/Data/Images/Anomaly/014.JPG",
+     "score": 3.6679108851345554,
+     "map_sum": -9622488.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/capsules/Data/Images/Anomaly/016.JPG",
+     "score": 3.9297728803109315,
+     "map_sum": -9680436.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/capsules/Data/Images/Anomaly/018.JPG",
+     "score": 4.975437824118342,
+     "map_sum": -9800421.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/capsules/Data/Images/Anomaly/028.JPG",
+     "score": 2.436069023400081,
+     "map_sum": -9828082.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/capsules/Data/Images/Anomaly/041.JPG",
+     "score": 2.3241351579541956,
+     "map_sum": -9507155.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/capsules/Data/Images/Anomaly/043.JPG",
+     "score": 2.55473686400604,
+     "map_sum": -9506911.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/capsules/Data/Images/Anomaly/045.JPG",
+     "score": 5.867717520882041,
+     "map_sum": -9806663.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/capsules/Data/Images/Anomaly/046.JPG",
+     "score": 7.136568848851425,
+     "map_sum": -9548546.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/capsules/Data/Images/Anomaly/064.JPG",
+     "score": 6.629964419394611,
+     "map_sum": -9414148.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/capsules/Data/Images/Anomaly/065.JPG",
+     "score": 4.256470322447381,
+     "map_sum": -9709735.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/capsules/Data/Images/Anomaly/066.JPG",
+     "score": 2.337817690263521,
+     "map_sum": -9716440.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/capsules/Data/Images/Anomaly/072.JPG",
+     "score": 10.829689283332934,
+     "map_sum": -9361052.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/capsules/Data/Images/Anomaly/073.JPG",
+     "score": 10.902083045642197,
+     "map_sum": -9475019.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/capsules/Data/Images/Anomaly/077.JPG",
+     "score": 8.633994881441282,
+     "map_sum": -9670900.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/capsules/Data/Images/Anomaly/084.JPG",
+     "score": 9.81596241264768,
+     "map_sum": -9492680.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/capsules/Data/Images/Anomaly/091.JPG",
+     "score": 3.9291826222450466,
+     "map_sum": -9414294.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/capsules/Data/Images/Anomaly/094.JPG",
+     "score": 2.317504887505353,
+     "map_sum": -9475115.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/capsules/Data/Images/Anomaly/095.JPG",
+     "score": 2.4799723457749505,
+     "map_sum": -9790966.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/capsules/Data/Images/Anomaly/097.JPG",
+     "score": 2.07872044694456,
+     "map_sum": -9729780.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/capsules/Data/Images/Anomaly/098.JPG",
+     "score": 2.3018534867718023,
+     "map_sum": -9811473.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/capsules/Data/Images/Normal/027.JPG",
+     "score": 0.293165096600293,
+     "map_sum": -9878570.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/capsules/Data/Images/Normal/100.JPG",
+     "score": 0.6614654557165978,
+     "map_sum": -9854274.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/capsules/Data/Images/Normal/107.JPG",
+     "score": -0.023846867617385137,
+     "map_sum": -9784031.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/capsules/Data/Images/Normal/152.JPG",
+     "score": 0.2047696160634564,
+     "map_sum": -9754597.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/capsules/Data/Images/Normal/168.JPG",
+     "score": 0.6816734144926875,
+     "map_sum": -9771971.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/capsules/Data/Images/Normal/196.JPG",
+     "score": 0.4051987153448094,
+     "map_sum": -9732222.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/capsules/Data/Images/Normal/297.JPG",
+     "score": 0.46520220153158737,
+     "map_sum": -9966328.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/capsules/Data/Images/Normal/400.JPG",
+     "score": 0.8350201631892193,
+     "map_sum": -9688627.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/capsules/Data/Images/Normal/427.JPG",
+     "score": 1.0937950291308571,
+     "map_sum": -9814500.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/capsules/Data/Images/Normal/469.JPG",
+     "score": 0.26990649406220835,
+     "map_sum": -9759980.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/capsules/Data/Images/Normal/483.JPG",
+     "score": 0.9632134501522213,
+     "map_sum": -9814469.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/capsules/Data/Images/Normal/514.JPG",
+     "score": 0.8910303041636449,
+     "map_sum": -9832822.0,
+     "label": 0
+    }
+   ]
+  },
+  "cashew": {
+   "auroc": 0.9932255156672439,
+   "f1": 0.6652837209109977,
+   "ap": 0.6759393362578965,
+   "aupro": 0.9543561448451838,
+   "map_sha256": "9ff58c57c1e3cfeb8959e3049a9cea70e904ba4943062bde83af63a40b2ba4aa",
+   "sample_auroc": 1.0,
+   "sample_f1": 0.999999995,
+   "sample_ap": 1.0000000000000002,
+   "n": 30,
+   "diag": [
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/cashew/Data/Images/Anomaly/000.JPG",
+     "score": 6.148192268124817,
+     "map_sum": -10192413.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/cashew/Data/Images/Anomaly/008.JPG",
+     "score": 4.271092078110888,
+     "map_sum": -10317391.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/cashew/Data/Images/Anomaly/009.JPG",
+     "score": 5.262173738819118,
+     "map_sum": -10236568.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/cashew/Data/Images/Anomaly/015.JPG",
+     "score": 3.814974899939909,
+     "map_sum": -10385832.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/cashew/Data/Images/Anomaly/024.JPG",
+     "score": 6.020883860356613,
+     "map_sum": -10209992.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/cashew/Data/Images/Anomaly/027.JPG",
+     "score": 6.988047666128642,
+     "map_sum": -10183349.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/cashew/Data/Images/Anomaly/028.JPG",
+     "score": 5.870620932079582,
+     "map_sum": -10218102.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/cashew/Data/Images/Anomaly/036.JPG",
+     "score": 11.89533619056068,
+     "map_sum": -10226690.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/cashew/Data/Images/Anomaly/037.JPG",
+     "score": 10.816020219904864,
+     "map_sum": -10231218.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/cashew/Data/Images/Anomaly/038.JPG",
+     "score": 5.547643895960907,
+     "map_sum": -10346462.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/cashew/Data/Images/Anomaly/043.JPG",
+     "score": 6.072543889225294,
+     "map_sum": -10286638.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/cashew/Data/Images/Anomaly/044.JPG",
+     "score": 4.546300334186069,
+     "map_sum": -10276942.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/cashew/Data/Images/Anomaly/054.JPG",
+     "score": 4.345859966514803,
+     "map_sum": -10327549.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/cashew/Data/Images/Anomaly/067.JPG",
+     "score": 3.6601341756107395,
+     "map_sum": -10348787.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/cashew/Data/Images/Anomaly/081.JPG",
+     "score": 4.09741854483103,
+     "map_sum": -10298495.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/cashew/Data/Images/Anomaly/084.JPG",
+     "score": 5.755381274727463,
+     "map_sum": -10330663.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/cashew/Data/Images/Anomaly/086.JPG",
+     "score": 4.011352873127175,
+     "map_sum": -10309288.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/cashew/Data/Images/Anomaly/091.JPG",
+     "score": 3.847110579528958,
+     "map_sum": -10275700.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/cashew/Data/Images/Anomaly/092.JPG",
+     "score": 4.146645896044575,
+     "map_sum": -10309163.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/cashew/Data/Images/Anomaly/097.JPG",
+     "score": 9.481484187596788,
+     "map_sum": -7959856.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/cashew/Data/Images/Normal/023.JPG",
+     "score": 0.8974354002196785,
+     "map_sum": -10383194.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/cashew/Data/Images/Normal/050.JPG",
+     "score": 1.4986412361532482,
+     "map_sum": -10397872.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/cashew/Data/Images/Normal/130.JPG",
+     "score": 1.2066150945983196,
+     "map_sum": -10455070.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/cashew/Data/Images/Normal/166.JPG",
+     "score": -0.2066702115895134,
+     "map_sum": -10354404.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/cashew/Data/Images/Normal/307.JPG",
+     "score": 0.6181603740111975,
+     "map_sum": -10483442.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/cashew/Data/Images/Normal/309.JPG",
+     "score": 0.5033652370009946,
+     "map_sum": -10411526.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/cashew/Data/Images/Normal/367.JPG",
+     "score": 1.0614496739810437,
+     "map_sum": -10361274.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/cashew/Data/Images/Normal/402.JPG",
+     "score": -1.068392181185125,
+     "map_sum": -10530336.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/cashew/Data/Images/Normal/435.JPG",
+     "score": -0.27138852017601145,
+     "map_sum": -10447302.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/cashew/Data/Images/Normal/484.JPG",
+     "score": 2.9923991739222213,
+     "map_sum": -10296426.0,
+     "label": 0
+    }
+   ]
+  },
+  "chewinggum": {
+   "auroc": 0.9982533615361184,
+   "f1": 0.8274422541993119,
+   "ap": 0.8965040917389615,
+   "aupro": 0.9655628739991203,
+   "map_sha256": "a176a49b3566648d1c46aa631e487d991244f14681703381daf371af0e43b02c",
+   "sample_auroc": 1.0,
+   "sample_f1": 0.999999995,
+   "sample_ap": 1.0000000000000002,
+   "n": 30,
+   "diag": [
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/chewinggum/Data/Images/Anomaly/001.JPG",
+     "score": 12.117389036340759,
+     "map_sum": -10770402.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/chewinggum/Data/Images/Anomaly/003.JPG",
+     "score": 7.645209809970673,
+     "map_sum": -10684282.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/chewinggum/Data/Images/Anomaly/007.JPG",
+     "score": 13.40682031248336,
+     "map_sum": -10745296.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/chewinggum/Data/Images/Anomaly/011.JPG",
+     "score": 14.74848925018792,
+     "map_sum": -10429864.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/chewinggum/Data/Images/Anomaly/012.JPG",
+     "score": 13.724431255986875,
+     "map_sum": -10688672.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/chewinggum/Data/Images/Anomaly/019.JPG",
+     "score": 14.896939119467186,
+     "map_sum": -10585174.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/chewinggum/Data/Images/Anomaly/023.JPG",
+     "score": 6.557644328863476,
+     "map_sum": -10896999.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/chewinggum/Data/Images/Anomaly/026.JPG",
+     "score": 4.100335488228437,
+     "map_sum": -10706829.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/chewinggum/Data/Images/Anomaly/027.JPG",
+     "score": 3.0749892908352665,
+     "map_sum": -10814501.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/chewinggum/Data/Images/Anomaly/029.JPG",
+     "score": 2.66723045266902,
+     "map_sum": -10900574.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/chewinggum/Data/Images/Anomaly/035.JPG",
+     "score": 5.961727075688082,
+     "map_sum": -10780985.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/chewinggum/Data/Images/Anomaly/036.JPG",
+     "score": 8.213067262744868,
+     "map_sum": -10765332.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/chewinggum/Data/Images/Anomaly/037.JPG",
+     "score": 2.6645530260685084,
+     "map_sum": -10732588.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/chewinggum/Data/Images/Anomaly/038.JPG",
+     "score": 9.289689870018337,
+     "map_sum": -10787464.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/chewinggum/Data/Images/Anomaly/041.JPG",
+     "score": 11.149748256355945,
+     "map_sum": -10670519.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/chewinggum/Data/Images/Anomaly/043.JPG",
+     "score": 13.702213169828292,
+     "map_sum": -10652778.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/chewinggum/Data/Images/Anomaly/046.JPG",
+     "score": 13.286986042400123,
+     "map_sum": -10653810.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/chewinggum/Data/Images/Anomaly/069.JPG",
+     "score": 4.180731933937958,
+     "map_sum": -10727080.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/chewinggum/Data/Images/Anomaly/077.JPG",
+     "score": 3.795688461423972,
+     "map_sum": -10831724.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/chewinggum/Data/Images/Anomaly/082.JPG",
+     "score": 6.573474393754563,
+     "map_sum": -10716590.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/chewinggum/Data/Images/Normal/012.JPG",
+     "score": -1.1161732980201473,
+     "map_sum": -10904757.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/chewinggum/Data/Images/Normal/050.JPG",
+     "score": -3.039064473449046,
+     "map_sum": -10951325.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/chewinggum/Data/Images/Normal/093.JPG",
+     "score": 0.3029708798281767,
+     "map_sum": -10801997.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/chewinggum/Data/Images/Normal/239.JPG",
+     "score": -1.0442021322745358,
+     "map_sum": -10928698.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/chewinggum/Data/Images/Normal/337.JPG",
+     "score": -1.0478839071652153,
+     "map_sum": -10824094.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/chewinggum/Data/Images/Normal/342.JPG",
+     "score": -2.024629302448182,
+     "map_sum": -10883356.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/chewinggum/Data/Images/Normal/392.JPG",
+     "score": -2.1092165970978014,
+     "map_sum": -10904788.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/chewinggum/Data/Images/Normal/398.JPG",
+     "score": -0.7620568801815331,
+     "map_sum": -10919748.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/chewinggum/Data/Images/Normal/405.JPG",
+     "score": -2.814771702203013,
+     "map_sum": -10957024.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/chewinggum/Data/Images/Normal/486.JPG",
+     "score": -1.1545296202710054,
+     "map_sum": -10891413.0,
+     "label": 0
+    }
+   ]
+  },
+  "fryum": {
+   "auroc": 0.9770320320027832,
+   "f1": 0.5073607094106558,
+   "ap": 0.41013198262675066,
+   "aupro": 0.9290115598026677,
+   "map_sha256": "a91a847f8924ddd4388568b9463bed31063bfa267321fde09087f90728482399",
+   "sample_auroc": 1.0,
+   "sample_f1": 0.999999995,
+   "sample_ap": 1.0000000000000002,
+   "n": 30,
+   "diag": [
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/fryum/Data/Images/Anomaly/001.JPG",
+     "score": 10.528140852264738,
+     "map_sum": -8975173.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/fryum/Data/Images/Anomaly/002.JPG",
+     "score": 13.034461533444768,
+     "map_sum": -9029574.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/fryum/Data/Images/Anomaly/004.JPG",
+     "score": 10.351094797496797,
+     "map_sum": -9137802.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/fryum/Data/Images/Anomaly/007.JPG",
+     "score": 6.117967187597729,
+     "map_sum": -9111909.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/fryum/Data/Images/Anomaly/016.JPG",
+     "score": 4.383674581536497,
+     "map_sum": -9205928.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/fryum/Data/Images/Anomaly/022.JPG",
+     "score": 3.826554307390193,
+     "map_sum": -9273689.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/fryum/Data/Images/Anomaly/036.JPG",
+     "score": 2.7125254255907056,
+     "map_sum": -9333662.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/fryum/Data/Images/Anomaly/055.JPG",
+     "score": 4.562436605642495,
+     "map_sum": -9004564.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/fryum/Data/Images/Anomaly/057.JPG",
+     "score": 5.6600088885251285,
+     "map_sum": -8927238.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/fryum/Data/Images/Anomaly/061.JPG",
+     "score": 4.935306714021523,
+     "map_sum": -9248505.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/fryum/Data/Images/Anomaly/063.JPG",
+     "score": 7.03676636832555,
+     "map_sum": -9132452.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/fryum/Data/Images/Anomaly/065.JPG",
+     "score": 4.676243625713928,
+     "map_sum": -9210436.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/fryum/Data/Images/Anomaly/066.JPG",
+     "score": 4.8222487883740435,
+     "map_sum": -9130549.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/fryum/Data/Images/Anomaly/078.JPG",
+     "score": 9.166042348619074,
+     "map_sum": -9175030.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/fryum/Data/Images/Anomaly/079.JPG",
+     "score": 4.063145907383112,
+     "map_sum": -9343090.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/fryum/Data/Images/Anomaly/080.JPG",
+     "score": 5.520939651871928,
+     "map_sum": -9176090.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/fryum/Data/Images/Anomaly/082.JPG",
+     "score": 8.270580700282924,
+     "map_sum": -9203892.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/fryum/Data/Images/Anomaly/088.JPG",
+     "score": 4.542967125158709,
+     "map_sum": -9290752.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/fryum/Data/Images/Anomaly/092.JPG",
+     "score": 2.696825608897236,
+     "map_sum": -9334870.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/fryum/Data/Images/Anomaly/099.JPG",
+     "score": 3.7738281029587055,
+     "map_sum": -9301310.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/fryum/Data/Images/Normal/050.JPG",
+     "score": 1.2085733678412254,
+     "map_sum": -9495910.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/fryum/Data/Images/Normal/089.JPG",
+     "score": 1.1900852085626534,
+     "map_sum": -9476742.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/fryum/Data/Images/Normal/098.JPG",
+     "score": 1.9336377828883438,
+     "map_sum": -9394065.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/fryum/Data/Images/Normal/244.JPG",
+     "score": 1.4373688644620455,
+     "map_sum": -9356062.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/fryum/Data/Images/Normal/272.JPG",
+     "score": 1.8068684700806488,
+     "map_sum": -9346375.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/fryum/Data/Images/Normal/389.JPG",
+     "score": 1.8363057922783008,
+     "map_sum": -9360426.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/fryum/Data/Images/Normal/460.JPG",
+     "score": 1.4917831040948573,
+     "map_sum": -9406924.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/fryum/Data/Images/Normal/461.JPG",
+     "score": 1.6988170708356314,
+     "map_sum": -9217340.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/fryum/Data/Images/Normal/482.JPG",
+     "score": 2.3400877035156453,
+     "map_sum": -9305872.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/fryum/Data/Images/Normal/487.JPG",
+     "score": 1.806398881644922,
+     "map_sum": -9261052.0,
+     "label": 0
+    }
+   ]
+  },
+  "macaroni1": {
+   "auroc": 0.9918683404513731,
+   "f1": 0.30945200708631454,
+   "ap": 0.22838225784818483,
+   "aupro": 0.987540781642057,
+   "map_sha256": "bc8db99fc0af37053746413a46f9be13c353629e091476d56f9cb34ff2c6a39c",
+   "sample_auroc": 1.0,
+   "sample_f1": 0.999999995,
+   "sample_ap": 1.0,
+   "n": 40,
+   "diag": [
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Anomaly/006.JPG",
+     "score": 3.7174782279144853,
+     "map_sum": -10217572.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Anomaly/011.JPG",
+     "score": 2.79228406434652,
+     "map_sum": -10132046.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Anomaly/013.JPG",
+     "score": 3.352767420019156,
+     "map_sum": -10044963.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Anomaly/021.JPG",
+     "score": 3.0225375355492576,
+     "map_sum": -10066912.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Anomaly/023.JPG",
+     "score": 2.631654225491156,
+     "map_sum": -10162792.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Anomaly/039.JPG",
+     "score": 5.226598235182247,
+     "map_sum": -10260965.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Anomaly/040.JPG",
+     "score": 5.420309260420847,
+     "map_sum": -10136670.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Anomaly/043.JPG",
+     "score": 6.846558495247997,
+     "map_sum": -10182280.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Anomaly/049.JPG",
+     "score": 1.862476829990503,
+     "map_sum": -10182460.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Anomaly/051.JPG",
+     "score": 3.4170015963258664,
+     "map_sum": -10209885.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Anomaly/056.JPG",
+     "score": 2.8313574751821218,
+     "map_sum": -10258522.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Anomaly/061.JPG",
+     "score": 3.372675335574794,
+     "map_sum": -10038978.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Anomaly/062.JPG",
+     "score": 3.356371896630092,
+     "map_sum": -10078288.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Anomaly/063.JPG",
+     "score": 3.885037536068661,
+     "map_sum": -10208134.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Anomaly/082.JPG",
+     "score": 4.064919198186627,
+     "map_sum": -9996394.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Anomaly/088.JPG",
+     "score": 2.989167341447922,
+     "map_sum": -10009857.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Anomaly/089.JPG",
+     "score": 2.1360767092407587,
+     "map_sum": -10197084.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Anomaly/092.JPG",
+     "score": 3.8223219783956397,
+     "map_sum": -10050123.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Anomaly/097.JPG",
+     "score": 2.7699583877237477,
+     "map_sum": -10106018.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Anomaly/099.JPG",
+     "score": 4.5584125643031825,
+     "map_sum": -10072285.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Normal/0026.JPG",
+     "score": 0.32294248636956135,
+     "map_sum": -10269691.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Normal/0100.JPG",
+     "score": 0.34059266167035407,
+     "map_sum": -10261804.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Normal/0159.JPG",
+     "score": 0.10381831347086705,
+     "map_sum": -10107331.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Normal/0174.JPG",
+     "score": 0.07180936205448357,
+     "map_sum": -10264108.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Normal/0196.JPG",
+     "score": 0.1319660790038004,
+     "map_sum": -10228294.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Normal/0237.JPG",
+     "score": 0.07465807053907514,
+     "map_sum": -10249231.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Normal/0261.JPG",
+     "score": 0.8348857833335426,
+     "map_sum": -10267718.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Normal/0286.JPG",
+     "score": -0.14625420754423027,
+     "map_sum": -10255889.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Normal/0306.JPG",
+     "score": 1.2097761635594881,
+     "map_sum": -10031279.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Normal/0427.JPG",
+     "score": -0.6908261427112858,
+     "map_sum": -10324943.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Normal/0631.JPG",
+     "score": 0.7164720046526011,
+     "map_sum": -10138912.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Normal/0685.JPG",
+     "score": 1.4390030999464878,
+     "map_sum": -10204550.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Normal/0688.JPG",
+     "score": 0.3524380558591999,
+     "map_sum": -10250940.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Normal/0751.JPG",
+     "score": 0.4082857281433899,
+     "map_sum": -10266446.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Normal/0779.JPG",
+     "score": 0.32041837616994406,
+     "map_sum": -10286140.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Normal/0784.JPG",
+     "score": 0.37769195077398204,
+     "map_sum": -10193729.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Normal/0796.JPG",
+     "score": -0.017304600316250293,
+     "map_sum": -10317373.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Normal/0923.JPG",
+     "score": 0.7134338087620145,
+     "map_sum": -10118511.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Normal/0964.JPG",
+     "score": 0.6501267042002488,
+     "map_sum": -10242826.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni1/Data/Images/Normal/0967.JPG",
+     "score": 0.33216992508576576,
+     "map_sum": -10292288.0,
+     "label": 0
+    }
+   ]
+  },
+  "macaroni2": {
+   "auroc": 0.9991581346707117,
+   "f1": 0.34611815172507765,
+   "ap": 0.27482519121684107,
+   "aupro": 0.9928348356143577,
+   "map_sha256": "263b2a05c276649bdb6ab4ef7b0e8201881f56af441f3d787c6e3b34becb68da",
+   "sample_auroc": 0.995,
+   "sample_f1": 0.9743589693622617,
+   "sample_ap": 0.9954545454545454,
+   "n": 40,
+   "diag": [
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Anomaly/000.JPG",
+     "score": 5.792315707270349,
+     "map_sum": -9841352.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Anomaly/013.JPG",
+     "score": 4.69722573206616,
+     "map_sum": -10031454.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Anomaly/017.JPG",
+     "score": 4.246867028644997,
+     "map_sum": -10020615.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Anomaly/024.JPG",
+     "score": 4.498437330505686,
+     "map_sum": -9936454.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Anomaly/025.JPG",
+     "score": 3.576277957493922,
+     "map_sum": -10037320.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Anomaly/029.JPG",
+     "score": 4.316136764491427,
+     "map_sum": -9970615.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Anomaly/030.JPG",
+     "score": 4.480474972794365,
+     "map_sum": -9865681.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Anomaly/031.JPG",
+     "score": 3.9533572785727698,
+     "map_sum": -9984780.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Anomaly/032.JPG",
+     "score": 4.856316315717659,
+     "map_sum": -9924428.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Anomaly/034.JPG",
+     "score": 3.875325382889825,
+     "map_sum": -10045598.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Anomaly/036.JPG",
+     "score": 2.8915264974858608,
+     "map_sum": -10115344.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Anomaly/038.JPG",
+     "score": 3.6644567674816058,
+     "map_sum": -9982280.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Anomaly/039.JPG",
+     "score": 4.825600963393819,
+     "map_sum": -9865593.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Anomaly/041.JPG",
+     "score": 3.543024155810585,
+     "map_sum": -10041256.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Anomaly/046.JPG",
+     "score": 4.00910075005317,
+     "map_sum": -10024419.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Anomaly/057.JPG",
+     "score": 3.463441733050544,
+     "map_sum": -9965928.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Anomaly/068.JPG",
+     "score": 3.6025694399744768,
+     "map_sum": -10033698.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Anomaly/087.JPG",
+     "score": 4.335727463177921,
+     "map_sum": -9900073.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Anomaly/089.JPG",
+     "score": 6.3237220658424595,
+     "map_sum": -9908214.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Anomaly/093.JPG",
+     "score": 3.75522402400747,
+     "map_sum": -10008306.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Normal/0016.JPG",
+     "score": 1.2406297161750868,
+     "map_sum": -10170652.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Normal/0168.JPG",
+     "score": 2.1564845085060744,
+     "map_sum": -10096413.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Normal/0174.JPG",
+     "score": 3.194240635569799,
+     "map_sum": -10152458.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Normal/0215.JPG",
+     "score": 2.0695667424152866,
+     "map_sum": -10142402.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Normal/0286.JPG",
+     "score": 2.7063989725481394,
+     "map_sum": -10056878.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Normal/0320.JPG",
+     "score": 1.7488704804368767,
+     "map_sum": -10112301.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Normal/0333.JPG",
+     "score": 1.4849747649007177,
+     "map_sum": -10124821.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Normal/0402.JPG",
+     "score": 2.0417056679610797,
+     "map_sum": -10128928.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Normal/0457.JPG",
+     "score": 2.1537648382736867,
+     "map_sum": -10037055.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Normal/0488.JPG",
+     "score": 1.4819173155615908,
+     "map_sum": -10152486.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Normal/0490.JPG",
+     "score": 2.9456496798106135,
+     "map_sum": -9915636.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Normal/0629.JPG",
+     "score": 2.0647547562725506,
+     "map_sum": -10003378.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Normal/0659.JPG",
+     "score": 1.1446447532798678,
+     "map_sum": -10117296.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Normal/0705.JPG",
+     "score": 2.051571668109094,
+     "map_sum": -10138489.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Normal/0764.JPG",
+     "score": 2.7968808350832672,
+     "map_sum": -10042359.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Normal/0779.JPG",
+     "score": 1.8116155837054297,
+     "map_sum": -10024061.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Normal/0790.JPG",
+     "score": 1.1319580700578213,
+     "map_sum": -10126334.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Normal/0869.JPG",
+     "score": 0.08172112653092423,
+     "map_sum": -10131898.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Normal/0920.JPG",
+     "score": 2.503388729702328,
+     "map_sum": -10061439.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/macaroni2/Data/Images/Normal/0967.JPG",
+     "score": 1.299585567237179,
+     "map_sum": -10004002.0,
+     "label": 0
+    }
+   ]
+  },
+  "pcb1": {
+   "auroc": 0.9957898943144285,
+   "f1": 0.6566064476554153,
+   "ap": 0.7000044394386516,
+   "aupro": 0.9748684986644212,
+   "map_sha256": "9b79b4689b0a98b417ab049a71284ae07bc3498a59122de4dc4b64e6e8eff52f",
+   "sample_auroc": 1.0,
+   "sample_f1": 0.999999995,
+   "sample_ap": 1.0,
+   "n": 40,
+   "diag": [
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Anomaly/002.JPG",
+     "score": 4.547150319191554,
+     "map_sum": -10540416.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Anomaly/006.JPG",
+     "score": 3.0115212843850667,
+     "map_sum": -10572382.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Anomaly/020.JPG",
+     "score": 5.898450730278201,
+     "map_sum": -10648095.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Anomaly/022.JPG",
+     "score": 5.338520195463276,
+     "map_sum": -10613594.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Anomaly/023.JPG",
+     "score": 4.660331951795241,
+     "map_sum": -10632651.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Anomaly/026.JPG",
+     "score": 4.924950303004949,
+     "map_sum": -10571600.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Anomaly/032.JPG",
+     "score": 6.185013853869779,
+     "map_sum": -10606872.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Anomaly/033.JPG",
+     "score": 3.8077989081407413,
+     "map_sum": -10631950.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Anomaly/034.JPG",
+     "score": 5.02142326089871,
+     "map_sum": -10607176.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Anomaly/039.JPG",
+     "score": 6.597956174296076,
+     "map_sum": -10625840.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Anomaly/043.JPG",
+     "score": 7.361517169848677,
+     "map_sum": -9542438.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Anomaly/048.JPG",
+     "score": 2.6622114077445245,
+     "map_sum": -10610932.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Anomaly/059.JPG",
+     "score": 9.10740602022101,
+     "map_sum": -10077186.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Anomaly/061.JPG",
+     "score": 3.188298816541571,
+     "map_sum": -10630891.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Anomaly/064.JPG",
+     "score": 3.4348254959823192,
+     "map_sum": -10640266.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Anomaly/070.JPG",
+     "score": 4.442236557653969,
+     "map_sum": -10649473.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Anomaly/072.JPG",
+     "score": 4.862494630149067,
+     "map_sum": -10521824.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Anomaly/081.JPG",
+     "score": 5.165021359901945,
+     "map_sum": -10529784.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Anomaly/089.JPG",
+     "score": 5.0175188567714715,
+     "map_sum": -10521835.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Anomaly/091.JPG",
+     "score": 5.394396850669087,
+     "map_sum": -10519055.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Normal/0187.JPG",
+     "score": 0.09960427849183834,
+     "map_sum": -10568813.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Normal/0215.JPG",
+     "score": -1.8584968864434535,
+     "map_sum": -10664724.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Normal/0286.JPG",
+     "score": -0.3853783972811774,
+     "map_sum": -10598267.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Normal/0320.JPG",
+     "score": -1.6799675639878506,
+     "map_sum": -10689820.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Normal/0394.JPG",
+     "score": -1.8162894719339537,
+     "map_sum": -10691325.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Normal/0483.JPG",
+     "score": -1.5554927016981976,
+     "map_sum": -10687938.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Normal/0484.JPG",
+     "score": -1.4594434063414286,
+     "map_sum": -10595646.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Normal/0488.JPG",
+     "score": -1.6846945133378246,
+     "map_sum": -10665184.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Normal/0617.JPG",
+     "score": 0.015961555343545875,
+     "map_sum": -10719468.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Normal/0619.JPG",
+     "score": -0.19711223937333655,
+     "map_sum": -10705979.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Normal/0705.JPG",
+     "score": -0.38656083095644517,
+     "map_sum": -10714561.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Normal/0764.JPG",
+     "score": -0.22136668012142618,
+     "map_sum": -10701006.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Normal/0797.JPG",
+     "score": 0.3982375015272489,
+     "map_sum": -10674742.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Normal/0800.JPG",
+     "score": 0.9950192118253505,
+     "map_sum": -10674626.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Normal/0804.JPG",
+     "score": 0.535912291575896,
+     "map_sum": -10716988.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Normal/0869.JPG",
+     "score": -1.7657160324232852,
+     "map_sum": -10660670.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Normal/0900.JPG",
+     "score": -1.3932020079283356,
+     "map_sum": -10639012.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Normal/0952.JPG",
+     "score": -1.577818411440322,
+     "map_sum": -10623510.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Normal/0957.JPG",
+     "score": -0.8238852057620923,
+     "map_sum": -10633112.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb1/Data/Images/Normal/0964.JPG",
+     "score": -1.5214428925704344,
+     "map_sum": -10685818.0,
+     "label": 0
+    }
+   ]
+  },
+  "pcb2": {
+   "auroc": 0.9334017980859003,
+   "f1": 0.34299589729656405,
+   "ap": 0.26048294850904574,
+   "aupro": 0.8836715231116536,
+   "map_sha256": "15d26db23caa994f686bf33665f892b34d2d1591408c9541d2fdf881a020226e",
+   "sample_auroc": 1.0,
+   "sample_f1": 0.999999995,
+   "sample_ap": 1.0,
+   "n": 40,
+   "diag": [
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Anomaly/001.JPG",
+     "score": 4.4799034785756815,
+     "map_sum": -10376849.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Anomaly/009.JPG",
+     "score": 7.609856393402742,
+     "map_sum": -10295188.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Anomaly/021.JPG",
+     "score": 7.905764812000455,
+     "map_sum": -10286370.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Anomaly/024.JPG",
+     "score": 7.263116842342457,
+     "map_sum": -10350515.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Anomaly/029.JPG",
+     "score": 6.22111334272152,
+     "map_sum": -10351163.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Anomaly/030.JPG",
+     "score": 6.790636321165651,
+     "map_sum": -10368349.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Anomaly/035.JPG",
+     "score": 3.6814213527474497,
+     "map_sum": -10324754.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Anomaly/040.JPG",
+     "score": 4.078875500132109,
+     "map_sum": -10198116.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Anomaly/045.JPG",
+     "score": 3.5089819489067473,
+     "map_sum": -10307994.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Anomaly/046.JPG",
+     "score": 6.122052490299642,
+     "map_sum": -10157980.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Anomaly/052.JPG",
+     "score": 2.130942290926859,
+     "map_sum": -10164002.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Anomaly/055.JPG",
+     "score": 3.0258665310141923,
+     "map_sum": -10203750.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Anomaly/059.JPG",
+     "score": 2.229110165045184,
+     "map_sum": -10412910.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Anomaly/060.JPG",
+     "score": 3.6480616355623536,
+     "map_sum": -10377395.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Anomaly/068.JPG",
+     "score": 3.8621879810833413,
+     "map_sum": -10364095.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Anomaly/078.JPG",
+     "score": 5.367809895379197,
+     "map_sum": -10413368.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Anomaly/082.JPG",
+     "score": 4.66717700520687,
+     "map_sum": -10316854.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Anomaly/088.JPG",
+     "score": 2.9971974718676173,
+     "map_sum": -10275352.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Anomaly/093.JPG",
+     "score": 4.295201913223458,
+     "map_sum": -10414146.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Anomaly/096.JPG",
+     "score": 5.633897801090823,
+     "map_sum": -10226062.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Normal/0011.JPG",
+     "score": 2.0270444543534545,
+     "map_sum": -10318944.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Normal/0016.JPG",
+     "score": 1.5425947713550516,
+     "map_sum": -10405845.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Normal/0187.JPG",
+     "score": 1.0412020405355784,
+     "map_sum": -10422570.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Normal/0208.JPG",
+     "score": 2.027779264893555,
+     "map_sum": -10339026.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Normal/0394.JPG",
+     "score": 0.5826014494856407,
+     "map_sum": -10428281.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Normal/0400.JPG",
+     "score": 0.9580716600957984,
+     "map_sum": -10424865.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Normal/0402.JPG",
+     "score": 1.0536935018717737,
+     "map_sum": -10499858.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Normal/0483.JPG",
+     "score": 0.643825152743857,
+     "map_sum": -10484203.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Normal/0514.JPG",
+     "score": 1.0737243097681761,
+     "map_sum": -10411264.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Normal/0525.JPG",
+     "score": 1.4660591411821418,
+     "map_sum": -10368702.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Normal/0619.JPG",
+     "score": 1.107767636205538,
+     "map_sum": -10416117.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Normal/0659.JPG",
+     "score": 1.39732983679744,
+     "map_sum": -10408120.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Normal/0730.JPG",
+     "score": 1.628564437761063,
+     "map_sum": -10360840.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Normal/0779.JPG",
+     "score": -0.4141587445106619,
+     "map_sum": -10469128.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Normal/0796.JPG",
+     "score": 0.4852673491635865,
+     "map_sum": -10461212.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Normal/0869.JPG",
+     "score": -1.4410785653565863,
+     "map_sum": -10558338.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Normal/0935.JPG",
+     "score": -0.7215937795423761,
+     "map_sum": -10524496.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Normal/0952.JPG",
+     "score": 0.8824677101980198,
+     "map_sum": -10457185.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Normal/0954.JPG",
+     "score": -0.7125201692779717,
+     "map_sum": -10523951.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb2/Data/Images/Normal/0968.JPG",
+     "score": -0.7902536879409037,
+     "map_sum": -10536584.0,
+     "label": 0
+    }
+   ]
+  },
+  "pcb3": {
+   "auroc": 0.9028232575808444,
+   "f1": 0.3843990879707289,
+   "ap": 0.2564812496710858,
+   "aupro": 0.9139645656684265,
+   "map_sha256": "4f7e9958a7c926aec04dc9e16ce5e06d6ea651b55a116f973389f4f000a8cce3",
+   "sample_auroc": 1.0,
+   "sample_f1": 0.999999995,
+   "sample_ap": 1.0,
+   "n": 40,
+   "diag": [
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Anomaly/000.JPG",
+     "score": 6.90588073699057,
+     "map_sum": -10293140.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Anomaly/002.JPG",
+     "score": 3.0988554901463727,
+     "map_sum": -10366106.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Anomaly/007.JPG",
+     "score": 7.041157992051385,
+     "map_sum": -10283114.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Anomaly/015.JPG",
+     "score": 5.886010387899615,
+     "map_sum": -10242378.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Anomaly/026.JPG",
+     "score": 3.883725280315889,
+     "map_sum": -10400631.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Anomaly/028.JPG",
+     "score": 4.979474489569763,
+     "map_sum": -10353491.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Anomaly/029.JPG",
+     "score": 4.398231772405392,
+     "map_sum": -10395942.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Anomaly/034.JPG",
+     "score": 4.165693501365997,
+     "map_sum": -10403176.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Anomaly/037.JPG",
+     "score": 2.463120028796326,
+     "map_sum": -10369430.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Anomaly/040.JPG",
+     "score": 2.751329116657034,
+     "map_sum": -10327399.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Anomaly/045.JPG",
+     "score": 2.972240908884617,
+     "map_sum": -10363102.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Anomaly/048.JPG",
+     "score": 4.161718442208681,
+     "map_sum": -10472280.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Anomaly/058.JPG",
+     "score": 3.2318221767807027,
+     "map_sum": -10326150.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Anomaly/061.JPG",
+     "score": 4.11741549401653,
+     "map_sum": -10406040.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Anomaly/073.JPG",
+     "score": 4.234465725765027,
+     "map_sum": -10320821.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Anomaly/074.JPG",
+     "score": 5.323251076993442,
+     "map_sum": -10357467.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Anomaly/080.JPG",
+     "score": 4.24481058068259,
+     "map_sum": -10287868.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Anomaly/088.JPG",
+     "score": 3.34495742375071,
+     "map_sum": -10419240.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Anomaly/094.JPG",
+     "score": 3.942567312292269,
+     "map_sum": -10332983.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Anomaly/097.JPG",
+     "score": 2.3025209335390624,
+     "map_sum": -10391972.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Normal/0011.JPG",
+     "score": 0.7514797526982315,
+     "map_sum": -10530324.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Normal/0027.JPG",
+     "score": 0.8080510862041375,
+     "map_sum": -10479713.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Normal/0046.JPG",
+     "score": 0.223984029709346,
+     "map_sum": -10541430.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Normal/0100.JPG",
+     "score": 0.4985417122716625,
+     "map_sum": -10557658.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Normal/0107.JPG",
+     "score": 0.2739429136157964,
+     "map_sum": -10450974.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Normal/0187.JPG",
+     "score": 1.2100609607353012,
+     "map_sum": -10476524.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Normal/0286.JPG",
+     "score": 0.6109831577685192,
+     "map_sum": -10474634.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Normal/0294.JPG",
+     "score": 0.0020112197601987736,
+     "map_sum": -10479494.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Normal/0303.JPG",
+     "score": 0.25491977629418894,
+     "map_sum": -10522314.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Normal/0402.JPG",
+     "score": 0.3835654401697275,
+     "map_sum": -10464423.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Normal/0518.JPG",
+     "score": -0.31985456941383433,
+     "map_sum": -10557958.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Normal/0684.JPG",
+     "score": 0.7465217887431641,
+     "map_sum": -10444066.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Normal/0685.JPG",
+     "score": -0.15192984736034382,
+     "map_sum": -10457550.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Normal/0688.JPG",
+     "score": 0.826159956437295,
+     "map_sum": -10387419.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Normal/0725.JPG",
+     "score": 0.650070589496751,
+     "map_sum": -10439275.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Normal/0739.JPG",
+     "score": -0.16459059250892147,
+     "map_sum": -10479866.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Normal/0779.JPG",
+     "score": 0.45113832528603265,
+     "map_sum": -10447549.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Normal/0804.JPG",
+     "score": 0.32529698073682745,
+     "map_sum": -10437748.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Normal/0811.JPG",
+     "score": -0.11627515306358065,
+     "map_sum": -10436268.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb3/Data/Images/Normal/0869.JPG",
+     "score": 0.731826634847536,
+     "map_sum": -10496394.0,
+     "label": 0
+    }
+   ]
+  },
+  "pcb4": {
+   "auroc": 0.9735461427858323,
+   "f1": 0.5805961804053891,
+   "ap": 0.5687974346504135,
+   "aupro": 0.9425239150596187,
+   "map_sha256": "d735936f812ce4ded53fc01fb1121e54c8fcb28219d1475af409ab8509f85529",
+   "sample_auroc": 1.0,
+   "sample_f1": 0.999999995,
+   "sample_ap": 1.0,
+   "n": 40,
+   "diag": [
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Anomaly/007.JPG",
+     "score": 6.159816238270989,
+     "map_sum": -10334164.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Anomaly/014.JPG",
+     "score": 5.86098908500094,
+     "map_sum": -10391061.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Anomaly/015.JPG",
+     "score": 8.256411129842332,
+     "map_sum": -10392672.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Anomaly/026.JPG",
+     "score": 8.9140768795347,
+     "map_sum": -10378486.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Anomaly/027.JPG",
+     "score": 6.25720096817865,
+     "map_sum": -10444654.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Anomaly/028.JPG",
+     "score": 7.074404685540104,
+     "map_sum": -10413072.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Anomaly/031.JPG",
+     "score": 9.43235947781804,
+     "map_sum": -10187230.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Anomaly/035.JPG",
+     "score": 9.508420629779877,
+     "map_sum": -10159495.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Anomaly/036.JPG",
+     "score": 8.487427568870723,
+     "map_sum": -10396772.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Anomaly/039.JPG",
+     "score": 10.35190662323875,
+     "map_sum": -10223882.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Anomaly/059.JPG",
+     "score": 6.8607466598753435,
+     "map_sum": -10391312.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Anomaly/061.JPG",
+     "score": 7.238542643073435,
+     "map_sum": -10441785.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Anomaly/063.JPG",
+     "score": 3.4341662124486616,
+     "map_sum": -10487281.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Anomaly/065.JPG",
+     "score": 7.406553893547595,
+     "map_sum": -10301571.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Anomaly/074.JPG",
+     "score": 8.479596057346285,
+     "map_sum": -10317961.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Anomaly/075.JPG",
+     "score": 9.742161712748636,
+     "map_sum": -10218816.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Anomaly/079.JPG",
+     "score": 11.781876400051232,
+     "map_sum": -9868964.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Anomaly/084.JPG",
+     "score": 10.025560717572075,
+     "map_sum": -10259320.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Anomaly/089.JPG",
+     "score": 7.825151903864041,
+     "map_sum": -10227552.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Anomaly/095.JPG",
+     "score": 7.555525363042201,
+     "map_sum": -10267700.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Normal/0100.JPG",
+     "score": -0.8851345796020581,
+     "map_sum": -10536676.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Normal/0170.JPG",
+     "score": -1.6192456575203693,
+     "map_sum": -10613412.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Normal/0172.JPG",
+     "score": -1.3560875857350199,
+     "map_sum": -10644500.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Normal/0320.JPG",
+     "score": -0.17369996379867855,
+     "map_sum": -10404919.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Normal/0402.JPG",
+     "score": -1.4423690859143639,
+     "map_sum": -10536564.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Normal/0483.JPG",
+     "score": -1.3856868772457245,
+     "map_sum": -10650808.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Normal/0488.JPG",
+     "score": -1.0258368436600336,
+     "map_sum": -10593942.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Normal/0490.JPG",
+     "score": -0.9174359628895669,
+     "map_sum": -10585302.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Normal/0514.JPG",
+     "score": -1.562631229356895,
+     "map_sum": -10575801.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Normal/0520.JPG",
+     "score": -1.2391950391062672,
+     "map_sum": -10627250.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Normal/0615.JPG",
+     "score": -0.8393476511214266,
+     "map_sum": -10546326.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Normal/0685.JPG",
+     "score": -1.4521561321184482,
+     "map_sum": -10664146.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Normal/0730.JPG",
+     "score": -1.3526106433948277,
+     "map_sum": -10638363.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Normal/0764.JPG",
+     "score": -1.8812904628989924,
+     "map_sum": -10623558.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Normal/0768.JPG",
+     "score": -0.7361280849571482,
+     "map_sum": -10560572.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Normal/0811.JPG",
+     "score": -1.0202687228558784,
+     "map_sum": -10630065.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Normal/0871.JPG",
+     "score": -1.0396117116578203,
+     "map_sum": -10612861.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Normal/0964.JPG",
+     "score": -1.1535072043240628,
+     "map_sum": -10456456.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Normal/0977.JPG",
+     "score": 2.404033721360098,
+     "map_sum": -10484222.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pcb4/Data/Images/Normal/1001.JPG",
+     "score": -0.3724903805885621,
+     "map_sum": -10571345.0,
+     "label": 0
+    }
+   ]
+  },
+  "pipe_fryum": {
+   "auroc": 0.9975256551889393,
+   "f1": 0.8040585702079054,
+   "ap": 0.81217200944643,
+   "aupro": 0.9891900423860422,
+   "map_sha256": "ed784418cc47343cfb4ebad6fe4beca50b14a745a0c4c96ef17f0e5374b919b8",
+   "sample_auroc": 1.0,
+   "sample_f1": 0.999999995,
+   "sample_ap": 1.0000000000000002,
+   "n": 30,
+   "diag": [
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pipe_fryum/Data/Images/Anomaly/000.JPG",
+     "score": 7.711986573108113,
+     "map_sum": -10551472.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pipe_fryum/Data/Images/Anomaly/006.JPG",
+     "score": 6.397087092830068,
+     "map_sum": -10551205.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pipe_fryum/Data/Images/Anomaly/016.JPG",
+     "score": 2.8346388422240247,
+     "map_sum": -10642957.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pipe_fryum/Data/Images/Anomaly/034.JPG",
+     "score": 4.552998501626246,
+     "map_sum": -10720326.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pipe_fryum/Data/Images/Anomaly/039.JPG",
+     "score": 4.918196597476564,
+     "map_sum": -10386758.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pipe_fryum/Data/Images/Anomaly/041.JPG",
+     "score": 10.031063443518642,
+     "map_sum": -10354466.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pipe_fryum/Data/Images/Anomaly/048.JPG",
+     "score": 8.956219713415607,
+     "map_sum": -10230921.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pipe_fryum/Data/Images/Anomaly/051.JPG",
+     "score": 3.419991287629063,
+     "map_sum": -10643808.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pipe_fryum/Data/Images/Anomaly/055.JPG",
+     "score": 3.8159187795789444,
+     "map_sum": -10601148.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pipe_fryum/Data/Images/Anomaly/060.JPG",
+     "score": 4.803410398229516,
+     "map_sum": -10464448.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pipe_fryum/Data/Images/Anomaly/068.JPG",
+     "score": 4.8286534117678395,
+     "map_sum": -10450948.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pipe_fryum/Data/Images/Anomaly/069.JPG",
+     "score": 4.124177629161243,
+     "map_sum": -10477330.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pipe_fryum/Data/Images/Anomaly/072.JPG",
+     "score": 6.659153392226634,
+     "map_sum": -10538008.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pipe_fryum/Data/Images/Anomaly/077.JPG",
+     "score": 4.297507038686284,
+     "map_sum": -10673434.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pipe_fryum/Data/Images/Anomaly/079.JPG",
+     "score": 9.1319454723959,
+     "map_sum": -10443692.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pipe_fryum/Data/Images/Anomaly/082.JPG",
+     "score": 5.355149808483254,
+     "map_sum": -10677475.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pipe_fryum/Data/Images/Anomaly/085.JPG",
+     "score": 7.036736580089673,
+     "map_sum": -10670995.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pipe_fryum/Data/Images/Anomaly/087.JPG",
+     "score": 5.424221193399842,
+     "map_sum": -10704468.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pipe_fryum/Data/Images/Anomaly/091.JPG",
+     "score": 8.51177540265786,
+     "map_sum": -7856694.5,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pipe_fryum/Data/Images/Anomaly/094.JPG",
+     "score": 7.560079676096376,
+     "map_sum": -8922470.0,
+     "label": 1
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pipe_fryum/Data/Images/Normal/089.JPG",
+     "score": -0.3546156171641853,
+     "map_sum": -10748960.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pipe_fryum/Data/Images/Normal/098.JPG",
+     "score": -0.2839363291666004,
+     "map_sum": -10679271.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pipe_fryum/Data/Images/Normal/148.JPG",
+     "score": -1.638869991707257,
+     "map_sum": -10739718.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pipe_fryum/Data/Images/Normal/181.JPG",
+     "score": -0.34634733547406615,
+     "map_sum": -10627876.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pipe_fryum/Data/Images/Normal/228.JPG",
+     "score": -1.4742779011749685,
+     "map_sum": -10676262.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pipe_fryum/Data/Images/Normal/309.JPG",
+     "score": 2.3324354738595794,
+     "map_sum": -10564062.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pipe_fryum/Data/Images/Normal/344.JPG",
+     "score": 0.514459655390118,
+     "map_sum": -10615281.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pipe_fryum/Data/Images/Normal/367.JPG",
+     "score": 0.16980972251993032,
+     "map_sum": -10523702.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pipe_fryum/Data/Images/Normal/405.JPG",
+     "score": 0.45718424790475076,
+     "map_sum": -10600268.0,
+     "label": 0
+    },
+    {
+     "path": "/media/lenovo/sda7/pz/data/visa/pipe_fryum/Data/Images/Normal/467.JPG",
+     "score": -1.602598918150218,
+     "map_sum": -10836067.0,
+     "label": 0
+    }
+   ]
+  }
+ }
+}
