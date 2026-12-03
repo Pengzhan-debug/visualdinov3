@@ -102,6 +102,7 @@ def _target_report(out, common, signatures, selection, structure, reuse):
     base = _target_baseline(reuse, common, signatures) if reuse else _evaluate(out / 'baseline', common, {}, signatures)
     iw, pw = selection['image_weight'], selection['pixel_weight']
     report = {'source_image_weight': iw, 'source_pixel_weight': pw, 'baseline': base['mean'],
+              'target_inputs': signatures,
               'reused_baseline': str(reuse) if reuse else None, 'variant': None, 'passed': False}
     if iw or pw:
         options = {'structure_ckpt': str(structure), 'structure_image_weight': iw, 'structure_pixel_weight': pw}
@@ -137,12 +138,16 @@ def main():
     p.add_argument('--epochs', type=int, default=5)
     p.add_argument('--steps_per_epoch', type=int, default=300)
     p.add_argument('--seed', type=int, default=42)
+    p.add_argument('--layers', type=int, nargs=2, metavar=('EARLY', 'LATE'),
+                   help='Two DINO layers for the structural map head (default: last two profile layers)')
     a = p.parse_args()
     for key, value in vars(a).items():
         if isinstance(value, Path):
             setattr(a, key, value.resolve())
     if a.epochs < 1 or a.steps_per_epoch < 1:
         p.error('Epochs and steps per epoch must be positive')
+    if a.layers and a.layers[0] >= a.layers[1]:
+        p.error('--layers requires two distinct layers in ascending order')
     if not a.source_root.is_dir():
         p.error('--source_root must be an existing VisA directory')
     if not a.source_only and (not a.target_root or not a.target_root.is_dir() or not a.out
@@ -169,6 +174,8 @@ def main():
     data = {**signatures, 'manifest_sha256': manifest_sha}
     settings = {'epochs': a.epochs, 'steps_per_epoch': a.steps_per_epoch, 'seed': a.seed,
                 'calibration_per_class': 8, 'patch_ratio': 0.01, 'edit_grids': [4, 6], 'min_edit_pixels': 64}
+    if a.layers:
+        settings['layers'] = a.layers
     training_inputs = {**data, **settings, 'holdout_classes': holdout, 'device': a.device,
                        'source_root': str(a.source_root), 'protocol': 'structure_map_v1'}
     a.source_out.mkdir(parents=True, exist_ok=True)

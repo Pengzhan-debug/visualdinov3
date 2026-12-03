@@ -23,12 +23,18 @@ def fit(path, source_root, manifest, holdout, profile, device, settings):
     train_rng, edit_rng = random.Random(seed), random.Random(seed)
     pairs, calibration = _training_split(manifest, set(holdout), settings['calibration_per_class'], train_rng)
     size = profile['image_size']
-    layers = profile['layers'][-2:]
+    available = profile['layers']
+    layers = settings.get('layers', available[-2:])
+    if len(layers) != 2 or sorted(set(layers)) != layers or not set(layers).issubset(available):
+        raise ValueError(f'Choose two distinct feature layers in ascending order from {available}')
+    donor_layer = available[-1]
+    feature_layers = sorted({*layers, donor_layer})
+    donor_index = feature_layers.index(donor_layer)
     transform, mask_transform = get_transform(SimpleNamespace(image_size=size), mask_nearest=True)
     groups = {cls: tuple(ManifestDataset(str(source_root), rows, transform, mask_transform) for rows in split)
               for cls, split in pairs.items()}
     normal_calibration = ManifestDataset(str(source_root), calibration, transform, mask_transform)
-    dino = DINOExtractor(layers=layers, device=device)
+    dino = DINOExtractor(layers=feature_layers, device=device)
     model_config = {'layers': layers}
     model = StructuralMapHead(**model_config).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=3e-4)
@@ -50,9 +56,9 @@ def fit(path, source_root, manifest, holdout, profile, device, settings):
             clean = clean_ds[train_rng.randrange(len(clean_ds))]['img']
             real = real_ds[train_rng.randrange(len(real_ds))]
             clean_features = features(clean)
-            clean_map = model(clean_features, layers)
+            clean_map = model(clean_features, feature_layers)
             clean_score = patch_score(clean_map, patch_ratio)
-            real_map = model(features(real['img']), layers)
+            real_map = model(features(real['img']), feature_layers)
             real_mask = real['img_mask'].unsqueeze(0).to(device)
             real_loss = dense(clean_map, torch.zeros_like(real_mask))
             if real_mask.any():
@@ -61,9 +67,9 @@ def fit(path, source_root, manifest, holdout, profile, device, settings):
 
             operation = edit_rng.choice(STRUCTURE_OPERATIONS)
             grid = edit_rng.choice(settings['edit_grids'])
-            edited, mask = structure_edit(clean, clean_features[-1], operation, edit_rng, grid=grid)
+            edited, mask = structure_edit(clean, clean_features[donor_index], operation, edit_rng, grid=grid)
             if mask.sum().item() >= settings['min_edit_pixels']:
-                edit_map = model(features(edited), layers)
+                edit_map = model(features(edited), feature_layers)
                 loss = (loss + 0.5 * dense(edit_map, mask.unsqueeze(0).to(device))
                         + 0.25 * _rank(clean_score, patch_score(edit_map, patch_ratio)))
                 counts[operation] += 1
@@ -85,7 +91,7 @@ def fit(path, source_root, manifest, holdout, profile, device, settings):
     stats = {'image': [], 'pixel': []}
     with torch.no_grad():
         for item in normal_calibration:
-            logits = model(features(item['img']), layers)
+            logits = model(features(item['img']), feature_layers)
             stats['image'].append(patch_score(logits, patch_ratio).cpu())
             stats['pixel'].append(resize_logits(logits, (size, size))[0, 0, ::4, ::4].flatten().cpu())
     calibration_stats = {}
@@ -95,6 +101,7 @@ def fit(path, source_root, manifest, holdout, profile, device, settings):
             raise RuntimeError(f'Non-finite {key} calibration')
         calibration_stats[key] = {'mean': values.mean().item(), 'std': values.std(unbiased=False).clamp_min(1e-3).item()}
     training = {'training_classes': sorted(groups), 'holdout_classes': holdout,
+                'structure_layers': layers, 'edit_donor_layer': donor_layer,
                 'calibration_paths': [item['img_path'] for item in calibration],
                 'edit_operation_counts': {op: counts[op] for op in STRUCTURE_OPERATIONS},
                 'skipped_edits': skipped_edits,

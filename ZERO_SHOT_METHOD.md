@@ -682,3 +682,30 @@ python -m zero_shot.structure_study \
 ```
 
 只做 VisA 训练和选型时加 `--source_only`。同一输入下会复用训练完成的权重和已记录的评估。上传 `source/training.json`、`source/selection.json`、`mvtec/comparison.json` 和候选的 `results.json` 即可分析指标和分支收益。后续跨医学数据时继续用同一份 `--source_out`，替换目标路径与 `eval` 清单，使用独立输出路径。
+
+## 19. 结构定位头的层位对照
+
+以第 18 节已经完成的 `18 + 24` 为对照，新训练 `12 + 18`。两组各用两层特征，沿用同一份 VisA 划分、72 张校准正常图、随机种子、训练轮数、头结构、损失和融合权重网格。合成替换在两组训练中都由第 24 层选择供体，验证扰动继续沿用同一规则。图像与像素权重各自在同一套 VisA 留类规则下锁定。
+
+源域先逐个比较相同权重下的真实和合成图像指标、像素指标，并检查 `pcb2` 的真实图像 AUROC 与 AP。MVTec 沿用相同基线和测试清单，比较各自源域选定的配置，报告中标明最终权重是否相同。如果两组最终权重不同，目标差值反映层位和随后选型的合并效果。同权重的层位对照见源域权重网格。
+
+### GPU 运行命令
+
+复用第 18 节的 `CKPT`、`VIS`、`MAN`、`TARGET` 以及上一轮的结果目录。
+
+```bash
+PREV=experiment/zs_structured_residual
+REF=experiment/zs_structural_map
+RUN=experiment/zs_structural_map_12_18
+
+python -m zero_shot.structure_study \
+  --checkpoint "$CKPT" --relation_selection "$PREV/relation/selection.json" \
+  --source_root "$VIS" --source_manifest "$MAN" --source_out "$RUN/source" \
+  --target_root "$TARGET" --target_manifest "$PREV/mvtec/target_manifest.json" \
+  --target_baseline experiment/zs_window_relation/mvtec/baseline \
+  --layers 12 18 --out "$RUN/mvtec"
+
+python -m zero_shot.compare_structural_layers --reference "$REF" --candidate "$RUN"
+```
+
+两个命令都可加 `--source_only`，先得到 `source_layer_comparison.json`。完整运行写出 `layer_comparison.json`，记录同权重 VisA 差值、MVTec 的逐类与平均差值及等误报率诊断。
