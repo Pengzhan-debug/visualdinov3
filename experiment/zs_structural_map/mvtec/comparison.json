@@ -1,0 +1,206 @@
+{
+  "source_image_weight": 0.0,
+  "source_pixel_weight": 0.5,
+  "baseline": {
+    "px_auroc": 0.9175117866672413,
+    "px_f1": 0.4808687198802524,
+    "px_ap": 0.4789151634569274,
+    "px_aupro": 0.8745981967434996,
+    "smp_auroc": 0.9265440663895467,
+    "smp_f1": 0.9369199490718126,
+    "smp_ap": 0.9703224266000212
+  },
+  "reused_baseline": "/media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_window_relation/mvtec/baseline",
+  "variant": {
+    "mean": {
+      "px_auroc": 0.921430964533854,
+      "px_f1": 0.48772169306446295,
+      "px_ap": 0.4889568374281436,
+      "px_aupro": 0.8807936105460572,
+      "smp_auroc": 0.9265440663895467,
+      "smp_f1": 0.9369199490718126,
+      "smp_ap": 0.9703224266000212
+    },
+    "delta_pp": {
+      "px_auroc": 0.39191778666126664,
+      "px_f1": 0.685297318421052,
+      "px_ap": 1.0041673971216192,
+      "px_aupro": 0.6195413802557614,
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    },
+    "per_class_delta_pp": {
+      "bottle": {
+        "sample_auroc": 0.0,
+        "auroc": 0.8947767043513077,
+        "ap": 1.3701347089183802,
+        "aupro": 1.0631135976512107
+      },
+      "cable": {
+        "sample_auroc": 0.0,
+        "auroc": 0.4663270801232189,
+        "ap": 0.12816127918900688,
+        "aupro": -0.10215373850844811
+      },
+      "capsule": {
+        "sample_auroc": 0.0,
+        "auroc": 0.30957804322970794,
+        "ap": 0.9721237576411801,
+        "aupro": -0.2164439927972439
+      },
+      "carpet": {
+        "sample_auroc": 0.0,
+        "auroc": 0.5893926848558384,
+        "ap": 1.3112169456916845,
+        "aupro": 0.5794032480235023
+      },
+      "grid": {
+        "sample_auroc": 0.0,
+        "auroc": 0.32493989592675687,
+        "ap": 1.102557399612225,
+        "aupro": 1.8145581051488113
+      },
+      "hazelnut": {
+        "sample_auroc": 0.0,
+        "auroc": 0.13682248157905752,
+        "ap": 0.8518466378273581,
+        "aupro": 0.3749621356513466
+      },
+      "leather": {
+        "sample_auroc": 0.0,
+        "auroc": 0.03608866891295914,
+        "ap": 0.4391217680277504,
+        "aupro": 0.15041998479995433
+      },
+      "metal_nut": {
+        "sample_auroc": 0.0,
+        "auroc": 0.04296573938462611,
+        "ap": 0.20311958821264686,
+        "aupro": 0.6309505939416371
+      },
+      "pill": {
+        "sample_auroc": 0.0,
+        "auroc": -0.04816443993115316,
+        "ap": 0.028352459780806027,
+        "aupro": 0.351989122893126
+      },
+      "screw": {
+        "sample_auroc": 0.0,
+        "auroc": 0.2004360037686892,
+        "ap": 2.33817765440873,
+        "aupro": 0.575131923422767
+      },
+      "tile": {
+        "sample_auroc": 0.0,
+        "auroc": 1.1293677313893635,
+        "ap": 1.0297152158225908,
+        "aupro": 1.553276225555511
+      },
+      "toothbrush": {
+        "sample_auroc": 0.0,
+        "auroc": 0.21332249748130527,
+        "ap": 1.1273474568427422,
+        "aupro": 0.7486092706936565
+      },
+      "transistor": {
+        "sample_auroc": 0.0,
+        "auroc": 0.6650102907335587,
+        "ap": 0.35637410849200246,
+        "aupro": 0.409255622087179
+      },
+      "wood": {
+        "sample_auroc": 0.0,
+        "auroc": 0.3678293240249486,
+        "ap": 0.7918989808981425,
+        "aupro": 0.11541846395864974
+      },
+      "zipper": {
+        "sample_auroc": 0.0,
+        "auroc": 0.5500740940888815,
+        "ap": 3.012362995459006,
+        "aupro": 1.2446301413146177
+      }
+    },
+    "matched_fpr_audit": {
+      "background_sampling_stride": 4,
+      "operating_points": [
+        {
+          "requested_fpr": 0.01,
+          "thresholds": {
+            "baseline": -2.3009114456177224,
+            "candidate": -0.5437538194657026
+          },
+          "reference_background_fpr": 0.010084619831495436,
+          "reference_region_recall": 0.5848757271285034,
+          "reference_small_region_recall": 0.6539877300613497,
+          "counts": {
+            "background_pixels": 448047926,
+            "background_false_positives": 4517807,
+            "regions": 1891,
+            "detected": 1133,
+            "baseline_detected": 1106,
+            "lost": 2,
+            "base_boundary_f1": 235.0946953131137,
+            "candidate_boundary_f1": 231.78141454602263,
+            "boundary_background_pixels": 8197710,
+            "base_boundary_fp": 1073662,
+            "candidate_boundary_fp": 1109615,
+            "baseline_missed": 785,
+            "recovered": 29,
+            "small_regions": 815,
+            "small_baseline_detected": 533,
+            "small_detected": 547
+          },
+          "region_recall": 0.5991538868323638,
+          "small_region_recall": 0.6711656441717792,
+          "recovered_rate": 0.03694267515923567,
+          "lost_rate": 0.0018083182640144665,
+          "baseline_boundary_f1": 0.21256301565380986,
+          "candidate_boundary_f1": 0.20956728259134053,
+          "baseline_boundary_background_fpr": 0.13097096628204705,
+          "candidate_boundary_background_fpr": 0.13535670327445104,
+          "background_fpr": 0.010083311935696808
+        },
+        {
+          "requested_fpr": 0.04,
+          "thresholds": {
+            "baseline": -12.477885894775397,
+            "candidate": -11.053969345092774
+          },
+          "reference_background_fpr": 0.040298983551148054,
+          "reference_region_recall": 0.7990481226864093,
+          "reference_small_region_recall": 0.8822085889570552,
+          "counts": {
+            "background_pixels": 448047926,
+            "background_false_positives": 18058546,
+            "regions": 1891,
+            "detected": 1533,
+            "baseline_detected": 1511,
+            "lost": 0,
+            "base_boundary_f1": 189.03228078825305,
+            "candidate_boundary_f1": 183.48404301465007,
+            "boundary_background_pixels": 12566813,
+            "base_boundary_fp": 3146550,
+            "candidate_boundary_fp": 3251988,
+            "small_regions": 815,
+            "small_baseline_detected": 719,
+            "small_detected": 726,
+            "baseline_missed": 380,
+            "recovered": 22
+          },
+          "region_recall": 0.8106821787414067,
+          "small_region_recall": 0.8907975460122699,
+          "recovered_rate": 0.05789473684210526,
+          "lost_rate": 0.0,
+          "baseline_boundary_f1": 0.12510409052829455,
+          "candidate_boundary_f1": 0.12143219259738589,
+          "baseline_boundary_background_fpr": 0.25038567853281496,
+          "candidate_boundary_background_fpr": 0.25877587260986534,
+          "background_fpr": 0.04030494273507696
+        }
+      ]
+    }
+  },
+  "passed": false
+}
