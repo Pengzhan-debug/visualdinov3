@@ -709,3 +709,33 @@ python -m zero_shot.compare_structural_layers --reference "$REF" --candidate "$R
 ```
 
 两个命令都可加 `--source_only`，先得到 `source_layer_comparison.json`。完整运行写出 `layer_comparison.json`，记录同权重 VisA 差值、MVTec 的逐类与平均差值及等误报率诊断。
+
+## 20. SAF 方向边界监督
+
+从 VisA 两阶段完成的 `final_model.pth` 派生等预算对照。两组共享冻结的 CLIP、正常／异常 token、SCA、LayerNorm 和空间细化权重。两组都只优化 SAF，使用完全相同的随机种子、同类正常／异常采样、输入图像和学习率。留出 `capsules`、`macaroni2`、`pcb2` 的全部训练图，真实选型用这三类 Validation 共 112 张图。这里的留类约束作用于本轮 SAF 微调，原底座来自此前的完整 VisA 训练。
+
+| 配置 | 训练 |
+|---|---|
+| `frozen` | 原两阶段底座，作为复测参考 |
+| `control` | 原分割损失（多层 Focal + Dice）与整图 Top 1% BCE |
+| `directional` | 与 `control` 相同，额外加权计算方向边界损失 |
+
+方向损失借鉴 Bai 等人在荧光显微图像实验中成对使用水平和垂直导数的思路。计算融合异常图 `sigmoid(Z0)` 与平滑真值掩码各自带符号的水平和垂直差分，只在真值边界两侧默认 7 个像素内比较，用真值梯度总量归一化。全正常图的方向项为零，仍参与原有分割和分类监督。默认方向损失权重为 0.50。方向差分只在训练计算，评估直接使用 VisualAD 原始 `Z0` 各层和及 Top 1% 图像分数。[Bai 等原文](https://www.nature.com/articles/s41467-024-55321-8#Fig4)
+
+### 选型和验收
+
+- VisA 留类用原始 `Z0` 比较三组。方向组的图像 AUROC、图像 AP、像素 AUROC、像素 AP 和 PRO 均需达到两份对照。与等预算组在约 1% 背景 FPR 下配对评估，要求边界 F1 上升、边界背景误报率与小缺陷召回达到对照水平。4% 工作点也记录为诊断。
+- 方向组通过 VisA 后，再在固定的 MVTec 测试清单比较三组。相对两份对照均要求图像 AUROC 和像素 AUROC 同时上升，像素 AP 与 PRO 持平或上升。这里评估的是 VisualAD 底座改动。用于后续完整模型时，需要在 VisA 上重新验证与新底座绑定的证据头和分数校准。
+- 输出 `source/training.json`、`source/results.json`、`source/selection.json` 和 `mvtec/comparison.json`。MVTec 实际运行后另有 `mvtec/results.json`。两个适配后的标准 VisualAD 权重保存在 `source/control.pth` 和 `source/directional.pth`。同一配置和权重哈希下复用已有结果。
+
+### GPU 运行命令
+
+沿用第 18 节的 `CKPT`、`VIS`、`MAN`、`TARGET`。默认 3 轮、每轮 150 步、每步 2 个同类正常／异常对。加 `--source_only` 可先独立训练并完成 VisA 选型。
+
+```bash
+python -m zero_shot.saf_boundary_study \
+  --checkpoint "$CKPT" --source_root "$VIS" --source_manifest "$MAN" \
+  --target_root "$TARGET" \
+  --target_manifest experiment/zs_structured_residual/mvtec/target_manifest.json \
+  --out experiment/zs_saf_boundary
+```

@@ -110,12 +110,8 @@ class CLIPScorer:
         return layer_transforms
 
     @torch.no_grad()
-    def layer_maps(self, image):
-        """Return ``(list[[H,W]] per-layer maps, vision_output, grids)``.
-
-        ``grids`` maps layer index -> SAF-transformed patch grid
-        ``[1, C, g, g]`` (cpu float) used by the Stage-2 correction head.
-        """
+    def encode_layers(self, image):
+        """Extract the frozen CLIP and SCA inputs to the layer transforms."""
         image = image.to(self.device)
         vo = self.model.encode_image(image, self.features_list)
         anomaly_features = vo['anomaly_features']
@@ -139,23 +135,36 @@ class CLIPScorer:
                 anomaly_features_list.append(anomaly_features + ao)
                 normal_features_list.append(normal_features + no)
 
-        maps, grids = [], {}
-        for idx, patch_feature in enumerate(patch_tokens):
+        return vo, anomaly_features_list, normal_features_list
+
+    def layer_predictions(self, encoded, layer_transforms):
+        """Yield each layer's batched anomaly map and aligned patch features."""
+        vo, anomaly_features_list, normal_features_list = encoded
+        for idx, patch_feature in enumerate(vo['patch_tokens']):
             an = F.normalize(anomaly_features_list[idx], dim=1, eps=1e-8)
             nn_ = F.normalize(normal_features_list[idx], dim=1, eps=1e-8)
-            key = f'layer_{self.features_list[idx]}'
-            if key in self.layer_transforms:
+            layer_id = self.features_list[idx]
+            key = f'layer_{layer_id}'
+            if key in layer_transforms:
                 B, N, D = patch_feature.shape
-                patch_feature = self.layer_transforms[key](patch_feature.view(-1, D)).view(B, N, D)
-            patch = patch_feature[:, patch_start_idx:, :]
-            B, Np, D = patch.shape
-            g = int(round(Np ** 0.5))
-            grids[self.features_list[idx]] = patch.reshape(B, g, g, D).permute(0, 3, 1, 2).contiguous().cpu()
+                patch_feature = layer_transforms[key](patch_feature.view(-1, D)).view(B, N, D)
+            patch = patch_feature[:, vo['patch_start_idx']:, :]
             amap = generate_anomaly_map_from_tokens(an, nn_, patch, self.image_size)
             if self.spatial_refiner is not None:
                 amap = self.spatial_refiner(amap)
+            yield layer_id, amap, patch
+
+    @torch.no_grad()
+    def layer_maps(self, image):
+        """Return per-layer CPU maps, vision output and SAF-transformed patch grids."""
+        encoded = self.encode_layers(image)
+        maps, grids = [], {}
+        for layer_id, amap, patch in self.layer_predictions(encoded, self.layer_transforms):
+            B, Np, D = patch.shape
+            g = int(round(Np ** 0.5))
+            grids[layer_id] = patch.reshape(B, g, g, D).permute(0, 3, 1, 2).contiguous().cpu()
             maps.append(amap[0].cpu())
-        return maps, vo, grids
+        return maps, encoded[0], grids
 
     def z0(self, layer_maps, mode='sum'):
         """Fuse layer maps into a single score map ``Z0`` (cpu [H,W])."""
