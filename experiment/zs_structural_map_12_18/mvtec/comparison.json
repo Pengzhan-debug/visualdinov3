@@ -1,0 +1,211 @@
+{
+  "source_image_weight": 0.0,
+  "source_pixel_weight": 0.5,
+  "baseline": {
+    "px_auroc": 0.9175117866672413,
+    "px_f1": 0.4808687198802524,
+    "px_ap": 0.4789151634569274,
+    "px_aupro": 0.8745981967434996,
+    "smp_auroc": 0.9265440663895467,
+    "smp_f1": 0.9369199490718126,
+    "smp_ap": 0.9703224266000212
+  },
+  "target_inputs": {
+    "checkpoint_sha256": "5a97de387c00984be6727dbb1d3c458f33acd4827bc0f57a67fd71fb058c26af",
+    "structured_sha256": "5f5d696f4975a8f371005fa5889901e2157ebd0e7ed83caae865eee3f5a21ab5",
+    "manifest_sha256": "f4192bb794e8ee99248598fa445c9eed388f1df328b303a780cab369c94ffd83"
+  },
+  "reused_baseline": "/media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_window_relation/mvtec/baseline",
+  "variant": {
+    "mean": {
+      "px_auroc": 0.9217433754187989,
+      "px_f1": 0.48855540682379656,
+      "px_ap": 0.49053883625465095,
+      "px_aupro": 0.8821085282893917,
+      "smp_auroc": 0.9265440663895467,
+      "smp_f1": 0.9369199490718126,
+      "smp_ap": 0.9703224266000212
+    },
+    "delta_pp": {
+      "px_auroc": 0.42315887515576023,
+      "px_f1": 0.768668694354413,
+      "px_ap": 1.1623672797723528,
+      "px_aupro": 0.751033154589209,
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    },
+    "per_class_delta_pp": {
+      "bottle": {
+        "sample_auroc": 0.0,
+        "auroc": 1.1958869913598402,
+        "ap": 2.01470116021657,
+        "aupro": 1.5209931558442302
+      },
+      "cable": {
+        "sample_auroc": 0.0,
+        "auroc": 0.8362271950173472,
+        "ap": 0.21326084753932883,
+        "aupro": 0.40665710051343007
+      },
+      "capsule": {
+        "sample_auroc": 0.0,
+        "auroc": 0.29496512765236904,
+        "ap": 0.6816536543708451,
+        "aupro": -0.011110319829210624
+      },
+      "carpet": {
+        "sample_auroc": 0.0,
+        "auroc": 0.6398211071026672,
+        "ap": 1.8832027069379143,
+        "aupro": 0.6976511940774754
+      },
+      "grid": {
+        "sample_auroc": 0.0,
+        "auroc": 0.150497458195753,
+        "ap": 1.0829316955618562,
+        "aupro": 1.4318456406258062
+      },
+      "hazelnut": {
+        "sample_auroc": 0.0,
+        "auroc": 0.237224772272826,
+        "ap": 1.749904501233912,
+        "aupro": 0.9523667646165745
+      },
+      "leather": {
+        "sample_auroc": 0.0,
+        "auroc": 0.029453070253615543,
+        "ap": 0.2631166818239383,
+        "aupro": 0.21897870134544029
+      },
+      "metal_nut": {
+        "sample_auroc": 0.0,
+        "auroc": 0.23295911914599232,
+        "ap": 0.6143050388923821,
+        "aupro": 1.1638459948538515
+      },
+      "pill": {
+        "sample_auroc": 0.0,
+        "auroc": 0.14690683827748297,
+        "ap": 0.269330802278106,
+        "aupro": 0.21968345712547466
+      },
+      "screw": {
+        "sample_auroc": 0.0,
+        "auroc": 0.18227681698581577,
+        "ap": 2.5796380877164573,
+        "aupro": 0.41309315915527556
+      },
+      "tile": {
+        "sample_auroc": 0.0,
+        "auroc": 0.6159331404744228,
+        "ap": 0.9962503901374875,
+        "aupro": 1.2046945077955562
+      },
+      "toothbrush": {
+        "sample_auroc": 0.0,
+        "auroc": 0.3495705848385544,
+        "ap": 1.4754955388250668,
+        "aupro": 1.0065046886821416
+      },
+      "transistor": {
+        "sample_auroc": 0.0,
+        "auroc": 0.5197470193118892,
+        "ap": 0.32654903821162373,
+        "aupro": 0.3467930491007798
+      },
+      "wood": {
+        "sample_auroc": 0.0,
+        "auroc": 0.418704207029752,
+        "ap": 0.4915865834572153,
+        "aupro": 0.19419354009222456
+      },
+      "zipper": {
+        "sample_auroc": 0.0,
+        "auroc": 0.4972096794179759,
+        "ap": 2.793582469382516,
+        "aupro": 1.49930668483923
+      }
+    },
+    "matched_fpr_audit": {
+      "background_sampling_stride": 4,
+      "operating_points": [
+        {
+          "requested_fpr": 0.01,
+          "thresholds": {
+            "baseline": -2.3009114456177224,
+            "candidate": -0.2195302844047633
+          },
+          "reference_background_fpr": 0.010084619831495436,
+          "reference_region_recall": 0.5848757271285034,
+          "reference_small_region_recall": 0.6539877300613497,
+          "counts": {
+            "background_pixels": 448047926,
+            "background_false_positives": 4515692,
+            "regions": 1891,
+            "detected": 1139,
+            "baseline_detected": 1106,
+            "lost": 5,
+            "base_boundary_f1": 235.0946953131137,
+            "candidate_boundary_f1": 230.04910759179356,
+            "boundary_background_pixels": 8197710,
+            "base_boundary_fp": 1073662,
+            "candidate_boundary_fp": 1136370,
+            "baseline_missed": 785,
+            "recovered": 38,
+            "small_regions": 815,
+            "small_baseline_detected": 533,
+            "small_detected": 551
+          },
+          "region_recall": 0.6023268112109995,
+          "small_region_recall": 0.6760736196319018,
+          "recovered_rate": 0.048407643312101914,
+          "lost_rate": 0.0045207956600361665,
+          "baseline_boundary_f1": 0.21256301565380986,
+          "candidate_boundary_f1": 0.2080010014392347,
+          "baseline_boundary_background_fpr": 0.13097096628204705,
+          "candidate_boundary_background_fpr": 0.13862041960498725,
+          "background_fpr": 0.010078591458539638
+        },
+        {
+          "requested_fpr": 0.04,
+          "thresholds": {
+            "baseline": -12.477885894775397,
+            "candidate": -10.86929153442383
+          },
+          "reference_background_fpr": 0.040298983551148054,
+          "reference_region_recall": 0.7990481226864093,
+          "reference_small_region_recall": 0.8822085889570552,
+          "counts": {
+            "background_pixels": 448047926,
+            "background_false_positives": 18056909,
+            "regions": 1891,
+            "detected": 1533,
+            "baseline_detected": 1511,
+            "lost": 3,
+            "base_boundary_f1": 189.03228078825305,
+            "candidate_boundary_f1": 181.51586622587408,
+            "boundary_background_pixels": 12566813,
+            "base_boundary_fp": 3146550,
+            "candidate_boundary_fp": 3311458,
+            "small_regions": 815,
+            "small_baseline_detected": 719,
+            "small_detected": 727,
+            "baseline_missed": 380,
+            "recovered": 25
+          },
+          "region_recall": 0.8106821787414067,
+          "small_region_recall": 0.8920245398773006,
+          "recovered_rate": 0.06578947368421052,
+          "lost_rate": 0.001985440105890139,
+          "baseline_boundary_f1": 0.12510409052829455,
+          "candidate_boundary_f1": 0.12012962688674658,
+          "baseline_boundary_background_fpr": 0.25038567853281496,
+          "candidate_boundary_background_fpr": 0.26350817824694295,
+          "background_fpr": 0.04030128910807635
+        }
+      ]
+    }
+  },
+  "passed": false
+}
