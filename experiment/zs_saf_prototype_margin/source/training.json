@@ -1,0 +1,81 @@
+{
+  "inputs": {
+    "base_checkpoint_sha256": "5a97de387c00984be6727dbb1d3c458f33acd4827bc0f57a67fd71fb058c26af",
+    "device": "cuda:0",
+    "protocol": "saf_prototype_margin_v1",
+    "seed": 42,
+    "epochs": 3,
+    "steps_per_epoch": 150,
+    "pairs_per_step": 2,
+    "learning_rate": 0.0001,
+    "margin_weight": 0.5,
+    "prototype_margin": 0.2,
+    "hard_patches": 8,
+    "minimum_patch_coverage": 0.1,
+    "manifest_sha256": "1e2148fd1604a3e4b9c2f52e263e80ca83868242aab4036af211ade91fcafb89",
+    "data_root": "/media/lenovo/sda7/pz/data/visa",
+    "holdout_classes": [
+      "capsules",
+      "macaroni2",
+      "pcb2"
+    ]
+  },
+  "checkpoint_sha256": {
+    "control": "517cc0ea79596489f33e88f4fe99dac491291965cda54c166c5d1a4bfb283dcf",
+    "prototype_margin": "4a9a0d89e17e4cf93a8a7e8dc9bb98ef76e339b4f04be537b86d0c610da2aa5f"
+  },
+  "losses": [
+    {
+      "control": {
+        "segmentation": 3.4824378728866576,
+        "image": 0.18508218151576633,
+        "margin": 0.0
+      },
+      "prototype_margin": {
+        "segmentation": 3.485479966799418,
+        "image": 0.17759424341367927,
+        "margin": 0.662390754998972
+      }
+    },
+    {
+      "control": {
+        "segmentation": 3.4739200035730997,
+        "image": 0.15833505293975805,
+        "margin": 0.0
+      },
+      "prototype_margin": {
+        "segmentation": 3.502856526374817,
+        "image": 0.14432846152655052,
+        "margin": 0.567937809129556
+      }
+    },
+    {
+      "control": {
+        "segmentation": 3.4912496550877887,
+        "image": 0.13905589276698568,
+        "margin": 0.0
+      },
+      "prototype_margin": {
+        "segmentation": 3.5348802375793458,
+        "image": 0.12906126853073754,
+        "margin": 0.46789060443174096
+      }
+    }
+  ],
+  "training_classes": {
+    "candle": 1060,
+    "cashew": 570,
+    "chewinggum": 573,
+    "fryum": 570,
+    "macaroni1": 1060,
+    "pcb1": 1064,
+    "pcb3": 1066,
+    "pcb4": 1065,
+    "pipe_fryum": 570
+  },
+  "validation_classes": {
+    "capsules": 32,
+    "macaroni2": 40,
+    "pcb2": 40
+  }
+}
