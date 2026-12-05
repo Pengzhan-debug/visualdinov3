@@ -739,3 +739,30 @@ python -m zero_shot.saf_boundary_study \
   --target_manifest experiment/zs_structured_residual/mvtec/target_manifest.json \
   --out experiment/zs_saf_boundary
 ```
+
+## 21. SAF 真实难 patch 的原型间隔监督
+
+从相同的两阶段 VisualAD 权重开始，继续使用第 20 节的等预算对照、同类正常／异常配对采样、VisA 留类和 MVTec 清单。两组均只微调 SAF。保留各层分割损失和整图 Top 1% 分类损失，实验组增加原型间隔损失。
+
+对于每个训练对，冻结的原模型在各层原生 patch 网格计算 `d = cos(patch, 异常 token) − cos(patch, 正常 token)`。将真实掩码按面积池化对齐到 patch 网格后，按下面的规则挑选：
+
+- 在异常图中，从掩码覆盖至少 10% 的 patch 选取冻结模型得分最低的最多 8 个。很小的缺陷如果没有达到覆盖门槛，则从覆盖率最高的 patch 中选取。经过缩放后完全没有可见掩码的图继续参与原有监督。
+- 从异常图掩码覆盖为零的区域和同类正常图中，各选冻结模型得分最高的最多 8 个 patch。未入选的部分覆盖区域保留给分割监督。
+- 实验组用当前 SAF 的原生 patch 分数计算 `max(0, 0.20 + d_normal − d_defect)`，每个有效图像对等权汇总。默认损失权重 0.50。漏检与误报的采样位置由冻结模型决定。推理直接使用原始 `Z0` 与 Top 1% 图像分数。
+
+VisA 留类上，实验组的图像 AUROC、图像 AP、像素 AUROC、像素 AP 和 PRO 均须达到两份对照，图像或像素 AUROC 至少一项超过两份对照，且约 1% FPR 下的小缺陷召回至少达到等预算对照。边界误报和边界 F1 继续报告。通过后在 MVTec 比较原始底座、等预算对照和原型间隔组。目标域要求图像和像素 AUROC 同时提高、像素 AP 和 PRO 持平或上升。
+
+### GPU 运行命令
+
+沿用第 20 节的路径和训练预算，使用独立目录。加 `--source_only` 可先单独跑 VisA。
+
+```bash
+python -m zero_shot.saf_boundary_study \
+  --objective prototype_margin \
+  --checkpoint "$CKPT" --source_root "$VIS" --source_manifest "$MAN" \
+  --target_root "$TARGET" \
+  --target_manifest experiment/zs_structured_residual/mvtec/target_manifest.json \
+  --out experiment/zs_saf_prototype_margin
+```
+
+检查 `source/training.json` 中的间隔损失、`source/selection.json` 的通过条件和 `mvtec/comparison.json` 的目标域验收结果。

@@ -1,4 +1,4 @@
-"""Train and evaluate directional boundary supervision in the existing VisualAD SAF."""
+"""Paired SAF training with the frozen VisualAD backbone and fixed inference."""
 
 from __future__ import annotations
 
@@ -67,12 +67,17 @@ def _load(checkpoint, device):
     return scorer
 
 
-def fit(checkpoint, root, groups, outputs, settings, device):
+def fit(checkpoint, root, groups, outputs, settings, device, *, objective='directional'):
     """Update only SAF. One shared frozen forward supplies both training arms."""
     seed = settings['seed']
     torch.manual_seed(seed)
     rng = random.Random(seed)
     scorer = _load(checkpoint, device)
+    use_margin = objective == 'prototype_margin'
+    auxiliary_name = 'margin' if use_margin else 'boundary'
+    if use_margin:
+        from zero_shot.saf_prototype_margin import prototype_margin_loss
+
     arms = {name: deepcopy(scorer.layer_transforms).train() for name in outputs}
     optimizers = {name: torch.optim.AdamW(model.parameters(), lr=settings['learning_rate'], weight_decay=0.01)
                   for name, model in arms.items()}
@@ -85,7 +90,7 @@ def fit(checkpoint, root, groups, outputs, settings, device):
     focal, dice = FocalLoss(), BinaryDiceLoss()
     history = []
     for epoch in range(settings['epochs']):
-        totals = {name: dict(segmentation=0.0, image=0.0, boundary=0.0) for name in arms}
+        totals = {name: {'segmentation': 0.0, 'image': 0.0, auxiliary_name: 0.0} for name in arms}
         for _ in range(settings['steps_per_epoch']):
             items = []
             for _ in range(settings['pairs_per_step']):
@@ -94,26 +99,38 @@ def fit(checkpoint, root, groups, outputs, settings, device):
             masks = (torch.stack([item['img_mask'][0] for item in items]).to(device) > 0.5).float()
             labels = torch.tensor([item['anomaly'] for item in items], dtype=torch.float32, device=device)
             encoded = scorer.encode_layers(images)
+            if use_margin:
+                with torch.no_grad():
+                    frozen_margins = [margin for _, margin, _ in
+                                      scorer.layer_patch_margins(encoded, scorer.layer_transforms)]
             for name, model in arms.items():
                 optimizer = optimizers[name]
                 optimizer.zero_grad(set_to_none=True)
-                maps = [amap.float() for _, amap, _ in scorer.layer_predictions(encoded, model)]
+                patch_margins = [margin for _, margin, _ in scorer.layer_patch_margins(encoded, model)]
+                maps = [scorer.map_from_patch_margin(margin).float() for margin in patch_margins]
                 z0 = _z0(maps)
                 probabilities = [amap.sigmoid() for amap in maps]
                 segmentation = compute_segmentation_loss(
                     [torch.stack((1 - p, p), dim=1) for p in probabilities], masks, focal, dice)
                 image_loss = F.binary_cross_entropy_with_logits(reduce_anomaly_map(z0), labels)
-                boundary = z0.new_zeros(())
-                if name == 'directional':
-                    boundary = directional_boundary_loss(z0.sigmoid(), masks, radius=settings['boundary_radius'])
-                loss = segmentation + image_loss + settings['boundary_weight'] * boundary
+                auxiliary = z0.new_zeros(())
+                if name == 'prototype_margin':
+                    auxiliary = torch.stack([
+                        prototype_margin_loss(pred, ref, masks, margin=settings['prototype_margin'],
+                                              hard_patches=settings['hard_patches'],
+                                              minimum_patch_coverage=settings['minimum_patch_coverage'])
+                        for pred, ref in zip(patch_margins, frozen_margins)
+                    ]).mean()
+                elif name == 'directional':
+                    auxiliary = directional_boundary_loss(z0.sigmoid(), masks, radius=settings['boundary_radius'])
+                loss = segmentation + image_loss + settings[f'{auxiliary_name}_weight'] * auxiliary
                 if not torch.isfinite(loss):
                     raise RuntimeError(f'Non-finite SAF training loss for {name}')
                 loss.backward()
                 optimizer.step()
                 totals[name]['segmentation'] += segmentation.item()
                 totals[name]['image'] += image_loss.item()
-                totals[name]['boundary'] += boundary.item()
+                totals[name][auxiliary_name] += auxiliary.item()
         row = {name: {key: value / settings['steps_per_epoch'] for key, value in losses.items()}
                for name, losses in totals.items()}
         history.append(row)
@@ -137,7 +154,7 @@ def fit(checkpoint, root, groups, outputs, settings, device):
 
 
 @torch.no_grad()
-def evaluate(checkpoint, outputs, root, groups, out, device):
+def evaluate(checkpoint, outputs, root, groups, out, device, *, objective='directional'):
     scorer = _load(checkpoint, device)
     arms = {'frozen': scorer.layer_transforms}
     for name, path in outputs.items():
@@ -171,10 +188,10 @@ def evaluate(checkpoint, outputs, root, groups, out, device):
                                  **{f'smp_{key}': value for key, value in image.items()}}
             per_class[cls] = {'metrics': metrics, 'diag': diag}
             path = Path(tmp) / f'{len(cache)}.npz'
-            np.savez(path, masks=masks, reference=maps['control'], candidate=maps['directional'])
+            np.savez(path, masks=masks, reference=maps['control'], candidate=maps[objective])
             cache.append(path)
             print(f'SAF evaluation {cls} ({len(ds)} images)', flush=True)
         audit = matched_fpr_audit(cache, [0.01, 0.04])
     means = {name: summarize([row['metrics'][name] for row in per_class.values()]) for name in arms}
-    return {'means': means, 'per_class': per_class, 'directional_vs_control_matched_fpr': audit,
+    return {'means': means, 'per_class': per_class, f'{objective}_vs_control_matched_fpr': audit,
             'image_size': scorer.image_size, 'image_score': 'z0_topk', 'pro_mode': 'visualad'}

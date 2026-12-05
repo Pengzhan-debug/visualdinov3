@@ -12,7 +12,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 import VisualAD_lib
-from utils.anomaly_detection import generate_anomaly_map_from_tokens
+from utils.anomaly_detection import patch_token_margin, resize_patch_margin
 from utils.scoring import reduce_anomaly_map
 
 
@@ -137,8 +137,8 @@ class CLIPScorer:
 
         return vo, anomaly_features_list, normal_features_list
 
-    def layer_predictions(self, encoded, layer_transforms):
-        """Yield each layer's batched anomaly map and aligned patch features."""
+    def layer_patch_margins(self, encoded, layer_transforms):
+        """Yield each layer's native-grid margins and SAF-transformed patches."""
         vo, anomaly_features_list, normal_features_list = encoded
         for idx, patch_feature in enumerate(vo['patch_tokens']):
             an = F.normalize(anomaly_features_list[idx], dim=1, eps=1e-8)
@@ -149,10 +149,16 @@ class CLIPScorer:
                 B, N, D = patch_feature.shape
                 patch_feature = layer_transforms[key](patch_feature.view(-1, D)).view(B, N, D)
             patch = patch_feature[:, vo['patch_start_idx']:, :]
-            amap = generate_anomaly_map_from_tokens(an, nn_, patch, self.image_size)
-            if self.spatial_refiner is not None:
-                amap = self.spatial_refiner(amap)
-            yield layer_id, amap, patch
+            yield layer_id, patch_token_margin(an, nn_, patch), patch
+
+    def map_from_patch_margin(self, margin):
+        amap = resize_patch_margin(margin, self.image_size)
+        return self.spatial_refiner(amap) if self.spatial_refiner is not None else amap
+
+    def layer_predictions(self, encoded, layer_transforms):
+        """Yield each layer's batched anomaly map and aligned patch features."""
+        for layer_id, margin, patch in self.layer_patch_margins(encoded, layer_transforms):
+            yield layer_id, self.map_from_patch_margin(margin), patch
 
     @torch.no_grad()
     def layer_maps(self, image):

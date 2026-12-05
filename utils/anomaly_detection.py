@@ -6,20 +6,8 @@ import torch.nn.functional as F
 import numpy as np
 
 
-def generate_anomaly_map_from_tokens(anomaly_features, normal_features, patch_tokens, image_size):
-    """
-    Generate pixel-level anomaly map using token features.
-    Args:
-        anomaly_features: [B, dim] - anomaly token features
-        normal_features: [B, dim] - normal token features
-        patch_tokens: [B, num_patches, dim] - patch token features
-        image_size: target image size
-    Returns:
-        anomaly_map: [B, H, W] - pixel-level anomaly map
-    """
-    B = anomaly_features.shape[0]
-
-    # Compute similarity between each patch and anomaly/normal tokens
+def patch_token_margin(anomaly_features, normal_features, patch_tokens):
+    """Return the anomaly-minus-normal cosine similarity for every native patch."""
     anomaly_sim = torch.cosine_similarity(
         patch_tokens, anomaly_features.unsqueeze(1), dim=2
     )  # [B, num_patches]
@@ -28,10 +16,12 @@ def generate_anomaly_map_from_tokens(anomaly_features, normal_features, patch_to
         patch_tokens, normal_features.unsqueeze(1), dim=2
     )  # [B, num_patches]
 
-    # Anomaly score = anomaly_similarity - normal_similarity
-    anomaly_score = anomaly_sim - normal_sim  # [B, num_patches]
-    
-    # Reshape to spatial dimensions
+    return anomaly_sim - normal_sim
+
+
+def resize_patch_margin(anomaly_score, image_size):
+    """Project [B, num_patches] anomaly scores to the image grid."""
+    B = anomaly_score.shape[0]
     patch_size = int(np.sqrt(anomaly_score.shape[1]))
     anomaly_map = anomaly_score.reshape(B, patch_size, patch_size)
     
@@ -44,3 +34,9 @@ def generate_anomaly_map_from_tokens(anomaly_features, normal_features, patch_to
     ).squeeze(1)
     
     return anomaly_map
+
+
+def generate_anomaly_map_from_tokens(anomaly_features, normal_features, patch_tokens, image_size):
+    """Generate a pixel-level anomaly map from anomaly and normal token similarities."""
+    margin = patch_token_margin(anomaly_features, normal_features, patch_tokens)
+    return resize_patch_margin(margin, image_size)
