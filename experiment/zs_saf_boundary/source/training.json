@@ -1,0 +1,79 @@
+{
+  "inputs": {
+    "base_checkpoint_sha256": "5a97de387c00984be6727dbb1d3c458f33acd4827bc0f57a67fd71fb058c26af",
+    "device": "cuda:0",
+    "protocol": "saf_boundary_v1",
+    "seed": 42,
+    "epochs": 3,
+    "steps_per_epoch": 150,
+    "pairs_per_step": 2,
+    "learning_rate": 0.0001,
+    "boundary_weight": 0.5,
+    "boundary_radius": 7,
+    "manifest_sha256": "1e2148fd1604a3e4b9c2f52e263e80ca83868242aab4036af211ade91fcafb89",
+    "data_root": "/media/lenovo/sda7/pz/data/visa",
+    "holdout_classes": [
+      "capsules",
+      "macaroni2",
+      "pcb2"
+    ]
+  },
+  "checkpoint_sha256": {
+    "control": "78177da45dc95af53b0529823fa45e04a86ce71563c2f995f8d72d60c626da12",
+    "directional": "4657c9a5613daecd950c6aabd12a64f3a37322796dc331f9062dc8ff657b6e77"
+  },
+  "losses": [
+    {
+      "control": {
+        "segmentation": 3.4824378728866576,
+        "image": 0.1850821790939396,
+        "boundary": 0.0
+      },
+      "directional": {
+        "segmentation": 3.4822078863779704,
+        "image": 0.1852421059231983,
+        "boundary": 1.6862570254007976
+      }
+    },
+    {
+      "control": {
+        "segmentation": 3.473919997215271,
+        "image": 0.1583350550760762,
+        "boundary": 0.0
+      },
+      "directional": {
+        "segmentation": 3.477666525840759,
+        "image": 0.1626051791788624,
+        "boundary": 1.7150852068265279
+      }
+    },
+    {
+      "control": {
+        "segmentation": 3.491249647140503,
+        "image": 0.1390558939189153,
+        "boundary": 0.0
+      },
+      "directional": {
+        "segmentation": 3.4950510931015013,
+        "image": 0.14553403802664738,
+        "boundary": 1.735976726214091
+      }
+    }
+  ],
+  "training_classes": {
+    "candle": 1060,
+    "cashew": 570,
+    "chewinggum": 573,
+    "fryum": 570,
+    "macaroni1": 1060,
+    "pcb1": 1064,
+    "pcb3": 1066,
+    "pcb4": 1065,
+    "pipe_fryum": 570
+  },
+  "validation_classes": {
+    "capsules": 32,
+    "macaroni2": 40,
+    "pcb2": 40
+  }
+}
