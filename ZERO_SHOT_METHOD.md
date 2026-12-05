@@ -766,3 +766,18 @@ python -m zero_shot.saf_boundary_study \
 ```
 
 检查 `source/training.json` 中的间隔损失、`source/selection.json` 的通过条件和 `mvtec/comparison.json` 的目标域验收结果。
+
+### 固定配置的 MVTec 探索性复测
+
+对提交 `6465c88` 记录的原型间隔实验做一次补充目标域评估。原 VisA 选型为 `frozen`，原因是原型间隔组的像素 AUROC 比原底座低约 0.071 个百分点。本次直接加载相同的原底座、等预算对照和原型间隔权重。脚本校验权重 SHA-256 和 VisA 记录，并使用之前固定的 MVTec 测试清单、原始 `Z0`、Top 1% 评分与 VisualAD PRO 口径。各组只运行评估。
+
+在保存了第 21 节训练权重的 GPU 仓库执行：
+
+```bash
+python -m zero_shot.saf_target_diagnostic \
+  --checkpoint "$CKPT" \
+  --run_dir experiment/zs_saf_prototype_margin \
+  --target_root "$TARGET"
+```
+
+`source/control.pth` 和 `source/prototype_margin.pth` 沿用上轮 GPU 训练保存的副本。原 VisA 选型和原 MVTec 报告继续保留在原目录。新结果写入 `experiment/zs_saf_prototype_margin/mvtec_exploratory/`，报告明确标记 `exploratory: true`，记录三组指标、逐类差值及相对等预算组在约 1% 和 4% 背景误报率下的小缺陷召回、边界 F1 和边界附近误报。目标域判据仍是图像与像素 AUROC 同时提升，像素 AP 与 PRO 持平或上升。

@@ -92,6 +92,21 @@ def _passes_target(delta):
             and delta['px_ap'] >= -EPSILON and delta['px_aupro'] >= -EPSILON)
 
 
+def _target_summary(result, objective):
+    means = result['means']
+    versus_frozen = _delta(means['frozen'], means[objective])
+    versus_control = _delta(means['control'], means[objective])
+    return {
+        'evaluated': True,
+        'inputs': result['inputs'],
+        'means': means,
+        'passed': _passes_target(versus_frozen) and _passes_target(versus_control),
+        'matched_fpr_audit': result[f'{objective}_vs_control_matched_fpr'],
+        f'{objective}_minus_frozen_pp': versus_frozen,
+        f'{objective}_minus_control_pp': versus_control,
+    }
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--checkpoint', required=True, type=Path)
@@ -197,14 +212,7 @@ def main():
                 'data_root': str(a.target_root), 'split': 'eval'}
         target_run = _evaluate(target_out / 'results.json', a.checkpoint, outputs, a.target_root, groups, data,
                                a.device, a.objective)
-        metrics = target_run['means']
-        versus_frozen = _delta(metrics['frozen'], metrics[a.objective])
-        versus_control = _delta(metrics['control'], metrics[a.objective])
-        report.update(evaluated=True, inputs=data, means=metrics,
-                      passed=_passes_target(versus_frozen) and _passes_target(versus_control),
-                      matched_fpr_audit=target_run[f'{a.objective}_vs_control_matched_fpr'])
-        report[f'{a.objective}_minus_frozen_pp'] = versus_frozen
-        report[f'{a.objective}_minus_control_pp'] = versus_control
+        report.update(_target_summary(target_run, a.objective))
     else:
         report['source_rejection_reasons'] = selection['rejection_reasons']
     _write(target_out / 'comparison.json', report)
