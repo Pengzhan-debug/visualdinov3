@@ -781,3 +781,31 @@ python -m zero_shot.saf_target_diagnostic \
 ```
 
 `source/control.pth` 和 `source/prototype_margin.pth` 沿用上轮 GPU 训练保存的副本。原 VisA 选型和原 MVTec 报告继续保留在原目录。新结果写入 `experiment/zs_saf_prototype_margin/mvtec_exploratory/`，报告明确标记 `exploratory: true`，记录三组指标、逐类差值及相对等预算组在约 1% 和 4% 背景误报率下的小缺陷召回、边界 F1 和边界附近误报。目标域判据仍是图像与像素 AUROC 同时提升，像素 AP 与 PRO 持平或上升。
+
+## 22. 将 SAF 权重接回 `12+18` 完整模型
+
+| 组别 | SAF 权重 | 对比含义 |
+| --- | --- | --- |
+| A | 原两阶段 VisualAD 权重 | 复现已部署的完整模型 |
+| B | `source/control.pth` | B−A 衡量等预算 SAF 微调的增益 |
+| C | `source/prototype_margin.pth` | C−A 衡量完整模型总增益，C−B 衡量原型间隔的额外增益 |
+
+三组共享冻结的 VisualAD/SCA、DINOv3、局部证据头、4×4 关系头、`12+18` 结构定位头和 A1 图传播。先复用局部证据头当时从 VisA 训练类保留的同一批正常图，分别重算三组 `Z0` 图像分数的均值和标准差。确认 A 的统计量与归档一致后，A 使用归档统计量。局部、关系和结构头继续使用各自的原始校准，MVTec 仅用于评估。
+
+- **图像分数**为标准化后的 `Z0` Top 1% 分数，加上权重各为 0.25 的局部和关系分数。
+- **像素热图**为 A1 传播后的 `Z0`，加上权重各为 0.50 的局部残差和正向结构残差。A1 使用 DINO 末层、`α=0.3`、`k=8` 和窗口 `5`。
+
+先在 VisA 留类 `capsules`、`macaroni2`、`pcb2` 上核对 A 的逐图分数、逐类指标和约 1% FPR 下的小缺陷召回，再在固定 MVTec 清单上成对比较。MVTec 结果中也复核 A。通过标准为图像 AUROC 和像素 AUROC 都超过已归档的完整模型（92.6544% 和 92.1743%），像素 AP 和 PRO 至少达到 49.0539% 和 88.2109%，小缺陷召回至少达到 551/815（约 1% 背景 FPR）。脚本用完整精度计算。此次评估复用已有测试清单和模型权重，无需训练或搜索融合权重。
+
+### GPU 运行命令
+
+使用上轮 GPU 仓库中的三份 VisualAD 权重、`experiment/zs_structured_residual/relation/4x4_structured.pth` 和 `experiment/zs_structural_map_12_18/source/structural_map.pth`。按实际机器路径设置 `$VIS` 和 `$TARGET`。
+
+```bash
+python -m zero_shot.saf_full_model_study \
+  --checkpoint experiment/train_visa_split_stage3_6/final_model.pth \
+  --source_root "$VIS" --target_root "$TARGET" \
+  --out experiment/zs_saf_full_model_swap
+```
+
+加 `--source_only` 可先单独跑 VisA。运行期间的临时热图需要约 6 GB 磁盘空间。`calibration.json` 记录正常图清单和各组统计量。`source/comparison.json` 和 `mvtec/comparison.json` 记录复现核对、三组宏平均、逐类差值、约 1% 和 4% FPR 下的区域统计。MVTec 报告的 `meets_target_criteria` 给出 B、C 各自是否达到双升及定位指标要求。

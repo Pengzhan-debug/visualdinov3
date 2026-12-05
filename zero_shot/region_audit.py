@@ -79,10 +79,10 @@ class RegionAudit:
         }
 
 
-def matched_fpr_audit(cache_paths, rates, stride=4):
+def matched_fpr_audit(cache_paths, rates, stride=4, *, reference_key='reference', candidate_key='candidate'):
     """Estimate pooled background quantiles, then audit full-resolution paired maps."""
     cuts = {}
-    for key in ('reference', 'candidate'):
+    for key in (reference_key, candidate_key):
         samples = []
         for path in cache_paths:
             with np.load(path, allow_pickle=False) as maps:
@@ -95,11 +95,11 @@ def matched_fpr_audit(cache_paths, rates, stride=4):
         del samples, scores
 
     audits = [RegionAudit({'baseline': float(reference), 'candidate': float(candidate)})
-              for reference, candidate in zip(cuts['reference'], cuts['candidate'])]
+              for reference, candidate in zip(cuts[reference_key], cuts[candidate_key])]
     reference_fp = [0] * len(audits)
     for path in cache_paths:
         with np.load(path, allow_pickle=False) as maps:
-            for mask, reference, candidate in zip(maps['masks'], maps['reference'], maps['candidate']):
+            for mask, reference, candidate in zip(maps['masks'], maps[reference_key], maps[candidate_key]):
                 background = reference[~mask]
                 for i, audit in enumerate(audits):
                     reference_fp[i] += int((background > audit.thresholds['baseline']).sum())
