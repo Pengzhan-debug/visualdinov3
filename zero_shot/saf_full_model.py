@@ -32,9 +32,12 @@ class FullModelArms:
         self.config = artifact['config']
         self.calibration = artifact['calibration']
         self.calibration_count = artifact['calibration_count']
+        # Relation checkpoints inherit the evidence run's config, whose holdout is empty;
+        # the actual holdout is recorded with the relation training.
+        recorded_holdout = artifact.get('relation_training', artifact)['holdout_classes']
         layers = self.scorer.features_list
         if (profile['layers'] != list(layers) or profile['image_size'] != self.scorer.image_size
-                or self.config['patch_input'] != 'dino' or set(self.config['holdout_classes']) != set(holdout)):
+                or self.config['patch_input'] != 'dino' or set(recorded_holdout) != set(holdout)):
             raise ValueError('Expected the recorded DINO-only evidence head and VisA holdout')
         self.evidence = _restore_head(artifact, device)
         self.structure, self.structure_stats, _ = load_structural_map(
