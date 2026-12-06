@@ -93,8 +93,7 @@ class FullModelArms:
                 'used_z0': {**stats, 'frozen': archived}, 'frozen_calibration_reproduced': all(reproduced.values())}
 
     @torch.no_grad()
-    def frozen_evidence(self, image):
-        """Compute the shared DINO scores, pixel residuals and graph for one image."""
+    def _dino_evidence(self, image):
         feats = self.dino.extract(image)
         layers = self.scorer.features_list
         cfg = self.config
@@ -102,7 +101,13 @@ class FullModelArms:
         logits = self.evidence.patch_map(local)
         p = standardize(float(patch_score(logits, cfg['patch_ratio'])[0]), self.calibration['patch'])
         q = standardize(float(self.evidence.relation_score(regions)[0]), self.calibration['relation'])
-        structure = self.structure(feats, layers)
+        return feats, logits, p, q
+
+    @torch.no_grad()
+    def frozen_evidence(self, image):
+        """Compute the shared DINO scores, pixel residuals and graph for one image."""
+        feats, logits, p, q = self._dino_evidence(image)
+        structure = self.structure(feats, self.scorer.features_list)
         edges = build_edges(feats[-1], k=8, window=5)
         shape = (self.scorer.image_size, self.scorer.image_size)
         local_map = standardize(resize_logits(logits, shape)[0, 0].cpu(), self.calibration['pixel'])

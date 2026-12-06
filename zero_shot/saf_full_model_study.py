@@ -63,9 +63,9 @@ def _reproduction(result, archived):
             'map_bytes_match': before['map_sha256'] == after['frozen_map_sha256'],
         }
     old_counts = _point(archived['matched_fpr_audit'])['counts']
-    new_counts = _point(result['matched_fpr_vs_frozen'][OBJECTIVE])['counts']
-    small_regions_match = (old_counts['small_regions'], old_counts['small_detected']) == (
-        new_counts['small_regions'], new_counts['small_baseline_detected'])
+    original_small = (old_counts['small_regions'], old_counts['small_detected'])
+    small_regions_match = all(original_small == (new['small_regions'], new['small_baseline_detected'])
+                              for new in (_point(audit)['counts'] for audit in result['matched_fpr_vs_frozen'].values()))
     passed = classes_match and macro_matches and small_regions_match and all(
         row['paths_match'] and row['scores_match'] and row['metrics_match'] for row in per_class.values())
     return {'passed': passed, 'classes_match': classes_match, 'macro_metrics_match': macro_matches,

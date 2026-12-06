@@ -1,5 +1,6 @@
 """Fine-tune SAF on the deployed image score and small-defect heatmap coverage."""
 
+from collections import Counter
 from copy import deepcopy
 from math import ceil
 import random
@@ -15,6 +16,7 @@ from utils.training_utils import compute_segmentation_loss
 from zero_shot.region_audit import REGION_COVERAGE, SMALL_REGION_FRACTION
 from zero_shot.saf_boundary import _paired_datasets, _sample_pairs, _save_saf
 from zero_shot.saf_full_model import fused_image_score, fused_pixel_map
+from zero_shot.saf_image_mining import ScoredImage, image_pair_pools, sample_image_pair
 from zero_shot.saf_prototype_margin import prototype_margin_loss
 
 
@@ -50,11 +52,49 @@ def small_region_loss(maps, masks, *, margin, background_fraction):
     return torch.stack(pair_losses).mean() if pair_losses else maps.sum() * 0.0
 
 
+@torch.no_grad()
+def _mine_epoch(model, datasets, adapter, stats, settings, rng):
+    mining = settings['image_mining']
+    teacher = model.arms['frozen']
+    reference = model.calibration['z0']
+    pools, summary = {}, {}
+    for cls, pair_datasets in sorted(datasets.items()):
+        samples = []
+        for dataset in pair_datasets:
+            rows = []
+            indices = rng.sample(range(len(dataset)), min(len(dataset), mining['images_per_label']))
+            for index in indices:
+                image = dataset[index]['img'].unsqueeze(0)
+                _, _, patch, relation = model._dino_evidence(image)
+                scores = {name: raw for name, _, raw in model._z0(image, {'teacher': teacher, 'student': adapter})}
+                rows.append(ScoredImage(index, patch, relation,
+                                        fused_image_score(scores['teacher'], reference, patch, relation),
+                                        fused_image_score(scores['student'], stats, patch, relation)))
+            samples.append(rows)
+        normal, anomaly = samples
+        pools[cls], reversals = image_pair_pools(normal, anomaly, teacher_margin=settings['image_margin'],
+                                                 shortlist=mining['shortlist'])
+        summary[cls] = {'normals': len(normal), 'anomalies': len(anomaly), 'reversals': reversals}
+    return pools, summary
+
+
+def _mined_image_scores(scorer, datasets, pair, adapter, stats):
+    images = torch.stack([ds[row.index]['img'] for ds, row in zip(datasets, pair)])
+    encoded = scorer.encode_layers(images)
+    z0 = scorer.z0([amap.cpu() for _, amap, _ in scorer.layer_predictions(encoded, adapter)])
+    patch = torch.tensor([row.patch for row in pair], dtype=torch.float64)
+    relation = torch.tensor([row.relation for row in pair], dtype=torch.float64)
+    teacher = torch.tensor([row.teacher for row in pair], dtype=torch.float64)
+    return fused_image_score(reduce_anomaly_map(z0).double(), stats, patch, relation), teacher
+
+
 def fit(model, checkpoint, output, root, groups, calibration, settings):
-    """Use the sampler and optimizer budget of the existing prototype-margin arm."""
+    """Train SAF with the recorded pixel sampler and optimizer budget."""
     seed = settings['seed']
     torch.manual_seed(seed)
     rng = random.Random(seed)
+    mining = settings.get('image_mining')
+    mining_rng = random.Random(seed + 1)
     scorer = model.scorer
     teacher = model.arms['frozen']
     adapter = deepcopy(teacher).requires_grad_(True)
@@ -67,6 +107,9 @@ def fit(model, checkpoint, output, root, groups, calibration, settings):
     initial_stats = stats
     history = []
     for epoch in range(settings['epochs']):
+        if mining:
+            pools, mined = _mine_epoch(model, datasets, adapter.eval(), stats, settings, mining_rng)
+            used = Counter()
         adapter.train()
         totals = dict.fromkeys(('segmentation', 'image_rank', 'image_anchor', 'patch_margin', 'small_region'), 0.0)
         for _ in range(settings['steps_per_epoch']):
@@ -87,6 +130,13 @@ def fit(model, checkpoint, output, root, groups, calibration, settings):
             maps = [scorer.map_from_patch_margin(margin).float() for margin in margins]
             z0 = scorer.z0([amap.cpu() for amap in maps])
             scores = fused_image_score(reduce_anomaly_map(z0).double(), stats, patch, relation)
+            if mining:
+                cls = items[-1]['cls_name']
+                kind, pair = sample_image_pair(pools[cls], mining_rng)
+                hard_scores, hard_teacher = _mined_image_scores(scorer, datasets[cls], pair, adapter, stats)
+                scores = torch.cat((scores[:-2], hard_scores))
+                teacher_scores = torch.cat((teacher_scores[:-2], hard_teacher))
+                used[kind] += 1
             rank, anchor = image_rank_loss(scores, teacher_scores, margin=settings['image_margin'],
                                            keep_fraction=settings['keep_teacher_gap'])
             probabilities = [amap.sigmoid() for amap in maps]
@@ -114,7 +164,11 @@ def fit(model, checkpoint, output, root, groups, calibration, settings):
         used_stats = stats
         stats = model.z0_statistics(root, calibration, {'student': adapter.eval()})['student']
         losses = {key: value / settings['steps_per_epoch'] for key, value in totals.items()}
-        history.append({'losses': losses, 'used_z0': used_stats, 'end_z0': stats})
+        epoch_record = {'losses': losses, 'used_z0': used_stats, 'end_z0': stats}
+        if mining:
+            epoch_record['image_mining'] = {'classes': mined, 'used_pairs': dict(used)}
+            print(f'Hard image pairs epoch {epoch + 1}: {dict(used)}', flush=True)
+        history.append(epoch_record)
         print(f'Full-model SAF epoch {epoch + 1}/{settings["epochs"]}: {losses}', flush=True)
     _save_saf(checkpoint, {'student': adapter}, {'student': output}, scorer.features_list)
     return {'initial_z0': initial_stats, 'final_z0': stats, 'epochs': history}

@@ -832,3 +832,27 @@ python -m zero_shot.saf_full_model_finetune \
 ```
 
 加 `--source_only` 可先单独完成 VisA。`source/full_model_saf.pth` 是 D 的权重，`source/training.json` 记录预算、各项损失与每轮校准，`source/selection.json` 记录进入目标域评估的判据。若 D 通过 VisA 留类选型，`mvtec/comparison.json` 将给出 `D_minus_A`、`D_minus_C` 和 `meets_target_criteria.full_model_saf`。匹配同一输入签名的重跑会复用权重与已有结果。
+
+## 24. 同类难图像对采样
+
+D 的 VisA 像素 AP 从 46.7031% 提升到 51.8517%，图像 AUROC 从 99.8333% 降到 98.4167%。逐图回算发现 D 新增的 18 对正常／异常逆序来自 `pcb2` 的一张低分异常图和 `macaroni2` 的一张高分正常图。其中 16 对原先在 A 中的分差达到 0.25。E 延续 D 的 450 次更新预算、损失和融合公式，从 A 初始化，只改图像排序损失收到的配对。
+
+1. 每个 epoch 开始时，从每个 VisA 训练类分别抽样最多 24 张正常图和 24 张异常图。使用 A 和当时的 E 对这些图计算完整融合分数。候选只来自 VisA 训练划分的非留出类别。
+2. 每类把图像对按 E 的异常减正常分差从小到大排列。有两组候选，一组是 A 分差至少 0.25、E 分差已经小于或等于零的对，另一组是在其余组合中分差最小的对。两组各最多保留 8 对。如果两组都有候选，以相同概率选组，再在组内等概率选对。
+3. 每次更新保留 D 的两对随机图及其像素监督。图像排序和分差保护损失使用第一对随机图，以及从第二对所属类别选出的一对难图。选中的难图用当前 SAF 重新前向，训练分数沿用该轮 VisA 校准。采样使用独立随机数流，因此像素训练的随机配对序列与 D 一致。
+
+A、D、E 在相同 VisA 留类上比较。A 用归档校准，D 和 E 用相同的 72 张 VisA 非留出类正常图校准。E 通过第 23 节的源域门槛后，A、D、E 才一起进入固定清单的 MVTec 评估。已保存的 D 权重用作等预算对照。
+
+### GPU 运行命令
+
+在之前运行 D 的仓库中使用相同数据和权重路径。若 D 的结果在其他目录，传入 `--full_model_run` 指向其运行目录。
+
+```bash
+git pull --ff-only
+python -m zero_shot.saf_full_model_finetune --hard_image_pairs \
+  --checkpoint experiment/train_visa_split_stage3_6/final_model.pth \
+  --source_root "$VIS" --target_root "$TARGET" \
+  --out experiment/zs_saf_hard_image_pairs
+```
+
+`source/training.json` 记录各类候选图数量、每轮发现的逆序对数量和两类难对的实际抽样次数。`source/comparison.json` 报告 `E_minus_A` 和 `E_minus_D`，`source/selection.json` 记录是否进入 MVTec。目标域双升结果见 `mvtec/comparison.json` 的 `meets_target_criteria.hard_image_saf`。
