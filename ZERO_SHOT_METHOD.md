@@ -856,3 +856,20 @@ python -m zero_shot.saf_full_model_finetune --hard_image_pairs \
 ```
 
 `source/training.json` 记录各类候选图数量、每轮发现的逆序对数量和两类难对的实际抽样次数。`source/comparison.json` 报告 `E_minus_A` 和 `E_minus_D`，`source/selection.json` 记录是否进入 MVTec。目标域双升结果见 `mvtec/comparison.json` 的 `meets_target_criteria.hard_image_saf`。
+
+### A、D、E 固定权重的 MVTec 探索性复测
+
+单独运行一次固定配置的跨域评估，比较保存的 A、D、E 权重。VisA 原选型仍保留 A。入口核对权重哈希、冻结头、VisA 选型与校准记录，以及归档的 MVTec 清单。三组直接使用 VisA 归档的各自校准值。MVTec 仅参与推理和指标计算。
+
+在保存第 23、24 节权重的 GPU 仓库运行，将 `$TARGET` 指向 MVTec。
+
+```bash
+git pull --ff-only
+python -m zero_shot.saf_hard_image_target_diagnostic \
+  --checkpoint experiment/train_visa_split_stage3_6/final_model.pth \
+  --target_root "$TARGET"
+```
+
+默认读取 `experiment/zs_saf_full_model_finetune/source/full_model_saf.pth` 和 `experiment/zs_saf_hard_image_pairs/source/hard_image_saf.pth`。如训练输出目录不同，分别用 `--full_model_run` 和 `--hard_run` 指定。运行期间的临时热图需要约 6 GB 磁盘空间。
+
+结果写入 `experiment/zs_saf_hard_image_pairs/mvtec_exploratory/`，报告标记 `exploratory: true`，记录 A 的复现检查、`E_minus_A`、`E_minus_D` 和 `meets_target_criteria.hard_image_saf`。通过线与第 22 节一致。相同输入签名的重跑复用已有结果。

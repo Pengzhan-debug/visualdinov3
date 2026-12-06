@@ -111,7 +111,8 @@ def _comparison(result, archived, *, target=False, pairs=None):
     return report
 
 
-def _evaluate(model, directory, root, groups, calibration, inputs, archived, *, target=False, pairs=None):
+def _evaluate(model, directory, root, groups, calibration, inputs, archived, *, target=False, pairs=None,
+              report_metadata=None):
     directory.mkdir(parents=True, exist_ok=True)
     path = directory / 'results.json'
     if path.exists():
@@ -122,7 +123,7 @@ def _evaluate(model, directory, root, groups, calibration, inputs, archived, *, 
         result = model.evaluate(root, groups, directory, calibration['used_z0'])
         result['inputs'] = inputs
         _write(path, result)
-    report = _comparison(result, archived, target=target, pairs=pairs)
+    report = {**(report_metadata or {}), **_comparison(result, archived, target=target, pairs=pairs)}
     _write(directory / 'comparison.json', report)
     if not report['baseline_reproduction']['passed']:
         raise ValueError(f'A did not reproduce the archived full model; see {directory / "comparison.json"}')
