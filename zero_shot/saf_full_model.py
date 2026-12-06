@@ -21,6 +21,14 @@ from zero_shot.structural_map import load_structural_map
 from zero_shot.train_evidence import _training_split
 
 
+def fused_image_score(topk, stats, patch, relation):
+    return standardize(topk, stats) + 0.25 * patch + 0.25 * relation
+
+
+def fused_pixel_map(z0, edges, local_map, structural_map):
+    return propagate_map(z0, *edges, alpha=0.3) + 0.5 * local_map + 0.5 * structural_map
+
+
 class FullModelArms:
     def __init__(self, checkpoint, outputs, evidence_path, structure_path, checkpoint_sha, holdout, device):
         self.scorer = _load(checkpoint, device)
@@ -46,23 +54,26 @@ class FullModelArms:
             raise ValueError('Expected the deployed 12+18 structural map head')
         self.dino = DINOExtractor(layers=layers, device=device)
 
-    def _z0(self, image):
+    def _z0(self, image, arms):
         encoded = self.scorer.encode_layers(image)
-        for name, transforms in self.arms.items():
+        for name, transforms in arms.items():
             layers = [amap[0].cpu() for _, amap, _ in self.scorer.layer_predictions(encoded, transforms)]
             z0 = self.scorer.z0(layers, mode='sum')
             yield name, z0, float(reduce_anomaly_map(z0, mode='topk_mean', topk_ratio=0.01))
 
-    @torch.no_grad()
-    def calibrate(self, source_root, manifest):
+    def calibration_entries(self, manifest):
         cfg = self.config
         _, entries = _training_split(manifest, set(cfg['holdout_classes']), cfg['calibration_per_class'],
                                      random.Random(cfg['seed']))
         if len(entries) != self.calibration_count:
             raise ValueError('The VisA calibration split differs from the archived evidence head')
-        scores = {name: [] for name in self.arms}
+        return entries
+
+    @torch.no_grad()
+    def z0_statistics(self, source_root, entries, arms):
+        scores = {name: [] for name in arms}
         for item in _dataset(self.scorer, source_root, entries):
-            for name, _, score in self._z0(item['img'].unsqueeze(0)):
+            for name, _, score in self._z0(item['img'].unsqueeze(0), arms):
                 scores[name].append(score)
         stats = {}
         for name, values in scores.items():
@@ -70,13 +81,20 @@ class FullModelArms:
             if not torch.isfinite(values).all():
                 raise ValueError(f'Non-finite VisA calibration scores in {name}')
             stats[name] = {'mean': float(values.mean()), 'std': float(values.std(unbiased=False).clamp_min(1e-3))}
+        return stats
+
+    def calibrate(self, source_root, manifest):
+        entries = self.calibration_entries(manifest)
+        stats = self.z0_statistics(source_root, entries, self.arms)
         archived = self.calibration['z0']
         reproduced = {key: math.isclose(value, archived[key], rel_tol=1e-5, abs_tol=1e-6)
                       for key, value in stats['frozen'].items()}
         return {'paths': [entry['img_path'] for entry in entries], 'recomputed_z0': stats,
                 'used_z0': {**stats, 'frozen': archived}, 'frozen_calibration_reproduced': all(reproduced.values())}
 
-    def _predictions(self, image, stats):
+    @torch.no_grad()
+    def frozen_evidence(self, image):
+        """Compute the shared DINO scores, pixel residuals and graph for one image."""
         feats = self.dino.extract(image)
         layers = self.scorer.features_list
         cfg = self.config
@@ -90,9 +108,13 @@ class FullModelArms:
         local_map = standardize(resize_logits(logits, shape)[0, 0].cpu(), self.calibration['pixel'])
         structural_map = standardize(resize_logits(structure, shape)[0, 0].cpu(),
                                      self.structure_stats['pixel']).clamp_min(0)
-        for name, z0, score in self._z0(image):
-            image_score = standardize(score, stats[name]) + 0.25 * p + 0.25 * q
-            amap = propagate_map(z0, *edges, alpha=0.3) + 0.5 * local_map + 0.5 * structural_map
+        return p, q, (edges, local_map, structural_map)
+
+    def _predictions(self, image, stats):
+        p, q, pixel_evidence = self.frozen_evidence(image)
+        for name, z0, score in self._z0(image, self.arms):
+            image_score = fused_image_score(score, stats[name], p, q)
+            amap = fused_pixel_map(z0, *pixel_evidence)
             yield name, image_score, amap.numpy()
 
     @torch.no_grad()

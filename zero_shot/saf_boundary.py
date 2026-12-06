@@ -67,6 +67,38 @@ def _load(checkpoint, device):
     return scorer
 
 
+def _paired_datasets(scorer, root, groups):
+    return {
+        cls: [_dataset(scorer, root, [entry for entry in entries if int(entry['anomaly']) == label])
+              for label in (0, 1)]
+        for cls, entries in groups.items()
+    }
+
+
+def _sample_pairs(datasets, classes, rng, count):
+    items = []
+    for _ in range(count):
+        items.extend(ds[rng.randrange(len(ds))] for ds in datasets[rng.choice(classes)])
+    return items
+
+
+def _save_saf(checkpoint, arms, outputs, feature_layers):
+    base = torch.load(checkpoint, map_location='cpu')
+    for key in ('optimizer_state_dict', 'scheduler_state_dict'):
+        base.pop(key, None)
+    for name, transforms in arms.items():
+        transforms.cpu()
+        if '_shared_adapter' in base['layer_transforms']:
+            first = transforms[f'layer_{feature_layers[0]}']
+            saf_state = {'_shared_adapter': first.adapter.state_dict()}
+        else:
+            saf_state = {key: transform.state_dict() for key, transform in transforms.items()}
+        path = outputs[name]
+        temp = path.with_suffix('.tmp')
+        torch.save({**base, 'layer_transforms': saf_state}, temp)
+        temp.replace(path)
+
+
 def fit(checkpoint, root, groups, outputs, settings, device, *, objective='directional'):
     """Update only SAF. One shared frozen forward supplies both training arms."""
     seed = settings['seed']
@@ -81,20 +113,14 @@ def fit(checkpoint, root, groups, outputs, settings, device, *, objective='direc
     arms = {name: deepcopy(scorer.layer_transforms).train() for name in outputs}
     optimizers = {name: torch.optim.AdamW(model.parameters(), lr=settings['learning_rate'], weight_decay=0.01)
                   for name, model in arms.items()}
-    datasets = {
-        cls: [_dataset(scorer, root, [entry for entry in entries if int(entry['anomaly']) == label])
-              for label in (0, 1)]
-        for cls, entries in groups.items()
-    }
+    datasets = _paired_datasets(scorer, root, groups)
     classes = sorted(datasets)
     focal, dice = FocalLoss(), BinaryDiceLoss()
     history = []
     for epoch in range(settings['epochs']):
         totals = {name: {'segmentation': 0.0, 'image': 0.0, auxiliary_name: 0.0} for name in arms}
         for _ in range(settings['steps_per_epoch']):
-            items = []
-            for _ in range(settings['pairs_per_step']):
-                items.extend(ds[rng.randrange(len(ds))] for ds in datasets[rng.choice(classes)])
+            items = _sample_pairs(datasets, classes, rng, settings['pairs_per_step'])
             images = torch.stack([item['img'] for item in items])
             masks = (torch.stack([item['img_mask'][0] for item in items]).to(device) > 0.5).float()
             labels = torch.tensor([item['anomaly'] for item in items], dtype=torch.float32, device=device)
@@ -136,20 +162,7 @@ def fit(checkpoint, root, groups, outputs, settings, device, *, objective='direc
         history.append(row)
         print(f'SAF epoch {epoch + 1}/{settings["epochs"]} {row}', flush=True)
 
-    base = torch.load(checkpoint, map_location='cpu')
-    for key in ('optimizer_state_dict', 'scheduler_state_dict'):
-        base.pop(key, None)
-    for name, transforms in arms.items():
-        transforms.cpu()
-        if '_shared_adapter' in base['layer_transforms']:
-            first = transforms[f'layer_{scorer.features_list[0]}']
-            saf_state = {'_shared_adapter': first.adapter.state_dict()}
-        else:
-            saf_state = {key: transform.state_dict() for key, transform in transforms.items()}
-        path = outputs[name]
-        temp = path.with_suffix('.tmp')
-        torch.save({**base, 'layer_transforms': saf_state}, temp)
-        temp.replace(path)
+    _save_saf(checkpoint, arms, outputs, scorer.features_list)
     return history
 
 

@@ -74,10 +74,27 @@ def _reproduction(result, archived):
             'metric_abs_tol': METRIC_TOL, 'per_class': per_class}
 
 
-def _comparison(result, archived, *, target=False):
+def _checks(result, archived, name, *, strict_auroc):
+    point = _point(result['matched_fpr_vs_frozen'][name])
+    candidate, reference = result['means'][name], result['means']['frozen']
+    checks = {}
+    for key in ('smp_auroc', 'px_auroc', 'px_ap', 'px_aupro'):
+        baseline = max(reference[key], archived['mean'][key])
+        if strict_auroc and key.endswith('_auroc'):
+            checks[key] = candidate[key] > baseline + EPSILON
+        else:
+            checks[key] = candidate[key] >= baseline - EPSILON
+    checks['matched_background_fpr'] = abs(point['background_fpr'] - point['reference_background_fpr']) <= 0.001
+    counts = point['counts']
+    checks['small_region_recall'] = counts['small_detected'] >= counts['small_baseline_detected']
+    return checks
+
+
+def _comparison(result, archived, *, target=False, pairs=None):
     means = result['means']
-    pairs = {'B_minus_A': ('frozen', 'control'), 'C_minus_A': ('frozen', OBJECTIVE),
-             'C_minus_B': ('control', OBJECTIVE)}
+    if pairs is None:
+        pairs = {'B_minus_A': ('frozen', 'control'), 'C_minus_A': ('frozen', OBJECTIVE),
+                 'C_minus_B': ('control', OBJECTIVE)}
     report = {
         'baseline_reproduction': _reproduction(result, archived), 'means': means,
         'delta_pp': {key: _delta(means[ref], means[arm]) for key, (ref, arm) in pairs.items()},
@@ -88,21 +105,13 @@ def _comparison(result, archived, *, target=False):
     if not target or not report['baseline_reproduction']['passed']:
         return report
     report['meets_target_criteria'] = {}
-    for name, audit in result['matched_fpr_vs_frozen'].items():
-        point = _point(audit)
-        candidate, reference = means[name], means['frozen']
-        checks = {key: candidate[key] > max(reference[key], archived['mean'][key]) + EPSILON
-                  for key in ('smp_auroc', 'px_auroc')}
-        checks.update({key: candidate[key] >= max(reference[key], archived['mean'][key]) - EPSILON
-                       for key in ('px_ap', 'px_aupro')})
-        checks['matched_background_fpr'] = abs(point['background_fpr'] - point['reference_background_fpr']) <= 0.001
-        counts = point['counts']
-        checks['small_region_recall'] = counts['small_detected'] >= counts['small_baseline_detected']
+    for name in result['matched_fpr_vs_frozen']:
+        checks = _checks(result, archived, name, strict_auroc=True)
         report['meets_target_criteria'][name] = {'passed': all(checks.values()), 'checks': checks}
     return report
 
 
-def _evaluate(model, directory, root, groups, calibration, inputs, archived, *, target=False):
+def _evaluate(model, directory, root, groups, calibration, inputs, archived, *, target=False, pairs=None):
     directory.mkdir(parents=True, exist_ok=True)
     path = directory / 'results.json'
     if path.exists():
@@ -113,15 +122,16 @@ def _evaluate(model, directory, root, groups, calibration, inputs, archived, *, 
         result = model.evaluate(root, groups, directory, calibration['used_z0'])
         result['inputs'] = inputs
         _write(path, result)
-    report = _comparison(result, archived, target=target)
+    report = _comparison(result, archived, target=target, pairs=pairs)
     _write(directory / 'comparison.json', report)
     if not report['baseline_reproduction']['passed']:
         raise ValueError(f'A did not reproduce the archived full model; see {directory / "comparison.json"}')
     print(f'A reproduced the archived full model; report -> {directory / "comparison.json"}', flush=True)
+    return report
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def _parser(description):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument('--checkpoint', required=True, type=Path)
     parser.add_argument('--source_root', required=True, type=Path)
     parser.add_argument('--source_manifest', type=Path, default=EXPERIMENT.parent / 'zero_shot/manifests/source.json')
@@ -133,11 +143,18 @@ def main():
     parser.add_argument('--out', required=True, type=Path)
     parser.add_argument('--device', default='cuda:0')
     parser.add_argument('--source_only', action='store_true')
+    return parser
+
+
+def _parse(parser):
     a = parser.parse_args()
     if not a.source_root.is_dir() or (not a.source_only and (
             not a.target_root or not a.target_root.is_dir() or a.target_root.resolve() == a.source_root.resolve())):
         parser.error('Use a VisA source root and a separate MVTec target root, or pass --source_only')
+    return a
 
+
+def _reference_inputs(a):
     outputs, selection, saf, _ = _source_receipt(a.saf_run, a.checkpoint)
     manifest_sha = selection['inputs']['manifest_sha256']
     manifest_data = a.source_manifest.read_bytes()
@@ -150,6 +167,15 @@ def main():
     structure_path = a.structure_run / 'source/structural_map.pth'
     structure_sha = _digest(structure_path)
     signatures = {'checkpoint_sha256': saf['base_checkpoint_sha256'], **relation_sha, 'structure_sha256': structure_sha}
+    common = {'settings': SETTINGS, 'device': a.device, 'source_root': str(a.source_root.resolve()),
+              'source_manifest_sha256': manifest_sha, 'saf': saf, **signatures}
+    return outputs, paths['structured'], structure_path, holdout, signatures, common
+
+
+def main():
+    a = _parse(_parser(__doc__))
+    outputs, relation_path, structure_path, holdout, signatures, common = _reference_inputs(a)
+    manifest_sha = common['source_manifest_sha256']
     source_path = a.structure_run / 'source/pixel_0.5'
     archived_source = _archive(source_path, {**signatures, 'manifest_sha256': manifest_sha}, 'val', holdout)
     manifest = _read(a.source_manifest)
@@ -158,11 +184,9 @@ def main():
     from zero_shot.saf_full_model import FullModelArms
 
     a.out.mkdir(parents=True, exist_ok=True)
-    model = FullModelArms(a.checkpoint, outputs, paths['structured'], structure_path,
+    model = FullModelArms(a.checkpoint, outputs, relation_path, structure_path,
                           signatures['checkpoint_sha256'], holdout, a.device)
-    inputs = {'protocol': 'saf_full_model_v1', 'settings': SETTINGS, 'device': a.device,
-              'source_root': str(a.source_root.resolve()), 'source_manifest_sha256': manifest_sha,
-              'saf': saf, **signatures}
+    inputs = {'protocol': 'saf_full_model_v1', **common}
     calibration = model.calibrate(a.source_root, manifest)
     calibration_path = a.out / 'calibration.json'
     _write(calibration_path, {'inputs': inputs, **calibration})

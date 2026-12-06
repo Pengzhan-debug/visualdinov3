@@ -809,3 +809,26 @@ python -m zero_shot.saf_full_model_study \
 ```
 
 加 `--source_only` 可先单独跑 VisA。运行期间的临时热图需要约 6 GB 磁盘空间。`calibration.json` 记录正常图清单和各组统计量。`source/comparison.json` 和 `mvtec/comparison.json` 记录复现核对、三组宏平均、逐类差值、约 1% 和 4% FPR 下的区域统计。MVTec 报告的 `meets_target_criteria` 给出 B、C 各自是否达到双升及定位指标要求。
+
+## 23. 在 `12+18` 完整模型上训练 SAF
+
+第 22 节的 C 组在 MVTec 上提高了像素 AUROC、AP 和 PRO，图像 AUROC 由 92.6544% 降至 92.4388%，约 1% FPR 下的小缺陷检出由 551/815 降至 506/815。本轮从 A 初始化一个新候选 D。CLIP、SCA、DINOv3、局部证据头、关系头、`12+18` 定位头和图传播邻接均冻结，训练与评估共用第 22 节的融合公式。
+
+- **图像监督**使用包含冻结局部与关系分数的完整图像分数。对同类正常／异常对，用 `softplus(0.25 − 分差)` 训练排序。若 A 的异常分数领先至少 0.25，再以 0.50 的权重惩罚 D 的分差低于 A 分差一半的部分。每个 epoch 开始时使用当时的 VisA 正常图校准统计训练，结束后刷新统计。
+- **像素监督**保留各层 Focal 和 Dice。原 `0.50` 的原型间隔损失权重平分给原生 patch 间隔和最终热图的区域排序。对每个面积小于图像 0.5% 的八连通域，取其中第 `ceil(0.25 × 区域面积)` 高的分数。该分数需比成对正常图与异常图背景上最高 1% 像素的均值至少高 0.50。背景按步长 4 抽样，并由区域排序损失共同优化。
+
+A 使用归档的 96 张 VisA 正常图统计进行复现检查。C 和 D 使用同一份清单中属于非留出类的 72 张正常图重新校准，以比较两个训练目标。D 的训练配对、随机种子、优化器和预算沿用 C 的记录。默认执行 3 个 epoch，每个 epoch 150 个更新，每次 2 对，学习率 `1e-4`。留出的 `capsules`、`macaroni2`、`pcb2` 用于验证。D 在留类验证上要求两类 AUROC、像素 AP、PRO 和约 1% FPR 小缺陷召回至少达到 A，且至少一项 AUROC 严格提升，才进入固定清单的 MVTec 评估。MVTec 要求两类 AUROC 都严格超过 A，并保住像素 AP、PRO 和小缺陷召回。
+
+### GPU 运行命令
+
+在保存第 21、22 节权重的 GPU 仓库运行。`$VIS` 和 `$TARGET` 分别指向 VisA 和 MVTec。
+
+```bash
+git pull --ff-only
+python -m zero_shot.saf_full_model_finetune \
+  --checkpoint experiment/train_visa_split_stage3_6/final_model.pth \
+  --source_root "$VIS" --target_root "$TARGET" \
+  --out experiment/zs_saf_full_model_finetune
+```
+
+加 `--source_only` 可先单独完成 VisA。`source/full_model_saf.pth` 是 D 的权重，`source/training.json` 记录预算、各项损失与每轮校准，`source/selection.json` 记录进入目标域评估的判据。若 D 通过 VisA 留类选型，`mvtec/comparison.json` 将给出 `D_minus_A`、`D_minus_C` 和 `meets_target_criteria.full_model_saf`。匹配同一输入签名的重跑会复用权重与已有结果。

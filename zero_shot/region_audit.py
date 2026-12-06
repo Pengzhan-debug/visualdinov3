@@ -6,6 +6,10 @@ import numpy as np
 from scipy.ndimage import binary_erosion, distance_transform_edt, find_objects, label
 
 
+REGION_COVERAGE = 0.25
+SMALL_REGION_FRACTION = 0.005
+
+
 def _boundary_f1(pred, truth, tolerance=2):
     if not pred.any() or not truth.any():
         return 0.0
@@ -32,11 +36,11 @@ class RegionAudit:
         components, _ = label(mask, structure=np.ones((3, 3), dtype=bool))
         for index, bbox in enumerate(find_objects(components), 1):
             pixels = components[bbox] == index
-            base_hit = base[bbox][pixels].mean() >= 0.25
-            pred_hit = pred[bbox][pixels].mean() >= 0.25
+            base_hit = base[bbox][pixels].mean() >= REGION_COVERAGE
+            pred_hit = pred[bbox][pixels].mean() >= REGION_COVERAGE
             self.counts['regions'] += 1
             self.counts['detected'] += int(pred_hit)
-            if pixels.sum() < 0.005 * mask.size:
+            if pixels.sum() < SMALL_REGION_FRACTION * mask.size:
                 self.counts['small_regions'] += 1
                 self.counts['small_baseline_detected'] += int(base_hit)
                 self.counts['small_detected'] += int(pred_hit)
