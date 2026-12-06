@@ -1,0 +1,19 @@
+[2026-12-06 11:37:45] === Section-24 SAF hard-image-pairs queue start ===
+24576 MiB, 792 MiB, 23326 MiB, 8 %
+/dev/sda6       622G  601G   21G   97% /media/lenovo/sda6
+[2026-12-06 11:37:45] GPU free 23326 MiB (>= 12000)
+[2026-12-06 11:37:45] === saf_full_model_finetune (hard pairs) attempt 1 ===
+name ViT-L/14@336px
+Hard image pairs epoch 1: {'low_margin': 150}
+Full-model SAF epoch 1/3: {'segmentation': 3.410448794364929, 'image_rank': 0.22321743266683725, 'image_anchor': 0.0, 'patch_margin': 0.5857039889941613, 'small_region': 1.7327723946096376}
+Hard image pairs epoch 2: {'low_margin': 150}
+Full-model SAF epoch 2/3: {'segmentation': 3.3668251419067383, 'image_rank': 0.24166037150026318, 'image_anchor': 0.00027157219313854805, 'patch_margin': 0.43389437676096954, 'small_region': 1.0353384443807105}
+Hard image pairs epoch 3: {'low_margin': 150}
+Full-model SAF epoch 3/3: {'segmentation': 3.3139945729573568, 'image_rank': 0.18248237918096205, 'image_anchor': 0.0006290306087144418, 'patch_margin': 0.33569807934730006, 'small_region': 1.1133781081971998}
+Full SAF evaluation capsules (32 images)
+Full SAF evaluation macaroni2 (40 images)
+Full SAF evaluation pcb2 (40 images)
+A reproduced the archived full model; report -> experiment/zs_saf_hard_image_pairs/source/comparison.json
+VisA selected frozen; details -> experiment/zs_saf_hard_image_pairs/source/selection.json
+[2026-12-06 11:55:14] === saf_full_model_finetune rc=0 (attempt 1) ===
+[2026-12-06 11:55:14] === ALL DONE ===
