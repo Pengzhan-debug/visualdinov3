@@ -1,0 +1,16 @@
+[2026-12-06 10:56:27] === Section-23 SAF full-model finetune queue start ===
+24576 MiB, 1100 MiB, 23018 MiB, 16 %
+/dev/sda6       622G  601G   21G   97% /media/lenovo/sda6
+[2026-12-06 10:56:27] GPU free 23017 MiB (>= 12000)
+[2026-12-06 10:56:27] === saf_full_model_finetune attempt 1 ===
+name ViT-L/14@336px
+Full-model SAF epoch 1/3: {'segmentation': 3.4012650426228843, 'image_rank': 0.056896117456825455, 'image_anchor': 0.0006498392946094556, 'patch_margin': 0.5726629655513291, 'small_region': 1.7350658524781466}
+Full-model SAF epoch 2/3: {'segmentation': 3.3619555266698202, 'image_rank': 0.05608874896925342, 'image_anchor': 0.0034617026425438216, 'patch_margin': 0.42467308239700896, 'small_region': 1.0570570788284144}
+Full-model SAF epoch 3/3: {'segmentation': 3.299424829483032, 'image_rank': 0.04703021401221026, 'image_anchor': 0.004093703231547966, 'patch_margin': 0.3351482843098832, 'small_region': 1.1430954596446827}
+Full SAF evaluation capsules (32 images)
+Full SAF evaluation macaroni2 (40 images)
+Full SAF evaluation pcb2 (40 images)
+A reproduced the archived full model; report -> experiment/zs_saf_full_model_finetune/source/comparison.json
+VisA selected frozen; details -> experiment/zs_saf_full_model_finetune/source/selection.json
+[2026-12-06 11:09:27] === saf_full_model_finetune rc=0 (attempt 1) ===
+[2026-12-06 11:09:27] === ALL DONE ===

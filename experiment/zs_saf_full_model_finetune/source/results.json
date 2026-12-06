@@ -1,0 +1,1446 @@
+{
+  "means": {
+    "frozen": {
+      "px_auroc": 0.9777781436151676,
+      "px_f1": 0.49110985834584603,
+      "px_ap": 0.46703131415239724,
+      "px_aupro": 0.9315138810736635,
+      "smp_auroc": 0.9983333333333334,
+      "smp_f1": 0.9914529864540872,
+      "smp_ap": 0.9984848484848484
+    },
+    "prototype_margin": {
+      "px_auroc": 0.9779085432163542,
+      "px_f1": 0.5093932749046659,
+      "px_ap": 0.48933639719667416,
+      "px_aupro": 0.9372177914085368,
+      "smp_auroc": 0.9983333333333334,
+      "smp_f1": 0.983739832400357,
+      "smp_ap": 0.9984126984126984
+    },
+    "full_model_saf": {
+      "px_auroc": 0.9801352904901884,
+      "px_f1": 0.5308799620274911,
+      "px_ap": 0.5185171882572288,
+      "px_aupro": 0.9471819101541915,
+      "smp_auroc": 0.9841666666666665,
+      "smp_f1": 0.9833229051542657,
+      "smp_ap": 0.9879821815754477
+    }
+  },
+  "per_class": {
+    "capsules": {
+      "metrics": {
+        "frozen": {
+          "px_auroc": 0.9981946523919775,
+          "px_f1": 0.7724255736644363,
+          "px_ap": 0.8480051945372774,
+          "px_aupro": 0.910156771647599,
+          "smp_auroc": 1.0,
+          "smp_f1": 0.999999995,
+          "smp_ap": 1.0
+        },
+        "prototype_margin": {
+          "px_auroc": 0.9987715525989425,
+          "px_f1": 0.7785177701430059,
+          "px_ap": 0.8639445381691891,
+          "px_aupro": 0.917184032369551,
+          "smp_auroc": 1.0,
+          "smp_f1": 0.999999995,
+          "smp_ap": 1.0
+        },
+        "full_model_saf": {
+          "px_auroc": 0.9992593951553442,
+          "px_f1": 0.7853481924871283,
+          "px_ap": 0.8807178251154836,
+          "px_aupro": 0.9404369772929622,
+          "smp_auroc": 1.0,
+          "smp_f1": 0.999999995,
+          "smp_ap": 1.0
+        }
+      },
+      "diag": [
+        {
+          "path": "capsules/Data/Images/Normal/196.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 0.4051987153448094,
+            "prototype_margin": 0.4884303837426415,
+            "full_model_saf": 0.6200323735672137
+          }
+        },
+        {
+          "path": "capsules/Data/Images/Normal/427.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 1.0937950291308571,
+            "prototype_margin": 1.5398397346803991,
+            "full_model_saf": 0.9816328023313925
+          }
+        },
+        {
+          "path": "capsules/Data/Images/Normal/297.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 0.46520220153158737,
+            "prototype_margin": 0.7782397009196775,
+            "full_model_saf": 1.0087363323549727
+          }
+        },
+        {
+          "path": "capsules/Data/Images/Normal/107.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": -0.023846867617385137,
+            "prototype_margin": 0.15801901081990166,
+            "full_model_saf": 0.23316648060122658
+          }
+        },
+        {
+          "path": "capsules/Data/Images/Normal/100.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 0.6614654557165978,
+            "prototype_margin": 1.0641991392760572,
+            "full_model_saf": 0.9616259214891096
+          }
+        },
+        {
+          "path": "capsules/Data/Images/Normal/400.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 0.8350201631892193,
+            "prototype_margin": 1.233575565407095,
+            "full_model_saf": 1.190793984049436
+          }
+        },
+        {
+          "path": "capsules/Data/Images/Normal/027.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 0.293165096600293,
+            "prototype_margin": 0.644230081980087,
+            "full_model_saf": 0.6298585899384788
+          }
+        },
+        {
+          "path": "capsules/Data/Images/Normal/483.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 0.9632134501522213,
+            "prototype_margin": 1.3108595821158948,
+            "full_model_saf": 1.40459188345443
+          }
+        },
+        {
+          "path": "capsules/Data/Images/Normal/168.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 0.6816734144926875,
+            "prototype_margin": 0.9525504639549429,
+            "full_model_saf": 0.5163442254491165
+          }
+        },
+        {
+          "path": "capsules/Data/Images/Normal/514.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 0.8910303041636449,
+            "prototype_margin": 0.9276507961938134,
+            "full_model_saf": 0.7170588738752757
+          }
+        },
+        {
+          "path": "capsules/Data/Images/Normal/152.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 0.2047696160634564,
+            "prototype_margin": 0.30430191196700423,
+            "full_model_saf": 0.5017417770189325
+          }
+        },
+        {
+          "path": "capsules/Data/Images/Normal/469.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 0.26990649406220835,
+            "prototype_margin": 0.500323864443971,
+            "full_model_saf": 0.7218692423015358
+          }
+        },
+        {
+          "path": "capsules/Data/Images/Anomaly/018.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 4.975437824118342,
+            "prototype_margin": 7.999751603415592,
+            "full_model_saf": 6.614491515987264
+          }
+        },
+        {
+          "path": "capsules/Data/Images/Anomaly/073.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 10.902083045642197,
+            "prototype_margin": 17.91967542542078,
+            "full_model_saf": 15.619307622404374
+          }
+        },
+        {
+          "path": "capsules/Data/Images/Anomaly/045.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 5.867717520882041,
+            "prototype_margin": 9.912540495023556,
+            "full_model_saf": 8.634366222237675
+          }
+        },
+        {
+          "path": "capsules/Data/Images/Anomaly/028.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 2.436069023400081,
+            "prototype_margin": 3.7721486489762808,
+            "full_model_saf": 3.480989671456635
+          }
+        },
+        {
+          "path": "capsules/Data/Images/Anomaly/094.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 2.317504887505353,
+            "prototype_margin": 3.385121621938417,
+            "full_model_saf": 2.965804964051938
+          }
+        },
+        {
+          "path": "capsules/Data/Images/Anomaly/016.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 3.9297728803109315,
+            "prototype_margin": 6.545735119397081,
+            "full_model_saf": 5.384476280318648
+          }
+        },
+        {
+          "path": "capsules/Data/Images/Anomaly/097.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 2.07872044694456,
+            "prototype_margin": 3.1092803185616273,
+            "full_model_saf": 2.403175126434862
+          }
+        },
+        {
+          "path": "capsules/Data/Images/Anomaly/077.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 8.633994881441282,
+            "prototype_margin": 13.578953619041613,
+            "full_model_saf": 11.652991060809185
+          }
+        },
+        {
+          "path": "capsules/Data/Images/Anomaly/046.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 7.136568848851425,
+            "prototype_margin": 11.889968881209098,
+            "full_model_saf": 9.961238028821247
+          }
+        },
+        {
+          "path": "capsules/Data/Images/Anomaly/095.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 2.4799723457749505,
+            "prototype_margin": 4.3106792002236,
+            "full_model_saf": 3.875321666174305
+          }
+        },
+        {
+          "path": "capsules/Data/Images/Anomaly/043.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 2.55473686400604,
+            "prototype_margin": 3.497381691764094,
+            "full_model_saf": 3.1085708161064005
+          }
+        },
+        {
+          "path": "capsules/Data/Images/Anomaly/084.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 9.81596241264768,
+            "prototype_margin": 15.316207287018118,
+            "full_model_saf": 13.226360793035349
+          }
+        },
+        {
+          "path": "capsules/Data/Images/Anomaly/066.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 2.337817690263521,
+            "prototype_margin": 4.559322897502194,
+            "full_model_saf": 4.068120243997989
+          }
+        },
+        {
+          "path": "capsules/Data/Images/Anomaly/065.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 4.256470322447381,
+            "prototype_margin": 6.810363251364558,
+            "full_model_saf": 5.418536669462593
+          }
+        },
+        {
+          "path": "capsules/Data/Images/Anomaly/064.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 6.629964419394611,
+            "prototype_margin": 11.321057974569008,
+            "full_model_saf": 10.49130681197149
+          }
+        },
+        {
+          "path": "capsules/Data/Images/Anomaly/072.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 10.829689283332934,
+            "prototype_margin": 17.661490081518803,
+            "full_model_saf": 15.563710033726167
+          }
+        },
+        {
+          "path": "capsules/Data/Images/Anomaly/098.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 2.3018534867718023,
+            "prototype_margin": 3.4086484929959076,
+            "full_model_saf": 3.2694325822937884
+          }
+        },
+        {
+          "path": "capsules/Data/Images/Anomaly/041.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 2.3241351579541956,
+            "prototype_margin": 3.403323482016475,
+            "full_model_saf": 2.6264509035160586
+          }
+        },
+        {
+          "path": "capsules/Data/Images/Anomaly/014.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 3.6679108851345554,
+            "prototype_margin": 5.542027087029825,
+            "full_model_saf": 4.589924375747609
+          }
+        },
+        {
+          "path": "capsules/Data/Images/Anomaly/091.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 3.9291826222450466,
+            "prototype_margin": 6.084481432091492,
+            "full_model_saf": 5.012600668410023
+          }
+        }
+      ],
+      "frozen_map_sha256": "8eb051d529e1bc4e7bdfbef2067edffeb5125142585c16822019d0d879e3c798"
+    },
+    "macaroni2": {
+      "metrics": {
+        "frozen": {
+          "px_auroc": 0.999229286338313,
+          "px_f1": 0.35022904804933774,
+          "px_ap": 0.28001139444949597,
+          "px_aupro": 0.9938698443607886,
+          "smp_auroc": 0.995,
+          "smp_f1": 0.9743589693622617,
+          "smp_ap": 0.9954545454545454
+        },
+        "prototype_margin": {
+          "px_auroc": 0.9993451099908928,
+          "px_f1": 0.36926851232676683,
+          "px_ap": 0.3006653111562958,
+          "px_aupro": 0.9942132042902465,
+          "smp_auroc": 0.9974999999999999,
+          "smp_f1": 0.9756097511005354,
+          "smp_ap": 0.9976190476190476
+        },
+        "full_model_saf": {
+          "px_auroc": 0.9995350514828839,
+          "px_f1": 0.4106538848998055,
+          "px_ap": 0.34484100374571586,
+          "px_aupro": 0.9963099303519554,
+          "smp_auroc": 0.985,
+          "smp_f1": 0.9756097511005354,
+          "smp_ap": 0.9836435144233132
+        }
+      },
+      "diag": [
+        {
+          "path": "macaroni2/Data/Images/Normal/0016.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 1.2406297161750868,
+            "prototype_margin": 1.6983172918775082,
+            "full_model_saf": 2.4065837347916714
+          }
+        },
+        {
+          "path": "macaroni2/Data/Images/Normal/0168.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 2.1564845085060744,
+            "prototype_margin": 2.7394064901726045,
+            "full_model_saf": 2.864719108516027
+          }
+        },
+        {
+          "path": "macaroni2/Data/Images/Normal/0490.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 2.9456496798106135,
+            "prototype_margin": 3.368813380642398,
+            "full_model_saf": 4.040875862878492
+          }
+        },
+        {
+          "path": "macaroni2/Data/Images/Normal/0286.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 2.7063989725481394,
+            "prototype_margin": 3.357190687980299,
+            "full_model_saf": 3.734283622919776
+          }
+        },
+        {
+          "path": "macaroni2/Data/Images/Normal/0920.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 2.503388729702328,
+            "prototype_margin": 3.162136992883196,
+            "full_model_saf": 3.4543006791168045
+          }
+        },
+        {
+          "path": "macaroni2/Data/Images/Normal/0790.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 1.1319580700578213,
+            "prototype_margin": 1.146133367015815,
+            "full_model_saf": 1.9496442260753488
+          }
+        },
+        {
+          "path": "macaroni2/Data/Images/Normal/0333.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 1.4849747649007177,
+            "prototype_margin": 1.9846740793475988,
+            "full_model_saf": 2.0910112924862228
+          }
+        },
+        {
+          "path": "macaroni2/Data/Images/Normal/0705.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 2.051571668109094,
+            "prototype_margin": 2.673922342303027,
+            "full_model_saf": 3.4635358770854663
+          }
+        },
+        {
+          "path": "macaroni2/Data/Images/Normal/0402.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 2.0417056679610797,
+            "prototype_margin": 2.7737732563559137,
+            "full_model_saf": 3.6942615292354506
+          }
+        },
+        {
+          "path": "macaroni2/Data/Images/Normal/0629.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 2.0647547562725506,
+            "prototype_margin": 2.7996263465831257,
+            "full_model_saf": 3.6231855454979325
+          }
+        },
+        {
+          "path": "macaroni2/Data/Images/Normal/0779.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 1.8116155837054297,
+            "prototype_margin": 2.0441564329769513,
+            "full_model_saf": 2.2840035994718866
+          }
+        },
+        {
+          "path": "macaroni2/Data/Images/Normal/0174.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 3.194240635569799,
+            "prototype_margin": 4.4002575518758995,
+            "full_model_saf": 5.056689176818106
+          }
+        },
+        {
+          "path": "macaroni2/Data/Images/Normal/0457.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 2.1537648382736867,
+            "prototype_margin": 2.7088716419051764,
+            "full_model_saf": 3.1313440161282116
+          }
+        },
+        {
+          "path": "macaroni2/Data/Images/Normal/0320.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 1.7488704804368767,
+            "prototype_margin": 1.9817563225972803,
+            "full_model_saf": 2.5320672099294574
+          }
+        },
+        {
+          "path": "macaroni2/Data/Images/Normal/0659.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 1.1446447532798678,
+            "prototype_margin": 1.324165064722798,
+            "full_model_saf": 2.2892791708596576
+          }
+        },
+        {
+          "path": "macaroni2/Data/Images/Normal/0967.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 1.299585567237179,
+            "prototype_margin": 1.4733509288007884,
+            "full_model_saf": 2.065850942886163
+          }
+        },
+        {
+          "path": "macaroni2/Data/Images/Normal/0215.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 2.0695667424152866,
+            "prototype_margin": 2.277973433587775,
+            "full_model_saf": 3.007790893216284
+          }
+        },
+        {
+          "path": "macaroni2/Data/Images/Normal/0869.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 0.08172112653092423,
+            "prototype_margin": 0.049314966379935155,
+            "full_model_saf": 1.2499968123184284
+          }
+        },
+        {
+          "path": "macaroni2/Data/Images/Normal/0764.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 2.7968808350832672,
+            "prototype_margin": 3.797433351608925,
+            "full_model_saf": 4.032387491196114
+          }
+        },
+        {
+          "path": "macaroni2/Data/Images/Normal/0488.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 1.4819173155615908,
+            "prototype_margin": 1.4901136805800335,
+            "full_model_saf": 2.446392435470866
+          }
+        },
+        {
+          "path": "macaroni2/Data/Images/Anomaly/013.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 4.69722573206616,
+            "prototype_margin": 6.540824701996167,
+            "full_model_saf": 6.773771236294355
+          }
+        },
+        {
+          "path": "macaroni2/Data/Images/Anomaly/032.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 4.856316315717659,
+            "prototype_margin": 6.450925488626104,
+            "full_model_saf": 6.6030966723542885
+          }
+        },
+        {
+          "path": "macaroni2/Data/Images/Anomaly/093.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 3.75522402400747,
+            "prototype_margin": 5.336939577518773,
+            "full_model_saf": 5.096348647567527
+          }
+        },
+        {
+          "path": "macaroni2/Data/Images/Anomaly/030.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 4.480474972794365,
+            "prototype_margin": 6.2405533780328755,
+            "full_model_saf": 5.672089954628661
+          }
+        },
+        {
+          "path": "macaroni2/Data/Images/Anomaly/087.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 4.335727463177921,
+            "prototype_margin": 5.905352113427735,
+            "full_model_saf": 5.3609772433882465
+          }
+        },
+        {
+          "path": "macaroni2/Data/Images/Anomaly/036.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 2.8915264974858608,
+            "prototype_margin": 4.285534700432122,
+            "full_model_saf": 4.442968079384107
+          }
+        },
+        {
+          "path": "macaroni2/Data/Images/Anomaly/041.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 3.543024155810585,
+            "prototype_margin": 4.4981709586092125,
+            "full_model_saf": 4.774755420003557
+          }
+        },
+        {
+          "path": "macaroni2/Data/Images/Anomaly/046.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 4.00910075005317,
+            "prototype_margin": 5.612408532715257,
+            "full_model_saf": 5.82648742770675
+          }
+        },
+        {
+          "path": "macaroni2/Data/Images/Anomaly/029.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 4.316136764491427,
+            "prototype_margin": 6.189914158395325,
+            "full_model_saf": 5.565715490229559
+          }
+        },
+        {
+          "path": "macaroni2/Data/Images/Anomaly/039.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 4.825600963393819,
+            "prototype_margin": 6.650757876906694,
+            "full_model_saf": 6.006603320007881
+          }
+        },
+        {
+          "path": "macaroni2/Data/Images/Anomaly/068.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 3.6025694399744768,
+            "prototype_margin": 4.930244369628532,
+            "full_model_saf": 5.169877616740908
+          }
+        },
+        {
+          "path": "macaroni2/Data/Images/Anomaly/025.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 3.576277957493922,
+            "prototype_margin": 5.018566704682272,
+            "full_model_saf": 4.483118314822096
+          }
+        },
+        {
+          "path": "macaroni2/Data/Images/Anomaly/034.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 3.875325382889825,
+            "prototype_margin": 5.302157834482717,
+            "full_model_saf": 5.437671433468254
+          }
+        },
+        {
+          "path": "macaroni2/Data/Images/Anomaly/000.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 5.792315707270349,
+            "prototype_margin": 7.532690223618726,
+            "full_model_saf": 6.707910180223831
+          }
+        },
+        {
+          "path": "macaroni2/Data/Images/Anomaly/031.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 3.9533572785727698,
+            "prototype_margin": 5.530545429002937,
+            "full_model_saf": 4.830707678797997
+          }
+        },
+        {
+          "path": "macaroni2/Data/Images/Anomaly/017.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 4.246867028644997,
+            "prototype_margin": 5.432930621368284,
+            "full_model_saf": 5.0741497985512165
+          }
+        },
+        {
+          "path": "macaroni2/Data/Images/Anomaly/024.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 4.498437330505686,
+            "prototype_margin": 5.984758064189724,
+            "full_model_saf": 5.5514620212154
+          }
+        },
+        {
+          "path": "macaroni2/Data/Images/Anomaly/089.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 6.3237220658424595,
+            "prototype_margin": 8.606177892492475,
+            "full_model_saf": 8.052208678166611
+          }
+        },
+        {
+          "path": "macaroni2/Data/Images/Anomaly/057.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 3.463441733050544,
+            "prototype_margin": 5.0114685668033765,
+            "full_model_saf": 4.832983352502827
+          }
+        },
+        {
+          "path": "macaroni2/Data/Images/Anomaly/038.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 3.6644567674816058,
+            "prototype_margin": 5.048751668091461,
+            "full_model_saf": 5.010220673838969
+          }
+        }
+      ],
+      "frozen_map_sha256": "69ac994d20a8a143b22f1dfe926c998ad7d12c68c43d5fb768ade63e80064f38"
+    },
+    "pcb2": {
+      "metrics": {
+        "frozen": {
+          "px_auroc": 0.9359104921152123,
+          "px_f1": 0.35067495332376414,
+          "px_ap": 0.2730773534704185,
+          "px_aupro": 0.8905150272126029,
+          "smp_auroc": 1.0,
+          "smp_f1": 0.999999995,
+          "smp_ap": 1.0
+        },
+        "prototype_margin": {
+          "px_auroc": 0.9356089670592271,
+          "px_f1": 0.3803935422442248,
+          "px_ap": 0.30339934226453735,
+          "px_aupro": 0.9002561375658126,
+          "smp_auroc": 0.9974999999999999,
+          "smp_f1": 0.9756097511005354,
+          "smp_ap": 0.9976190476190476
+        },
+        "full_model_saf": {
+          "px_auroc": 0.9416114248323371,
+          "px_f1": 0.39663780869553944,
+          "px_ap": 0.32999273591048706,
+          "px_aupro": 0.9047988228176568,
+          "smp_auroc": 0.9674999999999999,
+          "smp_f1": 0.9743589693622617,
+          "smp_ap": 0.9803030303030302
+        }
+      },
+      "diag": [
+        {
+          "path": "pcb2/Data/Images/Normal/0208.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 2.027779264893555,
+            "prototype_margin": 3.4502700978191623,
+            "full_model_saf": 2.6130716153930074
+          }
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0394.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 0.5826014494856407,
+            "prototype_margin": 1.7074613551017217,
+            "full_model_saf": 0.7815777886119408
+          }
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0016.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 1.5425947713550516,
+            "prototype_margin": 2.9919863276125347,
+            "full_model_saf": 2.243023846165772
+          }
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0011.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 2.0270444543534545,
+            "prototype_margin": 3.2306255941260495,
+            "full_model_saf": 2.4010466654470406
+          }
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0730.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 1.628564437761063,
+            "prototype_margin": 3.1070978830975866,
+            "full_model_saf": 2.3746862202111787
+          }
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0952.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 0.8824677101980198,
+            "prototype_margin": 2.0061997653109733,
+            "full_model_saf": 1.4213932722152625
+          }
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0402.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 1.0536935018717737,
+            "prototype_margin": 2.0728198254597787,
+            "full_model_saf": 1.590359871192614
+          }
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0400.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 0.9580716600957984,
+            "prototype_margin": 2.381035325621242,
+            "full_model_saf": 1.6414085757611456
+          }
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0796.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 0.4852673491635865,
+            "prototype_margin": 1.8136277343389855,
+            "full_model_saf": 1.197456667763337
+          }
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0968.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": -0.7902536879409037,
+            "prototype_margin": 0.7778721023576642,
+            "full_model_saf": 0.7838746790535112
+          }
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0483.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 0.643825152743857,
+            "prototype_margin": 1.9631091038971775,
+            "full_model_saf": 1.2696726736696524
+          }
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0514.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 1.0737243097681761,
+            "prototype_margin": 2.6428475472839743,
+            "full_model_saf": 1.7665377181571897
+          }
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0659.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 1.39732983679744,
+            "prototype_margin": 2.3758075966674097,
+            "full_model_saf": 1.5680534210562451
+          }
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0779.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": -0.4141587445106619,
+            "prototype_margin": 1.0978399304182562,
+            "full_model_saf": 1.07475787340464
+          }
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0954.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": -0.7125201692779717,
+            "prototype_margin": 0.5569333761911913,
+            "full_model_saf": 0.3068901194374103
+          }
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0187.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 1.0412020405355784,
+            "prototype_margin": 2.373709899803894,
+            "full_model_saf": 1.6459305520879055
+          }
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0525.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 1.4660591411821418,
+            "prototype_margin": 2.932181549663624,
+            "full_model_saf": 2.2874849363091077
+          }
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0619.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": 1.107767636205538,
+            "prototype_margin": 2.4846740044718114,
+            "full_model_saf": 1.435625058610595
+          }
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0935.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": -0.7215937795423761,
+            "prototype_margin": 0.5813896822105449,
+            "full_model_saf": 0.5538041986644384
+          }
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0869.JPG",
+          "label": 0,
+          "scores": {
+            "frozen": -1.4410785653565863,
+            "prototype_margin": -0.22253481179495319,
+            "full_model_saf": -0.1991183921329591
+          }
+        },
+        {
+          "path": "pcb2/Data/Images/Anomaly/030.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 6.790636321165651,
+            "prototype_margin": 9.353400052158719,
+            "full_model_saf": 6.940386620253831
+          }
+        },
+        {
+          "path": "pcb2/Data/Images/Anomaly/045.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 3.5089819489067473,
+            "prototype_margin": 5.3612014875561105,
+            "full_model_saf": 3.7407322154207563
+          }
+        },
+        {
+          "path": "pcb2/Data/Images/Anomaly/035.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 3.6814213527474497,
+            "prototype_margin": 5.5470188902946305,
+            "full_model_saf": 4.2854236256951745
+          }
+        },
+        {
+          "path": "pcb2/Data/Images/Anomaly/009.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 7.609856393402742,
+            "prototype_margin": 10.635465930837169,
+            "full_model_saf": 8.73667884469728
+          }
+        },
+        {
+          "path": "pcb2/Data/Images/Anomaly/096.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 5.633897801090823,
+            "prototype_margin": 8.74953115636695,
+            "full_model_saf": 8.080016050314155
+          }
+        },
+        {
+          "path": "pcb2/Data/Images/Anomaly/029.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 6.22111334272152,
+            "prototype_margin": 10.650055210831859,
+            "full_model_saf": 8.456089432278336
+          }
+        },
+        {
+          "path": "pcb2/Data/Images/Anomaly/059.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 2.229110165045184,
+            "prototype_margin": 3.421123667317578,
+            "full_model_saf": 1.2500267598269628
+          }
+        },
+        {
+          "path": "pcb2/Data/Images/Anomaly/024.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 7.263116842342457,
+            "prototype_margin": 10.614487031818298,
+            "full_model_saf": 9.159101692510927
+          }
+        },
+        {
+          "path": "pcb2/Data/Images/Anomaly/001.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 4.4799034785756815,
+            "prototype_margin": 7.681490820245082,
+            "full_model_saf": 6.2667178653110165
+          }
+        },
+        {
+          "path": "pcb2/Data/Images/Anomaly/068.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 3.8621879810833413,
+            "prototype_margin": 6.576273704354567,
+            "full_model_saf": 5.308599537128117
+          }
+        },
+        {
+          "path": "pcb2/Data/Images/Anomaly/052.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 2.130942290926859,
+            "prototype_margin": 4.04114767241146,
+            "full_model_saf": 2.6430877393867984
+          }
+        },
+        {
+          "path": "pcb2/Data/Images/Anomaly/088.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 2.9971974718676173,
+            "prototype_margin": 4.840659526742354,
+            "full_model_saf": 4.302422773955718
+          }
+        },
+        {
+          "path": "pcb2/Data/Images/Anomaly/060.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 3.6480616355623536,
+            "prototype_margin": 6.274446462503241,
+            "full_model_saf": 5.02709178949597
+          }
+        },
+        {
+          "path": "pcb2/Data/Images/Anomaly/046.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 6.122052490299642,
+            "prototype_margin": 8.735857607978945,
+            "full_model_saf": 6.790688116320806
+          }
+        },
+        {
+          "path": "pcb2/Data/Images/Anomaly/040.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 4.078875500132109,
+            "prototype_margin": 6.037303176614702,
+            "full_model_saf": 4.396781090939411
+          }
+        },
+        {
+          "path": "pcb2/Data/Images/Anomaly/078.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 5.367809895379197,
+            "prototype_margin": 7.936938908163684,
+            "full_model_saf": 6.775081430322292
+          }
+        },
+        {
+          "path": "pcb2/Data/Images/Anomaly/093.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 4.295201913223458,
+            "prototype_margin": 7.8171773974423004,
+            "full_model_saf": 6.596621895580961
+          }
+        },
+        {
+          "path": "pcb2/Data/Images/Anomaly/082.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 4.66717700520687,
+            "prototype_margin": 7.1828270679638635,
+            "full_model_saf": 5.6773793766815865
+          }
+        },
+        {
+          "path": "pcb2/Data/Images/Anomaly/021.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 7.905764812000455,
+            "prototype_margin": 11.905959954918652,
+            "full_model_saf": 10.147441441863755
+          }
+        },
+        {
+          "path": "pcb2/Data/Images/Anomaly/055.JPG",
+          "label": 1,
+          "scores": {
+            "frozen": 3.0258665310141923,
+            "prototype_margin": 4.6189328779777545,
+            "full_model_saf": 3.0948243875785213
+          }
+        }
+      ],
+      "frozen_map_sha256": "a3946ebd46b827bddde86f5114b3b655f3b87be274d60bcb2a63a1134f7e0783"
+    }
+  },
+  "matched_fpr_vs_frozen": {
+    "prototype_margin": {
+      "background_sampling_stride": 4,
+      "operating_points": [
+        {
+          "requested_fpr": 0.01,
+          "thresholds": {
+            "baseline": -12.754365568160983,
+            "candidate": -7.425506625175436
+          },
+          "reference_background_fpr": 0.010077482052063222,
+          "reference_region_recall": 0.7624309392265194,
+          "reference_small_region_recall": 0.7588235294117647,
+          "counts": {
+            "background_pixels": 29987848,
+            "background_false_positives": 302663,
+            "regions": 181,
+            "detected": 153,
+            "small_regions": 170,
+            "small_baseline_detected": 129,
+            "small_detected": 142,
+            "baseline_detected": 138,
+            "lost": 0,
+            "base_boundary_f1": 13.188549684474275,
+            "candidate_boundary_f1": 7.796166585894974,
+            "boundary_background_pixels": 140890,
+            "base_boundary_fp": 75892,
+            "candidate_boundary_fp": 86802,
+            "baseline_missed": 43,
+            "recovered": 15
+          },
+          "region_recall": 0.8453038674033149,
+          "small_region_recall": 0.8352941176470589,
+          "recovered_rate": 0.3488372093023256,
+          "lost_rate": 0.0,
+          "baseline_boundary_f1": 0.09556920061213242,
+          "candidate_boundary_f1": 0.056493960767354884,
+          "baseline_boundary_background_fpr": 0.5386613670239194,
+          "candidate_boundary_background_fpr": 0.6160976648449145,
+          "background_fpr": 0.010092854945776702
+        },
+        {
+          "requested_fpr": 0.04,
+          "thresholds": {
+            "baseline": -19.47724922180176,
+            "candidate": -12.14887371063233
+          },
+          "reference_background_fpr": 0.04031719781959679,
+          "reference_region_recall": 0.850828729281768,
+          "reference_small_region_recall": 0.8411764705882353,
+          "counts": {
+            "background_pixels": 29987848,
+            "background_false_positives": 1208848,
+            "regions": 181,
+            "detected": 165,
+            "small_regions": 170,
+            "small_baseline_detected": 143,
+            "small_detected": 154,
+            "baseline_detected": 154,
+            "lost": 0,
+            "base_boundary_f1": 10.998210899309042,
+            "candidate_boundary_f1": 4.344483409620914,
+            "boundary_background_pixels": 156648,
+            "base_boundary_fp": 101039,
+            "candidate_boundary_fp": 115087,
+            "baseline_missed": 27,
+            "recovered": 11
+          },
+          "region_recall": 0.9116022099447514,
+          "small_region_recall": 0.9058823529411765,
+          "recovered_rate": 0.4074074074074074,
+          "lost_rate": 0.0,
+          "baseline_boundary_f1": 0.07141695389161716,
+          "candidate_boundary_f1": 0.02821093123130464,
+          "baseline_boundary_background_fpr": 0.6450066390889128,
+          "candidate_boundary_background_fpr": 0.7346854093253664,
+          "background_fpr": 0.04031126208189397
+        }
+      ]
+    },
+    "full_model_saf": {
+      "background_sampling_stride": 4,
+      "operating_points": [
+        {
+          "requested_fpr": 0.01,
+          "thresholds": {
+            "baseline": -12.754365568160983,
+            "candidate": -22.611311740875212
+          },
+          "reference_background_fpr": 0.010077482052063222,
+          "reference_region_recall": 0.7624309392265194,
+          "reference_small_region_recall": 0.7588235294117647,
+          "counts": {
+            "background_pixels": 29987848,
+            "background_false_positives": 301105,
+            "regions": 181,
+            "detected": 151,
+            "small_regions": 170,
+            "small_baseline_detected": 129,
+            "small_detected": 140,
+            "baseline_detected": 138,
+            "lost": 0,
+            "base_boundary_f1": 13.188549684474275,
+            "candidate_boundary_f1": 7.159258287308921,
+            "boundary_background_pixels": 140890,
+            "base_boundary_fp": 75892,
+            "candidate_boundary_fp": 94617,
+            "baseline_missed": 43,
+            "recovered": 13
+          },
+          "region_recall": 0.8342541436464088,
+          "small_region_recall": 0.8235294117647058,
+          "recovered_rate": 0.3023255813953488,
+          "lost_rate": 0.0,
+          "baseline_boundary_f1": 0.09556920061213242,
+          "candidate_boundary_f1": 0.051878683241368996,
+          "baseline_boundary_background_fpr": 0.5386613670239194,
+          "candidate_boundary_background_fpr": 0.6715664702959756,
+          "background_fpr": 0.010040900567456525
+        },
+        {
+          "requested_fpr": 0.04,
+          "thresholds": {
+            "baseline": -19.47724922180176,
+            "candidate": -26.8895565032959
+          },
+          "reference_background_fpr": 0.04031719781959679,
+          "reference_region_recall": 0.850828729281768,
+          "reference_small_region_recall": 0.8411764705882353,
+          "counts": {
+            "background_pixels": 29987848,
+            "background_false_positives": 1209877,
+            "regions": 181,
+            "detected": 163,
+            "small_regions": 170,
+            "small_baseline_detected": 143,
+            "small_detected": 152,
+            "baseline_detected": 154,
+            "lost": 1,
+            "base_boundary_f1": 10.998210899309042,
+            "candidate_boundary_f1": 1.8370862492352065,
+            "boundary_background_pixels": 156648,
+            "base_boundary_fp": 101039,
+            "candidate_boundary_fp": 126387,
+            "baseline_missed": 27,
+            "recovered": 10
+          },
+          "region_recall": 0.9005524861878453,
+          "small_region_recall": 0.8941176470588236,
+          "recovered_rate": 0.37037037037037035,
+          "lost_rate": 0.006493506493506494,
+          "baseline_boundary_f1": 0.07141695389161716,
+          "candidate_boundary_f1": 0.011929131488540301,
+          "baseline_boundary_background_fpr": 0.6450066390889128,
+          "candidate_boundary_background_fpr": 0.8068216638578214,
+          "background_fpr": 0.04034557598131083
+        }
+      ]
+    }
+  },
+  "inputs": {
+    "protocol": "saf_full_model_finetune_v1",
+    "settings": {
+      "variant": "a1",
+      "propagation": "replace",
+      "alpha": 0.3,
+      "topk": 8,
+      "window": 5,
+      "dino_layer": -1,
+      "z0_mode": "sum",
+      "topk_ratio": 0.01,
+      "image_score": "evidence",
+      "patch_weight": 0.25,
+      "relation_weight": 0.25,
+      "pixel_weight": 0.5,
+      "structure_image_weight": 0.0,
+      "structure_pixel_weight": 0.5,
+      "window_weight": 0.0,
+      "pixel_gate_strength": 0.0,
+      "alternate_evidence_ckpt": null,
+      "visualad_baseline": false,
+      "restored_ln_post": true,
+      "image_size": 518,
+      "limit_per_class": 0,
+      "shuffle_check": false,
+      "pro_mode": "visualad"
+    },
+    "device": "cuda:0",
+    "source_root": "/media/lenovo/sda7/pz/data/visa",
+    "source_manifest_sha256": "1e2148fd1604a3e4b9c2f52e263e80ca83868242aab4036af211ade91fcafb89",
+    "saf": {
+      "base_checkpoint_sha256": "5a97de387c00984be6727dbb1d3c458f33acd4827bc0f57a67fd71fb058c26af",
+      "checkpoint_sha256": {
+        "control": "517cc0ea79596489f33e88f4fe99dac491291965cda54c166c5d1a4bfb283dcf",
+        "prototype_margin": "4a9a0d89e17e4cf93a8a7e8dc9bb98ef76e339b4f04be537b86d0c610da2aa5f"
+      },
+      "source_selection_sha256": "aa67a54195b6e5ae37e917b7c2d52e75a7f99b9892d3287038253f0ab8665b4e"
+    },
+    "checkpoint_sha256": "5a97de387c00984be6727dbb1d3c458f33acd4827bc0f57a67fd71fb058c26af",
+    "structured_sha256": "5f5d696f4975a8f371005fa5889901e2157ebd0e7ed83caae865eee3f5a21ab5",
+    "structure_sha256": "8604bfd4edf11a8babfb175528488001420c4b79ab41dcdc93185c56d24e5579",
+    "training": {
+      "seed": 42,
+      "epochs": 3,
+      "steps_per_epoch": 150,
+      "pairs_per_step": 2,
+      "learning_rate": 0.0001,
+      "prototype_margin": 0.2,
+      "hard_patches": 8,
+      "minimum_patch_coverage": 0.1,
+      "patch_margin_weight": 0.25,
+      "small_region_weight": 0.25,
+      "image_margin": 0.25,
+      "anchor_weight": 0.5,
+      "keep_teacher_gap": 0.5,
+      "region_margin": 0.5,
+      "background_fraction": 0.01
+    },
+    "holdout_classes": [
+      "capsules",
+      "macaroni2",
+      "pcb2"
+    ],
+    "adapted_calibration_paths": [
+      "candle/Data/Images/Normal/0921.JPG",
+      "candle/Data/Images/Normal/0476.JPG",
+      "candle/Data/Images/Normal/0458.JPG",
+      "candle/Data/Images/Normal/0226.JPG",
+      "candle/Data/Images/Normal/0638.JPG",
+      "candle/Data/Images/Normal/0667.JPG",
+      "candle/Data/Images/Normal/0710.JPG",
+      "candle/Data/Images/Normal/0181.JPG",
+      "cashew/Data/Images/Normal/245.JPG",
+      "cashew/Data/Images/Normal/246.JPG",
+      "cashew/Data/Images/Normal/038.JPG",
+      "cashew/Data/Images/Normal/056.JPG",
+      "cashew/Data/Images/Normal/360.JPG",
+      "cashew/Data/Images/Normal/116.JPG",
+      "cashew/Data/Images/Normal/401.JPG",
+      "cashew/Data/Images/Normal/418.JPG",
+      "chewinggum/Data/Images/Normal/358.JPG",
+      "chewinggum/Data/Images/Normal/266.JPG",
+      "chewinggum/Data/Images/Normal/034.JPG",
+      "chewinggum/Data/Images/Normal/389.JPG",
+      "chewinggum/Data/Images/Normal/066.JPG",
+      "chewinggum/Data/Images/Normal/201.JPG",
+      "chewinggum/Data/Images/Normal/404.JPG",
+      "chewinggum/Data/Images/Normal/119.JPG",
+      "fryum/Data/Images/Normal/204.JPG",
+      "fryum/Data/Images/Normal/358.JPG",
+      "fryum/Data/Images/Normal/292.JPG",
+      "fryum/Data/Images/Normal/465.JPG",
+      "fryum/Data/Images/Normal/151.JPG",
+      "fryum/Data/Images/Normal/434.JPG",
+      "fryum/Data/Images/Normal/283.JPG",
+      "fryum/Data/Images/Normal/061.JPG",
+      "macaroni1/Data/Images/Normal/0277.JPG",
+      "macaroni1/Data/Images/Normal/0431.JPG",
+      "macaroni1/Data/Images/Normal/0476.JPG",
+      "macaroni1/Data/Images/Normal/0343.JPG",
+      "macaroni1/Data/Images/Normal/0725.JPG",
+      "macaroni1/Data/Images/Normal/0346.JPG",
+      "macaroni1/Data/Images/Normal/0121.JPG",
+      "macaroni1/Data/Images/Normal/0459.JPG",
+      "pcb1/Data/Images/Normal/0179.JPG",
+      "pcb1/Data/Images/Normal/0519.JPG",
+      "pcb1/Data/Images/Normal/0511.JPG",
+      "pcb1/Data/Images/Normal/0400.JPG",
+      "pcb1/Data/Images/Normal/0242.JPG",
+      "pcb1/Data/Images/Normal/0945.JPG",
+      "pcb1/Data/Images/Normal/0439.JPG",
+      "pcb1/Data/Images/Normal/0195.JPG",
+      "pcb3/Data/Images/Normal/0619.JPG",
+      "pcb3/Data/Images/Normal/0163.JPG",
+      "pcb3/Data/Images/Normal/0952.JPG",
+      "pcb3/Data/Images/Normal/0193.JPG",
+      "pcb3/Data/Images/Normal/0052.JPG",
+      "pcb3/Data/Images/Normal/0888.JPG",
+      "pcb3/Data/Images/Normal/0810.JPG",
+      "pcb3/Data/Images/Normal/0271.JPG",
+      "pcb4/Data/Images/Normal/0523.JPG",
+      "pcb4/Data/Images/Normal/0639.JPG",
+      "pcb4/Data/Images/Normal/0718.JPG",
+      "pcb4/Data/Images/Normal/0720.JPG",
+      "pcb4/Data/Images/Normal/0665.JPG",
+      "pcb4/Data/Images/Normal/0431.JPG",
+      "pcb4/Data/Images/Normal/0499.JPG",
+      "pcb4/Data/Images/Normal/0432.JPG",
+      "pipe_fryum/Data/Images/Normal/117.JPG",
+      "pipe_fryum/Data/Images/Normal/380.JPG",
+      "pipe_fryum/Data/Images/Normal/099.JPG",
+      "pipe_fryum/Data/Images/Normal/256.JPG",
+      "pipe_fryum/Data/Images/Normal/073.JPG",
+      "pipe_fryum/Data/Images/Normal/000.JPG",
+      "pipe_fryum/Data/Images/Normal/474.JPG",
+      "pipe_fryum/Data/Images/Normal/258.JPG"
+    ],
+    "prototype_margin_training_sha256": "cbd1406e0bb1eb399a271c2d82fffcbc1226055b51e7c93c3176ed8d37afcca4",
+    "training_sha256": "0f82f9046925cec3d90931752c4a8e58227255118f34c5006fba0b93b75f7935",
+    "calibration_sha256": "61568017394a4bac259afc040ab3b0356ca3bd6dd7b6c79a99003ae4ba32bb8e",
+    "split": "val",
+    "archived_results_sha256": "360c6972d634def384dea79291e5464341c25be2c65af6d046715d7e4eff3caa"
+  }
+}

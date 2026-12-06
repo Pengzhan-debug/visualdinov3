@@ -1,0 +1,214 @@
+{
+  "inputs": {
+    "protocol": "saf_full_model_finetune_v1",
+    "settings": {
+      "variant": "a1",
+      "propagation": "replace",
+      "alpha": 0.3,
+      "topk": 8,
+      "window": 5,
+      "dino_layer": -1,
+      "z0_mode": "sum",
+      "topk_ratio": 0.01,
+      "image_score": "evidence",
+      "patch_weight": 0.25,
+      "relation_weight": 0.25,
+      "pixel_weight": 0.5,
+      "structure_image_weight": 0.0,
+      "structure_pixel_weight": 0.5,
+      "window_weight": 0.0,
+      "pixel_gate_strength": 0.0,
+      "alternate_evidence_ckpt": null,
+      "visualad_baseline": false,
+      "restored_ln_post": true,
+      "image_size": 518,
+      "limit_per_class": 0,
+      "shuffle_check": false,
+      "pro_mode": "visualad"
+    },
+    "device": "cuda:0",
+    "source_root": "/media/lenovo/sda7/pz/data/visa",
+    "source_manifest_sha256": "1e2148fd1604a3e4b9c2f52e263e80ca83868242aab4036af211ade91fcafb89",
+    "saf": {
+      "base_checkpoint_sha256": "5a97de387c00984be6727dbb1d3c458f33acd4827bc0f57a67fd71fb058c26af",
+      "checkpoint_sha256": {
+        "control": "517cc0ea79596489f33e88f4fe99dac491291965cda54c166c5d1a4bfb283dcf",
+        "prototype_margin": "4a9a0d89e17e4cf93a8a7e8dc9bb98ef76e339b4f04be537b86d0c610da2aa5f"
+      },
+      "source_selection_sha256": "aa67a54195b6e5ae37e917b7c2d52e75a7f99b9892d3287038253f0ab8665b4e"
+    },
+    "checkpoint_sha256": "5a97de387c00984be6727dbb1d3c458f33acd4827bc0f57a67fd71fb058c26af",
+    "structured_sha256": "5f5d696f4975a8f371005fa5889901e2157ebd0e7ed83caae865eee3f5a21ab5",
+    "structure_sha256": "8604bfd4edf11a8babfb175528488001420c4b79ab41dcdc93185c56d24e5579",
+    "training": {
+      "seed": 42,
+      "epochs": 3,
+      "steps_per_epoch": 150,
+      "pairs_per_step": 2,
+      "learning_rate": 0.0001,
+      "prototype_margin": 0.2,
+      "hard_patches": 8,
+      "minimum_patch_coverage": 0.1,
+      "patch_margin_weight": 0.25,
+      "small_region_weight": 0.25,
+      "image_margin": 0.25,
+      "anchor_weight": 0.5,
+      "keep_teacher_gap": 0.5,
+      "region_margin": 0.5,
+      "background_fraction": 0.01
+    },
+    "holdout_classes": [
+      "capsules",
+      "macaroni2",
+      "pcb2"
+    ],
+    "adapted_calibration_paths": [
+      "candle/Data/Images/Normal/0921.JPG",
+      "candle/Data/Images/Normal/0476.JPG",
+      "candle/Data/Images/Normal/0458.JPG",
+      "candle/Data/Images/Normal/0226.JPG",
+      "candle/Data/Images/Normal/0638.JPG",
+      "candle/Data/Images/Normal/0667.JPG",
+      "candle/Data/Images/Normal/0710.JPG",
+      "candle/Data/Images/Normal/0181.JPG",
+      "cashew/Data/Images/Normal/245.JPG",
+      "cashew/Data/Images/Normal/246.JPG",
+      "cashew/Data/Images/Normal/038.JPG",
+      "cashew/Data/Images/Normal/056.JPG",
+      "cashew/Data/Images/Normal/360.JPG",
+      "cashew/Data/Images/Normal/116.JPG",
+      "cashew/Data/Images/Normal/401.JPG",
+      "cashew/Data/Images/Normal/418.JPG",
+      "chewinggum/Data/Images/Normal/358.JPG",
+      "chewinggum/Data/Images/Normal/266.JPG",
+      "chewinggum/Data/Images/Normal/034.JPG",
+      "chewinggum/Data/Images/Normal/389.JPG",
+      "chewinggum/Data/Images/Normal/066.JPG",
+      "chewinggum/Data/Images/Normal/201.JPG",
+      "chewinggum/Data/Images/Normal/404.JPG",
+      "chewinggum/Data/Images/Normal/119.JPG",
+      "fryum/Data/Images/Normal/204.JPG",
+      "fryum/Data/Images/Normal/358.JPG",
+      "fryum/Data/Images/Normal/292.JPG",
+      "fryum/Data/Images/Normal/465.JPG",
+      "fryum/Data/Images/Normal/151.JPG",
+      "fryum/Data/Images/Normal/434.JPG",
+      "fryum/Data/Images/Normal/283.JPG",
+      "fryum/Data/Images/Normal/061.JPG",
+      "macaroni1/Data/Images/Normal/0277.JPG",
+      "macaroni1/Data/Images/Normal/0431.JPG",
+      "macaroni1/Data/Images/Normal/0476.JPG",
+      "macaroni1/Data/Images/Normal/0343.JPG",
+      "macaroni1/Data/Images/Normal/0725.JPG",
+      "macaroni1/Data/Images/Normal/0346.JPG",
+      "macaroni1/Data/Images/Normal/0121.JPG",
+      "macaroni1/Data/Images/Normal/0459.JPG",
+      "pcb1/Data/Images/Normal/0179.JPG",
+      "pcb1/Data/Images/Normal/0519.JPG",
+      "pcb1/Data/Images/Normal/0511.JPG",
+      "pcb1/Data/Images/Normal/0400.JPG",
+      "pcb1/Data/Images/Normal/0242.JPG",
+      "pcb1/Data/Images/Normal/0945.JPG",
+      "pcb1/Data/Images/Normal/0439.JPG",
+      "pcb1/Data/Images/Normal/0195.JPG",
+      "pcb3/Data/Images/Normal/0619.JPG",
+      "pcb3/Data/Images/Normal/0163.JPG",
+      "pcb3/Data/Images/Normal/0952.JPG",
+      "pcb3/Data/Images/Normal/0193.JPG",
+      "pcb3/Data/Images/Normal/0052.JPG",
+      "pcb3/Data/Images/Normal/0888.JPG",
+      "pcb3/Data/Images/Normal/0810.JPG",
+      "pcb3/Data/Images/Normal/0271.JPG",
+      "pcb4/Data/Images/Normal/0523.JPG",
+      "pcb4/Data/Images/Normal/0639.JPG",
+      "pcb4/Data/Images/Normal/0718.JPG",
+      "pcb4/Data/Images/Normal/0720.JPG",
+      "pcb4/Data/Images/Normal/0665.JPG",
+      "pcb4/Data/Images/Normal/0431.JPG",
+      "pcb4/Data/Images/Normal/0499.JPG",
+      "pcb4/Data/Images/Normal/0432.JPG",
+      "pipe_fryum/Data/Images/Normal/117.JPG",
+      "pipe_fryum/Data/Images/Normal/380.JPG",
+      "pipe_fryum/Data/Images/Normal/099.JPG",
+      "pipe_fryum/Data/Images/Normal/256.JPG",
+      "pipe_fryum/Data/Images/Normal/073.JPG",
+      "pipe_fryum/Data/Images/Normal/000.JPG",
+      "pipe_fryum/Data/Images/Normal/474.JPG",
+      "pipe_fryum/Data/Images/Normal/258.JPG"
+    ],
+    "prototype_margin_training_sha256": "cbd1406e0bb1eb399a271c2d82fffcbc1226055b51e7c93c3176ed8d37afcca4"
+  },
+  "checkpoint_sha256": "abec466d76142c6a1f5abda2edbfb0dc30d8b812be05a4e7a5b0838c886dcbea",
+  "training_classes": {
+    "candle": 1060,
+    "cashew": 570,
+    "chewinggum": 573,
+    "fryum": 570,
+    "macaroni1": 1060,
+    "pcb1": 1064,
+    "pcb3": 1066,
+    "pcb4": 1065,
+    "pipe_fryum": 570
+  },
+  "initial_z0": {
+    "mean": -9.016636848449707,
+    "std": 4.587984085083008
+  },
+  "final_z0": {
+    "mean": -25.390241622924805,
+    "std": 4.067750930786133
+  },
+  "epochs": [
+    {
+      "losses": {
+        "segmentation": 3.4012650426228843,
+        "image_rank": 0.056896117456825455,
+        "image_anchor": 0.0006498392946094556,
+        "patch_margin": 0.5726629655513291,
+        "small_region": 1.7350658524781466
+      },
+      "used_z0": {
+        "mean": -9.016636848449707,
+        "std": 4.587984085083008
+      },
+      "end_z0": {
+        "mean": -18.90727996826172,
+        "std": 4.907052040100098
+      }
+    },
+    {
+      "losses": {
+        "segmentation": 3.3619555266698202,
+        "image_rank": 0.05608874896925342,
+        "image_anchor": 0.0034617026425438216,
+        "patch_margin": 0.42467308239700896,
+        "small_region": 1.0570570788284144
+      },
+      "used_z0": {
+        "mean": -18.90727996826172,
+        "std": 4.907052040100098
+      },
+      "end_z0": {
+        "mean": -21.996288299560547,
+        "std": 4.662621974945068
+      }
+    },
+    {
+      "losses": {
+        "segmentation": 3.299424829483032,
+        "image_rank": 0.04703021401221026,
+        "image_anchor": 0.004093703231547966,
+        "patch_margin": 0.3351482843098832,
+        "small_region": 1.1430954596446827
+      },
+      "used_z0": {
+        "mean": -21.996288299560547,
+        "std": 4.662621974945068
+      },
+      "end_z0": {
+        "mean": -25.390241622924805,
+        "std": 4.067750930786133
+      }
+    }
+  ]
+}
