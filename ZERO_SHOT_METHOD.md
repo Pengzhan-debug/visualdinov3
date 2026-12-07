@@ -873,3 +873,25 @@ python -m zero_shot.saf_hard_image_target_diagnostic \
 默认读取 `experiment/zs_saf_full_model_finetune/source/full_model_saf.pth` 和 `experiment/zs_saf_hard_image_pairs/source/hard_image_saf.pth`。如训练输出目录不同，分别用 `--full_model_run` 和 `--hard_run` 指定。运行期间的临时热图需要约 6 GB 磁盘空间。
 
 结果写入 `experiment/zs_saf_hard_image_pairs/mvtec_exploratory/`，报告标记 `exploratory: true`，记录 A 的复现检查、`E_minus_A`、`E_minus_D` 和 `meets_target_criteria.hard_image_saf`。通过线与第 22 节一致。相同输入签名的重跑复用已有结果。
+
+## 25. 共享投影的局部与结构双输出头
+
+F 将 A 的局部证据头和结构定位头合到一个模块。DINOv3 第 12、18 层各做一次归一化和 `1×1` 投影。投影初始化由 A 的局部与结构通道拼接。局部读出和结构读出起初各自选择 A 对应的通道，之后两路都可学习利用全部共享通道。首个训练批次会在数值容差内核对两路初始 logits，并记录与 A 的最大绝对误差。
+
+局部输出仍产生 Top 1% 图像证据和有符号像素残差。结构输出仍用局部特征、与图内均值的差和卷积预测结构热图，只将其正向残差加到像素结果。A 与 F 共用同一次 VisualAD 前向得到的 `Z0`、冻结的 `4×4` 关系分数、A1 图传播、A 的校准尺度与融合权重。对比固定在 `12+18` 层。
+
+只训练共享头。从既有 VisA 源域训练清单采样，沿用先前分支训练的 9 个类别。默认 3 轮，每轮 150 次更新，每次 2 个同类正常／异常对。真实掩码约束两路热图，既有结构编辑的掩码监督结构输出，最终像素热图接收小缺陷覆盖损失。完整图像分数使用同类排序和 A 的分差保护。对轻度亮度、对比度增强的正常图和掩码外区域，约束两路响应与 A 在原图同位置的响应一致。
+
+### GPU 运行命令
+
+在保存 A 的 VisualAD、关系头和结构定位权重的仓库运行。`$VIS` 和 `$TARGET` 分别指向 VisA 和 MVTec。
+
+```bash
+git pull --ff-only
+python -m zero_shot.shared_evidence_study \
+  --checkpoint experiment/train_visa_split_stage3_6/final_model.pth \
+  --source_root "$VIS" --target_root "$TARGET" \
+  --out experiment/zs_shared_evidence_12_18
+```
+
+训练完直接评估固定 MVTec 清单。`source/training.json` 保存初始化核对和训练损失，`source/shared_head.pth` 保存 F 的共享头权重。`mvtec/comparison.json` 给出 A 的复现检查、`F_minus_A` 和 `meets_target_criteria.shared_head`。验收要求同时提高图像和像素 AUROC，且像素 AP、PRO 与约 1% FPR 小缺陷召回至少达到 A。

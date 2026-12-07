@@ -25,8 +25,12 @@ def fused_image_score(topk, stats, patch, relation):
     return standardize(topk, stats) + 0.25 * patch + 0.25 * relation
 
 
+def add_pixel_evidence(propagated, local_map, structural_map):
+    return propagated + 0.5 * local_map + 0.5 * structural_map
+
+
 def fused_pixel_map(z0, edges, local_map, structural_map):
-    return propagate_map(z0, *edges, alpha=0.3) + 0.5 * local_map + 0.5 * structural_map
+    return add_pixel_evidence(propagate_map(z0, *edges, alpha=0.3), local_map, structural_map)
 
 
 class FullModelArms:
@@ -93,13 +97,17 @@ class FullModelArms:
                 'used_z0': {**stats, 'frozen': archived}, 'frozen_calibration_reproduced': all(reproduced.values())}
 
     @torch.no_grad()
-    def _dino_evidence(self, image):
+    def _dino_inputs(self, image):
         feats = self.dino.extract(image)
-        layers = self.scorer.features_list
-        cfg = self.config
-        local, regions = prepare_features({}, feats, layers, cfg['patch_layers'], 'dino', self.evidence.relation_grids)
+        local, regions = prepare_features({}, feats, self.scorer.features_list, self.config['patch_layers'],
+                                          'dino', self.evidence.relation_grids)
+        return feats, local, regions
+
+    @torch.no_grad()
+    def _dino_evidence(self, image):
+        feats, local, regions = self._dino_inputs(image)
         logits = self.evidence.patch_map(local)
-        p = standardize(float(patch_score(logits, cfg['patch_ratio'])[0]), self.calibration['patch'])
+        p = standardize(float(patch_score(logits, self.config['patch_ratio'])[0]), self.calibration['patch'])
         q = standardize(float(self.evidence.relation_score(regions)[0]), self.calibration['relation'])
         return feats, logits, p, q
 
@@ -122,8 +130,11 @@ class FullModelArms:
             amap = fused_pixel_map(z0, *pixel_evidence)
             yield name, image_score, amap.numpy()
 
-    @torch.no_grad()
     def evaluate(self, root, groups, out, stats):
+        return self._evaluate_predictions(root, groups, out, self.arms, lambda image: self._predictions(image, stats))
+
+    @torch.no_grad()
+    def _evaluate_predictions(self, root, groups, out, names, predict):
         per_class = {}
         with TemporaryDirectory(prefix='full-saf-maps-', dir=out) as tmp:
             cache = []
@@ -131,12 +142,12 @@ class FullModelArms:
                 ds = _dataset(self.scorer, root, entries)
                 size = self.scorer.image_size
                 masks = np.empty((len(ds), size, size), dtype=bool)
-                maps = {name: np.empty(masks.shape, dtype=np.float32) for name in self.arms}
+                maps = {name: np.empty(masks.shape, dtype=np.float32) for name in names}
                 diag = []
                 for i, item in enumerate(ds):
                     masks[i] = item['img_mask'][0].numpy() > 0.5
                     scores = {}
-                    for name, score, amap in self._predictions(item['img'].unsqueeze(0), stats):
+                    for name, score, amap in predict(item['img'].unsqueeze(0)):
                         maps[name][i] = amap
                         scores[name] = score
                     diag.append({'path': entries[i]['img_path'], 'label': int(item['anomaly']), 'scores': scores})
@@ -151,8 +162,8 @@ class FullModelArms:
                 path = Path(tmp) / f'{len(cache)}.npz'
                 np.savez(path, masks=masks, **maps)
                 cache.append(path)
-                print(f'Full SAF evaluation {cls} ({len(ds)} images)', flush=True)
+                print(f'Full-model evaluation {cls} ({len(ds)} images)', flush=True)
             audits = {name: matched_fpr_audit(cache, [0.01, 0.04], reference_key='frozen', candidate_key=name)
-                      for name in self.arms if name != 'frozen'}
-        means = {name: summarize([row['metrics'][name] for row in per_class.values()]) for name in self.arms}
+                      for name in names if name != 'frozen'}
+        means = {name: summarize([row['metrics'][name] for row in per_class.values()]) for name in names}
         return {'means': means, 'per_class': per_class, 'matched_fpr_vs_frozen': audits}
