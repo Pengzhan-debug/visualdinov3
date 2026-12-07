@@ -1,0 +1,28 @@
+[2026-12-07 09:30:23] === Section-25 shared evidence queue start ===
+24576 MiB, 766 MiB, 23352 MiB, 8 %
+/dev/sda6       622G  601G   21G   97% /media/lenovo/sda6
+[2026-12-07 09:30:24] GPU free 23350 MiB (>= 12000)
+[2026-12-07 09:30:24] === shared_evidence_study attempt 1 ===
+name ViT-L/14@336px
+Shared head epoch 1/3: {'local_mask': 0.7415007660786311, 'structure_mask': 0.6963422910372417, 'structure_edit': 0.3692687357217073, 'image_rank': 0.06022093973500886, 'image_anchor': 0.0, 'small_region': 2.283588641965762, 'background_consistency': 0.14660227820199603}
+Shared head epoch 2/3: {'local_mask': 0.6705270319183667, 'structure_mask': 0.625008980234464, 'structure_edit': 0.3595003941158454, 'image_rank': 0.0509939069030342, 'image_anchor': 0.0, 'small_region': 2.3439681309461595, 'background_consistency': 0.16365533426404}
+Shared head epoch 3/3: {'local_mask': 0.6249639381965001, 'structure_mask': 0.6233424711227417, 'structure_edit': 0.35128503548602263, 'image_rank': 0.048067128645231084, 'image_anchor': 0.0, 'small_region': 2.4276207403698935, 'background_consistency': 0.13127967635790508}
+Full-model evaluation bottle (83 images)
+Full-model evaluation cable (150 images)
+Full-model evaluation capsule (132 images)
+Full-model evaluation carpet (117 images)
+Full-model evaluation grid (78 images)
+Full-model evaluation hazelnut (110 images)
+Full-model evaluation leather (124 images)
+Full-model evaluation metal_nut (115 images)
+Full-model evaluation pill (167 images)
+Full-model evaluation screw (160 images)
+Full-model evaluation tile (117 images)
+Full-model evaluation toothbrush (42 images)
+Full-model evaluation transistor (100 images)
+Full-model evaluation wood (79 images)
+Full-model evaluation zipper (151 images)
+A reproduced the archived full model; report -> experiment/zs_shared_evidence_12_18/mvtec/comparison.json
+MVTec shared head passed: True
+[2026-12-07 10:25:23] === shared_evidence_study rc=0 (attempt 1) ===
+[2026-12-07 10:25:23] === ALL DONE ===
