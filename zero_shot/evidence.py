@@ -34,8 +34,10 @@ class PatchRelationHead(nn.Module):
                 for head, f in zip(self.local_heads, features)]
         return torch.stack(maps).mean(0)
 
-    def relation_score(self, regions):
+    def relation_score(self, regions, *, token_residual=None):
         tokens = self.region_projection(F.layer_norm(regions, (regions.shape[-1],)))
+        if token_residual is not None:
+            tokens = tokens + token_residual
         tokens = torch.cat((self.query.expand(tokens.shape[0], -1, -1), tokens), dim=1)
         return self.image_logit(self.relations(tokens + self.positions)[:, 0]).squeeze(-1)
 

@@ -920,3 +920,32 @@ python -m zero_shot.shared_layer_study \
 ```
 
 `source/training.json` 保存两组训练损失和初始化检查，`source/layer_additions.pth` 保存新增投影。`mvtec/comparison.json` 中的 `baseline_reproduction` 核对 F 的归档结果，`delta_pp_vs_f` 和 `meets_target_criteria_vs_f` 给出两组相对 F 的差值与验收结果。逐图 `mvtec/results.json` 里的 `frozen` 指该实验的 F 基线。三组热图的临时磁盘空间约 6 GB。
+
+## 27. 用局部与结构证据训练图像关系分支
+
+F 在固定 MVTec 清单上取得图像 AUROC 92.8561%、像素 AUROC 92.2593% 和像素 AP 49.1526%。G 在 F 的 `4×4` 关系头中加入区域证据，让关系分支能判断高响应的位置以及局部、结构和 VisualAD 证据是否出现在同一区域。
+
+每个区域包含三个数值。局部峰值用 VisA 图像级局部证据的校准尺度标准化。结构覆盖率统计该区域内结构 logit 高于 VisA 归档结构均值的比例。VisualAD 峰值取自图传播前的原始 `Z0`，用归档的 `Z0` 校准尺度标准化。三个数值经过无偏置的 `3→64` 线性投影，逐区域加到对应的 DINOv3 关系 token，再经过 F 已有的位置编码、Transformer 和图像读出。
+
+```text
+DINOv3 最后一层 → 4×4 池化 → 16 个关系 token ──────────────────┐
+F 局部图、F 结构图、原始 Z0 → 4×4 区域证据 → 零初始化投影 ──────┤
+                                    逐区域相加 → 冻结关系头 → Q_G
+完整图像分数 = 标准化 Z0 + 0.25 × 标准化 P_F + 0.25 × 标准化 Q_G
+```
+
+只更新新增投影的 192 个权重。首批用单图推理验证 G 的初始分数复现 F。VisA 使用 F 归档的 9 个源域训练类别，每轮从每类的正常组和异常组各抽至多 24 张。每步抽一个同类随机对和一个同类难对。难对从 F 得分最高的 8 张正常图和最低的 8 张异常图中抽取。完整图像分数接受正常／异常排序监督，对 F 已分开的样本对保留至少一半分差作为软约束。学习率为 `1e-4`，共 3 轮、每轮 150 步。像素热图使用 F 的 `12+18` 共享头、A1 图传播和原有融合。
+
+### GPU 运行命令
+
+使用保存了 F 权重的仓库。默认 `--f_run` 是 `experiment/zs_shared_evidence_12_18`，其中应有 `source/shared_head.pth`、`source/training.json` 和归档的 `mvtec/results.json`。`$VIS` 和 `$TARGET` 分别指向 VisA 和 MVTec。
+
+```bash
+git pull --ff-only
+python -m zero_shot.region_relation_study \
+  --checkpoint experiment/train_visa_split_stage3_6/final_model.pth \
+  --source_root "$VIS" --target_root "$TARGET" \
+  --out experiment/zs_region_relation
+```
+
+训练结束后直接评估固定 MVTec 清单。新增权重和训练记录写入 `source/region_relation.pth` 和 `source/training.json`。逐图结果中的 `frozen` 表示 F，`region_relation` 表示 G。`mvtec/comparison.json` 记录 F 归档复现情况、逐类像素热图的 SHA-256、图像 AUROC、AP、F1 及差值。通过条件为 F 复现成功、G 的图像 AUROC 严格高于 F，且 15 类像素热图逐类完全一致。约 1% 和 4% 背景误报率下的缺陷检出也在同一份报告中。

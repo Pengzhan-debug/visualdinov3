@@ -20,6 +20,11 @@ def normalize_feature(feature):
     return F.layer_norm(channels, (channels.shape[-1],)).permute(0, 3, 1, 2)
 
 
+def propagate_base_map(z0, last_feature):
+    edges = build_edges(last_feature, k=8, window=5)
+    return propagate_map(z0, *edges, alpha=0.3)
+
+
 class SharedEvidenceHead(nn.Module):
     def __init__(self, old_local, old_structure):
         super().__init__()
@@ -90,18 +95,20 @@ class SharedEvidenceModel(FullModelArms):
     def _fixed_terms(self, image, feats, local, regions, original):
         relation = standardize(float(self.evidence.relation_score(regions)[0]), self.calibration['relation'])
         _, z0, topk = next(self._z0(image, self.arms))
-        edges = build_edges(feats[-1], k=8, window=5)
-        return FixedEvidence(local, feats[-1], original, topk, relation, propagate_map(z0, *edges, alpha=0.3))
+        return FixedEvidence(local, feats[-1], original, topk, relation, propagate_base_map(z0, feats[-1]))
 
     def image_score(self, local_topk, fixed, z0_stats):
         patch = standardize(local_topk, self.calibration['patch'])
         return fused_image_score(fixed.topk, z0_stats, patch, fixed.relation)
 
     def pixel_map(self, logits, fixed):
-        local, structure = [resize_logits(z, fixed.propagated.shape)[0, 0].cpu() for z in logits]
+        return self.pixel_map_from_propagated(logits, fixed.propagated)
+
+    def pixel_map_from_propagated(self, logits, propagated):
+        local, structure = [resize_logits(z, propagated.shape)[0, 0].cpu() for z in logits]
         local = standardize(local, self.calibration['pixel'])
         structure = standardize(structure, self.structure_stats['pixel']).clamp_min(0)
-        return add_pixel_evidence(fixed.propagated, local, structure)
+        return add_pixel_evidence(propagated, local, structure)
 
     def _paired_predictions(self, image, z0_stats):
         fixed = self.fixed_evidence(image)
