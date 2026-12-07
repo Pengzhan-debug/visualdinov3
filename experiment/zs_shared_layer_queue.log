@@ -1,0 +1,27 @@
+[2026-12-07 11:18:35] === Section-26 shared layer additions queue start ===
+24576 MiB, 762 MiB, 23356 MiB, 15 %
+/dev/sda6       622G  601G   21G   97% /media/lenovo/sda6
+[2026-12-07 11:18:35] GPU free 23353 MiB (>= 12000)
+[2026-12-07 11:18:35] === shared_layer_study attempt 1 ===
+name ViT-L/14@336px
+Layer additions epoch 1/3: {'local_layer_6': {'local_mask': 0.6766237802306811, 'image_rank': 0.05843450923774083, 'image_anchor': 0.0, 'small_region': 2.2201938735259077, 'background': 0.00686318182076017}, 'structure_layer_24': {'structure_mask': 0.6439976224303245, 'structure_edit': 0.3394153652340174, 'small_region': 2.2100004377774893, 'background': 0.04917980057138872}}
+Layer additions epoch 2/3: {'local_layer_6': {'local_mask': 0.6406679212053616, 'image_rank': 0.05052066665564773, 'image_anchor': 0.0, 'small_region': 2.286380121310552, 'background': 0.01640620137875279}, 'structure_layer_24': {'structure_mask': 0.5884201530615488, 'structure_edit': 0.3396011017014583, 'small_region': 2.2670872917274636, 'background': 0.05023634046626588}}
+Layer additions epoch 3/3: {'local_layer_6': {'local_mask': 0.6125918510556221, 'image_rank': 0.04764540457468476, 'image_anchor': 0.0, 'small_region': 2.414599069392619, 'background': 0.009142974088899792}, 'structure_layer_24': {'structure_mask': 0.594008437593778, 'structure_edit': 0.3338778491318226, 'small_region': 2.3958573340484874, 'background': 0.05516181671371063}}
+Full-model evaluation bottle (83 images)
+Full-model evaluation cable (150 images)
+Full-model evaluation capsule (132 images)
+Full-model evaluation carpet (117 images)
+Full-model evaluation grid (78 images)
+Full-model evaluation hazelnut (110 images)
+Full-model evaluation leather (124 images)
+Full-model evaluation metal_nut (115 images)
+Full-model evaluation pill (167 images)
+Full-model evaluation screw (160 images)
+Full-model evaluation tile (117 images)
+Full-model evaluation toothbrush (42 images)
+Full-model evaluation transistor (100 images)
+Full-model evaluation wood (79 images)
+Full-model evaluation zipper (151 images)
+F reproduced the archived MVTec results; report -> experiment/zs_shared_evidence_layers/mvtec/comparison.json
+[2026-12-07 12:33:32] === shared_layer_study rc=0 (attempt 1) ===
+[2026-12-07 12:33:32] === ALL DONE ===

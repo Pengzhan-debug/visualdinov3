@@ -1,0 +1,175 @@
+{
+  "inputs": {
+    "settings": {
+      "variant": "a1",
+      "propagation": "replace",
+      "alpha": 0.3,
+      "topk": 8,
+      "window": 5,
+      "dino_layer": -1,
+      "z0_mode": "sum",
+      "topk_ratio": 0.01,
+      "image_score": "evidence",
+      "patch_weight": 0.25,
+      "relation_weight": 0.25,
+      "pixel_weight": 0.5,
+      "structure_image_weight": 0.0,
+      "structure_pixel_weight": 0.5,
+      "window_weight": 0.0,
+      "pixel_gate_strength": 0.0,
+      "alternate_evidence_ckpt": null,
+      "visualad_baseline": false,
+      "restored_ln_post": true,
+      "image_size": 518,
+      "limit_per_class": 0,
+      "shuffle_check": false,
+      "pro_mode": "visualad"
+    },
+    "source_root": "/media/lenovo/sda7/pz/data/visa",
+    "device": "cuda:0",
+    "source_manifest_sha256": "1e2148fd1604a3e4b9c2f52e263e80ca83868242aab4036af211ade91fcafb89",
+    "checkpoint_sha256": "5a97de387c00984be6727dbb1d3c458f33acd4827bc0f57a67fd71fb058c26af",
+    "structured_sha256": "5f5d696f4975a8f371005fa5889901e2157ebd0e7ed83caae865eee3f5a21ab5",
+    "structure_sha256": "8604bfd4edf11a8babfb175528488001420c4b79ab41dcdc93185c56d24e5579",
+    "protocol": "shared_evidence_layer_additions_v1",
+    "training": {
+      "layers": [
+        12,
+        18
+      ],
+      "seed": 42,
+      "epochs": 3,
+      "steps_per_epoch": 150,
+      "pairs_per_step": 2,
+      "learning_rate": 0.0001,
+      "image_margin": 0.25,
+      "keep_teacher_gap": 0.5,
+      "anchor_weight": 0.5,
+      "region_margin": 0.5,
+      "background_fraction": 0.01,
+      "region_weight": 0.25,
+      "edit_grids": [
+        4,
+        6
+      ],
+      "min_edit_pixels": 64,
+      "edit_weight": 0.5,
+      "photometric_span": 0.1,
+      "background_weight": 0.1
+    },
+    "layer_additions": {
+      "local_layer_6": 6,
+      "structure_layer_24": 24
+    },
+    "f_checkpoint_sha256": "2cfbe1d677dadcd89c281bf0f1e99f1e0f8772093b476d221417b3e2a62dfb07",
+    "calibration": {
+      "z0": {
+        "mean": -8.04056167602539,
+        "std": 4.900292873382568
+      },
+      "patch": {
+        "mean": -15.138309478759766,
+        "std": 2.2642486095428467
+      },
+      "pixel": {
+        "mean": -26.726572036743164,
+        "std": 4.461294651031494
+      },
+      "relation": {
+        "mean": -10.830232620239258,
+        "std": 2.0444648265838623
+      },
+      "structure_pixel": {
+        "mean": -33.326786041259766,
+        "std": 5.911771297454834
+      }
+    }
+  },
+  "checkpoint_sha256": "8eb58156dcd56c10e8ba72984296b7c4f74606751a8666b96a2ed6fef5e23e14",
+  "initial_max_abs_logit_error": {
+    "local": 0.0,
+    "structure": 0.0
+  },
+  "epochs": [
+    {
+      "losses": {
+        "local_layer_6": {
+          "local_mask": 0.6766237802306811,
+          "image_rank": 0.05843450923774083,
+          "image_anchor": 0.0,
+          "small_region": 2.2201938735259077,
+          "background": 0.00686318182076017
+        },
+        "structure_layer_24": {
+          "structure_mask": 0.6439976224303245,
+          "structure_edit": 0.3394153652340174,
+          "small_region": 2.2100004377774893,
+          "background": 0.04917980057138872
+        }
+      },
+      "structure_edits": {
+        "flip": 54,
+        "displace": 59,
+        "replace": 37
+      },
+      "skipped_structure_edits": 0
+    },
+    {
+      "losses": {
+        "local_layer_6": {
+          "local_mask": 0.6406679212053616,
+          "image_rank": 0.05052066665564773,
+          "image_anchor": 0.0,
+          "small_region": 2.286380121310552,
+          "background": 0.01640620137875279
+        },
+        "structure_layer_24": {
+          "structure_mask": 0.5884201530615488,
+          "structure_edit": 0.3396011017014583,
+          "small_region": 2.2670872917274636,
+          "background": 0.05023634046626588
+        }
+      },
+      "structure_edits": {
+        "flip": 56,
+        "displace": 56,
+        "replace": 38
+      },
+      "skipped_structure_edits": 0
+    },
+    {
+      "losses": {
+        "local_layer_6": {
+          "local_mask": 0.6125918510556221,
+          "image_rank": 0.04764540457468476,
+          "image_anchor": 0.0,
+          "small_region": 2.414599069392619,
+          "background": 0.009142974088899792
+        },
+        "structure_layer_24": {
+          "structure_mask": 0.594008437593778,
+          "structure_edit": 0.3338778491318226,
+          "small_region": 2.3958573340484874,
+          "background": 0.05516181671371063
+        }
+      },
+      "structure_edits": {
+        "replace": 51,
+        "displace": 57,
+        "flip": 42
+      },
+      "skipped_structure_edits": 0
+    }
+  ],
+  "training_classes": {
+    "candle": 1060,
+    "cashew": 570,
+    "chewinggum": 573,
+    "fryum": 570,
+    "macaroni1": 1060,
+    "pcb1": 1064,
+    "pcb3": 1066,
+    "pcb4": 1065,
+    "pipe_fryum": 570
+  }
+}
