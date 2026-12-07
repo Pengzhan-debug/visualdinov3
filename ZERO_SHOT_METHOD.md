@@ -895,3 +895,28 @@ python -m zero_shot.shared_evidence_study \
 ```
 
 训练完直接评估固定 MVTec 清单。`source/training.json` 保存初始化核对和训练损失，`source/shared_head.pth` 保存 F 的共享头权重。`mvtec/comparison.json` 给出 A 的复现检查、`F_minus_A` 和 `meets_target_criteria.shared_head`。验收要求同时提高图像和像素 AUROC，且像素 AP、PRO 与约 1% FPR 小缺陷召回至少达到 A。
+
+## 26. 在 F 上分别补充第 6 层和第 24 层
+
+以第 25 节已经通过 MVTec 双升验收的 F 为固定基线。冻结 F 的 `12+18` 共享头与原有完整模型，两个候选各训练一个零初始化、无偏置的 `1×1` 投影。在同一次实验中保留两份独立的权重与输出。
+
+| 候选 | 额外输入的位置 | 训练监督 |
+| --- | --- | --- |
+| F+6 | 第 6 层特征归一化、投影后加到局部读出前的共享特征。结构图仍用 F | 真实掩码、完整图像排序与 F 分差保护、最终热图的小缺陷覆盖及正常背景一致性 |
+| F+24 | 第 24 层特征归一化、投影后加到结构上下文计算之前。局部图和图像分数复用 F | 真实掩码、结构编辑掩码、最终热图的小缺陷覆盖及正常背景一致性 |
+
+两个投影共享 F 的 VisA 源域训练清单、训练配对、校准尺度和融合权重。每个投影执行 450 次更新，训练后直接评估固定 MVTec 清单。F+6 的图像和像素 AUROC 均须超过 F。F+24 的图像分数须逐图与 F 一致，像素 AUROC 须超过 F。两组均要求像素 AP、PRO 与约 1% FPR 小缺陷检出至少达到 F。
+
+### GPU 运行命令
+
+在保留 F 权重的仓库执行。`--f_run` 默认指向 `experiment/zs_shared_evidence_12_18`，包括已训练的 `source/shared_head.pth` 和已归档的 `mvtec/results.json`。
+
+```bash
+git pull --ff-only
+python -m zero_shot.shared_layer_study \
+  --checkpoint experiment/train_visa_split_stage3_6/final_model.pth \
+  --source_root "$VIS" --target_root "$TARGET" \
+  --out experiment/zs_shared_evidence_layers
+```
+
+`source/training.json` 保存两组训练损失和初始化检查，`source/layer_additions.pth` 保存新增投影。`mvtec/comparison.json` 中的 `baseline_reproduction` 核对 F 的归档结果，`delta_pp_vs_f` 和 `meets_target_criteria_vs_f` 给出两组相对 F 的差值与验收结果。逐图 `mvtec/results.json` 里的 `frozen` 指该实验的 F 基线。三组热图的临时磁盘空间约 6 GB。

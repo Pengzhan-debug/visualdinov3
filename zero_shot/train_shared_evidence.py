@@ -25,17 +25,21 @@ def _photometric_view(image, span, rng):
     return (changed - mean) / std
 
 
+def _background_term(prediction, teacher, mask, stats):
+    mask = mask[None, None].to(device=prediction.device, dtype=torch.float32)
+    background = F.adaptive_avg_pool2d(mask, prediction.shape[-2:]) == 0
+    error = F.smooth_l1_loss(standardize(prediction, stats), standardize(teacher, stats), reduction='none')
+    return (error * background).sum() / background.sum().clamp_min(1)
+
+
 def _background_loss(model, images, masks, fixed, span, rng):
     scales = (model.calibration['pixel'], model.structure_stats['pixel'])
     losses = []
     for image, mask, context in zip(images, masks, fixed):
         _, features, _ = model._dino_inputs(_photometric_view(image, span, rng).unsqueeze(0))
         logits = model.head(features)
-        mask = mask[None, None].to(device=logits[0].device, dtype=torch.float32)
-        background = F.adaptive_avg_pool2d(mask, logits[0].shape[-2:]) == 0
         for prediction, teacher, stats in zip(logits, context.original, scales):
-            error = F.smooth_l1_loss(standardize(prediction, stats), standardize(teacher, stats), reduction='none')
-            losses.append((error * background).sum() / background.sum().clamp_min(1))
+            losses.append(_background_term(prediction, teacher, mask, stats))
     return torch.stack(losses).mean()
 
 

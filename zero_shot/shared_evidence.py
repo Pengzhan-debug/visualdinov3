@@ -15,6 +15,11 @@ from zero_shot.saf_full_model import FullModelArms, add_pixel_evidence, fused_im
 CANDIDATE = 'shared_head'
 
 
+def normalize_feature(feature):
+    channels = feature.permute(0, 2, 3, 1)
+    return F.layer_norm(channels, (channels.shape[-1],)).permute(0, 3, 1, 2)
+
+
 class SharedEvidenceHead(nn.Module):
     def __init__(self, old_local, old_structure):
         super().__init__()
@@ -42,18 +47,22 @@ class SharedEvidenceHead(nn.Module):
             self.structure_readout.bias.zero_()
         self.structure_predictor = deepcopy(old_structure.predictor)
 
-    def forward(self, features):
-        projected = []
-        for feature, projection in zip(features, self.projections):
-            channels = feature.permute(0, 2, 3, 1)
-            projected.append(projection(F.layer_norm(channels, (channels.shape[-1],)).permute(0, 3, 1, 2)))
-        local = torch.stack([readout(F.gelu(feature)) for readout, feature in
-                             zip(self.local_readouts, projected)]).mean(0)
-        shared = torch.stack(projected).mean(0)
+    def project(self, features):
+        return [projection(normalize_feature(feature)) for feature, projection in zip(features, self.projections)]
+
+    def local_logits(self, projected):
+        return torch.stack([readout(F.gelu(feature)) for readout, feature in
+                            zip(self.local_readouts, projected)]).mean(0)
+
+    def structure_logits(self, shared):
         # Start with the original structure channels as a direct copy.
         structure = shared[:, self.structure_start:] + self.structure_readout(shared)
         context = structure - structure.mean(dim=(-2, -1), keepdim=True)
-        return local, self.structure_predictor(torch.cat((structure, context), dim=1))
+        return self.structure_predictor(torch.cat((structure, context), dim=1))
+
+    def forward(self, features):
+        projected = self.project(features)
+        return self.local_logits(projected), self.structure_logits(torch.stack(projected).mean(0))
 
 
 class FixedEvidence(NamedTuple):
@@ -76,6 +85,9 @@ class SharedEvidenceModel(FullModelArms):
     def fixed_evidence(self, image):
         feats, local, regions = self._dino_inputs(image)
         original = (self.evidence.patch_map(local), self.structure(feats, self.scorer.features_list))
+        return self._fixed_terms(image, feats, local, regions, original)
+
+    def _fixed_terms(self, image, feats, local, regions, original):
         relation = standardize(float(self.evidence.relation_score(regions)[0]), self.calibration['relation'])
         _, z0, topk = next(self._z0(image, self.arms))
         edges = build_edges(feats[-1], k=8, window=5)
