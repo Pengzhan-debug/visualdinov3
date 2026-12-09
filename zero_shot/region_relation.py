@@ -1,6 +1,6 @@
 """Add spatial evidence to F's frozen relation tokens for image-only training."""
 
-from typing import NamedTuple
+from typing import NamedTuple, Optional
 
 import torch
 from torch import nn
@@ -12,7 +12,6 @@ from zero_shot.shared_evidence import SharedEvidenceModel, propagate_base_map
 
 
 CANDIDATE = 'region_relation'
-INDEPENDENT = 'independent_heads'
 
 
 def region_clues(local, structure, z0, calibration, structure_stats):
@@ -32,7 +31,7 @@ class ImageEvidence(NamedTuple):
     clues: torch.Tensor
     topk: float
     patch: float
-    relation: float
+    relation: Optional[float]
 
 
 class RegionRelationModel(SharedEvidenceModel):
@@ -48,14 +47,16 @@ class RegionRelationModel(SharedEvidenceModel):
         nn.init.zeros_(self.clue_projection.weight)
 
     @torch.no_grad()
-    def _image_evidence(self, image):
+    def _image_evidence(self, image, *, reference=True):
         feats, local, regions = self._dino_inputs(image)
         logits = self.head(local)
         _, z0, topk = next(self._z0(image, self.arms))
         clues = region_clues(*logits, z0, self.calibration, self.structure_stats['pixel'])
         patch = standardize(float(patch_score(logits[0], self.config['patch_ratio'])[0]), self.calibration['patch'])
-        relation = standardize(float(self.evidence.relation_score(regions)[0]), self.calibration['relation'])
-        return ImageEvidence(regions, clues, topk, patch, relation), logits, z0, feats
+        relation = None
+        if reference:
+            relation = standardize(float(self.evidence.relation_score(regions)[0]), self.calibration['relation'])
+        return ImageEvidence(regions, clues, topk, patch, relation), logits, z0, feats[-1]
 
     def source_evidence(self, image):
         item, _, _, _ = self._image_evidence(image)
@@ -83,27 +84,17 @@ class RegionRelationModel(SharedEvidenceModel):
         relation = standardize(self._relation(regions, clues).double(), self.calibration['relation'])
         return fused_image_score(topk, self.calibration['z0'], patch, relation)
 
-    def _relation_predictions(self, image, *, include_a=False):
-        item, logits, z0, feats = self._image_evidence(image)
-        adapted = self.adapted_score(item)
-        propagated = propagate_base_map(z0, feats[-1])
-        amap = self.pixel_map_from_propagated(logits, propagated).numpy()
-        yield 'frozen', self.reference_score(item), amap
-        yield CANDIDATE, adapted, amap
-        if include_a:
-            layers = self.scorer.features_list
-            local = [feats[layers.index(layer)] for layer in self.config['patch_layers']]
-            original = self.evidence.patch_map(local), self.structure(feats, layers)
-            patch = standardize(float(patch_score(original[0], self.config['patch_ratio'])[0]),
-                                self.calibration['patch'])
-            score = self.reference_score(item._replace(patch=patch))
-            yield INDEPENDENT, score, self.pixel_map_from_propagated(original, propagated).numpy()
+    def _relation_predictions(self, image, *, reference=True):
+        item, logits, z0, last = self._image_evidence(image, reference=reference)
+        amap = self.pixel_map_from_propagated(logits, propagate_base_map(z0, last)).numpy()
+        if reference:
+            yield 'frozen', self.reference_score(item), amap
+        yield CANDIDATE, self.adapted_score(item), amap
 
     def evaluate(self, root, groups, out, stats):
         return self._evaluate_predictions(root, groups, out, ('frozen', CANDIDATE), self._relation_predictions,
-                                          shared_maps={CANDIDATE: 'frozen'})
+                                          shared_maps=True)
 
     def evaluate_transfer(self, root, groups, out):
-        return self._evaluate_predictions(root, groups, out, (INDEPENDENT, 'frozen', CANDIDATE),
-                                          lambda image: self._relation_predictions(image, include_a=True),
-                                          shared_maps={CANDIDATE: 'frozen'})
+        return self._evaluate_predictions(root, groups, out, (CANDIDATE,),
+                                          lambda image: self._relation_predictions(image, reference=False))

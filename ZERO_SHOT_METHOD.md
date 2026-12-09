@@ -950,9 +950,9 @@ python -m zero_shot.region_relation_study \
 
 训练结束后直接评估固定 MVTec 清单。新增权重和训练记录写入 `source/region_relation.pth` 和 `source/training.json`。逐图结果中的 `frozen` 表示 F，`region_relation` 表示 G。`mvtec/comparison.json` 记录 F 归档复现情况、逐类像素热图的 SHA-256、图像 AUROC、AP、F1 及差值。通过条件为 F 复现成功、G 的图像 AUROC 严格高于 F，且 15 类像素热图逐类完全一致。约 1% 和 4% 背景误报率下的缺陷检出也在同一份报告中。
 
-## 28. 在 MPDD 和 BTAD 上评估冻结的 A、F、G
+## 28. 在 MPDD 和 BTAD 上评估冻结的 G
 
-使用三份已保存的 VisA 模型，同图评估 A 的独立局部／结构头、F 的共享双读出和 G 的区域证据投影。沿用 VisA 的校准统计量和融合权重。每个目标域只读取 `meta.json` 的 `test`，使用图像标签与异常掩码计算指标。A、F、G 共享一次 VisualAD 和 DINOv3 前向，F 和 G 的像素热图逐类核对 SHA-256。
+直接加载 VisA 上训练完成的 G。推理使用 G 的区域证据投影、共享局部／结构头、已固定的 VisA 校准统计量和融合权重。每个目标域只读取 `meta.json` 的 `test`，使用图像标签与异常掩码计算指标。
 
 在保留第 25、27 节权重和数据的 GPU 机器运行。脚本默认依次评估 MPDD 和 BTAD，可按机器实际路径覆盖 `PYTHON_BIN`、`DATA_ROOT` 和 `VISUALAD_CKPT`。
 
@@ -963,4 +963,4 @@ bash experiment/run_zs_region_relation_transfer.sh
 
 指定其他数据集时，在脚本后传入数据目录名。数据集需要包含测试图像、图像标签和异常掩码。也可以直接运行 `python -m zero_shot.region_relation_transfer --help` 查看自备 `eval` 清单的入口。脚本校验并加载原 VisualAD 权重、结构与关系头权重、`source/shared_head.pth` 和 `source/region_relation.pth`。运行前需在 GPU 机器保留这些权重。
 
-每组输出到 `experiment/zs_region_relation_transfer/<dataset>/`。其中 `target_manifest.json` 固定测试清单，`results.json` 保留逐图分数，`comparison.json` 给出图像和像素宏平均、逐类指标及 `F_minus_A_pp`、`G_minus_F_pp` 和 `G_minus_A_pp`。像素定位的泛化变化看 F 相对 A 的像素 AUROC、AP 和 PRO。G 相对 F 的作用看图像 AUROC、AP、F1，同时核对两版热图是否一致。
+每组输出到 `experiment/zs_region_relation_transfer/<dataset>/`。其中 `target_manifest.json` 固定测试清单，`results.json` 保留 G 的逐图分数，`summary.json` 给出每类样本量、图像 AUROC／AP／F1、像素 AUROC／AP／F1／PRO 和按类别宏平均。

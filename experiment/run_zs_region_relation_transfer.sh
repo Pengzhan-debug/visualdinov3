@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Evaluate the archived A/F/G models on other target datasets.
+# Evaluate the archived G model on other target datasets.
 set -u
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." || exit 1
 
@@ -20,13 +20,13 @@ for dataset in "$@"; do
         status=1
         continue
     fi
-    printf '\n=== Saved A/F/G on %s ===\n' "$dataset"
+    printf '\n=== Saved G on %s ===\n' "$dataset"
     if "$PYTHON_BIN" -m zero_shot.region_relation_transfer \
         --checkpoint "$VISUALAD_CKPT" \
         --target_root "$DATA_ROOT/$dataset" \
         --out "$TRANSFER_RUN/$dataset" \
         --device "$TRANSFER_DEVICE"; then
-        printf 'Saved %s\n' "$TRANSFER_RUN/$dataset/comparison.json"
+        printf 'Saved %s\n' "$TRANSFER_RUN/$dataset/summary.json"
     else
         printf 'Evaluation failed for %s\n' "$dataset" >&2
         status=1
