@@ -12,6 +12,7 @@ from zero_shot.shared_evidence import SharedEvidenceModel, propagate_base_map
 
 
 CANDIDATE = 'region_relation'
+INDEPENDENT = 'independent_heads'
 
 
 def region_clues(local, structure, z0, calibration, structure_stats):
@@ -54,7 +55,7 @@ class RegionRelationModel(SharedEvidenceModel):
         clues = region_clues(*logits, z0, self.calibration, self.structure_stats['pixel'])
         patch = standardize(float(patch_score(logits[0], self.config['patch_ratio'])[0]), self.calibration['patch'])
         relation = standardize(float(self.evidence.relation_score(regions)[0]), self.calibration['relation'])
-        return ImageEvidence(regions, clues, topk, patch, relation), logits, z0, feats[-1]
+        return ImageEvidence(regions, clues, topk, patch, relation), logits, z0, feats
 
     def source_evidence(self, image):
         item, _, _, _ = self._image_evidence(image)
@@ -82,13 +83,27 @@ class RegionRelationModel(SharedEvidenceModel):
         relation = standardize(self._relation(regions, clues).double(), self.calibration['relation'])
         return fused_image_score(topk, self.calibration['z0'], patch, relation)
 
-    def _relation_predictions(self, image):
-        item, logits, z0, last = self._image_evidence(image)
+    def _relation_predictions(self, image, *, include_a=False):
+        item, logits, z0, feats = self._image_evidence(image)
         adapted = self.adapted_score(item)
-        amap = self.pixel_map_from_propagated(logits, propagate_base_map(z0, last)).numpy()
+        propagated = propagate_base_map(z0, feats[-1])
+        amap = self.pixel_map_from_propagated(logits, propagated).numpy()
         yield 'frozen', self.reference_score(item), amap
         yield CANDIDATE, adapted, amap
+        if include_a:
+            layers = self.scorer.features_list
+            local = [feats[layers.index(layer)] for layer in self.config['patch_layers']]
+            original = self.evidence.patch_map(local), self.structure(feats, layers)
+            patch = standardize(float(patch_score(original[0], self.config['patch_ratio'])[0]),
+                                self.calibration['patch'])
+            score = self.reference_score(item._replace(patch=patch))
+            yield INDEPENDENT, score, self.pixel_map_from_propagated(original, propagated).numpy()
 
     def evaluate(self, root, groups, out, stats):
         return self._evaluate_predictions(root, groups, out, ('frozen', CANDIDATE), self._relation_predictions,
-                                          shared_maps=True)
+                                          shared_maps={CANDIDATE: 'frozen'})
+
+    def evaluate_transfer(self, root, groups, out):
+        return self._evaluate_predictions(root, groups, out, (INDEPENDENT, 'frozen', CANDIDATE),
+                                          lambda image: self._relation_predictions(image, include_a=True),
+                                          shared_maps={CANDIDATE: 'frozen'})

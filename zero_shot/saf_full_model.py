@@ -134,7 +134,9 @@ class FullModelArms:
         return self._evaluate_predictions(root, groups, out, self.arms, lambda image: self._predictions(image, stats))
 
     @torch.no_grad()
-    def _evaluate_predictions(self, root, groups, out, names, predict, *, shared_maps=False):
+    def _evaluate_predictions(self, root, groups, out, names, predict, *, shared_maps=None):
+        shared_maps = shared_maps or {}
+        map_names = [name for name in names if name not in shared_maps]
         per_class = {}
         with TemporaryDirectory(prefix='full-saf-maps-', dir=out) as tmp:
             cache = []
@@ -142,7 +144,6 @@ class FullModelArms:
                 ds = _dataset(self.scorer, root, entries)
                 size = self.scorer.image_size
                 masks = np.empty((len(ds), size, size), dtype=bool)
-                map_names = ('frozen',) if shared_maps else names
                 maps = {name: np.empty(masks.shape, dtype=np.float32) for name in map_names}
                 hashes = {name: sha256() for name in names} if shared_maps else {}
                 diag = []
@@ -160,14 +161,16 @@ class FullModelArms:
                 labels = [row['label'] for row in diag]
                 pixels = {name: pixel_metrics(masks, values, pro_mode='visualad') for name, values in maps.items()}
                 for name in names:
-                    pixel = pixels['frozen' if shared_maps else name]
+                    pixel = pixels[shared_maps.get(name, name)]
                     image = sample_metrics(labels, [row['scores'][name] for row in diag])
                     metrics[name] = {**{f'px_{key}': value for key, value in pixel.items()},
                                      **{f'smp_{key}': value for key, value in image.items()}}
                 per_class[cls] = {'metrics': metrics, 'diag': diag, 'frozen_map_sha256': sha256(maps['frozen']).hexdigest()}
                 if shared_maps:
                     digests = {name: checksum.hexdigest() for name, checksum in hashes.items()}
-                    if any(value != per_class[cls]['frozen_map_sha256'] for value in digests.values()):
+                    stored = {name: sha256(values).hexdigest() for name, values in maps.items() if name != 'frozen'}
+                    stored['frozen'] = per_class[cls]['frozen_map_sha256']
+                    if any(value != stored[shared_maps.get(name, name)] for name, value in digests.items()):
                         raise ValueError(f'Expected the same final pixel heatmaps for {cls}')
                     per_class[cls]['map_sha256'] = digests
                 path = Path(tmp) / f'{len(cache)}.npz'
@@ -175,7 +178,7 @@ class FullModelArms:
                 cache.append(path)
                 print(f'Full-model evaluation {cls} ({len(ds)} images)', flush=True)
             audits = {name: matched_fpr_audit(cache, [0.01, 0.04], reference_key='frozen',
-                                              candidate_key='frozen' if shared_maps else name)
+                                              candidate_key=shared_maps.get(name, name))
                       for name in names if name != 'frozen'}
         means = {name: summarize([row['metrics'][name] for row in per_class.values()]) for name in names}
         return {'means': means, 'per_class': per_class, 'matched_fpr_vs_frozen': audits}
