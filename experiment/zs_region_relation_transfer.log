@@ -1,0 +1,25 @@
+[2026-12-09 17:15:38] === §28 transfer start ===
+
+=== Saved G on mpdd ===
+name ViT-L/14@336px
+Full-model evaluation bracket_black (79 images)
+Full-model evaluation bracket_brown (77 images)
+Full-model evaluation bracket_white (60 images)
+Full-model evaluation connector (44 images)
+Full-model evaluation metal_plate (97 images)
+Full-model evaluation tubes (101 images)
+mpdd: 6 classes, 458 images
+G: I-AUROC=67.0578 I-AP=73.4970 P-AUROC=96.6318 P-AP=28.3885 PRO=90.3006
+Report: experiment/zs_region_relation_transfer/mpdd/summary.json
+Saved experiment/zs_region_relation_transfer/mpdd/summary.json
+
+=== Saved G on btad ===
+name ViT-L/14@336px
+Full-model evaluation 01 (70 images)
+Full-model evaluation 02 (230 images)
+Full-model evaluation 03 (441 images)
+btad: 3 classes, 741 images
+G: I-AUROC=95.3131 I-AP=96.6433 P-AUROC=94.8775 P-AP=46.5893 PRO=83.8661
+Report: experiment/zs_region_relation_transfer/btad/summary.json
+Saved experiment/zs_region_relation_transfer/btad/summary.json
+[2026-12-09 17:33:32] === transfer rc=0 ===

@@ -1,0 +1,154 @@
+{
+  "model": "G",
+  "inputs": {
+    "structured_sha256": "5f5d696f4975a8f371005fa5889901e2157ebd0e7ed83caae865eee3f5a21ab5",
+    "checkpoint_sha256": "5a97de387c00984be6727dbb1d3c458f33acd4827bc0f57a67fd71fb058c26af",
+    "structure_sha256": "8604bfd4edf11a8babfb175528488001420c4b79ab41dcdc93185c56d24e5579",
+    "source_manifest_sha256": "1e2148fd1604a3e4b9c2f52e263e80ca83868242aab4036af211ade91fcafb89",
+    "settings": {
+      "variant": "a1",
+      "propagation": "replace",
+      "alpha": 0.3,
+      "topk": 8,
+      "window": 5,
+      "dino_layer": -1,
+      "z0_mode": "sum",
+      "topk_ratio": 0.01,
+      "image_score": "evidence",
+      "patch_weight": 0.25,
+      "relation_weight": 0.25,
+      "pixel_weight": 0.5,
+      "structure_image_weight": 0.0,
+      "structure_pixel_weight": 0.5,
+      "window_weight": 0.0,
+      "pixel_gate_strength": 0.0,
+      "alternate_evidence_ckpt": null,
+      "visualad_baseline": false,
+      "restored_ln_post": true,
+      "image_size": 518,
+      "limit_per_class": 0,
+      "shuffle_check": false,
+      "pro_mode": "visualad"
+    },
+    "calibration": {
+      "z0": {
+        "mean": -8.04056167602539,
+        "std": 4.900292873382568
+      },
+      "patch": {
+        "mean": -15.138309478759766,
+        "std": 2.2642486095428467
+      },
+      "pixel": {
+        "mean": -26.726572036743164,
+        "std": 4.461294651031494
+      },
+      "relation": {
+        "mean": -10.830232620239258,
+        "std": 2.0444648265838623
+      },
+      "structure_pixel": {
+        "mean": -33.326786041259766,
+        "std": 5.911771297454834
+      }
+    },
+    "f_checkpoint_sha256": "2cfbe1d677dadcd89c281bf0f1e99f1e0f8772093b476d221417b3e2a62dfb07",
+    "g_checkpoint_sha256": "c84778d04b43b06965bc89919476f34844564cb9e6566a7ac0e3ca5b6b5b108f",
+    "protocol": "region_relation_g_transfer_v1",
+    "device": "cuda:0",
+    "split": "eval",
+    "target_root": "/media/lenovo/sda7/pz/data/mpdd",
+    "target_manifest_sha256": "63cd2bfb6a9515371d32434fd90acd7e7e94149f11bdca9d1da4ec5ce4c972b8"
+  },
+  "classes": 6,
+  "images": 458,
+  "macro_average": {
+    "px_auroc": 0.9663184310405444,
+    "px_f1": 0.3232944610132204,
+    "px_ap": 0.2838848840377645,
+    "px_aupro": 0.9030058236429426,
+    "smp_auroc": 0.6705781625290826,
+    "smp_f1": 0.7977410399454813,
+    "smp_ap": 0.7349696847407768
+  },
+  "per_class": {
+    "bracket_black": {
+      "images": 79,
+      "metrics": {
+        "px_auroc": 0.9843153932255133,
+        "px_f1": 0.15745244991909668,
+        "px_ap": 0.06806575458355191,
+        "px_aupro": 0.9324139680613203,
+        "smp_auroc": 0.5611702127659575,
+        "smp_f1": 0.7519999953075199,
+        "smp_ap": 0.7060005453854168
+      },
+      "map_sha256": "a7b72824c5617cce32863754f2ebcca744757cc7518da99448323f33386ed059"
+    },
+    "bracket_brown": {
+      "images": 77,
+      "metrics": {
+        "px_auroc": 0.9422789289775801,
+        "px_f1": 0.1264768664133259,
+        "px_ap": 0.060288933053294386,
+        "px_aupro": 0.8716631345609184,
+        "smp_auroc": 0.42006033182503766,
+        "smp_f1": 0.7999999951692801,
+        "smp_ap": 0.6215797608896054
+      },
+      "map_sha256": "1df2e3c8c4a70fe10449c9314eb4ff937d4f2ac8a776e4c19e8a3ecf25d39ee2"
+    },
+    "bracket_white": {
+      "images": 60,
+      "metrics": {
+        "px_auroc": 0.987514310276369,
+        "px_f1": 0.030018649749776232,
+        "px_ap": 0.01275343599299536,
+        "px_aupro": 0.9252788609145536,
+        "smp_auroc": 0.69,
+        "smp_f1": 0.8055555506944445,
+        "smp_ap": 0.5860033562398702
+      },
+      "map_sha256": "7f95d06bc0544dbda13f41bbf8b268dca01fe9ed4a2a049c3bcbc5dba5451664"
+    },
+    "connector": {
+      "images": 44,
+      "metrics": {
+        "px_auroc": 0.9792232044670443,
+        "px_f1": 0.31319170105262,
+        "px_ap": 0.2859346650357245,
+        "px_aupro": 0.9263967788998777,
+        "smp_auroc": 0.6547619047619048,
+        "smp_f1": 0.6206896501783592,
+        "smp_ap": 0.6158945333972367
+      },
+      "map_sha256": "20fd660a0316636084f546add5b21122fd32343e811408bb5fcee3ed49a8fdc3"
+    },
+    "metal_plate": {
+      "images": 97,
+      "metrics": {
+        "px_auroc": 0.9127174036757738,
+        "px_f1": 0.5892173831572736,
+        "px_ap": 0.5082473328211934,
+        "px_aupro": 0.7918400863693454,
+        "smp_auroc": 0.7183098591549295,
+        "smp_f1": 0.8452380903578515,
+        "smp_ap": 0.888864643909862
+      },
+      "map_sha256": "db7d4e1b73d83b124d4a2469863ec190aff43e0ad9d5e0c367fdc477e4c6214b"
+    },
+    "tubes": {
+      "images": 101,
+      "metrics": {
+        "px_auroc": 0.9918613456209864,
+        "px_f1": 0.7234097157872301,
+        "px_ap": 0.7680191827398277,
+        "px_aupro": 0.9704421130516401,
+        "smp_auroc": 0.9791666666666667,
+        "smp_f1": 0.9629629579654322,
+        "smp_ap": 0.9914752686226703
+      },
+      "map_sha256": "3ece8db03eb34c1832a9a73f0b0263400423de002b55a70cf6362bbb2dc408a4"
+    }
+  }
+}

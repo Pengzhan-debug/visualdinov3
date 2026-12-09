@@ -1,0 +1,115 @@
+{
+  "model": "G",
+  "inputs": {
+    "structured_sha256": "5f5d696f4975a8f371005fa5889901e2157ebd0e7ed83caae865eee3f5a21ab5",
+    "checkpoint_sha256": "5a97de387c00984be6727dbb1d3c458f33acd4827bc0f57a67fd71fb058c26af",
+    "structure_sha256": "8604bfd4edf11a8babfb175528488001420c4b79ab41dcdc93185c56d24e5579",
+    "source_manifest_sha256": "1e2148fd1604a3e4b9c2f52e263e80ca83868242aab4036af211ade91fcafb89",
+    "settings": {
+      "variant": "a1",
+      "propagation": "replace",
+      "alpha": 0.3,
+      "topk": 8,
+      "window": 5,
+      "dino_layer": -1,
+      "z0_mode": "sum",
+      "topk_ratio": 0.01,
+      "image_score": "evidence",
+      "patch_weight": 0.25,
+      "relation_weight": 0.25,
+      "pixel_weight": 0.5,
+      "structure_image_weight": 0.0,
+      "structure_pixel_weight": 0.5,
+      "window_weight": 0.0,
+      "pixel_gate_strength": 0.0,
+      "alternate_evidence_ckpt": null,
+      "visualad_baseline": false,
+      "restored_ln_post": true,
+      "image_size": 518,
+      "limit_per_class": 0,
+      "shuffle_check": false,
+      "pro_mode": "visualad"
+    },
+    "calibration": {
+      "z0": {
+        "mean": -8.04056167602539,
+        "std": 4.900292873382568
+      },
+      "patch": {
+        "mean": -15.138309478759766,
+        "std": 2.2642486095428467
+      },
+      "pixel": {
+        "mean": -26.726572036743164,
+        "std": 4.461294651031494
+      },
+      "relation": {
+        "mean": -10.830232620239258,
+        "std": 2.0444648265838623
+      },
+      "structure_pixel": {
+        "mean": -33.326786041259766,
+        "std": 5.911771297454834
+      }
+    },
+    "f_checkpoint_sha256": "2cfbe1d677dadcd89c281bf0f1e99f1e0f8772093b476d221417b3e2a62dfb07",
+    "g_checkpoint_sha256": "c84778d04b43b06965bc89919476f34844564cb9e6566a7ac0e3ca5b6b5b108f",
+    "protocol": "region_relation_g_transfer_v1",
+    "device": "cuda:0",
+    "split": "eval",
+    "target_root": "/media/lenovo/sda7/pz/data/btad",
+    "target_manifest_sha256": "659215881d9c6a05c6c7eadafbd81ab33473058985ac098fe39e9e643372150a"
+  },
+  "classes": 3,
+  "images": 741,
+  "macro_average": {
+    "px_auroc": 0.9487752902506476,
+    "px_f1": 0.49959144513176285,
+    "px_ap": 0.4658931725067821,
+    "px_aupro": 0.838661246486065,
+    "smp_auroc": 0.9531313454533962,
+    "smp_f1": 0.932595779971955,
+    "smp_ap": 0.9664332747622025
+  },
+  "per_class": {
+    "01": {
+      "images": 70,
+      "metrics": {
+        "px_auroc": 0.9554932470299964,
+        "px_f1": 0.5974159891831953,
+        "px_ap": 0.5949204721348746,
+        "px_aupro": 0.8603684395941238,
+        "smp_auroc": 0.9990281827016521,
+        "smp_f1": 0.9898989848995001,
+        "smp_ap": 0.999591836734694
+      },
+      "map_sha256": "53cb4ac4a4f2c3be983d48d462f7510cbb8325a372cfc52deb3352cb3de9858f"
+    },
+    "02": {
+      "images": 230,
+      "metrics": {
+        "px_auroc": 0.9122840665927824,
+        "px_f1": 0.553240854648365,
+        "px_ap": 0.5228307555335635,
+        "px_aupro": 0.7234567507288395,
+        "smp_auroc": 0.8749999999999999,
+        "smp_f1": 0.9394673073536224,
+        "smp_ap": 0.980216030277326
+      },
+      "map_sha256": "f95b32a6872584003287d503803e7b5a8638d0b8c8c6b548d4b8723f14cc55f3"
+    },
+    "03": {
+      "images": 441,
+      "metrics": {
+        "px_auroc": 0.978548557129164,
+        "px_f1": 0.34811749156372807,
+        "px_ap": 0.2799282898519081,
+        "px_aupro": 0.9321585491352318,
+        "smp_auroc": 0.9853658536585366,
+        "smp_f1": 0.8684210476627425,
+        "smp_ap": 0.9194919572745874
+      },
+      "map_sha256": "8dd775c58be2543534358b62eedcaf5b11fe20d4acd747091a6cd74846c6c05b"
+    }
+  }
+}
