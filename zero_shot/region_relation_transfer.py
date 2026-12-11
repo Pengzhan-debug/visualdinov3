@@ -82,7 +82,10 @@ def main():
     parser.add_argument('--f_run', type=Path, default=EXPERIMENT / 'zs_shared_evidence_12_18')
     parser.add_argument('--g_run', type=Path, default=EXPERIMENT / 'zs_region_relation')
     parser.add_argument('--device', default='cuda:0')
+    parser.add_argument('--pixel_size', type=int, help='Optional square grid size for pixel metrics only')
     args = parser.parse_args()
+    if args.pixel_size is not None and args.pixel_size < 1:
+        parser.error('--pixel_size must be positive')
 
     root = args.target_root.resolve()
     if not root.is_dir():
@@ -106,6 +109,8 @@ def main():
         _write(manifest_path, manifest)
     inputs = {**provenance, 'protocol': 'region_relation_g_transfer_v1', 'device': args.device, 'split': 'eval',
               'target_root': str(root), 'target_manifest_sha256': _digest(manifest_path)}
+    if args.pixel_size is not None:
+        inputs['pixel_size'] = args.pixel_size
     results_path = out / 'results.json'
     if results_path.exists():
         result = _read(results_path)
@@ -118,7 +123,7 @@ def main():
             raise ValueError('Expected the archived VisA calibration')
         model.clue_projection.load_state_dict(torch.load(g_checkpoint, map_location='cpu'))
         model.clue_projection.requires_grad_(False).eval()
-        result = model.evaluate_transfer(root, groups, out)
+        result = model.evaluate_transfer(root, groups, out, pixel_size=args.pixel_size)
         result['inputs'] = inputs
         _write(results_path, result)
     report = _summary(result, CANDIDATE)

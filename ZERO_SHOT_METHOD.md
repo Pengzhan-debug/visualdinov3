@@ -964,3 +964,30 @@ bash experiment/run_zs_region_relation_transfer.sh
 指定其他数据集时，在脚本后传入数据目录名。数据集需要包含测试图像、图像标签和异常掩码。也可以直接运行 `python -m zero_shot.region_relation_transfer --help` 查看自备 `eval` 清单的入口。脚本校验并加载原 VisualAD 权重、结构与关系头权重、`source/shared_head.pth` 和 `source/region_relation.pth`。运行前需在 GPU 机器保留这些权重。
 
 每组输出到 `experiment/zs_region_relation_transfer/<dataset>/`。其中 `target_manifest.json` 固定测试清单，`results.json` 保留 G 的逐图分数，`summary.json` 给出每类样本量、图像 AUROC／AP／F1、像素 AUROC／AP／F1／PRO 和按类别宏平均。
+
+## 29. 冻结 G 的工业结果与医学跨域评估
+
+本轮新增的三份结果使用与 MPDD、BTAD 相同的 G 权重。数值为按类别宏平均的百分比。
+
+| 目标域 | 测试图像 | 图像 AUROC | 图像 AP | 像素 AUROC | 像素 AP | 像素 AUPRO |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| DAGM | 4,200 | 99.85 | 99.87 | 97.93 | 70.67 | 96.05 |
+| DTD | 1,304 | 98.45 | 99.50 | 98.64 | 73.44 | 96.39 |
+| SDD | 340 | 89.10 | 54.29 | 98.61 | 19.32 | 95.69 |
+
+DAGM 和 DTD 的图像指标与像素指标均较高。SDD 在 54 张异常图上评估，像素 AUROC 和 AUPRO 较高，但像素 AP 仅 19.32%。这说明像素排序的整体区分度与高分像素的精确率需要一起看。每个目标域目前只有 G 的结果，若要估计模块收益，需要在同一清单上做成对对照。
+
+医学首轮使用 [BMAD 官方发布](https://github.com/DorisBao/BMAD#our-datasets)的脑 MRI（Brain）、肝脏 CT（Liver）和视网膜 OCT（Retina_RESC）。复用工业测试的 G 权重和 VisA 校准，只读取各模态官方测试划分。MRI 和 CT 的图像指标以二维切片为单位。原始 VisA、医学训练集和验证集均无需参与这次运行。
+
+把下载并解压的三个模态目录放到同一个 `BMAD_ROOT` 下。若实际目录名不同，可将实际目录名作为参数传入。沿用已有权重的 GPU 环境运行。
+
+```bash
+git pull --ff-only
+BMAD_ROOT=/path/to/BMAD bash experiment/run_zs_bmad_transfer.sh
+# 先评估一个模态时，例如 Brain
+BMAD_ROOT=/path/to/BMAD bash experiment/run_zs_bmad_transfer.sh Brain
+```
+
+运行前生成 `bmad_test.json`，按文件名配对并检查异常掩码。图像分数沿用原输入分辨率。全量医学测试的像素指标默认在 `128×128` 网格上计算，以降低大量切片一起排序的内存占用。热图使用区域平均，二值掩码使用最大池化。输出记录网格大小。若使用 `BMAD_PIXEL_SIZE` 改变网格，另设 `BMAD_RUN` 保存结果。不同网格的像素指标应分开报告。
+
+结果输出到 `experiment/zs_region_relation_bmad/<模态>/`。`summary.json` 记录图像 AUROC、AP、F1 与像素 AUROC、AP、F1、VisualAD AUPRO。汇总时以相同测试划分、网格和指标定义进行对比。

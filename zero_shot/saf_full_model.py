@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 import torch
+import torch.nn.functional as F
 
 from utils.scoring import reduce_anomaly_map
 from zero_shot.dino_extractor import DINOExtractor
@@ -134,23 +135,33 @@ class FullModelArms:
         return self._evaluate_predictions(root, groups, out, self.arms, lambda image: self._predictions(image, stats))
 
     @torch.no_grad()
-    def _evaluate_predictions(self, root, groups, out, names, predict, *, shared_maps=False):
+    def _evaluate_predictions(self, root, groups, out, names, predict, *, shared_maps=False, pixel_size=None):
         has_baseline = 'frozen' in names
         map_names = ('frozen',) if shared_maps else names
         per_class = {}
+        native_size = self.scorer.image_size
+        size = native_size if pixel_size is None else pixel_size
+        if not 1 <= size <= native_size:
+            raise ValueError(f'Pixel metric grid size must be in [1, {native_size}]')
+        metric_grid = (size, size)
+        reduce_grid = size != native_size
         with TemporaryDirectory(prefix='full-saf-maps-', dir=out) as tmp:
             cache = []
             for cls, entries in sorted(groups.items()):
                 ds = _dataset(self.scorer, root, entries)
-                size = self.scorer.image_size
-                masks = np.empty((len(ds), size, size), dtype=bool)
+                masks = np.empty((len(ds), *metric_grid), dtype=bool)
                 maps = {name: np.empty(masks.shape, dtype=np.float32) for name in map_names}
                 hashes = {name: sha256() for name in names} if shared_maps else {}
                 diag = []
                 for i, item in enumerate(ds):
-                    masks[i] = item['img_mask'][0].numpy() > 0.5
+                    mask = item['img_mask']
+                    if reduce_grid:
+                        mask = F.adaptive_max_pool2d(mask, metric_grid)
+                    masks[i] = mask[0].numpy() > 0.5
                     scores = {}
                     for name, score, amap in predict(item['img'].unsqueeze(0)):
+                        if reduce_grid:
+                            amap = F.adaptive_avg_pool2d(torch.from_numpy(amap)[None], metric_grid)[0].numpy()
                         if name in maps:
                             maps[name][i] = amap
                         if shared_maps:

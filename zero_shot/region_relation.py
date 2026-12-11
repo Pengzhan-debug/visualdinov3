@@ -95,6 +95,7 @@ class RegionRelationModel(SharedEvidenceModel):
         return self._evaluate_predictions(root, groups, out, ('frozen', CANDIDATE), self._relation_predictions,
                                           shared_maps=True)
 
-    def evaluate_transfer(self, root, groups, out):
+    def evaluate_transfer(self, root, groups, out, *, pixel_size=None):
         return self._evaluate_predictions(root, groups, out, (CANDIDATE,),
-                                          lambda image: self._relation_predictions(image, reference=False))
+                                          lambda image: self._relation_predictions(image, reference=False),
+                                          pixel_size=pixel_size)
