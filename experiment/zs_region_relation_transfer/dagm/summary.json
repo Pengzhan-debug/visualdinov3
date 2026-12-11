@@ -1,0 +1,206 @@
+{
+  "model": "G",
+  "inputs": {
+    "structured_sha256": "5f5d696f4975a8f371005fa5889901e2157ebd0e7ed83caae865eee3f5a21ab5",
+    "checkpoint_sha256": "5a97de387c00984be6727dbb1d3c458f33acd4827bc0f57a67fd71fb058c26af",
+    "structure_sha256": "8604bfd4edf11a8babfb175528488001420c4b79ab41dcdc93185c56d24e5579",
+    "source_manifest_sha256": "1e2148fd1604a3e4b9c2f52e263e80ca83868242aab4036af211ade91fcafb89",
+    "settings": {
+      "variant": "a1",
+      "propagation": "replace",
+      "alpha": 0.3,
+      "topk": 8,
+      "window": 5,
+      "dino_layer": -1,
+      "z0_mode": "sum",
+      "topk_ratio": 0.01,
+      "image_score": "evidence",
+      "patch_weight": 0.25,
+      "relation_weight": 0.25,
+      "pixel_weight": 0.5,
+      "structure_image_weight": 0.0,
+      "structure_pixel_weight": 0.5,
+      "window_weight": 0.0,
+      "pixel_gate_strength": 0.0,
+      "alternate_evidence_ckpt": null,
+      "visualad_baseline": false,
+      "restored_ln_post": true,
+      "image_size": 518,
+      "limit_per_class": 0,
+      "shuffle_check": false,
+      "pro_mode": "visualad"
+    },
+    "calibration": {
+      "z0": {
+        "mean": -8.04056167602539,
+        "std": 4.900292873382568
+      },
+      "patch": {
+        "mean": -15.138309478759766,
+        "std": 2.2642486095428467
+      },
+      "pixel": {
+        "mean": -26.726572036743164,
+        "std": 4.461294651031494
+      },
+      "relation": {
+        "mean": -10.830232620239258,
+        "std": 2.0444648265838623
+      },
+      "structure_pixel": {
+        "mean": -33.326786041259766,
+        "std": 5.911771297454834
+      }
+    },
+    "f_checkpoint_sha256": "2cfbe1d677dadcd89c281bf0f1e99f1e0f8772093b476d221417b3e2a62dfb07",
+    "g_checkpoint_sha256": "c84778d04b43b06965bc89919476f34844564cb9e6566a7ac0e3ca5b6b5b108f",
+    "protocol": "region_relation_g_transfer_v1",
+    "device": "cuda:0",
+    "split": "eval",
+    "target_root": "/media/lenovo/sda7/pz/data/dagm",
+    "target_manifest_sha256": "918482922f85bcf9e2d2b8d5bf21987ab01e40af1d371e0bcff115cc39eaf3e0"
+  },
+  "classes": 10,
+  "images": 4200,
+  "macro_average": {
+    "px_auroc": 0.9792810315520898,
+    "px_f1": 0.6761620763578876,
+    "px_ap": 0.7066736599181839,
+    "px_aupro": 0.9604752330142435,
+    "smp_auroc": 0.9984733333333333,
+    "smp_f1": 0.9894667266503884,
+    "smp_ap": 0.9986608742831893
+  },
+  "per_class": {
+    "Class1": {
+      "images": 300,
+      "metrics": {
+        "px_auroc": 0.9158172530690214,
+        "px_f1": 0.65499480456376,
+        "px_ap": 0.661918657659697,
+        "px_aupro": 0.8730370752901645,
+        "smp_auroc": 0.9956,
+        "smp_f1": 0.9731543574163327,
+        "smp_ap": 0.9960199885811201
+      },
+      "map_sha256": "612f112e6c0e41f79fddfe91e79c8e47ba6209f3794113be525c15c2efd22ae3"
+    },
+    "Class10": {
+      "images": 600,
+      "metrics": {
+        "px_auroc": 0.9944778276533304,
+        "px_f1": 0.6387367813999438,
+        "px_ap": 0.6747554044835986,
+        "px_aupro": 0.9851945992881057,
+        "smp_auroc": 0.9988222222222223,
+        "smp_f1": 0.9849246181157042,
+        "smp_ap": 0.9988729714428684
+      },
+      "map_sha256": "d0d658fc45293b3e7f1e54d9a49d94faff5fcaab0aba4f349eb87821d3eef938"
+    },
+    "Class2": {
+      "images": 300,
+      "metrics": {
+        "px_auroc": 0.9940312581163914,
+        "px_f1": 0.6565231424011209,
+        "px_ap": 0.703861806249908,
+        "px_aupro": 0.9908025033973059,
+        "smp_auroc": 1.0,
+        "smp_f1": 0.999999995,
+        "smp_ap": 1.0000000000000002
+      },
+      "map_sha256": "ebe2d2f2d73a29e620d30c185c8df6ec9d2a69ab141fbbfdebe2b886d74d9bfa"
+    },
+    "Class3": {
+      "images": 300,
+      "metrics": {
+        "px_auroc": 0.9912220854186233,
+        "px_f1": 0.7286723110009359,
+        "px_ap": 0.7933946058865253,
+        "px_aupro": 0.9835207083929866,
+        "smp_auroc": 1.0,
+        "smp_f1": 0.999999995,
+        "smp_ap": 1.0000000000000002
+      },
+      "map_sha256": "e613371818bea3270c8090856f0fd0a7a43b66bc0da9a12a9f6b68877d5f36ba"
+    },
+    "Class4": {
+      "images": 300,
+      "metrics": {
+        "px_auroc": 0.9737617551473827,
+        "px_f1": 0.44678343778211976,
+        "px_ap": 0.3214301667785381,
+        "px_aupro": 0.9194387927235744,
+        "smp_auroc": 0.9926222222222222,
+        "smp_f1": 0.9666666616666667,
+        "smp_ap": 0.9939653556124669
+      },
+      "map_sha256": "90ba1e9bcb0b4afaa156bb1ae13cf6b2206e18d8d6e80418df111a790e5c4f24"
+    },
+    "Class5": {
+      "images": 300,
+      "metrics": {
+        "px_auroc": 0.9951766236712348,
+        "px_f1": 0.7312498573677918,
+        "px_ap": 0.798233392033335,
+        "px_aupro": 0.984450406574354,
+        "smp_auroc": 0.9994666666666666,
+        "smp_f1": 0.993288585604252,
+        "smp_ap": 0.9994881553183863
+      },
+      "map_sha256": "cebd9f08e0eee71481375ccb15e063be855a7cdc5322255cad2588af62a28671"
+    },
+    "Class6": {
+      "images": 300,
+      "metrics": {
+        "px_auroc": 0.9859332230929372,
+        "px_f1": 0.7412715456737775,
+        "px_ap": 0.8053960215089577,
+        "px_aupro": 0.9486649284932462,
+        "smp_auroc": 1.0,
+        "smp_f1": 0.999999995,
+        "smp_ap": 1.0000000000000002
+      },
+      "map_sha256": "0d0ed83a936eee37f15dfc035cb5da8138abbe96e8ea51e2815c203987cac1bc"
+    },
+    "Class7": {
+      "images": 600,
+      "metrics": {
+        "px_auroc": 0.9474488243763264,
+        "px_f1": 0.7216965139944647,
+        "px_ap": 0.7594709814868309,
+        "px_aupro": 0.9270712041228615,
+        "smp_auroc": 1.0,
+        "smp_f1": 0.999999995,
+        "smp_ap": 1.0
+      },
+      "map_sha256": "b5790b6b087b6d85c930d569d16cb8cb63b36ed2a585d156ec747f3dfe41f135"
+    },
+    "Class8": {
+      "images": 600,
+      "metrics": {
+        "px_auroc": 0.9953245724851106,
+        "px_f1": 0.6461413986187379,
+        "px_ap": 0.6711510549019639,
+        "px_aupro": 0.993939370460768,
+        "smp_auroc": 0.9990111111111111,
+        "smp_f1": 0.9832775869733001,
+        "smp_ap": 0.9990365300230095
+      },
+      "map_sha256": "40da14a3ed652cfbd965409d59c16d73ee325284c2e6f5cc7d96f816f6c6053e"
+    },
+    "Class9": {
+      "images": 600,
+      "metrics": {
+        "px_auroc": 0.9996168924905405,
+        "px_f1": 0.7955509707762236,
+        "px_ap": 0.8771245081924843,
+        "px_aupro": 0.9986327413990695,
+        "smp_auroc": 0.999211111111111,
+        "smp_f1": 0.99335547672763,
+        "smp_ap": 0.9992257418540401
+      },
+      "map_sha256": "412ae65787ce8f28a2ebf2a027f8468f8c991ce190bc581018f93b8e8c7028c1"
+    }
+  }
+}
