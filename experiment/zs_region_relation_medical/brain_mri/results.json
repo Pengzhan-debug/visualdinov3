@@ -1,0 +1,1346 @@
+{
+  "inputs": {
+    "structured_sha256": "5f5d696f4975a8f371005fa5889901e2157ebd0e7ed83caae865eee3f5a21ab5",
+    "checkpoint_sha256": "5a97de387c00984be6727dbb1d3c458f33acd4827bc0f57a67fd71fb058c26af",
+    "structure_sha256": "8604bfd4edf11a8babfb175528488001420c4b79ab41dcdc93185c56d24e5579",
+    "source_manifest_sha256": "1e2148fd1604a3e4b9c2f52e263e80ca83868242aab4036af211ade91fcafb89",
+    "settings": {
+      "variant": "a1",
+      "propagation": "replace",
+      "alpha": 0.3,
+      "topk": 8,
+      "window": 5,
+      "dino_layer": -1,
+      "z0_mode": "sum",
+      "topk_ratio": 0.01,
+      "image_score": "evidence",
+      "patch_weight": 0.25,
+      "relation_weight": 0.25,
+      "pixel_weight": 0.5,
+      "structure_image_weight": 0.0,
+      "structure_pixel_weight": 0.5,
+      "window_weight": 0.0,
+      "pixel_gate_strength": 0.0,
+      "alternate_evidence_ckpt": null,
+      "visualad_baseline": false,
+      "restored_ln_post": true,
+      "image_size": 518,
+      "limit_per_class": 0,
+      "shuffle_check": false,
+      "pro_mode": "visualad"
+    },
+    "calibration": {
+      "z0": {
+        "mean": -8.04056167602539,
+        "std": 4.900292873382568
+      },
+      "patch": {
+        "mean": -15.138309478759766,
+        "std": 2.2642486095428467
+      },
+      "pixel": {
+        "mean": -26.726572036743164,
+        "std": 4.461294651031494
+      },
+      "relation": {
+        "mean": -10.830232620239258,
+        "std": 2.0444648265838623
+      },
+      "structure_pixel": {
+        "mean": -33.326786041259766,
+        "std": 5.911771297454834
+      }
+    },
+    "f_checkpoint_sha256": "2cfbe1d677dadcd89c281bf0f1e99f1e0f8772093b476d221417b3e2a62dfb07",
+    "g_checkpoint_sha256": "c84778d04b43b06965bc89919476f34844564cb9e6566a7ac0e3ca5b6b5b108f",
+    "protocol": "region_relation_g_medical_v1",
+    "device": "cuda:0",
+    "split": "eval",
+    "layout": "meta",
+    "target_root": "/media/lenovo/sda7/pz/data/brain_mri",
+    "target_manifest_sha256": "695574e2f694d3a09333bf0061ea85a33f918bba6f862bcde5d7a38bc4a0fd5e",
+    "metrics": "sample-only"
+  },
+  "means": {
+    "auroc": 0.9321263989466755,
+    "f1": 0.92459015893577,
+    "ap": 0.9317838095943209
+  },
+  "per_class": {
+    "brainmri": {
+      "images": 253,
+      "metrics": {
+        "auroc": 0.9321263989466755,
+        "f1": 0.92459015893577,
+        "ap": 0.9317838095943209
+      },
+      "diag": [
+        {
+          "path": "brainmri/no/1 no.jpeg",
+          "label": 0,
+          "score": 6.090821200937532
+        },
+        {
+          "path": "brainmri/no/10 no.jpg",
+          "label": 0,
+          "score": 4.226557099389226
+        },
+        {
+          "path": "brainmri/no/11 no.jpg",
+          "label": 0,
+          "score": 0.9410490075053013
+        },
+        {
+          "path": "brainmri/no/12 no.jpg",
+          "label": 0,
+          "score": 4.29238306223846
+        },
+        {
+          "path": "brainmri/no/13 no.jpg",
+          "label": 0,
+          "score": 2.1521597123783676
+        },
+        {
+          "path": "brainmri/no/14 no.jpg",
+          "label": 0,
+          "score": 4.860771863731996
+        },
+        {
+          "path": "brainmri/no/15 no.jpg",
+          "label": 0,
+          "score": 4.136733427520077
+        },
+        {
+          "path": "brainmri/no/17 no.jpg",
+          "label": 0,
+          "score": 3.5057100944891695
+        },
+        {
+          "path": "brainmri/no/18 no.jpg",
+          "label": 0,
+          "score": 3.476631003304666
+        },
+        {
+          "path": "brainmri/no/19 no.jpg",
+          "label": 0,
+          "score": 7.2796761098304845
+        },
+        {
+          "path": "brainmri/no/2 no.jpeg",
+          "label": 0,
+          "score": 4.3801097105614115
+        },
+        {
+          "path": "brainmri/no/20 no.jpg",
+          "label": 0,
+          "score": 6.8481704489257105
+        },
+        {
+          "path": "brainmri/no/21 no.jpg",
+          "label": 0,
+          "score": 4.591223058696902
+        },
+        {
+          "path": "brainmri/no/22 no.jpg",
+          "label": 0,
+          "score": 2.6877919131506642
+        },
+        {
+          "path": "brainmri/no/23 no.jpg",
+          "label": 0,
+          "score": 4.532622436609208
+        },
+        {
+          "path": "brainmri/no/24 no.jpg",
+          "label": 0,
+          "score": 3.109742388400408
+        },
+        {
+          "path": "brainmri/no/25 no.jpg",
+          "label": 0,
+          "score": 3.0457173097689147
+        },
+        {
+          "path": "brainmri/no/26 no.jpg",
+          "label": 0,
+          "score": 2.656792088683359
+        },
+        {
+          "path": "brainmri/no/27 no.jpg",
+          "label": 0,
+          "score": 3.5057100944891695
+        },
+        {
+          "path": "brainmri/no/28 no.jpg",
+          "label": 0,
+          "score": 4.557116102255035
+        },
+        {
+          "path": "brainmri/no/29 no.jpg",
+          "label": 0,
+          "score": 3.4344291007496075
+        },
+        {
+          "path": "brainmri/no/3 no.jpg",
+          "label": 0,
+          "score": 6.54878000883397
+        },
+        {
+          "path": "brainmri/no/30 no.jpg",
+          "label": 0,
+          "score": 5.0379597218731655
+        },
+        {
+          "path": "brainmri/no/31 no.jpg",
+          "label": 0,
+          "score": 4.141703245620757
+        },
+        {
+          "path": "brainmri/no/32 no.jpg",
+          "label": 0,
+          "score": 5.688997341568014
+        },
+        {
+          "path": "brainmri/no/33 no.jpg",
+          "label": 0,
+          "score": 2.7616352240408037
+        },
+        {
+          "path": "brainmri/no/34 no.jpg",
+          "label": 0,
+          "score": 2.4607052804505556
+        },
+        {
+          "path": "brainmri/no/35 no.jpg",
+          "label": 0,
+          "score": 5.146291481219309
+        },
+        {
+          "path": "brainmri/no/36 no.jpg",
+          "label": 0,
+          "score": 6.664606616603018
+        },
+        {
+          "path": "brainmri/no/37 no.jpg",
+          "label": 0,
+          "score": 3.8182987180547485
+        },
+        {
+          "path": "brainmri/no/38 no.jpg",
+          "label": 0,
+          "score": 7.110928516105638
+        },
+        {
+          "path": "brainmri/no/39 no.jpg",
+          "label": 0,
+          "score": 3.9877096961220593
+        },
+        {
+          "path": "brainmri/no/4 no.jpg",
+          "label": 0,
+          "score": 4.471520270247868
+        },
+        {
+          "path": "brainmri/no/40 no.jpg",
+          "label": 0,
+          "score": 4.147087620400656
+        },
+        {
+          "path": "brainmri/no/41 no.jpg",
+          "label": 0,
+          "score": 4.147087620400656
+        },
+        {
+          "path": "brainmri/no/42 no.jpg",
+          "label": 0,
+          "score": 2.1521597123783676
+        },
+        {
+          "path": "brainmri/no/43 no.jpg",
+          "label": 0,
+          "score": 6.415897553292757
+        },
+        {
+          "path": "brainmri/no/44no.jpg",
+          "label": 0,
+          "score": 4.04448189193495
+        },
+        {
+          "path": "brainmri/no/45 no.jpg",
+          "label": 0,
+          "score": 7.253071846804995
+        },
+        {
+          "path": "brainmri/no/46 no.jpg",
+          "label": 0,
+          "score": 5.729232411488927
+        },
+        {
+          "path": "brainmri/no/47 no.jpg",
+          "label": 0,
+          "score": 3.7031396493939024
+        },
+        {
+          "path": "brainmri/no/48 no.jpeg",
+          "label": 0,
+          "score": 2.8333900960577765
+        },
+        {
+          "path": "brainmri/no/49 no.jpg",
+          "label": 0,
+          "score": 4.91006718609333
+        },
+        {
+          "path": "brainmri/no/5 no.jpg",
+          "label": 0,
+          "score": 6.4022910945622975
+        },
+        {
+          "path": "brainmri/no/50 no.jpg",
+          "label": 0,
+          "score": 3.7409358046639967
+        },
+        {
+          "path": "brainmri/no/6 no.jpg",
+          "label": 0,
+          "score": 3.5876442212180764
+        },
+        {
+          "path": "brainmri/no/7 no.jpg",
+          "label": 0,
+          "score": 4.36134695228276
+        },
+        {
+          "path": "brainmri/no/8 no.jpg",
+          "label": 0,
+          "score": 7.110928516105638
+        },
+        {
+          "path": "brainmri/no/9 no.jpg",
+          "label": 0,
+          "score": 4.226557099389226
+        },
+        {
+          "path": "brainmri/no/N1.JPG",
+          "label": 0,
+          "score": 10.604807247577819
+        },
+        {
+          "path": "brainmri/no/N11.jpg",
+          "label": 0,
+          "score": 8.819761207547328
+        },
+        {
+          "path": "brainmri/no/N15.jpg",
+          "label": 0,
+          "score": 9.361189420035467
+        },
+        {
+          "path": "brainmri/no/N16.jpg",
+          "label": 0,
+          "score": 8.861307052383214
+        },
+        {
+          "path": "brainmri/no/N17.jpg",
+          "label": 0,
+          "score": 9.41592722693266
+        },
+        {
+          "path": "brainmri/no/N19.JPG",
+          "label": 0,
+          "score": 5.781645569011899
+        },
+        {
+          "path": "brainmri/no/N2.JPG",
+          "label": 0,
+          "score": 7.05704107166653
+        },
+        {
+          "path": "brainmri/no/N20.JPG",
+          "label": 0,
+          "score": 7.894997987607341
+        },
+        {
+          "path": "brainmri/no/N21.jpg",
+          "label": 0,
+          "score": 5.994243530168561
+        },
+        {
+          "path": "brainmri/no/N22.JPG",
+          "label": 0,
+          "score": 5.234103666442728
+        },
+        {
+          "path": "brainmri/no/N26.JPG",
+          "label": 0,
+          "score": 7.14671603907651
+        },
+        {
+          "path": "brainmri/no/N3.jpg",
+          "label": 0,
+          "score": 6.327076006765397
+        },
+        {
+          "path": "brainmri/no/N5.jpg",
+          "label": 0,
+          "score": 4.471520270247868
+        },
+        {
+          "path": "brainmri/no/N6.jpg",
+          "label": 0,
+          "score": 7.443412542837093
+        },
+        {
+          "path": "brainmri/no/No11.jpg",
+          "label": 0,
+          "score": 5.316354944491781
+        },
+        {
+          "path": "brainmri/no/No12.jpg",
+          "label": 0,
+          "score": 4.5942567070549805
+        },
+        {
+          "path": "brainmri/no/No13.jpg",
+          "label": 0,
+          "score": 5.679124880442328
+        },
+        {
+          "path": "brainmri/no/No14.jpg",
+          "label": 0,
+          "score": 12.845215744786099
+        },
+        {
+          "path": "brainmri/no/No15.jpg",
+          "label": 0,
+          "score": 5.8135344299754665
+        },
+        {
+          "path": "brainmri/no/No16.jpg",
+          "label": 0,
+          "score": 3.5293000869310442
+        },
+        {
+          "path": "brainmri/no/No17.jpg",
+          "label": 0,
+          "score": 5.8135344299754665
+        },
+        {
+          "path": "brainmri/no/No18.jpg",
+          "label": 0,
+          "score": 4.6404537939999155
+        },
+        {
+          "path": "brainmri/no/No19.jpg",
+          "label": 0,
+          "score": 5.252511990487055
+        },
+        {
+          "path": "brainmri/no/No20.jpg",
+          "label": 0,
+          "score": 2.714341546686208
+        },
+        {
+          "path": "brainmri/no/No21.jpg",
+          "label": 0,
+          "score": 7.177114112742611
+        },
+        {
+          "path": "brainmri/no/No22.jpg",
+          "label": 0,
+          "score": 6.5465431806636145
+        },
+        {
+          "path": "brainmri/no/no 1.jpg",
+          "label": 0,
+          "score": 4.91006718609333
+        },
+        {
+          "path": "brainmri/no/no 10.jpg",
+          "label": 0,
+          "score": 7.030205677189147
+        },
+        {
+          "path": "brainmri/no/no 100.jpg",
+          "label": 0,
+          "score": 3.2238066962598073
+        },
+        {
+          "path": "brainmri/no/no 2.jpg",
+          "label": 0,
+          "score": 4.856594330741236
+        },
+        {
+          "path": "brainmri/no/no 3.jpg",
+          "label": 0,
+          "score": 6.823712969702519
+        },
+        {
+          "path": "brainmri/no/no 4.jpg",
+          "label": 0,
+          "score": 6.327076006765397
+        },
+        {
+          "path": "brainmri/no/no 5.jpeg",
+          "label": 0,
+          "score": 3.7031586428448735
+        },
+        {
+          "path": "brainmri/no/no 6.jpg",
+          "label": 0,
+          "score": 5.765015801236894
+        },
+        {
+          "path": "brainmri/no/no 7.jpeg",
+          "label": 0,
+          "score": 5.316354944491781
+        },
+        {
+          "path": "brainmri/no/no 8.jpg",
+          "label": 0,
+          "score": 2.2798897669082727
+        },
+        {
+          "path": "brainmri/no/no 89.jpg",
+          "label": 0,
+          "score": 2.911305161941542
+        },
+        {
+          "path": "brainmri/no/no 9.png",
+          "label": 0,
+          "score": 5.98433229754554
+        },
+        {
+          "path": "brainmri/no/no 90.jpg",
+          "label": 0,
+          "score": 3.161023443997934
+        },
+        {
+          "path": "brainmri/no/no 91.jpeg",
+          "label": 0,
+          "score": 8.386671221538581
+        },
+        {
+          "path": "brainmri/no/no 92.jpg",
+          "label": 0,
+          "score": 4.637789397266546
+        },
+        {
+          "path": "brainmri/no/no 923.jpg",
+          "label": 0,
+          "score": 4.823383725274794
+        },
+        {
+          "path": "brainmri/no/no 94.jpg",
+          "label": 0,
+          "score": 6.090821200937532
+        },
+        {
+          "path": "brainmri/no/no 95.jpg",
+          "label": 0,
+          "score": 5.324969030884814
+        },
+        {
+          "path": "brainmri/no/no 96.jpg",
+          "label": 0,
+          "score": 6.503008687888059
+        },
+        {
+          "path": "brainmri/no/no 97.jpg",
+          "label": 0,
+          "score": 6.147437451290376
+        },
+        {
+          "path": "brainmri/no/no 98.jpg",
+          "label": 0,
+          "score": 2.237873742508699
+        },
+        {
+          "path": "brainmri/no/no 99.jpg",
+          "label": 0,
+          "score": 3.995189934129822
+        },
+        {
+          "path": "brainmri/no/no.jpg",
+          "label": 0,
+          "score": 6.493130336363077
+        },
+        {
+          "path": "brainmri/yes/Y1.jpg",
+          "label": 1,
+          "score": 8.891740728760045
+        },
+        {
+          "path": "brainmri/yes/Y10.jpg",
+          "label": 1,
+          "score": 9.675683406089291
+        },
+        {
+          "path": "brainmri/yes/Y100.JPG",
+          "label": 1,
+          "score": 10.057943927685457
+        },
+        {
+          "path": "brainmri/yes/Y101.jpg",
+          "label": 1,
+          "score": 10.599868819492603
+        },
+        {
+          "path": "brainmri/yes/Y102.jpg",
+          "label": 1,
+          "score": 10.414847981960255
+        },
+        {
+          "path": "brainmri/yes/Y103.jpg",
+          "label": 1,
+          "score": 10.81370984086897
+        },
+        {
+          "path": "brainmri/yes/Y104.jpg",
+          "label": 1,
+          "score": 10.87954166324808
+        },
+        {
+          "path": "brainmri/yes/Y105.jpg",
+          "label": 1,
+          "score": 8.575737620289297
+        },
+        {
+          "path": "brainmri/yes/Y106.jpg",
+          "label": 1,
+          "score": 9.538023285136214
+        },
+        {
+          "path": "brainmri/yes/Y107.jpg",
+          "label": 1,
+          "score": 8.972091922289726
+        },
+        {
+          "path": "brainmri/yes/Y108.jpg",
+          "label": 1,
+          "score": 10.198028754518981
+        },
+        {
+          "path": "brainmri/yes/Y109.JPG",
+          "label": 1,
+          "score": 8.986244151088133
+        },
+        {
+          "path": "brainmri/yes/Y11.jpg",
+          "label": 1,
+          "score": 10.73962202269401
+        },
+        {
+          "path": "brainmri/yes/Y111.JPG",
+          "label": 1,
+          "score": 8.623710927889231
+        },
+        {
+          "path": "brainmri/yes/Y112.JPG",
+          "label": 1,
+          "score": 10.66990517615876
+        },
+        {
+          "path": "brainmri/yes/Y113.JPG",
+          "label": 1,
+          "score": 5.776122420150241
+        },
+        {
+          "path": "brainmri/yes/Y114.JPG",
+          "label": 1,
+          "score": 8.518194789323157
+        },
+        {
+          "path": "brainmri/yes/Y115.JPG",
+          "label": 1,
+          "score": 5.264250568743142
+        },
+        {
+          "path": "brainmri/yes/Y116.JPG",
+          "label": 1,
+          "score": 11.7428103656736
+        },
+        {
+          "path": "brainmri/yes/Y117.JPG",
+          "label": 1,
+          "score": 5.881185741520877
+        },
+        {
+          "path": "brainmri/yes/Y12.jpg",
+          "label": 1,
+          "score": 10.267129636357739
+        },
+        {
+          "path": "brainmri/yes/Y120.JPG",
+          "label": 1,
+          "score": 8.124997872059303
+        },
+        {
+          "path": "brainmri/yes/Y13.jpg",
+          "label": 1,
+          "score": 10.529241507025002
+        },
+        {
+          "path": "brainmri/yes/Y14.jpg",
+          "label": 1,
+          "score": 10.852149191259583
+        },
+        {
+          "path": "brainmri/yes/Y146.JPG",
+          "label": 1,
+          "score": 10.39181814720759
+        },
+        {
+          "path": "brainmri/yes/Y147.JPG",
+          "label": 1,
+          "score": 9.711261611987315
+        },
+        {
+          "path": "brainmri/yes/Y148.JPG",
+          "label": 1,
+          "score": 9.348333452087843
+        },
+        {
+          "path": "brainmri/yes/Y15.jpg",
+          "label": 1,
+          "score": 10.098052378317886
+        },
+        {
+          "path": "brainmri/yes/Y153.jpg",
+          "label": 1,
+          "score": 8.308486888006941
+        },
+        {
+          "path": "brainmri/yes/Y154.jpg",
+          "label": 1,
+          "score": 8.611502965092523
+        },
+        {
+          "path": "brainmri/yes/Y155.JPG",
+          "label": 1,
+          "score": 9.428079858518936
+        },
+        {
+          "path": "brainmri/yes/Y156.JPG",
+          "label": 1,
+          "score": 10.378933379518502
+        },
+        {
+          "path": "brainmri/yes/Y157.JPG",
+          "label": 1,
+          "score": 9.73966674085954
+        },
+        {
+          "path": "brainmri/yes/Y158.JPG",
+          "label": 1,
+          "score": 10.07809802968372
+        },
+        {
+          "path": "brainmri/yes/Y159.JPG",
+          "label": 1,
+          "score": 9.35246411675173
+        },
+        {
+          "path": "brainmri/yes/Y16.JPG",
+          "label": 1,
+          "score": 8.182230351310142
+        },
+        {
+          "path": "brainmri/yes/Y160.JPG",
+          "label": 1,
+          "score": 9.697090734164751
+        },
+        {
+          "path": "brainmri/yes/Y161.JPG",
+          "label": 1,
+          "score": 7.494152646811354
+        },
+        {
+          "path": "brainmri/yes/Y162.jpg",
+          "label": 1,
+          "score": 10.198028754518981
+        },
+        {
+          "path": "brainmri/yes/Y163.JPG",
+          "label": 1,
+          "score": 9.348773480111209
+        },
+        {
+          "path": "brainmri/yes/Y164.JPG",
+          "label": 1,
+          "score": 9.26782778119138
+        },
+        {
+          "path": "brainmri/yes/Y165.JPG",
+          "label": 1,
+          "score": 8.962052752522487
+        },
+        {
+          "path": "brainmri/yes/Y166.JPG",
+          "label": 1,
+          "score": 8.427954554332668
+        },
+        {
+          "path": "brainmri/yes/Y167.JPG",
+          "label": 1,
+          "score": 8.881486384555863
+        },
+        {
+          "path": "brainmri/yes/Y168.jpg",
+          "label": 1,
+          "score": 9.38306440022703
+        },
+        {
+          "path": "brainmri/yes/Y169.jpg",
+          "label": 1,
+          "score": 10.529241507025002
+        },
+        {
+          "path": "brainmri/yes/Y17.jpg",
+          "label": 1,
+          "score": 10.852149191259583
+        },
+        {
+          "path": "brainmri/yes/Y170.JPG",
+          "label": 1,
+          "score": 8.179733975320143
+        },
+        {
+          "path": "brainmri/yes/Y18.JPG",
+          "label": 1,
+          "score": 10.621472227144213
+        },
+        {
+          "path": "brainmri/yes/Y180.jpg",
+          "label": 1,
+          "score": 9.76093887530843
+        },
+        {
+          "path": "brainmri/yes/Y181.jpg",
+          "label": 1,
+          "score": 10.098052378317886
+        },
+        {
+          "path": "brainmri/yes/Y182.JPG",
+          "label": 1,
+          "score": 8.65048727418711
+        },
+        {
+          "path": "brainmri/yes/Y183.jpg",
+          "label": 1,
+          "score": 8.924644953929704
+        },
+        {
+          "path": "brainmri/yes/Y184.JPG",
+          "label": 1,
+          "score": 8.612051922481413
+        },
+        {
+          "path": "brainmri/yes/Y185.jpg",
+          "label": 1,
+          "score": 2.985157805731585
+        },
+        {
+          "path": "brainmri/yes/Y186.jpg",
+          "label": 1,
+          "score": 9.966313626637959
+        },
+        {
+          "path": "brainmri/yes/Y187.jpg",
+          "label": 1,
+          "score": 6.154570090039537
+        },
+        {
+          "path": "brainmri/yes/Y188.jpg",
+          "label": 1,
+          "score": 7.631034504838807
+        },
+        {
+          "path": "brainmri/yes/Y19.JPG",
+          "label": 1,
+          "score": 11.226241032391817
+        },
+        {
+          "path": "brainmri/yes/Y192.JPG",
+          "label": 1,
+          "score": 9.21282702969003
+        },
+        {
+          "path": "brainmri/yes/Y193.JPG",
+          "label": 1,
+          "score": 10.364178518921769
+        },
+        {
+          "path": "brainmri/yes/Y194.jpg",
+          "label": 1,
+          "score": 7.882753887191242
+        },
+        {
+          "path": "brainmri/yes/Y195.JPG",
+          "label": 1,
+          "score": 7.395041747885215
+        },
+        {
+          "path": "brainmri/yes/Y2.jpg",
+          "label": 1,
+          "score": 8.483359068831716
+        },
+        {
+          "path": "brainmri/yes/Y20.jpg",
+          "label": 1,
+          "score": 10.880000501370805
+        },
+        {
+          "path": "brainmri/yes/Y21.jpg",
+          "label": 1,
+          "score": 9.521718157227554
+        },
+        {
+          "path": "brainmri/yes/Y22.jpg",
+          "label": 1,
+          "score": 8.753799148874876
+        },
+        {
+          "path": "brainmri/yes/Y23.JPG",
+          "label": 1,
+          "score": 7.494479616181371
+        },
+        {
+          "path": "brainmri/yes/Y24.jpg",
+          "label": 1,
+          "score": 7.495586496905606
+        },
+        {
+          "path": "brainmri/yes/Y242.JPG",
+          "label": 1,
+          "score": 5.535232038661063
+        },
+        {
+          "path": "brainmri/yes/Y243.JPG",
+          "label": 1,
+          "score": 9.975227408416266
+        },
+        {
+          "path": "brainmri/yes/Y244.JPG",
+          "label": 1,
+          "score": 9.078227914900255
+        },
+        {
+          "path": "brainmri/yes/Y245.jpg",
+          "label": 1,
+          "score": 10.33320067186423
+        },
+        {
+          "path": "brainmri/yes/Y246.JPG",
+          "label": 1,
+          "score": 8.001170649111359
+        },
+        {
+          "path": "brainmri/yes/Y247.JPG",
+          "label": 1,
+          "score": 4.848552341104134
+        },
+        {
+          "path": "brainmri/yes/Y248.JPG",
+          "label": 1,
+          "score": 10.461799975498192
+        },
+        {
+          "path": "brainmri/yes/Y249.JPG",
+          "label": 1,
+          "score": 7.392716154365054
+        },
+        {
+          "path": "brainmri/yes/Y25.jpg",
+          "label": 1,
+          "score": 9.26267597228614
+        },
+        {
+          "path": "brainmri/yes/Y250.jpg",
+          "label": 1,
+          "score": 10.12629235791331
+        },
+        {
+          "path": "brainmri/yes/Y251.JPG",
+          "label": 1,
+          "score": 7.8911072271507035
+        },
+        {
+          "path": "brainmri/yes/Y252.jpg",
+          "label": 1,
+          "score": 7.181292420377096
+        },
+        {
+          "path": "brainmri/yes/Y253.JPG",
+          "label": 1,
+          "score": 4.784491555114551
+        },
+        {
+          "path": "brainmri/yes/Y254.jpg",
+          "label": 1,
+          "score": 8.240513023061474
+        },
+        {
+          "path": "brainmri/yes/Y255.JPG",
+          "label": 1,
+          "score": 10.144509135356557
+        },
+        {
+          "path": "brainmri/yes/Y256.JPG",
+          "label": 1,
+          "score": 7.89495657807543
+        },
+        {
+          "path": "brainmri/yes/Y257.jpg",
+          "label": 1,
+          "score": 8.702714932572228
+        },
+        {
+          "path": "brainmri/yes/Y258.JPG",
+          "label": 1,
+          "score": 9.055096622925644
+        },
+        {
+          "path": "brainmri/yes/Y259.JPG",
+          "label": 1,
+          "score": 9.353436692390705
+        },
+        {
+          "path": "brainmri/yes/Y26.jpg",
+          "label": 1,
+          "score": 7.8673107482383156
+        },
+        {
+          "path": "brainmri/yes/Y27.jpg",
+          "label": 1,
+          "score": 9.372304040228595
+        },
+        {
+          "path": "brainmri/yes/Y28.jpg",
+          "label": 1,
+          "score": 12.291062965995874
+        },
+        {
+          "path": "brainmri/yes/Y29.jpg",
+          "label": 1,
+          "score": 10.451299600883312
+        },
+        {
+          "path": "brainmri/yes/Y3.jpg",
+          "label": 1,
+          "score": 6.501928977603225
+        },
+        {
+          "path": "brainmri/yes/Y30.jpg",
+          "label": 1,
+          "score": 10.542769790516157
+        },
+        {
+          "path": "brainmri/yes/Y31.jpg",
+          "label": 1,
+          "score": 8.954671983424861
+        },
+        {
+          "path": "brainmri/yes/Y32.jpg",
+          "label": 1,
+          "score": 9.922335225155585
+        },
+        {
+          "path": "brainmri/yes/Y33.jpg",
+          "label": 1,
+          "score": 8.972091922289726
+        },
+        {
+          "path": "brainmri/yes/Y34.jpg",
+          "label": 1,
+          "score": 10.098052378317886
+        },
+        {
+          "path": "brainmri/yes/Y35.jpg",
+          "label": 1,
+          "score": 9.059591183819085
+        },
+        {
+          "path": "brainmri/yes/Y36.JPG",
+          "label": 1,
+          "score": 9.53397633326025
+        },
+        {
+          "path": "brainmri/yes/Y37.jpg",
+          "label": 1,
+          "score": 9.675683406089291
+        },
+        {
+          "path": "brainmri/yes/Y38.jpg",
+          "label": 1,
+          "score": 10.542769790516157
+        },
+        {
+          "path": "brainmri/yes/Y39.jpg",
+          "label": 1,
+          "score": 11.58176816841464
+        },
+        {
+          "path": "brainmri/yes/Y4.jpg",
+          "label": 1,
+          "score": 9.090889422141613
+        },
+        {
+          "path": "brainmri/yes/Y40.JPG",
+          "label": 1,
+          "score": 10.41916174751559
+        },
+        {
+          "path": "brainmri/yes/Y41.jpg",
+          "label": 1,
+          "score": 10.79205818470329
+        },
+        {
+          "path": "brainmri/yes/Y42.jpg",
+          "label": 1,
+          "score": 4.879710509710132
+        },
+        {
+          "path": "brainmri/yes/Y44.JPG",
+          "label": 1,
+          "score": 10.27041828806008
+        },
+        {
+          "path": "brainmri/yes/Y45.JPG",
+          "label": 1,
+          "score": 6.7926625305672035
+        },
+        {
+          "path": "brainmri/yes/Y46.jpg",
+          "label": 1,
+          "score": 9.236773352576636
+        },
+        {
+          "path": "brainmri/yes/Y47.JPG",
+          "label": 1,
+          "score": 13.859114153693636
+        },
+        {
+          "path": "brainmri/yes/Y49.JPG",
+          "label": 1,
+          "score": 9.367181401757657
+        },
+        {
+          "path": "brainmri/yes/Y50.JPG",
+          "label": 1,
+          "score": 9.83448780164995
+        },
+        {
+          "path": "brainmri/yes/Y51.jpg",
+          "label": 1,
+          "score": 10.041704693693266
+        },
+        {
+          "path": "brainmri/yes/Y52.jpg",
+          "label": 1,
+          "score": 10.724328534411125
+        },
+        {
+          "path": "brainmri/yes/Y53.jpg",
+          "label": 1,
+          "score": 7.404074047210869
+        },
+        {
+          "path": "brainmri/yes/Y54.jpg",
+          "label": 1,
+          "score": 10.542769790516157
+        },
+        {
+          "path": "brainmri/yes/Y55.jpg",
+          "label": 1,
+          "score": 9.56716908930644
+        },
+        {
+          "path": "brainmri/yes/Y56.jpg",
+          "label": 1,
+          "score": 8.224492186810373
+        },
+        {
+          "path": "brainmri/yes/Y58.JPG",
+          "label": 1,
+          "score": 7.706537494560559
+        },
+        {
+          "path": "brainmri/yes/Y59.JPG",
+          "label": 1,
+          "score": 6.467809137315088
+        },
+        {
+          "path": "brainmri/yes/Y6.jpg",
+          "label": 1,
+          "score": 10.689705146378635
+        },
+        {
+          "path": "brainmri/yes/Y60.jpg",
+          "label": 1,
+          "score": 9.998159410372638
+        },
+        {
+          "path": "brainmri/yes/Y61.jpg",
+          "label": 1,
+          "score": 7.317539585760606
+        },
+        {
+          "path": "brainmri/yes/Y62.jpg",
+          "label": 1,
+          "score": 8.954671983424861
+        },
+        {
+          "path": "brainmri/yes/Y65.JPG",
+          "label": 1,
+          "score": 9.122502924610489
+        },
+        {
+          "path": "brainmri/yes/Y66.JPG",
+          "label": 1,
+          "score": 9.230920281412814
+        },
+        {
+          "path": "brainmri/yes/Y67.JPG",
+          "label": 1,
+          "score": 8.584747918762549
+        },
+        {
+          "path": "brainmri/yes/Y69.jpg",
+          "label": 1,
+          "score": 9.26267597228614
+        },
+        {
+          "path": "brainmri/yes/Y7.jpg",
+          "label": 1,
+          "score": 11.646615036274941
+        },
+        {
+          "path": "brainmri/yes/Y70.jpg",
+          "label": 1,
+          "score": 10.542769790516157
+        },
+        {
+          "path": "brainmri/yes/Y71.JPG",
+          "label": 1,
+          "score": 6.56817867015346
+        },
+        {
+          "path": "brainmri/yes/Y73.jpg",
+          "label": 1,
+          "score": 9.5004561434324
+        },
+        {
+          "path": "brainmri/yes/Y74.jpg",
+          "label": 1,
+          "score": 9.56716908930644
+        },
+        {
+          "path": "brainmri/yes/Y75.JPG",
+          "label": 1,
+          "score": 10.438238158946785
+        },
+        {
+          "path": "brainmri/yes/Y76.jpg",
+          "label": 1,
+          "score": 9.314218223388433
+        },
+        {
+          "path": "brainmri/yes/Y77.jpg",
+          "label": 1,
+          "score": 8.318485169526316
+        },
+        {
+          "path": "brainmri/yes/Y78.jpg",
+          "label": 1,
+          "score": 9.935767110882324
+        },
+        {
+          "path": "brainmri/yes/Y79.jpg",
+          "label": 1,
+          "score": 8.611502965092523
+        },
+        {
+          "path": "brainmri/yes/Y8.jpg",
+          "label": 1,
+          "score": 9.066733450635981
+        },
+        {
+          "path": "brainmri/yes/Y81.jpg",
+          "label": 1,
+          "score": 8.427142605775233
+        },
+        {
+          "path": "brainmri/yes/Y82.jpg",
+          "label": 1,
+          "score": 10.559287805298911
+        },
+        {
+          "path": "brainmri/yes/Y85.JPG",
+          "label": 1,
+          "score": 10.30963742707414
+        },
+        {
+          "path": "brainmri/yes/Y86.JPG",
+          "label": 1,
+          "score": 10.662564301623474
+        },
+        {
+          "path": "brainmri/yes/Y89.JPG",
+          "label": 1,
+          "score": 7.56790154934258
+        },
+        {
+          "path": "brainmri/yes/Y9.jpg",
+          "label": 1,
+          "score": 7.357571768690081
+        },
+        {
+          "path": "brainmri/yes/Y90.jpg",
+          "label": 1,
+          "score": 10.090213030929123
+        },
+        {
+          "path": "brainmri/yes/Y91.jpg",
+          "label": 1,
+          "score": 9.7497103238669
+        },
+        {
+          "path": "brainmri/yes/Y92.jpg",
+          "label": 1,
+          "score": 8.72019711385521
+        },
+        {
+          "path": "brainmri/yes/Y92.png",
+          "label": 1,
+          "score": 10.78731046948226
+        },
+        {
+          "path": "brainmri/yes/Y95.jpg",
+          "label": 1,
+          "score": 10.231618091550072
+        },
+        {
+          "path": "brainmri/yes/Y96.jpg",
+          "label": 1,
+          "score": 12.334165581327097
+        },
+        {
+          "path": "brainmri/yes/Y97.JPG",
+          "label": 1,
+          "score": 10.294043772572408
+        },
+        {
+          "path": "brainmri/yes/Y98.JPG",
+          "label": 1,
+          "score": 8.654555889147947
+        },
+        {
+          "path": "brainmri/yes/Y99.JPG",
+          "label": 1,
+          "score": 8.160063944931602
+        }
+      ]
+    }
+  }
+}

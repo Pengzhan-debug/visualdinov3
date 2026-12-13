@@ -1,0 +1,5081 @@
+{
+  "inputs": {
+    "structured_sha256": "5f5d696f4975a8f371005fa5889901e2157ebd0e7ed83caae865eee3f5a21ab5",
+    "checkpoint_sha256": "5a97de387c00984be6727dbb1d3c458f33acd4827bc0f57a67fd71fb058c26af",
+    "structure_sha256": "8604bfd4edf11a8babfb175528488001420c4b79ab41dcdc93185c56d24e5579",
+    "source_manifest_sha256": "1e2148fd1604a3e4b9c2f52e263e80ca83868242aab4036af211ade91fcafb89",
+    "settings": {
+      "variant": "a1",
+      "propagation": "replace",
+      "alpha": 0.3,
+      "topk": 8,
+      "window": 5,
+      "dino_layer": -1,
+      "z0_mode": "sum",
+      "topk_ratio": 0.01,
+      "image_score": "evidence",
+      "patch_weight": 0.25,
+      "relation_weight": 0.25,
+      "pixel_weight": 0.5,
+      "structure_image_weight": 0.0,
+      "structure_pixel_weight": 0.5,
+      "window_weight": 0.0,
+      "pixel_gate_strength": 0.0,
+      "alternate_evidence_ckpt": null,
+      "visualad_baseline": false,
+      "restored_ln_post": true,
+      "image_size": 518,
+      "limit_per_class": 0,
+      "shuffle_check": false,
+      "pro_mode": "visualad"
+    },
+    "calibration": {
+      "z0": {
+        "mean": -8.04056167602539,
+        "std": 4.900292873382568
+      },
+      "patch": {
+        "mean": -15.138309478759766,
+        "std": 2.2642486095428467
+      },
+      "pixel": {
+        "mean": -26.726572036743164,
+        "std": 4.461294651031494
+      },
+      "relation": {
+        "mean": -10.830232620239258,
+        "std": 2.0444648265838623
+      },
+      "structure_pixel": {
+        "mean": -33.326786041259766,
+        "std": 5.911771297454834
+      }
+    },
+    "f_checkpoint_sha256": "2cfbe1d677dadcd89c281bf0f1e99f1e0f8772093b476d221417b3e2a62dfb07",
+    "g_checkpoint_sha256": "c84778d04b43b06965bc89919476f34844564cb9e6566a7ac0e3ca5b6b5b108f",
+    "protocol": "region_relation_g_medical_v1",
+    "device": "cuda:0",
+    "split": "eval",
+    "layout": "oct17",
+    "target_root": "/media/lenovo/sda7/pz/data/OCT17",
+    "target_manifest_sha256": "b466d8ca48a9415b83d56b5ffc71c1616233a907147c6fbfe75e37b7342fd41d",
+    "metrics": "sample-only"
+  },
+  "means": {
+    "auroc": 0.9590186666666667,
+    "f1": 0.938829782234078,
+    "ap": 0.9864716276480141
+  },
+  "per_class": {
+    "oct": {
+      "images": 1000,
+      "metrics": {
+        "auroc": 0.9590186666666667,
+        "f1": 0.938829782234078,
+        "ap": 0.9864716276480141
+      },
+      "diag": [
+        {
+          "path": "CNV/CNV-1016042-1.jpeg",
+          "label": 1,
+          "score": 2.174059099772215
+        },
+        {
+          "path": "CNV/CNV-1016042-2.jpeg",
+          "label": 1,
+          "score": 3.711181786118927
+        },
+        {
+          "path": "CNV/CNV-1016042-3.jpeg",
+          "label": 1,
+          "score": 6.855387072859816
+        },
+        {
+          "path": "CNV/CNV-1016042-4.jpeg",
+          "label": 1,
+          "score": 6.58050027744962
+        },
+        {
+          "path": "CNV/CNV-103044-1.jpeg",
+          "label": 1,
+          "score": 8.341302260280619
+        },
+        {
+          "path": "CNV/CNV-103044-10.jpeg",
+          "label": 1,
+          "score": 5.924825861632299
+        },
+        {
+          "path": "CNV/CNV-103044-11.jpeg",
+          "label": 1,
+          "score": 5.936078355170194
+        },
+        {
+          "path": "CNV/CNV-103044-12.jpeg",
+          "label": 1,
+          "score": 6.886131710521309
+        },
+        {
+          "path": "CNV/CNV-103044-2.jpeg",
+          "label": 1,
+          "score": 5.895873644678257
+        },
+        {
+          "path": "CNV/CNV-103044-3.jpeg",
+          "label": 1,
+          "score": 3.049545637354292
+        },
+        {
+          "path": "CNV/CNV-103044-4.jpeg",
+          "label": 1,
+          "score": 7.9335909192345015
+        },
+        {
+          "path": "CNV/CNV-103044-5.jpeg",
+          "label": 1,
+          "score": 6.847029291277448
+        },
+        {
+          "path": "CNV/CNV-103044-6.jpeg",
+          "label": 1,
+          "score": 2.844218628357276
+        },
+        {
+          "path": "CNV/CNV-103044-7.jpeg",
+          "label": 1,
+          "score": 3.7180618535146412
+        },
+        {
+          "path": "CNV/CNV-103044-8.jpeg",
+          "label": 1,
+          "score": 5.307029316413147
+        },
+        {
+          "path": "CNV/CNV-103044-9.jpeg",
+          "label": 1,
+          "score": 2.85527168310242
+        },
+        {
+          "path": "CNV/CNV-1083927-1.jpeg",
+          "label": 1,
+          "score": -0.040322186804075844
+        },
+        {
+          "path": "CNV/CNV-1112835-1.jpeg",
+          "label": 1,
+          "score": 6.685891922735375
+        },
+        {
+          "path": "CNV/CNV-1112835-2.jpeg",
+          "label": 1,
+          "score": 6.469827386633192
+        },
+        {
+          "path": "CNV/CNV-1130960-1.jpeg",
+          "label": 1,
+          "score": 5.789434795672314
+        },
+        {
+          "path": "CNV/CNV-1131664-1.jpeg",
+          "label": 1,
+          "score": 3.5929794636317594
+        },
+        {
+          "path": "CNV/CNV-1136126-1.jpeg",
+          "label": 1,
+          "score": 4.203030168042312
+        },
+        {
+          "path": "CNV/CNV-1177084-1.jpeg",
+          "label": 1,
+          "score": 7.904083100675441
+        },
+        {
+          "path": "CNV/CNV-1188386-1.jpeg",
+          "label": 1,
+          "score": 6.406874438348044
+        },
+        {
+          "path": "CNV/CNV-1188386-2.jpeg",
+          "label": 1,
+          "score": 6.322186181088632
+        },
+        {
+          "path": "CNV/CNV-1188386-3.jpeg",
+          "label": 1,
+          "score": 2.5771448376346306
+        },
+        {
+          "path": "CNV/CNV-1188386-4.jpeg",
+          "label": 1,
+          "score": 6.038162359102518
+        },
+        {
+          "path": "CNV/CNV-1260317-1.jpeg",
+          "label": 1,
+          "score": 3.376741017035627
+        },
+        {
+          "path": "CNV/CNV-1290410-1.jpeg",
+          "label": 1,
+          "score": 9.808726565422203
+        },
+        {
+          "path": "CNV/CNV-1290410-2.jpeg",
+          "label": 1,
+          "score": 5.528053888987959
+        },
+        {
+          "path": "CNV/CNV-1290410-3.jpeg",
+          "label": 1,
+          "score": 8.784448182559395
+        },
+        {
+          "path": "CNV/CNV-1305450-1.jpeg",
+          "label": 1,
+          "score": 2.2582891850176
+        },
+        {
+          "path": "CNV/CNV-1305450-2.jpeg",
+          "label": 1,
+          "score": 7.421120577597337
+        },
+        {
+          "path": "CNV/CNV-1305450-3.jpeg",
+          "label": 1,
+          "score": 7.033397225472681
+        },
+        {
+          "path": "CNV/CNV-1305450-4.jpeg",
+          "label": 1,
+          "score": 6.927887132879366
+        },
+        {
+          "path": "CNV/CNV-137351-1.jpeg",
+          "label": 1,
+          "score": 1.6686878249468968
+        },
+        {
+          "path": "CNV/CNV-1415351-1.jpeg",
+          "label": 1,
+          "score": 6.265072507846563
+        },
+        {
+          "path": "CNV/CNV-154835-1.jpeg",
+          "label": 1,
+          "score": 2.842419237939036
+        },
+        {
+          "path": "CNV/CNV-154835-2.jpeg",
+          "label": 1,
+          "score": 0.23440553755970517
+        },
+        {
+          "path": "CNV/CNV-163081-1.jpeg",
+          "label": 1,
+          "score": 3.9814865544383
+        },
+        {
+          "path": "CNV/CNV-163081-10.jpeg",
+          "label": 1,
+          "score": 6.447633346573044
+        },
+        {
+          "path": "CNV/CNV-163081-2.jpeg",
+          "label": 1,
+          "score": 7.986846181497173
+        },
+        {
+          "path": "CNV/CNV-163081-3.jpeg",
+          "label": 1,
+          "score": 0.0633418945266008
+        },
+        {
+          "path": "CNV/CNV-163081-4.jpeg",
+          "label": 1,
+          "score": 6.711174765720615
+        },
+        {
+          "path": "CNV/CNV-163081-5.jpeg",
+          "label": 1,
+          "score": 7.712024627662133
+        },
+        {
+          "path": "CNV/CNV-163081-6.jpeg",
+          "label": 1,
+          "score": 5.32679408233922
+        },
+        {
+          "path": "CNV/CNV-163081-7.jpeg",
+          "label": 1,
+          "score": 6.425521198735902
+        },
+        {
+          "path": "CNV/CNV-163081-8.jpeg",
+          "label": 1,
+          "score": 5.649646346206264
+        },
+        {
+          "path": "CNV/CNV-163081-9.jpeg",
+          "label": 1,
+          "score": 2.22293418855439
+        },
+        {
+          "path": "CNV/CNV-1632795-1.jpeg",
+          "label": 1,
+          "score": 1.4802620115039498
+        },
+        {
+          "path": "CNV/CNV-1641792-1.jpeg",
+          "label": 1,
+          "score": 4.681685734512993
+        },
+        {
+          "path": "CNV/CNV-1641792-2.jpeg",
+          "label": 1,
+          "score": 1.4540778075667327
+        },
+        {
+          "path": "CNV/CNV-1699976-1.jpeg",
+          "label": 1,
+          "score": 4.13931891537614
+        },
+        {
+          "path": "CNV/CNV-1699976-2.jpeg",
+          "label": 1,
+          "score": 5.50242827764147
+        },
+        {
+          "path": "CNV/CNV-1699976-3.jpeg",
+          "label": 1,
+          "score": 7.183778683181651
+        },
+        {
+          "path": "CNV/CNV-1699976-4.jpeg",
+          "label": 1,
+          "score": 5.9167495894859545
+        },
+        {
+          "path": "CNV/CNV-1699976-5.jpeg",
+          "label": 1,
+          "score": 4.664617226832714
+        },
+        {
+          "path": "CNV/CNV-1704482-1.jpeg",
+          "label": 1,
+          "score": 6.115022003414294
+        },
+        {
+          "path": "CNV/CNV-172472-1.jpeg",
+          "label": 1,
+          "score": 3.0214746596436286
+        },
+        {
+          "path": "CNV/CNV-172472-10.jpeg",
+          "label": 1,
+          "score": 4.455274589543552
+        },
+        {
+          "path": "CNV/CNV-172472-11.jpeg",
+          "label": 1,
+          "score": 5.503829624567438
+        },
+        {
+          "path": "CNV/CNV-172472-2.jpeg",
+          "label": 1,
+          "score": 7.495545923397112
+        },
+        {
+          "path": "CNV/CNV-172472-3.jpeg",
+          "label": 1,
+          "score": 3.7134291204362535
+        },
+        {
+          "path": "CNV/CNV-172472-4.jpeg",
+          "label": 1,
+          "score": 6.45218011879877
+        },
+        {
+          "path": "CNV/CNV-172472-5.jpeg",
+          "label": 1,
+          "score": 6.465702117153821
+        },
+        {
+          "path": "CNV/CNV-172472-6.jpeg",
+          "label": 1,
+          "score": 8.334701363954307
+        },
+        {
+          "path": "CNV/CNV-172472-7.jpeg",
+          "label": 1,
+          "score": 7.6831943903564035
+        },
+        {
+          "path": "CNV/CNV-172472-8.jpeg",
+          "label": 1,
+          "score": 3.2225278413591956
+        },
+        {
+          "path": "CNV/CNV-172472-9.jpeg",
+          "label": 1,
+          "score": 4.811750055551148
+        },
+        {
+          "path": "CNV/CNV-1730592-1.jpeg",
+          "label": 1,
+          "score": 5.59295791969349
+        },
+        {
+          "path": "CNV/CNV-1730592-2.jpeg",
+          "label": 1,
+          "score": 5.6899310621220005
+        },
+        {
+          "path": "CNV/CNV-1731375-1.jpeg",
+          "label": 1,
+          "score": 6.939165061832915
+        },
+        {
+          "path": "CNV/CNV-1731375-2.jpeg",
+          "label": 1,
+          "score": 3.2696189222805976
+        },
+        {
+          "path": "CNV/CNV-1731375-3.jpeg",
+          "label": 1,
+          "score": 3.499141483966213
+        },
+        {
+          "path": "CNV/CNV-1784116-1.jpeg",
+          "label": 1,
+          "score": 8.223936660184918
+        },
+        {
+          "path": "CNV/CNV-1894770-1.jpeg",
+          "label": 1,
+          "score": 4.633492788792587
+        },
+        {
+          "path": "CNV/CNV-1894770-2.jpeg",
+          "label": 1,
+          "score": 4.153066435899454
+        },
+        {
+          "path": "CNV/CNV-1980926-1.jpeg",
+          "label": 1,
+          "score": 5.1437786108474475
+        },
+        {
+          "path": "CNV/CNV-198660-1.jpeg",
+          "label": 1,
+          "score": 3.026481025597249
+        },
+        {
+          "path": "CNV/CNV-1997439-1.jpeg",
+          "label": 1,
+          "score": 5.58405593737755
+        },
+        {
+          "path": "CNV/CNV-1997439-2.jpeg",
+          "label": 1,
+          "score": 5.246683412922108
+        },
+        {
+          "path": "CNV/CNV-1997439-3.jpeg",
+          "label": 1,
+          "score": 7.310298321714484
+        },
+        {
+          "path": "CNV/CNV-1997439-4.jpeg",
+          "label": 1,
+          "score": 7.528828804961601
+        },
+        {
+          "path": "CNV/CNV-1997439-5.jpeg",
+          "label": 1,
+          "score": 6.546918559341798
+        },
+        {
+          "path": "CNV/CNV-1997439-6.jpeg",
+          "label": 1,
+          "score": 8.53340435109666
+        },
+        {
+          "path": "CNV/CNV-1997439-7.jpeg",
+          "label": 1,
+          "score": 7.722084283116461
+        },
+        {
+          "path": "CNV/CNV-2025105-1.jpeg",
+          "label": 1,
+          "score": 3.9668683993209077
+        },
+        {
+          "path": "CNV/CNV-204397-1.jpeg",
+          "label": 1,
+          "score": 3.598083779056985
+        },
+        {
+          "path": "CNV/CNV-2116022-1.jpeg",
+          "label": 1,
+          "score": 4.615173608027352
+        },
+        {
+          "path": "CNV/CNV-2141150-1.jpeg",
+          "label": 1,
+          "score": 8.44547122287865
+        },
+        {
+          "path": "CNV/CNV-2141150-2.jpeg",
+          "label": 1,
+          "score": 6.168234615140441
+        },
+        {
+          "path": "CNV/CNV-2158821-1.jpeg",
+          "label": 1,
+          "score": 2.6814752363495487
+        },
+        {
+          "path": "CNV/CNV-2158821-2.jpeg",
+          "label": 1,
+          "score": 2.2507533390122014
+        },
+        {
+          "path": "CNV/CNV-2168793-1.jpeg",
+          "label": 1,
+          "score": 6.471189367528914
+        },
+        {
+          "path": "CNV/CNV-2177326-1.jpeg",
+          "label": 1,
+          "score": 3.490397584389866
+        },
+        {
+          "path": "CNV/CNV-218676-1.jpeg",
+          "label": 1,
+          "score": 3.281842151553195
+        },
+        {
+          "path": "CNV/CNV-2192440-1.jpeg",
+          "label": 1,
+          "score": 7.388950072405867
+        },
+        {
+          "path": "CNV/CNV-2192440-2.jpeg",
+          "label": 1,
+          "score": 6.800740475575067
+        },
+        {
+          "path": "CNV/CNV-2350851-1.jpeg",
+          "label": 1,
+          "score": 4.727386006800318
+        },
+        {
+          "path": "CNV/CNV-2438783-1.jpeg",
+          "label": 1,
+          "score": 6.185229310833551
+        },
+        {
+          "path": "CNV/CNV-2438783-2.jpeg",
+          "label": 1,
+          "score": 6.366397109740946
+        },
+        {
+          "path": "CNV/CNV-2541184-1.jpeg",
+          "label": 1,
+          "score": 2.5902951012977495
+        },
+        {
+          "path": "CNV/CNV-2632189-1.jpeg",
+          "label": 1,
+          "score": 4.455643286541395
+        },
+        {
+          "path": "CNV/CNV-2692822-1.jpeg",
+          "label": 1,
+          "score": 5.385224088070349
+        },
+        {
+          "path": "CNV/CNV-2725524-1.jpeg",
+          "label": 1,
+          "score": 7.681924603062805
+        },
+        {
+          "path": "CNV/CNV-2725524-2.jpeg",
+          "label": 1,
+          "score": 6.195269614149803
+        },
+        {
+          "path": "CNV/CNV-2760476-1.jpeg",
+          "label": 1,
+          "score": 7.5012509048650475
+        },
+        {
+          "path": "CNV/CNV-2959614-1.jpeg",
+          "label": 1,
+          "score": 7.216091131962065
+        },
+        {
+          "path": "CNV/CNV-2959614-2.jpeg",
+          "label": 1,
+          "score": 6.148060254611243
+        },
+        {
+          "path": "CNV/CNV-2959614-3.jpeg",
+          "label": 1,
+          "score": 6.9745535275702775
+        },
+        {
+          "path": "CNV/CNV-2959614-4.jpeg",
+          "label": 1,
+          "score": 8.023062025816113
+        },
+        {
+          "path": "CNV/CNV-3030629-1.jpeg",
+          "label": 1,
+          "score": 6.210521356892336
+        },
+        {
+          "path": "CNV/CNV-3080163-1.jpeg",
+          "label": 1,
+          "score": 3.8172773786327046
+        },
+        {
+          "path": "CNV/CNV-3080163-2.jpeg",
+          "label": 1,
+          "score": 4.109539077356036
+        },
+        {
+          "path": "CNV/CNV-3119854-1.jpeg",
+          "label": 1,
+          "score": 5.141278084404491
+        },
+        {
+          "path": "CNV/CNV-3163547-1.jpeg",
+          "label": 1,
+          "score": 4.829223104281575
+        },
+        {
+          "path": "CNV/CNV-3200277-1.jpeg",
+          "label": 1,
+          "score": 4.823978867983042
+        },
+        {
+          "path": "CNV/CNV-3200277-2.jpeg",
+          "label": 1,
+          "score": 8.0575752757068
+        },
+        {
+          "path": "CNV/CNV-3213586-1.jpeg",
+          "label": 1,
+          "score": 8.461701039920307
+        },
+        {
+          "path": "CNV/CNV-3241692-1.jpeg",
+          "label": 1,
+          "score": 5.180000116713213
+        },
+        {
+          "path": "CNV/CNV-3241692-2.jpeg",
+          "label": 1,
+          "score": 4.790074533537271
+        },
+        {
+          "path": "CNV/CNV-328435-1.jpeg",
+          "label": 1,
+          "score": 6.300898208131085
+        },
+        {
+          "path": "CNV/CNV-3300060-1.jpeg",
+          "label": 1,
+          "score": 3.048508661992331
+        },
+        {
+          "path": "CNV/CNV-338282-1.jpeg",
+          "label": 1,
+          "score": 4.481441065855566
+        },
+        {
+          "path": "CNV/CNV-3424668-1.jpeg",
+          "label": 1,
+          "score": 2.0985323715608235
+        },
+        {
+          "path": "CNV/CNV-3432812-1.jpeg",
+          "label": 1,
+          "score": 3.6016868040751633
+        },
+        {
+          "path": "CNV/CNV-3459091-1.jpeg",
+          "label": 1,
+          "score": 9.301298222559936
+        },
+        {
+          "path": "CNV/CNV-3541867-1.jpeg",
+          "label": 1,
+          "score": 7.806778628771696
+        },
+        {
+          "path": "CNV/CNV-3616460-1.jpeg",
+          "label": 1,
+          "score": 4.534480004177673
+        },
+        {
+          "path": "CNV/CNV-3618489-1.jpeg",
+          "label": 1,
+          "score": 5.864890585808492
+        },
+        {
+          "path": "CNV/CNV-3618489-2.jpeg",
+          "label": 1,
+          "score": 3.6874210427583938
+        },
+        {
+          "path": "CNV/CNV-364469-1.jpeg",
+          "label": 1,
+          "score": 8.581479849402768
+        },
+        {
+          "path": "CNV/CNV-364469-2.jpeg",
+          "label": 1,
+          "score": 8.342897397200243
+        },
+        {
+          "path": "CNV/CNV-364469-3.jpeg",
+          "label": 1,
+          "score": 8.553630566252721
+        },
+        {
+          "path": "CNV/CNV-3734032-1.jpeg",
+          "label": 1,
+          "score": 7.74296352381839
+        },
+        {
+          "path": "CNV/CNV-375851-1.jpeg",
+          "label": 1,
+          "score": 0.833055658370125
+        },
+        {
+          "path": "CNV/CNV-3847391-1.jpeg",
+          "label": 1,
+          "score": 7.030935495570381
+        },
+        {
+          "path": "CNV/CNV-412653-1.jpeg",
+          "label": 1,
+          "score": 3.3253968564786915
+        },
+        {
+          "path": "CNV/CNV-417468-1.jpeg",
+          "label": 1,
+          "score": 5.071175546081187
+        },
+        {
+          "path": "CNV/CNV-4244160-1.jpeg",
+          "label": 1,
+          "score": 5.2029070600062735
+        },
+        {
+          "path": "CNV/CNV-4244160-2.jpeg",
+          "label": 1,
+          "score": 3.955112165497872
+        },
+        {
+          "path": "CNV/CNV-4244160-3.jpeg",
+          "label": 1,
+          "score": 4.01680996091767
+        },
+        {
+          "path": "CNV/CNV-4274486-1.jpeg",
+          "label": 1,
+          "score": 4.6544031453525045
+        },
+        {
+          "path": "CNV/CNV-4283050-1.jpeg",
+          "label": 1,
+          "score": 5.819281851065011
+        },
+        {
+          "path": "CNV/CNV-4283050-2.jpeg",
+          "label": 1,
+          "score": 3.903054770141153
+        },
+        {
+          "path": "CNV/CNV-4464785-1.jpeg",
+          "label": 1,
+          "score": 5.471797109198096
+        },
+        {
+          "path": "CNV/CNV-451136-1.jpeg",
+          "label": 1,
+          "score": 2.46849831300711
+        },
+        {
+          "path": "CNV/CNV-451136-2.jpeg",
+          "label": 1,
+          "score": 1.1964276685552377
+        },
+        {
+          "path": "CNV/CNV-451136-3.jpeg",
+          "label": 1,
+          "score": 2.972166927130315
+        },
+        {
+          "path": "CNV/CNV-451136-4.jpeg",
+          "label": 1,
+          "score": 4.224676086988395
+        },
+        {
+          "path": "CNV/CNV-451136-5.jpeg",
+          "label": 1,
+          "score": 5.831920613270791
+        },
+        {
+          "path": "CNV/CNV-451136-6.jpeg",
+          "label": 1,
+          "score": 4.333333162907073
+        },
+        {
+          "path": "CNV/CNV-451136-7.jpeg",
+          "label": 1,
+          "score": 4.162335566666304
+        },
+        {
+          "path": "CNV/CNV-457527-1.jpeg",
+          "label": 1,
+          "score": 4.898931586559324
+        },
+        {
+          "path": "CNV/CNV-457907-1.jpeg",
+          "label": 1,
+          "score": 2.914219968924702
+        },
+        {
+          "path": "CNV/CNV-460403-1.jpeg",
+          "label": 1,
+          "score": 3.5219929311316864
+        },
+        {
+          "path": "CNV/CNV-4643364-1.jpeg",
+          "label": 1,
+          "score": 3.0109656619005247
+        },
+        {
+          "path": "CNV/CNV-4674526-1.jpeg",
+          "label": 1,
+          "score": 6.040644023922022
+        },
+        {
+          "path": "CNV/CNV-4740418-1.jpeg",
+          "label": 1,
+          "score": 6.2037754660287225
+        },
+        {
+          "path": "CNV/CNV-4775389-1.jpeg",
+          "label": 1,
+          "score": 0.547698331493664
+        },
+        {
+          "path": "CNV/CNV-4884091-1.jpeg",
+          "label": 1,
+          "score": 3.5166683170170643
+        },
+        {
+          "path": "CNV/CNV-4907724-1.jpeg",
+          "label": 1,
+          "score": 6.679313274626337
+        },
+        {
+          "path": "CNV/CNV-4974377-1.jpeg",
+          "label": 1,
+          "score": 5.600426639880556
+        },
+        {
+          "path": "CNV/CNV-5054419-1.jpeg",
+          "label": 1,
+          "score": 2.2995862996077014
+        },
+        {
+          "path": "CNV/CNV-5054419-2.jpeg",
+          "label": 1,
+          "score": 5.684708728023061
+        },
+        {
+          "path": "CNV/CNV-53018-1.jpeg",
+          "label": 1,
+          "score": 6.55126530602584
+        },
+        {
+          "path": "CNV/CNV-53018-2.jpeg",
+          "label": 1,
+          "score": 4.541020678625218
+        },
+        {
+          "path": "CNV/CNV-538779-1.jpeg",
+          "label": 1,
+          "score": 9.049647438496134
+        },
+        {
+          "path": "CNV/CNV-538779-2.jpeg",
+          "label": 1,
+          "score": 6.587341004228033
+        },
+        {
+          "path": "CNV/CNV-5409617-1.jpeg",
+          "label": 1,
+          "score": 6.287601886454013
+        },
+        {
+          "path": "CNV/CNV-5429703-1.jpeg",
+          "label": 1,
+          "score": 7.019183981497642
+        },
+        {
+          "path": "CNV/CNV-5429703-2.jpeg",
+          "label": 1,
+          "score": 7.557790848765771
+        },
+        {
+          "path": "CNV/CNV-5431636-1.jpeg",
+          "label": 1,
+          "score": 5.38413151057833
+        },
+        {
+          "path": "CNV/CNV-5431636-2.jpeg",
+          "label": 1,
+          "score": 5.207543576455971
+        },
+        {
+          "path": "CNV/CNV-5457415-1.jpeg",
+          "label": 1,
+          "score": 1.6112369673701368
+        },
+        {
+          "path": "CNV/CNV-5536678-1.jpeg",
+          "label": 1,
+          "score": 5.841050538892417
+        },
+        {
+          "path": "CNV/CNV-5536678-2.jpeg",
+          "label": 1,
+          "score": 4.478199060890107
+        },
+        {
+          "path": "CNV/CNV-5557306-1.jpeg",
+          "label": 1,
+          "score": 2.855340283549652
+        },
+        {
+          "path": "CNV/CNV-5594757-1.jpeg",
+          "label": 1,
+          "score": 3.34045761145956
+        },
+        {
+          "path": "CNV/CNV-5594757-2.jpeg",
+          "label": 1,
+          "score": 5.6904111204327235
+        },
+        {
+          "path": "CNV/CNV-5603164-1.jpeg",
+          "label": 1,
+          "score": 6.090282458577383
+        },
+        {
+          "path": "CNV/CNV-564246-1.jpeg",
+          "label": 1,
+          "score": 5.512549336082129
+        },
+        {
+          "path": "CNV/CNV-5674369-1.jpeg",
+          "label": 1,
+          "score": 5.970869864647
+        },
+        {
+          "path": "CNV/CNV-5674369-2.jpeg",
+          "label": 1,
+          "score": 6.109457651889098
+        },
+        {
+          "path": "CNV/CNV-5674369-3.jpeg",
+          "label": 1,
+          "score": 7.7645110993378825
+        },
+        {
+          "path": "CNV/CNV-5674369-4.jpeg",
+          "label": 1,
+          "score": 3.357935577115326
+        },
+        {
+          "path": "CNV/CNV-5674369-5.jpeg",
+          "label": 1,
+          "score": 2.213515011008239
+        },
+        {
+          "path": "CNV/CNV-5760454-1.jpeg",
+          "label": 1,
+          "score": 7.08848712857392
+        },
+        {
+          "path": "CNV/CNV-5813701-1.jpeg",
+          "label": 1,
+          "score": 4.654843911362628
+        },
+        {
+          "path": "CNV/CNV-5813701-2.jpeg",
+          "label": 1,
+          "score": 6.589635188543181
+        },
+        {
+          "path": "CNV/CNV-5813701-3.jpeg",
+          "label": 1,
+          "score": 8.690973775985412
+        },
+        {
+          "path": "CNV/CNV-5824631-1.jpeg",
+          "label": 1,
+          "score": 3.6546595599829286
+        },
+        {
+          "path": "CNV/CNV-5861916-1.jpeg",
+          "label": 1,
+          "score": 3.9957168897353736
+        },
+        {
+          "path": "CNV/CNV-5861916-2.jpeg",
+          "label": 1,
+          "score": 7.64446548634061
+        },
+        {
+          "path": "CNV/CNV-5861916-3.jpeg",
+          "label": 1,
+          "score": 7.8988849039130695
+        },
+        {
+          "path": "CNV/CNV-5861916-4.jpeg",
+          "label": 1,
+          "score": 3.9315880374407035
+        },
+        {
+          "path": "CNV/CNV-5861916-5.jpeg",
+          "label": 1,
+          "score": 3.6163478733696373
+        },
+        {
+          "path": "CNV/CNV-5904584-1.jpeg",
+          "label": 1,
+          "score": 4.604915640642142
+        },
+        {
+          "path": "CNV/CNV-5904584-2.jpeg",
+          "label": 1,
+          "score": 8.073722740832135
+        },
+        {
+          "path": "CNV/CNV-5904584-3.jpeg",
+          "label": 1,
+          "score": 8.833296002201097
+        },
+        {
+          "path": "CNV/CNV-5969175-1.jpeg",
+          "label": 1,
+          "score": 3.3317820321787828
+        },
+        {
+          "path": "CNV/CNV-5969175-2.jpeg",
+          "label": 1,
+          "score": 4.822215592308508
+        },
+        {
+          "path": "CNV/CNV-6053140-1.jpeg",
+          "label": 1,
+          "score": 1.8105193381383788
+        },
+        {
+          "path": "CNV/CNV-6190971-1.jpeg",
+          "label": 1,
+          "score": 2.4593423316137875
+        },
+        {
+          "path": "CNV/CNV-6215140-1.jpeg",
+          "label": 1,
+          "score": 1.733042638293132
+        },
+        {
+          "path": "CNV/CNV-6215140-2.jpeg",
+          "label": 1,
+          "score": 5.475843328757964
+        },
+        {
+          "path": "CNV/CNV-624911-1.jpeg",
+          "label": 1,
+          "score": 7.232260230210283
+        },
+        {
+          "path": "CNV/CNV-624911-2.jpeg",
+          "label": 1,
+          "score": 7.321348891961739
+        },
+        {
+          "path": "CNV/CNV-624911-3.jpeg",
+          "label": 1,
+          "score": 8.703203855313397
+        },
+        {
+          "path": "CNV/CNV-6256161-1.jpeg",
+          "label": 1,
+          "score": 1.967857782018092
+        },
+        {
+          "path": "CNV/CNV-6294785-1.jpeg",
+          "label": 1,
+          "score": 0.43060788945869966
+        },
+        {
+          "path": "CNV/CNV-6294785-2.jpeg",
+          "label": 1,
+          "score": 1.2926808677025847
+        },
+        {
+          "path": "CNV/CNV-6652117-1.jpeg",
+          "label": 1,
+          "score": 5.569995467656998
+        },
+        {
+          "path": "CNV/CNV-6668596-1.jpeg",
+          "label": 1,
+          "score": -0.013407591938938285
+        },
+        {
+          "path": "CNV/CNV-6851127-1.jpeg",
+          "label": 1,
+          "score": 6.787677950991139
+        },
+        {
+          "path": "CNV/CNV-6875371-1.jpeg",
+          "label": 1,
+          "score": 4.597270542473614
+        },
+        {
+          "path": "CNV/CNV-732516-1.jpeg",
+          "label": 1,
+          "score": 5.031571589202886
+        },
+        {
+          "path": "CNV/CNV-732516-2.jpeg",
+          "label": 1,
+          "score": 4.673265718802243
+        },
+        {
+          "path": "CNV/CNV-732516-3.jpeg",
+          "label": 1,
+          "score": 2.8761686809913467
+        },
+        {
+          "path": "CNV/CNV-732516-4.jpeg",
+          "label": 1,
+          "score": 2.6662307469770754
+        },
+        {
+          "path": "CNV/CNV-743852-1.jpeg",
+          "label": 1,
+          "score": 5.285025058856274
+        },
+        {
+          "path": "CNV/CNV-776149-1.jpeg",
+          "label": 1,
+          "score": 5.25742962841859
+        },
+        {
+          "path": "CNV/CNV-779442-1.jpeg",
+          "label": 1,
+          "score": 4.085922236760505
+        },
+        {
+          "path": "CNV/CNV-779442-2.jpeg",
+          "label": 1,
+          "score": 0.46682163712506547
+        },
+        {
+          "path": "CNV/CNV-779442-3.jpeg",
+          "label": 1,
+          "score": 2.0590420604281383
+        },
+        {
+          "path": "CNV/CNV-781814-1.jpeg",
+          "label": 1,
+          "score": 5.01351749216235
+        },
+        {
+          "path": "CNV/CNV-794538-1.jpeg",
+          "label": 1,
+          "score": 4.446349563383264
+        },
+        {
+          "path": "CNV/CNV-794538-2.jpeg",
+          "label": 1,
+          "score": 7.29973770608531
+        },
+        {
+          "path": "CNV/CNV-81630-1.jpeg",
+          "label": 1,
+          "score": 2.2563952790763238
+        },
+        {
+          "path": "CNV/CNV-81630-2.jpeg",
+          "label": 1,
+          "score": 0.9430706791771071
+        },
+        {
+          "path": "CNV/CNV-81630-3.jpeg",
+          "label": 1,
+          "score": 1.532531309926022
+        },
+        {
+          "path": "CNV/CNV-81630-4.jpeg",
+          "label": 1,
+          "score": 2.284686904327674
+        },
+        {
+          "path": "CNV/CNV-8184974-1.jpeg",
+          "label": 1,
+          "score": 5.420177713615708
+        },
+        {
+          "path": "CNV/CNV-827677-1.jpeg",
+          "label": 1,
+          "score": 3.094370068035959
+        },
+        {
+          "path": "CNV/CNV-830921-1.jpeg",
+          "label": 1,
+          "score": 6.246290931046329
+        },
+        {
+          "path": "CNV/CNV-8598714-1.jpeg",
+          "label": 1,
+          "score": 6.395813927775018
+        },
+        {
+          "path": "CNV/CNV-865813-1.jpeg",
+          "label": 1,
+          "score": 1.564589604952162
+        },
+        {
+          "path": "CNV/CNV-904464-1.jpeg",
+          "label": 1,
+          "score": 3.7250180986591888
+        },
+        {
+          "path": "CNV/CNV-904464-2.jpeg",
+          "label": 1,
+          "score": 4.214104604139203
+        },
+        {
+          "path": "CNV/CNV-904464-3.jpeg",
+          "label": 1,
+          "score": 6.460716779885336
+        },
+        {
+          "path": "CNV/CNV-904464-4.jpeg",
+          "label": 1,
+          "score": 5.088404070143588
+        },
+        {
+          "path": "CNV/CNV-909994-1.jpeg",
+          "label": 1,
+          "score": 5.428548411207951
+        },
+        {
+          "path": "CNV/CNV-933576-1.jpeg",
+          "label": 1,
+          "score": 9.378309788950064
+        },
+        {
+          "path": "CNV/CNV-933576-2.jpeg",
+          "label": 1,
+          "score": 4.654296266155425
+        },
+        {
+          "path": "CNV/CNV-933576-3.jpeg",
+          "label": 1,
+          "score": 8.112950306203752
+        },
+        {
+          "path": "CNV/CNV-933576-4.jpeg",
+          "label": 1,
+          "score": 4.305310219191776
+        },
+        {
+          "path": "CNV/CNV-954024-1.jpeg",
+          "label": 1,
+          "score": 5.04182098222823
+        },
+        {
+          "path": "CNV/CNV-987193-1.jpeg",
+          "label": 1,
+          "score": 8.190155704177261
+        },
+        {
+          "path": "CNV/CNV-987193-2.jpeg",
+          "label": 1,
+          "score": 3.0000272626159727
+        },
+        {
+          "path": "CNV/CNV-995513-1.jpeg",
+          "label": 1,
+          "score": 1.0873936076930368
+        },
+        {
+          "path": "DME/DME-1081406-1.jpeg",
+          "label": 1,
+          "score": 3.5053736500270674
+        },
+        {
+          "path": "DME/DME-1102486-1.jpeg",
+          "label": 1,
+          "score": 5.132323029289451
+        },
+        {
+          "path": "DME/DME-1102486-2.jpeg",
+          "label": 1,
+          "score": 5.558102584411987
+        },
+        {
+          "path": "DME/DME-1102486-3.jpeg",
+          "label": 1,
+          "score": 4.387671567563521
+        },
+        {
+          "path": "DME/DME-1102486-4.jpeg",
+          "label": 1,
+          "score": 4.938384204329633
+        },
+        {
+          "path": "DME/DME-11053-1.jpeg",
+          "label": 1,
+          "score": 6.027894042350553
+        },
+        {
+          "path": "DME/DME-119840-1.jpeg",
+          "label": 1,
+          "score": 5.61092717109014
+        },
+        {
+          "path": "DME/DME-1274315-1.jpeg",
+          "label": 1,
+          "score": 6.659985734426529
+        },
+        {
+          "path": "DME/DME-1274315-2.jpeg",
+          "label": 1,
+          "score": 7.686151333448651
+        },
+        {
+          "path": "DME/DME-138971-1.jpeg",
+          "label": 1,
+          "score": 3.8259695246811414
+        },
+        {
+          "path": "DME/DME-138971-2.jpeg",
+          "label": 1,
+          "score": 5.50832282761931
+        },
+        {
+          "path": "DME/DME-1430899-1.jpeg",
+          "label": 1,
+          "score": 7.160193637388062
+        },
+        {
+          "path": "DME/DME-1479682-1.jpeg",
+          "label": 1,
+          "score": 6.063806933353096
+        },
+        {
+          "path": "DME/DME-15208-1.jpeg",
+          "label": 1,
+          "score": 5.477049808904111
+        },
+        {
+          "path": "DME/DME-15208-2.jpeg",
+          "label": 1,
+          "score": 6.113110595572488
+        },
+        {
+          "path": "DME/DME-2091157-1.jpeg",
+          "label": 1,
+          "score": 5.584534335979071
+        },
+        {
+          "path": "DME/DME-2105194-1.jpeg",
+          "label": 1,
+          "score": 5.514021602951498
+        },
+        {
+          "path": "DME/DME-2126962-1.jpeg",
+          "label": 1,
+          "score": 1.586983691725865
+        },
+        {
+          "path": "DME/DME-2261889-1.jpeg",
+          "label": 1,
+          "score": 7.7212781920471105
+        },
+        {
+          "path": "DME/DME-2556938-1.jpeg",
+          "label": 1,
+          "score": 7.255650910043626
+        },
+        {
+          "path": "DME/DME-2630113-1.jpeg",
+          "label": 1,
+          "score": 6.229252675197261
+        },
+        {
+          "path": "DME/DME-2630665-1.jpeg",
+          "label": 1,
+          "score": 3.726651529497195
+        },
+        {
+          "path": "DME/DME-269181-1.jpeg",
+          "label": 1,
+          "score": 7.927418584758522
+        },
+        {
+          "path": "DME/DME-269181-2.jpeg",
+          "label": 1,
+          "score": 4.342711054750444
+        },
+        {
+          "path": "DME/DME-269181-3.jpeg",
+          "label": 1,
+          "score": 2.761982723989451
+        },
+        {
+          "path": "DME/DME-2716523-1.jpeg",
+          "label": 1,
+          "score": 6.143007736699002
+        },
+        {
+          "path": "DME/DME-2763635-1.jpeg",
+          "label": 1,
+          "score": 6.7469646643677095
+        },
+        {
+          "path": "DME/DME-30521-1.jpeg",
+          "label": 1,
+          "score": 4.777833892176057
+        },
+        {
+          "path": "DME/DME-30521-10.jpeg",
+          "label": 1,
+          "score": 4.864102633443156
+        },
+        {
+          "path": "DME/DME-30521-11.jpeg",
+          "label": 1,
+          "score": 6.427306045697563
+        },
+        {
+          "path": "DME/DME-30521-12.jpeg",
+          "label": 1,
+          "score": 7.035387306941294
+        },
+        {
+          "path": "DME/DME-30521-13.jpeg",
+          "label": 1,
+          "score": 4.636556518444408
+        },
+        {
+          "path": "DME/DME-30521-2.jpeg",
+          "label": 1,
+          "score": 7.792990034920555
+        },
+        {
+          "path": "DME/DME-30521-3.jpeg",
+          "label": 1,
+          "score": 7.499467694860746
+        },
+        {
+          "path": "DME/DME-30521-4.jpeg",
+          "label": 1,
+          "score": 4.946589127453943
+        },
+        {
+          "path": "DME/DME-30521-5.jpeg",
+          "label": 1,
+          "score": 1.5455887167189226
+        },
+        {
+          "path": "DME/DME-30521-6.jpeg",
+          "label": 1,
+          "score": 5.5932171732279965
+        },
+        {
+          "path": "DME/DME-30521-7.jpeg",
+          "label": 1,
+          "score": 2.398258859134936
+        },
+        {
+          "path": "DME/DME-30521-8.jpeg",
+          "label": 1,
+          "score": 3.46142109816759
+        },
+        {
+          "path": "DME/DME-30521-9.jpeg",
+          "label": 1,
+          "score": 5.015718628985452
+        },
+        {
+          "path": "DME/DME-306172-1.jpeg",
+          "label": 1,
+          "score": 4.541244959954473
+        },
+        {
+          "path": "DME/DME-3064922-1.jpeg",
+          "label": 1,
+          "score": 7.80692823731577
+        },
+        {
+          "path": "DME/DME-3157783-1.jpeg",
+          "label": 1,
+          "score": 5.464944810605931
+        },
+        {
+          "path": "DME/DME-323904-1.jpeg",
+          "label": 1,
+          "score": 2.504712312445173
+        },
+        {
+          "path": "DME/DME-323904-2.jpeg",
+          "label": 1,
+          "score": 8.707272782310836
+        },
+        {
+          "path": "DME/DME-3288089-1.jpeg",
+          "label": 1,
+          "score": 5.580221220809778
+        },
+        {
+          "path": "DME/DME-3475211-1.jpeg",
+          "label": 1,
+          "score": 9.776732579744436
+        },
+        {
+          "path": "DME/DME-3722280-1.jpeg",
+          "label": 1,
+          "score": 4.705395289848848
+        },
+        {
+          "path": "DME/DME-3731953-1.jpeg",
+          "label": 1,
+          "score": 7.572606474363857
+        },
+        {
+          "path": "DME/DME-37503-1.jpeg",
+          "label": 1,
+          "score": 7.100708235026714
+        },
+        {
+          "path": "DME/DME-3791742-1.jpeg",
+          "label": 1,
+          "score": 5.845284163806345
+        },
+        {
+          "path": "DME/DME-3810791-1.jpeg",
+          "label": 1,
+          "score": 6.682335977012952
+        },
+        {
+          "path": "DME/DME-3921035-1.jpeg",
+          "label": 1,
+          "score": 2.876597403902501
+        },
+        {
+          "path": "DME/DME-4079773-1.jpeg",
+          "label": 1,
+          "score": 6.27998600254626
+        },
+        {
+          "path": "DME/DME-4117019-1.jpeg",
+          "label": 1,
+          "score": 4.0821146899237695
+        },
+        {
+          "path": "DME/DME-4146088-1.jpeg",
+          "label": 1,
+          "score": 7.79512088790143
+        },
+        {
+          "path": "DME/DME-4240465-1.jpeg",
+          "label": 1,
+          "score": 5.829053599856058
+        },
+        {
+          "path": "DME/DME-4240465-2.jpeg",
+          "label": 1,
+          "score": 6.604940836591273
+        },
+        {
+          "path": "DME/DME-4244491-1.jpeg",
+          "label": 1,
+          "score": 6.3445039223507385
+        },
+        {
+          "path": "DME/DME-4298019-1.jpeg",
+          "label": 1,
+          "score": 8.009680925226288
+        },
+        {
+          "path": "DME/DME-4336607-1.jpeg",
+          "label": 1,
+          "score": 7.921748946383448
+        },
+        {
+          "path": "DME/DME-4478609-1.jpeg",
+          "label": 1,
+          "score": 8.085511620317131
+        },
+        {
+          "path": "DME/DME-4616882-1.jpeg",
+          "label": 1,
+          "score": 2.753960368634197
+        },
+        {
+          "path": "DME/DME-462675-1.jpeg",
+          "label": 1,
+          "score": 5.599867049456983
+        },
+        {
+          "path": "DME/DME-4634094-1.jpeg",
+          "label": 1,
+          "score": 5.836742869364336
+        },
+        {
+          "path": "DME/DME-4634094-2.jpeg",
+          "label": 1,
+          "score": 5.192816904974243
+        },
+        {
+          "path": "DME/DME-4658666-1.jpeg",
+          "label": 1,
+          "score": 6.1757069117370165
+        },
+        {
+          "path": "DME/DME-4732091-1.jpeg",
+          "label": 1,
+          "score": 1.5881499660859564
+        },
+        {
+          "path": "DME/DME-4732091-2.jpeg",
+          "label": 1,
+          "score": 3.773404774770035
+        },
+        {
+          "path": "DME/DME-4804900-1.jpeg",
+          "label": 1,
+          "score": 4.760284961662446
+        },
+        {
+          "path": "DME/DME-4897748-1.jpeg",
+          "label": 1,
+          "score": 7.301072129060807
+        },
+        {
+          "path": "DME/DME-4940184-1.jpeg",
+          "label": 1,
+          "score": 5.531372183902945
+        },
+        {
+          "path": "DME/DME-4989358-1.jpeg",
+          "label": 1,
+          "score": 3.494308559921023
+        },
+        {
+          "path": "DME/DME-5014129-1.jpeg",
+          "label": 1,
+          "score": 4.494134186626636
+        },
+        {
+          "path": "DME/DME-5014129-2.jpeg",
+          "label": 1,
+          "score": 7.169962278954731
+        },
+        {
+          "path": "DME/DME-5071032-1.jpeg",
+          "label": 1,
+          "score": 5.112056095275822
+        },
+        {
+          "path": "DME/DME-5072525-1.jpeg",
+          "label": 1,
+          "score": 2.895815409655216
+        },
+        {
+          "path": "DME/DME-5434248-1.jpeg",
+          "label": 1,
+          "score": 4.787043455464395
+        },
+        {
+          "path": "DME/DME-5465575-1.jpeg",
+          "label": 1,
+          "score": 2.7546840088564672
+        },
+        {
+          "path": "DME/DME-5497895-1.jpeg",
+          "label": 1,
+          "score": 6.892653546928806
+        },
+        {
+          "path": "DME/DME-563695-1.jpeg",
+          "label": 1,
+          "score": 7.422122237797458
+        },
+        {
+          "path": "DME/DME-563695-2.jpeg",
+          "label": 1,
+          "score": 6.090615814855575
+        },
+        {
+          "path": "DME/DME-5656004-1.jpeg",
+          "label": 1,
+          "score": 4.324673828075026
+        },
+        {
+          "path": "DME/DME-5713682-1.jpeg",
+          "label": 1,
+          "score": 8.345318746995636
+        },
+        {
+          "path": "DME/DME-57603-1.jpeg",
+          "label": 1,
+          "score": 2.2018050236249422
+        },
+        {
+          "path": "DME/DME-5760454-1.jpeg",
+          "label": 1,
+          "score": 1.9305668615483416
+        },
+        {
+          "path": "DME/DME-5768195-1.jpeg",
+          "label": 1,
+          "score": 8.11900008411671
+        },
+        {
+          "path": "DME/DME-5796574-1.jpeg",
+          "label": 1,
+          "score": 6.711430874799289
+        },
+        {
+          "path": "DME/DME-5796574-2.jpeg",
+          "label": 1,
+          "score": 3.1275731809933642
+        },
+        {
+          "path": "DME/DME-5802218-1.jpeg",
+          "label": 1,
+          "score": 6.609537946129988
+        },
+        {
+          "path": "DME/DME-5834001-1.jpeg",
+          "label": 1,
+          "score": 7.94670777206745
+        },
+        {
+          "path": "DME/DME-5843591-1.jpeg",
+          "label": 1,
+          "score": 8.689717895737854
+        },
+        {
+          "path": "DME/DME-5864085-1.jpeg",
+          "label": 1,
+          "score": 5.189635399868013
+        },
+        {
+          "path": "DME/DME-5912153-1.jpeg",
+          "label": 1,
+          "score": 8.41865133123665
+        },
+        {
+          "path": "DME/DME-5975636-1.jpeg",
+          "label": 1,
+          "score": 4.348985161882426
+        },
+        {
+          "path": "DME/DME-5981434-1.jpeg",
+          "label": 1,
+          "score": 4.9490031844949085
+        },
+        {
+          "path": "DME/DME-6090983-1.jpeg",
+          "label": 1,
+          "score": 4.691865103849354
+        },
+        {
+          "path": "DME/DME-6151003-1.jpeg",
+          "label": 1,
+          "score": 5.743677901146915
+        },
+        {
+          "path": "DME/DME-6296605-1.jpeg",
+          "label": 1,
+          "score": 6.687872262576267
+        },
+        {
+          "path": "DME/DME-6314020-1.jpeg",
+          "label": 1,
+          "score": 9.067667804693627
+        },
+        {
+          "path": "DME/DME-633268-1.jpeg",
+          "label": 1,
+          "score": 6.5950218848694915
+        },
+        {
+          "path": "DME/DME-6383847-1.jpeg",
+          "label": 1,
+          "score": 4.6340938461303836
+        },
+        {
+          "path": "DME/DME-6434323-1.jpeg",
+          "label": 1,
+          "score": 5.902301394080508
+        },
+        {
+          "path": "DME/DME-671384-1.jpeg",
+          "label": 1,
+          "score": 6.149062358961147
+        },
+        {
+          "path": "DME/DME-6716735-1.jpeg",
+          "label": 1,
+          "score": 5.394552903252673
+        },
+        {
+          "path": "DME/DME-6716735-2.jpeg",
+          "label": 1,
+          "score": 2.4381726069038208
+        },
+        {
+          "path": "DME/DME-70266-1.jpeg",
+          "label": 1,
+          "score": 3.5795787946837656
+        },
+        {
+          "path": "DME/DME-70266-2.jpeg",
+          "label": 1,
+          "score": 3.116293513283434
+        },
+        {
+          "path": "DME/DME-70266-3.jpeg",
+          "label": 1,
+          "score": 4.282438811383146
+        },
+        {
+          "path": "DME/DME-7027665-1.jpeg",
+          "label": 1,
+          "score": 6.418810813584599
+        },
+        {
+          "path": "DME/DME-7194085-1.jpeg",
+          "label": 1,
+          "score": 6.023146384556901
+        },
+        {
+          "path": "DME/DME-7239304-1.jpeg",
+          "label": 1,
+          "score": 10.226724875761953
+        },
+        {
+          "path": "DME/DME-7248535-1.jpeg",
+          "label": 1,
+          "score": 4.9173372985387225
+        },
+        {
+          "path": "DME/DME-7432714-1.jpeg",
+          "label": 1,
+          "score": 1.8960310684007085
+        },
+        {
+          "path": "DME/DME-7434518-1.jpeg",
+          "label": 1,
+          "score": 5.861596293936167
+        },
+        {
+          "path": "DME/DME-7469235-1.jpeg",
+          "label": 1,
+          "score": 8.164136842752693
+        },
+        {
+          "path": "DME/DME-7503514-1.jpeg",
+          "label": 1,
+          "score": 4.970148169822454
+        },
+        {
+          "path": "DME/DME-7558688-1.jpeg",
+          "label": 1,
+          "score": 8.397404881479591
+        },
+        {
+          "path": "DME/DME-7573590-1.jpeg",
+          "label": 1,
+          "score": 4.694948155166842
+        },
+        {
+          "path": "DME/DME-7578162-1.jpeg",
+          "label": 1,
+          "score": 5.1326311581377375
+        },
+        {
+          "path": "DME/DME-7585263-1.jpeg",
+          "label": 1,
+          "score": 5.74800277052017
+        },
+        {
+          "path": "DME/DME-7585263-2.jpeg",
+          "label": 1,
+          "score": 6.868064360135081
+        },
+        {
+          "path": "DME/DME-7585263-3.jpeg",
+          "label": 1,
+          "score": 2.319793794196416
+        },
+        {
+          "path": "DME/DME-7591008-1.jpeg",
+          "label": 1,
+          "score": 7.242877979703522
+        },
+        {
+          "path": "DME/DME-7614088-1.jpeg",
+          "label": 1,
+          "score": 5.205338265193532
+        },
+        {
+          "path": "DME/DME-7650134-1.jpeg",
+          "label": 1,
+          "score": 3.1392544102313815
+        },
+        {
+          "path": "DME/DME-7650134-2.jpeg",
+          "label": 1,
+          "score": 4.022988011330353
+        },
+        {
+          "path": "DME/DME-7706610-1.jpeg",
+          "label": 1,
+          "score": 4.050311545960829
+        },
+        {
+          "path": "DME/DME-7706610-2.jpeg",
+          "label": 1,
+          "score": 2.0329302686529918
+        },
+        {
+          "path": "DME/DME-7706610-3.jpeg",
+          "label": 1,
+          "score": 3.101774565192258
+        },
+        {
+          "path": "DME/DME-7756213-1.jpeg",
+          "label": 1,
+          "score": 8.27066954799859
+        },
+        {
+          "path": "DME/DME-7757895-1.jpeg",
+          "label": 1,
+          "score": 8.766547366647085
+        },
+        {
+          "path": "DME/DME-7763916-1.jpeg",
+          "label": 1,
+          "score": 6.2212894367612
+        },
+        {
+          "path": "DME/DME-7780589-1.jpeg",
+          "label": 1,
+          "score": 3.352906091894125
+        },
+        {
+          "path": "DME/DME-778975-1.jpeg",
+          "label": 1,
+          "score": 6.42110677297158
+        },
+        {
+          "path": "DME/DME-778975-2.jpeg",
+          "label": 1,
+          "score": 7.432841000508422
+        },
+        {
+          "path": "DME/DME-7793366-1.jpeg",
+          "label": 1,
+          "score": 8.543748685753094
+        },
+        {
+          "path": "DME/DME-7837305-1.jpeg",
+          "label": 1,
+          "score": 8.106023061103294
+        },
+        {
+          "path": "DME/DME-7837305-2.jpeg",
+          "label": 1,
+          "score": 8.617733026626631
+        },
+        {
+          "path": "DME/DME-7837305-3.jpeg",
+          "label": 1,
+          "score": 2.68705255188252
+        },
+        {
+          "path": "DME/DME-7837305-4.jpeg",
+          "label": 1,
+          "score": 2.831046228950189
+        },
+        {
+          "path": "DME/DME-7837305-5.jpeg",
+          "label": 1,
+          "score": 3.163322134246264
+        },
+        {
+          "path": "DME/DME-7843891-1.jpeg",
+          "label": 1,
+          "score": 1.3323816829780804
+        },
+        {
+          "path": "DME/DME-7846574-1.jpeg",
+          "label": 1,
+          "score": 6.50351798726896
+        },
+        {
+          "path": "DME/DME-7870558-1.jpeg",
+          "label": 1,
+          "score": 7.97376952344361
+        },
+        {
+          "path": "DME/DME-7870558-2.jpeg",
+          "label": 1,
+          "score": 4.042345179744268
+        },
+        {
+          "path": "DME/DME-7870558-3.jpeg",
+          "label": 1,
+          "score": 5.828946220844132
+        },
+        {
+          "path": "DME/DME-7870558-4.jpeg",
+          "label": 1,
+          "score": 4.564758758447323
+        },
+        {
+          "path": "DME/DME-7907461-1.jpeg",
+          "label": 1,
+          "score": 1.7554888308908028
+        },
+        {
+          "path": "DME/DME-7918201-1.jpeg",
+          "label": 1,
+          "score": 3.7999862040751475
+        },
+        {
+          "path": "DME/DME-7918201-2.jpeg",
+          "label": 1,
+          "score": 7.489690768749712
+        },
+        {
+          "path": "DME/DME-7928636-1.jpeg",
+          "label": 1,
+          "score": 4.838330286519451
+        },
+        {
+          "path": "DME/DME-7928636-2.jpeg",
+          "label": 1,
+          "score": 6.384379038724696
+        },
+        {
+          "path": "DME/DME-7934335-1.jpeg",
+          "label": 1,
+          "score": 4.466645061957809
+        },
+        {
+          "path": "DME/DME-7939555-1.jpeg",
+          "label": 1,
+          "score": 5.620451620352123
+        },
+        {
+          "path": "DME/DME-7939555-2.jpeg",
+          "label": 1,
+          "score": 4.021892578506524
+        },
+        {
+          "path": "DME/DME-7939555-3.jpeg",
+          "label": 1,
+          "score": 7.072674969870045
+        },
+        {
+          "path": "DME/DME-7939555-4.jpeg",
+          "label": 1,
+          "score": 2.6571982189474372
+        },
+        {
+          "path": "DME/DME-7939555-5.jpeg",
+          "label": 1,
+          "score": 1.727398271142643
+        },
+        {
+          "path": "DME/DME-7972888-1.jpeg",
+          "label": 1,
+          "score": 2.9034356063607523
+        },
+        {
+          "path": "DME/DME-7983936-1.jpeg",
+          "label": 1,
+          "score": 8.513251602395165
+        },
+        {
+          "path": "DME/DME-7990001-1.jpeg",
+          "label": 1,
+          "score": 5.750204899937012
+        },
+        {
+          "path": "DME/DME-8000885-1.jpeg",
+          "label": 1,
+          "score": 6.9055808419118385
+        },
+        {
+          "path": "DME/DME-8019418-1.jpeg",
+          "label": 1,
+          "score": 3.4749026346542085
+        },
+        {
+          "path": "DME/DME-8019418-2.jpeg",
+          "label": 1,
+          "score": 5.89197776389134
+        },
+        {
+          "path": "DME/DME-8019418-3.jpeg",
+          "label": 1,
+          "score": 4.830632693536279
+        },
+        {
+          "path": "DME/DME-8019418-4.jpeg",
+          "label": 1,
+          "score": 6.267527154099132
+        },
+        {
+          "path": "DME/DME-8021831-1.jpeg",
+          "label": 1,
+          "score": 4.747122196827667
+        },
+        {
+          "path": "DME/DME-8056259-1.jpeg",
+          "label": 1,
+          "score": 6.573321386165545
+        },
+        {
+          "path": "DME/DME-8080050-1.jpeg",
+          "label": 1,
+          "score": 6.044799406891033
+        },
+        {
+          "path": "DME/DME-8130267-1.jpeg",
+          "label": 1,
+          "score": 7.542487315218416
+        },
+        {
+          "path": "DME/DME-8136649-1.jpeg",
+          "label": 1,
+          "score": 4.650585099692301
+        },
+        {
+          "path": "DME/DME-8167779-1.jpeg",
+          "label": 1,
+          "score": 9.915378201813507
+        },
+        {
+          "path": "DME/DME-8177380-1.jpeg",
+          "label": 1,
+          "score": 8.03019326945299
+        },
+        {
+          "path": "DME/DME-8177380-2.jpeg",
+          "label": 1,
+          "score": 7.466345738613964
+        },
+        {
+          "path": "DME/DME-8177380-3.jpeg",
+          "label": 1,
+          "score": 6.937924619827283
+        },
+        {
+          "path": "DME/DME-8200056-1.jpeg",
+          "label": 1,
+          "score": 5.309915351843895
+        },
+        {
+          "path": "DME/DME-8200056-2.jpeg",
+          "label": 1,
+          "score": 6.682167977216441
+        },
+        {
+          "path": "DME/DME-8200056-3.jpeg",
+          "label": 1,
+          "score": 5.024284904688611
+        },
+        {
+          "path": "DME/DME-8218042-1.jpeg",
+          "label": 1,
+          "score": 4.575079628383292
+        },
+        {
+          "path": "DME/DME-8231523-1.jpeg",
+          "label": 1,
+          "score": 3.43562927503442
+        },
+        {
+          "path": "DME/DME-82328-1.jpeg",
+          "label": 1,
+          "score": 5.802184266272921
+        },
+        {
+          "path": "DME/DME-8366524-1.jpeg",
+          "label": 1,
+          "score": 6.347902218006089
+        },
+        {
+          "path": "DME/DME-8366524-2.jpeg",
+          "label": 1,
+          "score": 3.463446015689893
+        },
+        {
+          "path": "DME/DME-8426419-1.jpeg",
+          "label": 1,
+          "score": 3.621587157076752
+        },
+        {
+          "path": "DME/DME-8426419-2.jpeg",
+          "label": 1,
+          "score": 5.607802749786944
+        },
+        {
+          "path": "DME/DME-8457431-1.jpeg",
+          "label": 1,
+          "score": 5.65272381211537
+        },
+        {
+          "path": "DME/DME-8469406-1.jpeg",
+          "label": 1,
+          "score": 4.8631503756144205
+        },
+        {
+          "path": "DME/DME-8472707-1.jpeg",
+          "label": 1,
+          "score": 7.32116797752027
+        },
+        {
+          "path": "DME/DME-8477096-1.jpeg",
+          "label": 1,
+          "score": 4.4269204441989025
+        },
+        {
+          "path": "DME/DME-8525575-1.jpeg",
+          "label": 1,
+          "score": 4.635263116665613
+        },
+        {
+          "path": "DME/DME-8525575-2.jpeg",
+          "label": 1,
+          "score": 4.148434287296693
+        },
+        {
+          "path": "DME/DME-8525575-3.jpeg",
+          "label": 1,
+          "score": 8.230129703615361
+        },
+        {
+          "path": "DME/DME-8525575-4.jpeg",
+          "label": 1,
+          "score": 5.001364191999176
+        },
+        {
+          "path": "DME/DME-8525575-5.jpeg",
+          "label": 1,
+          "score": 5.369049198512258
+        },
+        {
+          "path": "DME/DME-8525575-6.jpeg",
+          "label": 1,
+          "score": 6.5170077980084375
+        },
+        {
+          "path": "DME/DME-8525575-7.jpeg",
+          "label": 1,
+          "score": 6.910244200574797
+        },
+        {
+          "path": "DME/DME-8525575-8.jpeg",
+          "label": 1,
+          "score": 5.976117495735861
+        },
+        {
+          "path": "DME/DME-8589279-1.jpeg",
+          "label": 1,
+          "score": 2.7081707896114406
+        },
+        {
+          "path": "DME/DME-8602716-1.jpeg",
+          "label": 1,
+          "score": 4.445367298580343
+        },
+        {
+          "path": "DME/DME-8602716-2.jpeg",
+          "label": 1,
+          "score": 3.899039139861875
+        },
+        {
+          "path": "DME/DME-8602716-3.jpeg",
+          "label": 1,
+          "score": 9.225191744136163
+        },
+        {
+          "path": "DME/DME-8602716-4.jpeg",
+          "label": 1,
+          "score": 6.8835213630255625
+        },
+        {
+          "path": "DME/DME-8615417-1.jpeg",
+          "label": 1,
+          "score": 5.609729428575521
+        },
+        {
+          "path": "DME/DME-8615417-2.jpeg",
+          "label": 1,
+          "score": 2.7844056131396187
+        },
+        {
+          "path": "DME/DME-8635355-1.jpeg",
+          "label": 1,
+          "score": 7.4866568840343595
+        },
+        {
+          "path": "DME/DME-8635355-2.jpeg",
+          "label": 1,
+          "score": 7.795489461304237
+        },
+        {
+          "path": "DME/DME-8729675-1.jpeg",
+          "label": 1,
+          "score": 5.201659981672122
+        },
+        {
+          "path": "DME/DME-8729675-2.jpeg",
+          "label": 1,
+          "score": 3.6169516756518703
+        },
+        {
+          "path": "DME/DME-8732456-1.jpeg",
+          "label": 1,
+          "score": 4.688604479128233
+        },
+        {
+          "path": "DME/DME-8766603-1.jpeg",
+          "label": 1,
+          "score": 5.209778186874399
+        },
+        {
+          "path": "DME/DME-8807486-1.jpeg",
+          "label": 1,
+          "score": 4.610431889727556
+        },
+        {
+          "path": "DME/DME-8847144-1.jpeg",
+          "label": 1,
+          "score": 6.02146511717809
+        },
+        {
+          "path": "DME/DME-8851193-1.jpeg",
+          "label": 1,
+          "score": 8.617851555561767
+        },
+        {
+          "path": "DME/DME-8861620-1.jpeg",
+          "label": 1,
+          "score": 4.380438195640947
+        },
+        {
+          "path": "DME/DME-8861620-2.jpeg",
+          "label": 1,
+          "score": 5.510152999275408
+        },
+        {
+          "path": "DME/DME-8861620-3.jpeg",
+          "label": 1,
+          "score": 3.6673615170216967
+        },
+        {
+          "path": "DME/DME-8889771-1.jpeg",
+          "label": 1,
+          "score": 3.4624029172718345
+        },
+        {
+          "path": "DME/DME-8889771-2.jpeg",
+          "label": 1,
+          "score": 7.786282477149552
+        },
+        {
+          "path": "DME/DME-8889771-3.jpeg",
+          "label": 1,
+          "score": 8.37382621401626
+        },
+        {
+          "path": "DME/DME-8889771-4.jpeg",
+          "label": 1,
+          "score": 6.725494305796891
+        },
+        {
+          "path": "DME/DME-8908847-1.jpeg",
+          "label": 1,
+          "score": 5.238283529449533
+        },
+        {
+          "path": "DME/DME-8989419-1.jpeg",
+          "label": 1,
+          "score": 1.3308058773916926
+        },
+        {
+          "path": "DME/DME-9066695-1.jpeg",
+          "label": 1,
+          "score": 4.914810716906746
+        },
+        {
+          "path": "DME/DME-9109143-1.jpeg",
+          "label": 1,
+          "score": 5.378916923866623
+        },
+        {
+          "path": "DME/DME-910956-1.jpeg",
+          "label": 1,
+          "score": 5.775658528080061
+        },
+        {
+          "path": "DME/DME-9211360-1.jpeg",
+          "label": 1,
+          "score": 2.8333506847509526
+        },
+        {
+          "path": "DME/DME-9211360-2.jpeg",
+          "label": 1,
+          "score": 4.820839941501591
+        },
+        {
+          "path": "DME/DME-9241179-1.jpeg",
+          "label": 1,
+          "score": 3.2165455157509077
+        },
+        {
+          "path": "DME/DME-9333524-1.jpeg",
+          "label": 1,
+          "score": 6.919012132820372
+        },
+        {
+          "path": "DME/DME-9361825-1.jpeg",
+          "label": 1,
+          "score": 5.751717528535854
+        },
+        {
+          "path": "DME/DME-9378346-1.jpeg",
+          "label": 1,
+          "score": 4.580115129734695
+        },
+        {
+          "path": "DME/DME-9378346-2.jpeg",
+          "label": 1,
+          "score": 6.678584226540584
+        },
+        {
+          "path": "DME/DME-9378346-3.jpeg",
+          "label": 1,
+          "score": 5.804436407678667
+        },
+        {
+          "path": "DME/DME-9428363-1.jpeg",
+          "label": 1,
+          "score": 5.5698045862607675
+        },
+        {
+          "path": "DME/DME-9488073-1.jpeg",
+          "label": 1,
+          "score": 6.471610374005744
+        },
+        {
+          "path": "DME/DME-9488073-2.jpeg",
+          "label": 1,
+          "score": 5.011795980198084
+        },
+        {
+          "path": "DME/DME-9504297-1.jpeg",
+          "label": 1,
+          "score": 6.793204468976165
+        },
+        {
+          "path": "DME/DME-9557298-1.jpeg",
+          "label": 1,
+          "score": 2.727554374010073
+        },
+        {
+          "path": "DME/DME-9579219-1.jpeg",
+          "label": 1,
+          "score": 7.515655771826661
+        },
+        {
+          "path": "DME/DME-9583225-1.jpeg",
+          "label": 1,
+          "score": 4.875990138417109
+        },
+        {
+          "path": "DME/DME-9583225-2.jpeg",
+          "label": 1,
+          "score": 6.89779785852991
+        },
+        {
+          "path": "DME/DME-9603124-1.jpeg",
+          "label": 1,
+          "score": 5.826134885786098
+        },
+        {
+          "path": "DME/DME-9655949-1.jpeg",
+          "label": 1,
+          "score": 2.8858785240112446
+        },
+        {
+          "path": "DME/DME-9721607-1.jpeg",
+          "label": 1,
+          "score": 5.52631983372987
+        },
+        {
+          "path": "DME/DME-9721607-2.jpeg",
+          "label": 1,
+          "score": 8.687874961319466
+        },
+        {
+          "path": "DME/DME-98994-1.jpeg",
+          "label": 1,
+          "score": 3.7718404478675516
+        },
+        {
+          "path": "DME/DME-98994-2.jpeg",
+          "label": 1,
+          "score": 6.022534828928827
+        },
+        {
+          "path": "DME/DME-9925591-1.jpeg",
+          "label": 1,
+          "score": 4.47415530538762
+        },
+        {
+          "path": "DME/DME-9925591-2.jpeg",
+          "label": 1,
+          "score": 3.7730575775597144
+        },
+        {
+          "path": "DRUSEN/DRUSEN-1083159-1.jpeg",
+          "label": 1,
+          "score": -0.04478913806781487
+        },
+        {
+          "path": "DRUSEN/DRUSEN-1112835-1.jpeg",
+          "label": 1,
+          "score": 2.5456881444428987
+        },
+        {
+          "path": "DRUSEN/DRUSEN-1173253-1.jpeg",
+          "label": 1,
+          "score": 2.1164866974764642
+        },
+        {
+          "path": "DRUSEN/DRUSEN-1193659-1.jpeg",
+          "label": 1,
+          "score": 3.330529673926672
+        },
+        {
+          "path": "DRUSEN/DRUSEN-1219727-1.jpeg",
+          "label": 1,
+          "score": 2.9205835723846523
+        },
+        {
+          "path": "DRUSEN/DRUSEN-1225603-1.jpeg",
+          "label": 1,
+          "score": -0.32331390983841773
+        },
+        {
+          "path": "DRUSEN/DRUSEN-1225603-2.jpeg",
+          "label": 1,
+          "score": 1.0517907375054234
+        },
+        {
+          "path": "DRUSEN/DRUSEN-1237848-1.jpeg",
+          "label": 1,
+          "score": 0.8760517172236835
+        },
+        {
+          "path": "DRUSEN/DRUSEN-1237848-2.jpeg",
+          "label": 1,
+          "score": -0.05687090054045296
+        },
+        {
+          "path": "DRUSEN/DRUSEN-1237848-3.jpeg",
+          "label": 1,
+          "score": 2.0423108959474674
+        },
+        {
+          "path": "DRUSEN/DRUSEN-1246453-1.jpeg",
+          "label": 1,
+          "score": 1.4967295185247287
+        },
+        {
+          "path": "DRUSEN/DRUSEN-1487749-1.jpeg",
+          "label": 1,
+          "score": 0.28815906499295596
+        },
+        {
+          "path": "DRUSEN/DRUSEN-1487749-2.jpeg",
+          "label": 1,
+          "score": 1.8374702546253885
+        },
+        {
+          "path": "DRUSEN/DRUSEN-1487749-3.jpeg",
+          "label": 1,
+          "score": 1.061091944179546
+        },
+        {
+          "path": "DRUSEN/DRUSEN-1487749-4.jpeg",
+          "label": 1,
+          "score": 0.46519404763463196
+        },
+        {
+          "path": "DRUSEN/DRUSEN-1530990-1.jpeg",
+          "label": 1,
+          "score": 1.1382301752758606
+        },
+        {
+          "path": "DRUSEN/DRUSEN-1730592-1.jpeg",
+          "label": 1,
+          "score": 1.551209547839845
+        },
+        {
+          "path": "DRUSEN/DRUSEN-1786810-1.jpeg",
+          "label": 1,
+          "score": -0.18395737453809696
+        },
+        {
+          "path": "DRUSEN/DRUSEN-1786810-2.jpeg",
+          "label": 1,
+          "score": -1.024462892356197
+        },
+        {
+          "path": "DRUSEN/DRUSEN-1786810-3.jpeg",
+          "label": 1,
+          "score": 1.1803142914797276
+        },
+        {
+          "path": "DRUSEN/DRUSEN-1789270-1.jpeg",
+          "label": 1,
+          "score": 1.127395722610887
+        },
+        {
+          "path": "DRUSEN/DRUSEN-1793499-1.jpeg",
+          "label": 1,
+          "score": 4.5410249809935115
+        },
+        {
+          "path": "DRUSEN/DRUSEN-1912508-1.jpeg",
+          "label": 1,
+          "score": 1.6614334790400602
+        },
+        {
+          "path": "DRUSEN/DRUSEN-1997439-1.jpeg",
+          "label": 1,
+          "score": 0.05644677461848774
+        },
+        {
+          "path": "DRUSEN/DRUSEN-1997439-2.jpeg",
+          "label": 1,
+          "score": -0.2304620766899394
+        },
+        {
+          "path": "DRUSEN/DRUSEN-1997439-3.jpeg",
+          "label": 1,
+          "score": 0.5984143155909728
+        },
+        {
+          "path": "DRUSEN/DRUSEN-1997439-4.jpeg",
+          "label": 1,
+          "score": 1.0855112467186663
+        },
+        {
+          "path": "DRUSEN/DRUSEN-2108193-1.jpeg",
+          "label": 1,
+          "score": -0.4681481260882197
+        },
+        {
+          "path": "DRUSEN/DRUSEN-2108193-2.jpeg",
+          "label": 1,
+          "score": 1.5962727433150352
+        },
+        {
+          "path": "DRUSEN/DRUSEN-2128644-1.jpeg",
+          "label": 1,
+          "score": 0.5927759954146448
+        },
+        {
+          "path": "DRUSEN/DRUSEN-2128644-2.jpeg",
+          "label": 1,
+          "score": 0.5879102361785506
+        },
+        {
+          "path": "DRUSEN/DRUSEN-2128644-3.jpeg",
+          "label": 1,
+          "score": 2.760654857649151
+        },
+        {
+          "path": "DRUSEN/DRUSEN-2141150-1.jpeg",
+          "label": 1,
+          "score": -1.8192162554226616
+        },
+        {
+          "path": "DRUSEN/DRUSEN-2156263-1.jpeg",
+          "label": 1,
+          "score": 1.9862601271943492
+        },
+        {
+          "path": "DRUSEN/DRUSEN-2173657-1.jpeg",
+          "label": 1,
+          "score": 1.8587150203001768
+        },
+        {
+          "path": "DRUSEN/DRUSEN-2180220-1.jpeg",
+          "label": 1,
+          "score": 1.2067270673859951
+        },
+        {
+          "path": "DRUSEN/DRUSEN-2185112-1.jpeg",
+          "label": 1,
+          "score": -0.4357712998642202
+        },
+        {
+          "path": "DRUSEN/DRUSEN-2185112-2.jpeg",
+          "label": 1,
+          "score": 0.04308464716285193
+        },
+        {
+          "path": "DRUSEN/DRUSEN-2232211-1.jpeg",
+          "label": 1,
+          "score": 0.03325773363149509
+        },
+        {
+          "path": "DRUSEN/DRUSEN-2253582-1.jpeg",
+          "label": 1,
+          "score": 1.8027127376857224
+        },
+        {
+          "path": "DRUSEN/DRUSEN-2257047-1.jpeg",
+          "label": 1,
+          "score": 0.06853599601633903
+        },
+        {
+          "path": "DRUSEN/DRUSEN-2257047-2.jpeg",
+          "label": 1,
+          "score": 2.029201939789366
+        },
+        {
+          "path": "DRUSEN/DRUSEN-2257047-3.jpeg",
+          "label": 1,
+          "score": -0.23133411834453899
+        },
+        {
+          "path": "DRUSEN/DRUSEN-2257047-4.jpeg",
+          "label": 1,
+          "score": -0.33843481102736456
+        },
+        {
+          "path": "DRUSEN/DRUSEN-2257047-5.jpeg",
+          "label": 1,
+          "score": 0.6437025472310618
+        },
+        {
+          "path": "DRUSEN/DRUSEN-2257047-6.jpeg",
+          "label": 1,
+          "score": -0.4960521071176995
+        },
+        {
+          "path": "DRUSEN/DRUSEN-2257047-7.jpeg",
+          "label": 1,
+          "score": 0.3558219772272417
+        },
+        {
+          "path": "DRUSEN/DRUSEN-2257047-8.jpeg",
+          "label": 1,
+          "score": 0.5513855792234549
+        },
+        {
+          "path": "DRUSEN/DRUSEN-228939-1.jpeg",
+          "label": 1,
+          "score": 2.8804556548738987
+        },
+        {
+          "path": "DRUSEN/DRUSEN-228939-2.jpeg",
+          "label": 1,
+          "score": 0.6182120836158176
+        },
+        {
+          "path": "DRUSEN/DRUSEN-2308158-1.jpeg",
+          "label": 1,
+          "score": 0.4796911113914165
+        },
+        {
+          "path": "DRUSEN/DRUSEN-2403178-1.jpeg",
+          "label": 1,
+          "score": 2.454409777819615
+        },
+        {
+          "path": "DRUSEN/DRUSEN-2403178-2.jpeg",
+          "label": 1,
+          "score": 1.5568975893999433
+        },
+        {
+          "path": "DRUSEN/DRUSEN-2403178-3.jpeg",
+          "label": 1,
+          "score": 0.429738771450843
+        },
+        {
+          "path": "DRUSEN/DRUSEN-2403178-4.jpeg",
+          "label": 1,
+          "score": 1.960812508346691
+        },
+        {
+          "path": "DRUSEN/DRUSEN-2403178-5.jpeg",
+          "label": 1,
+          "score": 1.870384517569665
+        },
+        {
+          "path": "DRUSEN/DRUSEN-2403178-6.jpeg",
+          "label": 1,
+          "score": 0.9618071988842349
+        },
+        {
+          "path": "DRUSEN/DRUSEN-2443068-1.jpeg",
+          "label": 1,
+          "score": 0.9368828650019141
+        },
+        {
+          "path": "DRUSEN/DRUSEN-2489093-1.jpeg",
+          "label": 1,
+          "score": 2.207816647960557
+        },
+        {
+          "path": "DRUSEN/DRUSEN-2489093-2.jpeg",
+          "label": 1,
+          "score": 1.5250110808142188
+        },
+        {
+          "path": "DRUSEN/DRUSEN-2510299-1.jpeg",
+          "label": 1,
+          "score": 1.428022862420672
+        },
+        {
+          "path": "DRUSEN/DRUSEN-2510299-2.jpeg",
+          "label": 1,
+          "score": 2.9466603851555253
+        },
+        {
+          "path": "DRUSEN/DRUSEN-2541184-1.jpeg",
+          "label": 1,
+          "score": -0.9409182067745478
+        },
+        {
+          "path": "DRUSEN/DRUSEN-2785977-1.jpeg",
+          "label": 1,
+          "score": 2.393691319078253
+        },
+        {
+          "path": "DRUSEN/DRUSEN-2951435-1.jpeg",
+          "label": 1,
+          "score": 2.864382350517999
+        },
+        {
+          "path": "DRUSEN/DRUSEN-3017923-1.jpeg",
+          "label": 1,
+          "score": -0.20655061803513697
+        },
+        {
+          "path": "DRUSEN/DRUSEN-303435-1.jpeg",
+          "label": 1,
+          "score": 0.7093605023847751
+        },
+        {
+          "path": "DRUSEN/DRUSEN-3214955-1.jpeg",
+          "label": 1,
+          "score": 1.8190157970888854
+        },
+        {
+          "path": "DRUSEN/DRUSEN-3241692-1.jpeg",
+          "label": 1,
+          "score": 1.6976648530722136
+        },
+        {
+          "path": "DRUSEN/DRUSEN-3276918-1.jpeg",
+          "label": 1,
+          "score": 0.3657671133335291
+        },
+        {
+          "path": "DRUSEN/DRUSEN-3276918-2.jpeg",
+          "label": 1,
+          "score": -0.7141290692463487
+        },
+        {
+          "path": "DRUSEN/DRUSEN-3317878-1.jpeg",
+          "label": 1,
+          "score": 2.3820365945485795
+        },
+        {
+          "path": "DRUSEN/DRUSEN-3424668-1.jpeg",
+          "label": 1,
+          "score": 0.5981513293685955
+        },
+        {
+          "path": "DRUSEN/DRUSEN-3424668-2.jpeg",
+          "label": 1,
+          "score": 4.416253280580025
+        },
+        {
+          "path": "DRUSEN/DRUSEN-3424668-3.jpeg",
+          "label": 1,
+          "score": 0.02841568617749357
+        },
+        {
+          "path": "DRUSEN/DRUSEN-3424668-4.jpeg",
+          "label": 1,
+          "score": 2.5969230220372674
+        },
+        {
+          "path": "DRUSEN/DRUSEN-3439251-1.jpeg",
+          "label": 1,
+          "score": -0.12969321694592184
+        },
+        {
+          "path": "DRUSEN/DRUSEN-3439251-2.jpeg",
+          "label": 1,
+          "score": 0.9732036692652511
+        },
+        {
+          "path": "DRUSEN/DRUSEN-3482415-1.jpeg",
+          "label": 1,
+          "score": 2.6391785295146035
+        },
+        {
+          "path": "DRUSEN/DRUSEN-349021-1.jpeg",
+          "label": 1,
+          "score": -0.4244918217862456
+        },
+        {
+          "path": "DRUSEN/DRUSEN-349021-2.jpeg",
+          "label": 1,
+          "score": -0.21375471963285714
+        },
+        {
+          "path": "DRUSEN/DRUSEN-3571629-1.jpeg",
+          "label": 1,
+          "score": 3.527300094482001
+        },
+        {
+          "path": "DRUSEN/DRUSEN-364469-1.jpeg",
+          "label": 1,
+          "score": 3.168160360275472
+        },
+        {
+          "path": "DRUSEN/DRUSEN-364469-2.jpeg",
+          "label": 1,
+          "score": -0.3983351517010594
+        },
+        {
+          "path": "DRUSEN/DRUSEN-364469-3.jpeg",
+          "label": 1,
+          "score": 2.6202337127027775
+        },
+        {
+          "path": "DRUSEN/DRUSEN-364469-4.jpeg",
+          "label": 1,
+          "score": 1.0898613109190045
+        },
+        {
+          "path": "DRUSEN/DRUSEN-4240777-1.jpeg",
+          "label": 1,
+          "score": 4.8712117082208115
+        },
+        {
+          "path": "DRUSEN/DRUSEN-4291972-1.jpeg",
+          "label": 1,
+          "score": 2.33180241224293
+        },
+        {
+          "path": "DRUSEN/DRUSEN-4293095-1.jpeg",
+          "label": 1,
+          "score": -1.2966424058321069
+        },
+        {
+          "path": "DRUSEN/DRUSEN-4293095-2.jpeg",
+          "label": 1,
+          "score": 1.022582451402597
+        },
+        {
+          "path": "DRUSEN/DRUSEN-4304015-1.jpeg",
+          "label": 1,
+          "score": 2.579180015780328
+        },
+        {
+          "path": "DRUSEN/DRUSEN-4314625-1.jpeg",
+          "label": 1,
+          "score": 2.7792972951337886
+        },
+        {
+          "path": "DRUSEN/DRUSEN-4343867-1.jpeg",
+          "label": 1,
+          "score": 0.1808519814335443
+        },
+        {
+          "path": "DRUSEN/DRUSEN-4343867-2.jpeg",
+          "label": 1,
+          "score": 3.897232312236257
+        },
+        {
+          "path": "DRUSEN/DRUSEN-4379246-1.jpeg",
+          "label": 1,
+          "score": 2.515965589299277
+        },
+        {
+          "path": "DRUSEN/DRUSEN-4379246-2.jpeg",
+          "label": 1,
+          "score": 2.273182119216797
+        },
+        {
+          "path": "DRUSEN/DRUSEN-457907-1.jpeg",
+          "label": 1,
+          "score": 2.580230016740619
+        },
+        {
+          "path": "DRUSEN/DRUSEN-4666680-1.jpeg",
+          "label": 1,
+          "score": 3.0190979540961225
+        },
+        {
+          "path": "DRUSEN/DRUSEN-4666680-2.jpeg",
+          "label": 1,
+          "score": 0.8802133293605491
+        },
+        {
+          "path": "DRUSEN/DRUSEN-4696998-1.jpeg",
+          "label": 1,
+          "score": 2.0434130686748864
+        },
+        {
+          "path": "DRUSEN/DRUSEN-4878077-1.jpeg",
+          "label": 1,
+          "score": 1.9649014273984549
+        },
+        {
+          "path": "DRUSEN/DRUSEN-4878077-2.jpeg",
+          "label": 1,
+          "score": 1.6132281130381836
+        },
+        {
+          "path": "DRUSEN/DRUSEN-4878077-3.jpeg",
+          "label": 1,
+          "score": 3.0503781389549074
+        },
+        {
+          "path": "DRUSEN/DRUSEN-4878077-4.jpeg",
+          "label": 1,
+          "score": 3.0808270574607795
+        },
+        {
+          "path": "DRUSEN/DRUSEN-4878077-5.jpeg",
+          "label": 1,
+          "score": 5.601919159555887
+        },
+        {
+          "path": "DRUSEN/DRUSEN-4878077-6.jpeg",
+          "label": 1,
+          "score": 2.700172273636155
+        },
+        {
+          "path": "DRUSEN/DRUSEN-4904794-1.jpeg",
+          "label": 1,
+          "score": -0.05180062647581349
+        },
+        {
+          "path": "DRUSEN/DRUSEN-4951152-1.jpeg",
+          "label": 1,
+          "score": 1.5762191696567645
+        },
+        {
+          "path": "DRUSEN/DRUSEN-4973287-1.jpeg",
+          "label": 1,
+          "score": -0.4143660724347306
+        },
+        {
+          "path": "DRUSEN/DRUSEN-5094722-1.jpeg",
+          "label": 1,
+          "score": 1.6577235764067053
+        },
+        {
+          "path": "DRUSEN/DRUSEN-525301-1.jpeg",
+          "label": 1,
+          "score": 1.233861589256471
+        },
+        {
+          "path": "DRUSEN/DRUSEN-5331157-1.jpeg",
+          "label": 1,
+          "score": 1.7890554250072683
+        },
+        {
+          "path": "DRUSEN/DRUSEN-538779-1.jpeg",
+          "label": 1,
+          "score": 0.5653825240526749
+        },
+        {
+          "path": "DRUSEN/DRUSEN-5443411-1.jpeg",
+          "label": 1,
+          "score": 4.3267383680193
+        },
+        {
+          "path": "DRUSEN/DRUSEN-5477211-1.jpeg",
+          "label": 1,
+          "score": 0.06202725525884678
+        },
+        {
+          "path": "DRUSEN/DRUSEN-5477211-2.jpeg",
+          "label": 1,
+          "score": -0.980663666331281
+        },
+        {
+          "path": "DRUSEN/DRUSEN-5710007-1.jpeg",
+          "label": 1,
+          "score": -0.40337656813081685
+        },
+        {
+          "path": "DRUSEN/DRUSEN-5710007-2.jpeg",
+          "label": 1,
+          "score": -1.5275691677335255
+        },
+        {
+          "path": "DRUSEN/DRUSEN-5753467-1.jpeg",
+          "label": 1,
+          "score": 0.9547852517248431
+        },
+        {
+          "path": "DRUSEN/DRUSEN-5801431-1.jpeg",
+          "label": 1,
+          "score": 3.5073331992054273
+        },
+        {
+          "path": "DRUSEN/DRUSEN-584218-1.jpeg",
+          "label": 1,
+          "score": -0.6257446100666649
+        },
+        {
+          "path": "DRUSEN/DRUSEN-5864720-1.jpeg",
+          "label": 1,
+          "score": -1.7568708750782174
+        },
+        {
+          "path": "DRUSEN/DRUSEN-5864720-2.jpeg",
+          "label": 1,
+          "score": 0.14533907583532732
+        },
+        {
+          "path": "DRUSEN/DRUSEN-5929729-1.jpeg",
+          "label": 1,
+          "score": -0.02970139511913583
+        },
+        {
+          "path": "DRUSEN/DRUSEN-609387-1.jpeg",
+          "label": 1,
+          "score": -0.3790237814735862
+        },
+        {
+          "path": "DRUSEN/DRUSEN-609387-2.jpeg",
+          "label": 1,
+          "score": 0.26963938148827105
+        },
+        {
+          "path": "DRUSEN/DRUSEN-609387-3.jpeg",
+          "label": 1,
+          "score": 0.3743483157808123
+        },
+        {
+          "path": "DRUSEN/DRUSEN-6190971-1.jpeg",
+          "label": 1,
+          "score": 0.3547627054019806
+        },
+        {
+          "path": "DRUSEN/DRUSEN-6190971-2.jpeg",
+          "label": 1,
+          "score": 2.7643847676520563
+        },
+        {
+          "path": "DRUSEN/DRUSEN-6193297-1.jpeg",
+          "label": 1,
+          "score": 1.7507681906408639
+        },
+        {
+          "path": "DRUSEN/DRUSEN-6193297-2.jpeg",
+          "label": 1,
+          "score": 1.0973710700544548
+        },
+        {
+          "path": "DRUSEN/DRUSEN-6193297-3.jpeg",
+          "label": 1,
+          "score": 4.049644661487986
+        },
+        {
+          "path": "DRUSEN/DRUSEN-6193297-4.jpeg",
+          "label": 1,
+          "score": 2.3760410922340127
+        },
+        {
+          "path": "DRUSEN/DRUSEN-6193297-5.jpeg",
+          "label": 1,
+          "score": 1.5411705401519795
+        },
+        {
+          "path": "DRUSEN/DRUSEN-6264369-1.jpeg",
+          "label": 1,
+          "score": 1.7368292064385245
+        },
+        {
+          "path": "DRUSEN/DRUSEN-7064008-1.jpeg",
+          "label": 1,
+          "score": 1.0248060221845523
+        },
+        {
+          "path": "DRUSEN/DRUSEN-7199590-1.jpeg",
+          "label": 1,
+          "score": 1.3351275693206812
+        },
+        {
+          "path": "DRUSEN/DRUSEN-732516-1.jpeg",
+          "label": 1,
+          "score": 0.5475670731809791
+        },
+        {
+          "path": "DRUSEN/DRUSEN-732516-2.jpeg",
+          "label": 1,
+          "score": 2.889256994400699
+        },
+        {
+          "path": "DRUSEN/DRUSEN-732516-3.jpeg",
+          "label": 1,
+          "score": 0.9644170617016403
+        },
+        {
+          "path": "DRUSEN/DRUSEN-7345121-1.jpeg",
+          "label": 1,
+          "score": 3.123680451113798
+        },
+        {
+          "path": "DRUSEN/DRUSEN-7350225-1.jpeg",
+          "label": 1,
+          "score": 1.4763992743859238
+        },
+        {
+          "path": "DRUSEN/DRUSEN-7373858-1.jpeg",
+          "label": 1,
+          "score": 4.3373556765928765
+        },
+        {
+          "path": "DRUSEN/DRUSEN-7393104-1.jpeg",
+          "label": 1,
+          "score": 2.8184802173919383
+        },
+        {
+          "path": "DRUSEN/DRUSEN-7513011-1.jpeg",
+          "label": 1,
+          "score": 0.044146192746238155
+        },
+        {
+          "path": "DRUSEN/DRUSEN-7555604-1.jpeg",
+          "label": 1,
+          "score": 5.141245648281366
+        },
+        {
+          "path": "DRUSEN/DRUSEN-7555604-2.jpeg",
+          "label": 1,
+          "score": 4.908739332398767
+        },
+        {
+          "path": "DRUSEN/DRUSEN-7557808-1.jpeg",
+          "label": 1,
+          "score": -0.024935984217196283
+        },
+        {
+          "path": "DRUSEN/DRUSEN-7563760-1.jpeg",
+          "label": 1,
+          "score": 1.8255904022760951
+        },
+        {
+          "path": "DRUSEN/DRUSEN-7675318-1.jpeg",
+          "label": 1,
+          "score": 0.959657058861868
+        },
+        {
+          "path": "DRUSEN/DRUSEN-7675318-2.jpeg",
+          "label": 1,
+          "score": -0.3368221083857936
+        },
+        {
+          "path": "DRUSEN/DRUSEN-7710023-1.jpeg",
+          "label": 1,
+          "score": -0.29980650398798964
+        },
+        {
+          "path": "DRUSEN/DRUSEN-7710023-2.jpeg",
+          "label": 1,
+          "score": 0.31723735377198137
+        },
+        {
+          "path": "DRUSEN/DRUSEN-7763772-1.jpeg",
+          "label": 1,
+          "score": 1.0720626614398
+        },
+        {
+          "path": "DRUSEN/DRUSEN-781814-1.jpeg",
+          "label": 1,
+          "score": 1.6813923608619041
+        },
+        {
+          "path": "DRUSEN/DRUSEN-783692-1.jpeg",
+          "label": 1,
+          "score": 0.29502003372988894
+        },
+        {
+          "path": "DRUSEN/DRUSEN-7915033-1.jpeg",
+          "label": 1,
+          "score": 1.4735020715946292
+        },
+        {
+          "path": "DRUSEN/DRUSEN-7915033-2.jpeg",
+          "label": 1,
+          "score": 2.407909564140437
+        },
+        {
+          "path": "DRUSEN/DRUSEN-7915033-3.jpeg",
+          "label": 1,
+          "score": 1.418709955727476
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8023853-1.jpeg",
+          "label": 1,
+          "score": 1.1605796530958092
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8039905-1.jpeg",
+          "label": 1,
+          "score": 2.425854533531125
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8074563-1.jpeg",
+          "label": 1,
+          "score": -0.09095208293778946
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8074563-2.jpeg",
+          "label": 1,
+          "score": 4.967043115902667
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8074563-3.jpeg",
+          "label": 1,
+          "score": 1.5689654549651746
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8086850-1.jpeg",
+          "label": 1,
+          "score": 0.05751677211979611
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8086850-2.jpeg",
+          "label": 1,
+          "score": 0.505886726941525
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8086850-3.jpeg",
+          "label": 1,
+          "score": 2.5559247994654473
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8086850-4.jpeg",
+          "label": 1,
+          "score": -0.5402207277269064
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8086850-5.jpeg",
+          "label": 1,
+          "score": 1.892230623420971
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8086850-6.jpeg",
+          "label": 1,
+          "score": 2.009122515359219
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8086850-7.jpeg",
+          "label": 1,
+          "score": 0.5771666739403564
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8086850-8.jpeg",
+          "label": 1,
+          "score": -0.3347376876507259
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8117834-1.jpeg",
+          "label": 1,
+          "score": 0.4102922571062173
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8213975-1.jpeg",
+          "label": 1,
+          "score": 2.0900098302110934
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8251771-1.jpeg",
+          "label": 1,
+          "score": 1.7451795796275
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8261063-1.jpeg",
+          "label": 1,
+          "score": 0.20925066209958498
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8261063-2.jpeg",
+          "label": 1,
+          "score": 0.3344640096625078
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8261063-3.jpeg",
+          "label": 1,
+          "score": 0.28833051829747236
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8261063-4.jpeg",
+          "label": 1,
+          "score": 0.43518046279359895
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8261063-5.jpeg",
+          "label": 1,
+          "score": 1.8782053477546512
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8261063-6.jpeg",
+          "label": 1,
+          "score": 1.4029429124825783
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8261063-7.jpeg",
+          "label": 1,
+          "score": -0.06502541261701933
+        },
+        {
+          "path": "DRUSEN/DRUSEN-827677-1.jpeg",
+          "label": 1,
+          "score": -0.9919621649442332
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8281517-1.jpeg",
+          "label": 1,
+          "score": 1.0297130803550327
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8292670-1.jpeg",
+          "label": 1,
+          "score": 1.8709733818846068
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8319985-1.jpeg",
+          "label": 1,
+          "score": 2.8880319439435658
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8339642-1.jpeg",
+          "label": 1,
+          "score": -0.9774836563520806
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8345703-1.jpeg",
+          "label": 1,
+          "score": 0.3684267717819715
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8345703-2.jpeg",
+          "label": 1,
+          "score": 0.09188572559257047
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8351260-1.jpeg",
+          "label": 1,
+          "score": -1.113295960151371
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8351260-2.jpeg",
+          "label": 1,
+          "score": 0.8346394414583279
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8389446-1.jpeg",
+          "label": 1,
+          "score": 1.3407677085613732
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8389446-2.jpeg",
+          "label": 1,
+          "score": 1.3884650820541578
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8389446-3.jpeg",
+          "label": 1,
+          "score": 0.5273174380582739
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8440718-1.jpeg",
+          "label": 1,
+          "score": 1.4852908729024983
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8440718-2.jpeg",
+          "label": 1,
+          "score": 0.0736809606364261
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8440718-3.jpeg",
+          "label": 1,
+          "score": -0.49642424319034717
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8440718-4.jpeg",
+          "label": 1,
+          "score": 1.88622160676472
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8440718-5.jpeg",
+          "label": 1,
+          "score": 0.34073931543211033
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8549730-1.jpeg",
+          "label": 1,
+          "score": 2.40308156435813
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8549730-2.jpeg",
+          "label": 1,
+          "score": -0.6362178690495465
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8549730-3.jpeg",
+          "label": 1,
+          "score": 1.9718078930887104
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8549730-4.jpeg",
+          "label": 1,
+          "score": 5.639041725738956
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8549730-5.jpeg",
+          "label": 1,
+          "score": 4.480916516115028
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8549730-6.jpeg",
+          "label": 1,
+          "score": 2.286733202191167
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8549730-7.jpeg",
+          "label": 1,
+          "score": 4.049545602079384
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8577392-1.jpeg",
+          "label": 1,
+          "score": 0.005834123075486336
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8605472-1.jpeg",
+          "label": 1,
+          "score": 3.207969754742182
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8656509-1.jpeg",
+          "label": 1,
+          "score": 1.4420177695814806
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8708331-1.jpeg",
+          "label": 1,
+          "score": 1.3574218717700788
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8811857-1.jpeg",
+          "label": 1,
+          "score": -0.45323606253463855
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8811857-2.jpeg",
+          "label": 1,
+          "score": -0.5265199999868919
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8854406-1.jpeg",
+          "label": 1,
+          "score": 4.904755761192835
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8854406-2.jpeg",
+          "label": 1,
+          "score": 3.4109362468944617
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8870525-1.jpeg",
+          "label": 1,
+          "score": 1.0033737925717905
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8870525-2.jpeg",
+          "label": 1,
+          "score": 3.057150506804272
+        },
+        {
+          "path": "DRUSEN/DRUSEN-8870525-3.jpeg",
+          "label": 1,
+          "score": 6.238829733081061
+        },
+        {
+          "path": "DRUSEN/DRUSEN-9049813-1.jpeg",
+          "label": 1,
+          "score": 5.885089318947201
+        },
+        {
+          "path": "DRUSEN/DRUSEN-9059831-1.jpeg",
+          "label": 1,
+          "score": 0.8474675819996766
+        },
+        {
+          "path": "DRUSEN/DRUSEN-9059831-2.jpeg",
+          "label": 1,
+          "score": 5.583066350660893
+        },
+        {
+          "path": "DRUSEN/DRUSEN-907869-1.jpeg",
+          "label": 1,
+          "score": -1.5958175871525386
+        },
+        {
+          "path": "DRUSEN/DRUSEN-907869-2.jpeg",
+          "label": 1,
+          "score": 0.06840994003275641
+        },
+        {
+          "path": "DRUSEN/DRUSEN-9087597-1.jpeg",
+          "label": 1,
+          "score": 0.47336821167596443
+        },
+        {
+          "path": "DRUSEN/DRUSEN-9087597-2.jpeg",
+          "label": 1,
+          "score": 4.071575241833001
+        },
+        {
+          "path": "DRUSEN/DRUSEN-9155039-1.jpeg",
+          "label": 1,
+          "score": 3.5963964769185877
+        },
+        {
+          "path": "DRUSEN/DRUSEN-9201573-1.jpeg",
+          "label": 1,
+          "score": -0.7115594182846163
+        },
+        {
+          "path": "DRUSEN/DRUSEN-9225057-1.jpeg",
+          "label": 1,
+          "score": 1.1805200676759673
+        },
+        {
+          "path": "DRUSEN/DRUSEN-9225057-2.jpeg",
+          "label": 1,
+          "score": 1.1590669779236351
+        },
+        {
+          "path": "DRUSEN/DRUSEN-9280370-1.jpeg",
+          "label": 1,
+          "score": 2.691041937582503
+        },
+        {
+          "path": "DRUSEN/DRUSEN-9442692-1.jpeg",
+          "label": 1,
+          "score": 3.0807196206885763
+        },
+        {
+          "path": "DRUSEN/DRUSEN-9504181-1.jpeg",
+          "label": 1,
+          "score": 0.007371964511286799
+        },
+        {
+          "path": "DRUSEN/DRUSEN-9504181-2.jpeg",
+          "label": 1,
+          "score": 3.0108099172001985
+        },
+        {
+          "path": "DRUSEN/DRUSEN-95633-1.jpeg",
+          "label": 1,
+          "score": 3.245864857458565
+        },
+        {
+          "path": "DRUSEN/DRUSEN-956663-1.jpeg",
+          "label": 1,
+          "score": -0.2728059538780453
+        },
+        {
+          "path": "DRUSEN/DRUSEN-9624303-1.jpeg",
+          "label": 1,
+          "score": 1.3870364838143143
+        },
+        {
+          "path": "DRUSEN/DRUSEN-9624303-2.jpeg",
+          "label": 1,
+          "score": 4.9723800364145925
+        },
+        {
+          "path": "DRUSEN/DRUSEN-9642260-1.jpeg",
+          "label": 1,
+          "score": 0.6691681251588466
+        },
+        {
+          "path": "DRUSEN/DRUSEN-9689334-1.jpeg",
+          "label": 1,
+          "score": 0.32104605780946177
+        },
+        {
+          "path": "DRUSEN/DRUSEN-9734808-1.jpeg",
+          "label": 1,
+          "score": 1.5708682716027675
+        },
+        {
+          "path": "DRUSEN/DRUSEN-9734808-2.jpeg",
+          "label": 1,
+          "score": 3.314248838183953
+        },
+        {
+          "path": "DRUSEN/DRUSEN-9800172-1.jpeg",
+          "label": 1,
+          "score": -2.1180102605184996
+        },
+        {
+          "path": "DRUSEN/DRUSEN-9800172-2.jpeg",
+          "label": 1,
+          "score": -1.145307709652164
+        },
+        {
+          "path": "DRUSEN/DRUSEN-9837663-1.jpeg",
+          "label": 1,
+          "score": 1.8404242561113304
+        },
+        {
+          "path": "DRUSEN/DRUSEN-9861332-1.jpeg",
+          "label": 1,
+          "score": -0.6948651729491111
+        },
+        {
+          "path": "DRUSEN/DRUSEN-987193-1.jpeg",
+          "label": 1,
+          "score": 0.35698601077150866
+        },
+        {
+          "path": "DRUSEN/DRUSEN-9884539-1.jpeg",
+          "label": 1,
+          "score": 2.5146589122870138
+        },
+        {
+          "path": "DRUSEN/DRUSEN-9884539-2.jpeg",
+          "label": 1,
+          "score": -0.9680519583168768
+        },
+        {
+          "path": "DRUSEN/DRUSEN-9894035-1.jpeg",
+          "label": 1,
+          "score": 0.6349866353872449
+        },
+        {
+          "path": "DRUSEN/DRUSEN-9894035-2.jpeg",
+          "label": 1,
+          "score": 1.5810532893040283
+        },
+        {
+          "path": "DRUSEN/DRUSEN-9928043-1.jpeg",
+          "label": 1,
+          "score": 0.8859270709202425
+        },
+        {
+          "path": "NORMAL/NORMAL-1017237-1.jpeg",
+          "label": 0,
+          "score": -0.5969744025404005
+        },
+        {
+          "path": "NORMAL/NORMAL-101880-1.jpeg",
+          "label": 0,
+          "score": -0.7354452083518361
+        },
+        {
+          "path": "NORMAL/NORMAL-1025847-1.jpeg",
+          "label": 0,
+          "score": -0.2290692108831682
+        },
+        {
+          "path": "NORMAL/NORMAL-1038998-1.jpeg",
+          "label": 0,
+          "score": -1.3130575396205137
+        },
+        {
+          "path": "NORMAL/NORMAL-1042462-1.jpeg",
+          "label": 0,
+          "score": 2.316442200005982
+        },
+        {
+          "path": "NORMAL/NORMAL-1058176-1.jpeg",
+          "label": 0,
+          "score": -0.3759612243451703
+        },
+        {
+          "path": "NORMAL/NORMAL-1063128-1.jpeg",
+          "label": 0,
+          "score": -1.0059174560608106
+        },
+        {
+          "path": "NORMAL/NORMAL-1073137-1.jpeg",
+          "label": 0,
+          "score": -1.2444259532020865
+        },
+        {
+          "path": "NORMAL/NORMAL-1081406-1.jpeg",
+          "label": 0,
+          "score": -1.7733390989124653
+        },
+        {
+          "path": "NORMAL/NORMAL-112928-1.jpeg",
+          "label": 0,
+          "score": -0.2320383222510858
+        },
+        {
+          "path": "NORMAL/NORMAL-119840-1.jpeg",
+          "label": 0,
+          "score": -0.31001430425066473
+        },
+        {
+          "path": "NORMAL/NORMAL-12494-1.jpeg",
+          "label": 0,
+          "score": -0.8836205524216245
+        },
+        {
+          "path": "NORMAL/NORMAL-12494-2.jpeg",
+          "label": 0,
+          "score": -0.8982209305437299
+        },
+        {
+          "path": "NORMAL/NORMAL-12494-3.jpeg",
+          "label": 0,
+          "score": -0.4462213993218386
+        },
+        {
+          "path": "NORMAL/NORMAL-12494-4.jpeg",
+          "label": 0,
+          "score": -0.7777950413936956
+        },
+        {
+          "path": "NORMAL/NORMAL-12494-5.jpeg",
+          "label": 0,
+          "score": -0.9209556155496375
+        },
+        {
+          "path": "NORMAL/NORMAL-133321-1.jpeg",
+          "label": 0,
+          "score": -0.19554240936568154
+        },
+        {
+          "path": "NORMAL/NORMAL-138971-1.jpeg",
+          "label": 0,
+          "score": -0.3861022726292168
+        },
+        {
+          "path": "NORMAL/NORMAL-15208-1.jpeg",
+          "label": 0,
+          "score": -0.9215098450681134
+        },
+        {
+          "path": "NORMAL/NORMAL-15307-1.jpeg",
+          "label": 0,
+          "score": -0.818581641672878
+        },
+        {
+          "path": "NORMAL/NORMAL-153950-1.jpeg",
+          "label": 0,
+          "score": -2.5374195478045656
+        },
+        {
+          "path": "NORMAL/NORMAL-1746717-1.jpeg",
+          "label": 0,
+          "score": -2.400099270418249
+        },
+        {
+          "path": "NORMAL/NORMAL-1759350-1.jpeg",
+          "label": 0,
+          "score": -0.742953305791682
+        },
+        {
+          "path": "NORMAL/NORMAL-1781140-1.jpeg",
+          "label": 0,
+          "score": 0.9810257139899099
+        },
+        {
+          "path": "NORMAL/NORMAL-1791409-1.jpeg",
+          "label": 0,
+          "score": -0.7528489680543087
+        },
+        {
+          "path": "NORMAL/NORMAL-1831654-1.jpeg",
+          "label": 0,
+          "score": -2.3526338226195698
+        },
+        {
+          "path": "NORMAL/NORMAL-1853526-1.jpeg",
+          "label": 0,
+          "score": -0.17748531937349377
+        },
+        {
+          "path": "NORMAL/NORMAL-1860310-1.jpeg",
+          "label": 0,
+          "score": 2.092885644875476
+        },
+        {
+          "path": "NORMAL/NORMAL-1897894-1.jpeg",
+          "label": 0,
+          "score": -1.9280305876771742
+        },
+        {
+          "path": "NORMAL/NORMAL-1907560-1.jpeg",
+          "label": 0,
+          "score": -0.7500948748523066
+        },
+        {
+          "path": "NORMAL/NORMAL-1908313-1.jpeg",
+          "label": 0,
+          "score": 1.7259159681948324
+        },
+        {
+          "path": "NORMAL/NORMAL-1951042-1.jpeg",
+          "label": 0,
+          "score": -1.549910256241506
+        },
+        {
+          "path": "NORMAL/NORMAL-1957379-1.jpeg",
+          "label": 0,
+          "score": -1.5855425360598856
+        },
+        {
+          "path": "NORMAL/NORMAL-197082-1.jpeg",
+          "label": 0,
+          "score": -2.2553124051966713
+        },
+        {
+          "path": "NORMAL/NORMAL-1983894-1.jpeg",
+          "label": 0,
+          "score": -2.289594523231112
+        },
+        {
+          "path": "NORMAL/NORMAL-1988065-1.jpeg",
+          "label": 0,
+          "score": 2.5494127483237414
+        },
+        {
+          "path": "NORMAL/NORMAL-1989796-1.jpeg",
+          "label": 0,
+          "score": -0.46450370454436263
+        },
+        {
+          "path": "NORMAL/NORMAL-1998191-1.jpeg",
+          "label": 0,
+          "score": -0.3846903815263388
+        },
+        {
+          "path": "NORMAL/NORMAL-2010714-1.jpeg",
+          "label": 0,
+          "score": -2.10649999503952
+        },
+        {
+          "path": "NORMAL/NORMAL-2011412-1.jpeg",
+          "label": 0,
+          "score": -1.3974040751034353
+        },
+        {
+          "path": "NORMAL/NORMAL-2019006-1.jpeg",
+          "label": 0,
+          "score": 0.11653364688453925
+        },
+        {
+          "path": "NORMAL/NORMAL-2019423-1.jpeg",
+          "label": 0,
+          "score": -1.3710422995826304
+        },
+        {
+          "path": "NORMAL/NORMAL-2055634-1.jpeg",
+          "label": 0,
+          "score": -0.00612027955992811
+        },
+        {
+          "path": "NORMAL/NORMAL-2059629-1.jpeg",
+          "label": 0,
+          "score": -1.3686759503029595
+        },
+        {
+          "path": "NORMAL/NORMAL-2075832-1.jpeg",
+          "label": 0,
+          "score": 0.13550009541507124
+        },
+        {
+          "path": "NORMAL/NORMAL-2082689-1.jpeg",
+          "label": 0,
+          "score": -0.7545000719067946
+        },
+        {
+          "path": "NORMAL/NORMAL-2095710-1.jpeg",
+          "label": 0,
+          "score": -0.6630031772742413
+        },
+        {
+          "path": "NORMAL/NORMAL-2113822-1.jpeg",
+          "label": 0,
+          "score": -0.6872595370124019
+        },
+        {
+          "path": "NORMAL/NORMAL-2120559-1.jpeg",
+          "label": 0,
+          "score": 1.32254702935921
+        },
+        {
+          "path": "NORMAL/NORMAL-2120559-2.jpeg",
+          "label": 0,
+          "score": -1.2954680926199038
+        },
+        {
+          "path": "NORMAL/NORMAL-2120559-3.jpeg",
+          "label": 0,
+          "score": -0.12929026471383087
+        },
+        {
+          "path": "NORMAL/NORMAL-2126186-1.jpeg",
+          "label": 0,
+          "score": -0.6245740556855652
+        },
+        {
+          "path": "NORMAL/NORMAL-2131138-1.jpeg",
+          "label": 0,
+          "score": -1.210166340930971
+        },
+        {
+          "path": "NORMAL/NORMAL-2158556-1.jpeg",
+          "label": 0,
+          "score": -1.0330675592008929
+        },
+        {
+          "path": "NORMAL/NORMAL-2167295-1.jpeg",
+          "label": 0,
+          "score": -1.307371263046768
+        },
+        {
+          "path": "NORMAL/NORMAL-2181272-1.jpeg",
+          "label": 0,
+          "score": -1.8753477916304242
+        },
+        {
+          "path": "NORMAL/NORMAL-2182640-1.jpeg",
+          "label": 0,
+          "score": -0.675920008694411
+        },
+        {
+          "path": "NORMAL/NORMAL-2192790-1.jpeg",
+          "label": 0,
+          "score": 0.011041159752162133
+        },
+        {
+          "path": "NORMAL/NORMAL-2197972-1.jpeg",
+          "label": 0,
+          "score": -1.9659382903606428
+        },
+        {
+          "path": "NORMAL/NORMAL-2226488-1.jpeg",
+          "label": 0,
+          "score": -0.5801900616244534
+        },
+        {
+          "path": "NORMAL/NORMAL-2231056-1.jpeg",
+          "label": 0,
+          "score": -2.0302169894649973
+        },
+        {
+          "path": "NORMAL/NORMAL-223814-1.jpeg",
+          "label": 0,
+          "score": -1.1011342182472081
+        },
+        {
+          "path": "NORMAL/NORMAL-2244950-1.jpeg",
+          "label": 0,
+          "score": -0.7110707932553821
+        },
+        {
+          "path": "NORMAL/NORMAL-2287992-1.jpeg",
+          "label": 0,
+          "score": -1.8812418676158198
+        },
+        {
+          "path": "NORMAL/NORMAL-2305502-1.jpeg",
+          "label": 0,
+          "score": -1.1641771492365045
+        },
+        {
+          "path": "NORMAL/NORMAL-2312921-1.jpeg",
+          "label": 0,
+          "score": 0.08913835470438672
+        },
+        {
+          "path": "NORMAL/NORMAL-2316423-1.jpeg",
+          "label": 0,
+          "score": -1.1544625089347165
+        },
+        {
+          "path": "NORMAL/NORMAL-2335256-1.jpeg",
+          "label": 0,
+          "score": -1.3509300464461957
+        },
+        {
+          "path": "NORMAL/NORMAL-2342517-1.jpeg",
+          "label": 0,
+          "score": -1.5453884932010709
+        },
+        {
+          "path": "NORMAL/NORMAL-2350851-1.jpeg",
+          "label": 0,
+          "score": -0.6591315573309031
+        },
+        {
+          "path": "NORMAL/NORMAL-2351012-1.jpeg",
+          "label": 0,
+          "score": -0.8631947519212194
+        },
+        {
+          "path": "NORMAL/NORMAL-2362579-1.jpeg",
+          "label": 0,
+          "score": -1.804500722928394
+        },
+        {
+          "path": "NORMAL/NORMAL-2366700-1.jpeg",
+          "label": 0,
+          "score": -1.129555984792756
+        },
+        {
+          "path": "NORMAL/NORMAL-2373878-1.jpeg",
+          "label": 0,
+          "score": -1.412527859202599
+        },
+        {
+          "path": "NORMAL/NORMAL-2377429-1.jpeg",
+          "label": 0,
+          "score": -1.28098090861519
+        },
+        {
+          "path": "NORMAL/NORMAL-2392366-1.jpeg",
+          "label": 0,
+          "score": -0.6246688098213217
+        },
+        {
+          "path": "NORMAL/NORMAL-2397754-1.jpeg",
+          "label": 0,
+          "score": -1.7565767642969004
+        },
+        {
+          "path": "NORMAL/NORMAL-2403175-1.jpeg",
+          "label": 0,
+          "score": -1.2856974436837483
+        },
+        {
+          "path": "NORMAL/NORMAL-2416187-1.jpeg",
+          "label": 0,
+          "score": -1.092443498808158
+        },
+        {
+          "path": "NORMAL/NORMAL-2421067-1.jpeg",
+          "label": 0,
+          "score": -2.0443587871975777
+        },
+        {
+          "path": "NORMAL/NORMAL-2424949-1.jpeg",
+          "label": 0,
+          "score": -1.941933154369416
+        },
+        {
+          "path": "NORMAL/NORMAL-2434258-1.jpeg",
+          "label": 0,
+          "score": -0.7119980971411999
+        },
+        {
+          "path": "NORMAL/NORMAL-2436365-1.jpeg",
+          "label": 0,
+          "score": 0.03528295484568622
+        },
+        {
+          "path": "NORMAL/NORMAL-2448954-1.jpeg",
+          "label": 0,
+          "score": -0.3039400957502051
+        },
+        {
+          "path": "NORMAL/NORMAL-2459401-1.jpeg",
+          "label": 0,
+          "score": -1.7791150023971856
+        },
+        {
+          "path": "NORMAL/NORMAL-2460548-1.jpeg",
+          "label": 0,
+          "score": 0.34838028749640015
+        },
+        {
+          "path": "NORMAL/NORMAL-2476896-1.jpeg",
+          "label": 0,
+          "score": 2.3889494317040874
+        },
+        {
+          "path": "NORMAL/NORMAL-2493975-1.jpeg",
+          "label": 0,
+          "score": -0.7251438600894153
+        },
+        {
+          "path": "NORMAL/NORMAL-2504667-1.jpeg",
+          "label": 0,
+          "score": -2.207769520300679
+        },
+        {
+          "path": "NORMAL/NORMAL-2509453-1.jpeg",
+          "label": 0,
+          "score": -0.1455335421352164
+        },
+        {
+          "path": "NORMAL/NORMAL-2517546-1.jpeg",
+          "label": 0,
+          "score": -1.2273036246562237
+        },
+        {
+          "path": "NORMAL/NORMAL-2549549-1.jpeg",
+          "label": 0,
+          "score": -1.4806928759389546
+        },
+        {
+          "path": "NORMAL/NORMAL-2551333-1.jpeg",
+          "label": 0,
+          "score": -0.17972983440221466
+        },
+        {
+          "path": "NORMAL/NORMAL-2569106-1.jpeg",
+          "label": 0,
+          "score": -1.7008058351005777
+        },
+        {
+          "path": "NORMAL/NORMAL-2570020-1.jpeg",
+          "label": 0,
+          "score": -0.020616966824425043
+        },
+        {
+          "path": "NORMAL/NORMAL-2579419-1.jpeg",
+          "label": 0,
+          "score": -0.8520882300341349
+        },
+        {
+          "path": "NORMAL/NORMAL-2598368-1.jpeg",
+          "label": 0,
+          "score": -1.7805168975419532
+        },
+        {
+          "path": "NORMAL/NORMAL-2602596-1.jpeg",
+          "label": 0,
+          "score": 0.17645169761923857
+        },
+        {
+          "path": "NORMAL/NORMAL-2627129-1.jpeg",
+          "label": 0,
+          "score": 0.7822707330941069
+        },
+        {
+          "path": "NORMAL/NORMAL-2633503-1.jpeg",
+          "label": 0,
+          "score": -2.991467525743788
+        },
+        {
+          "path": "NORMAL/NORMAL-2636641-1.jpeg",
+          "label": 0,
+          "score": 0.04235967541048154
+        },
+        {
+          "path": "NORMAL/NORMAL-2665491-1.jpeg",
+          "label": 0,
+          "score": -1.6437913667454322
+        },
+        {
+          "path": "NORMAL/NORMAL-269181-1.jpeg",
+          "label": 0,
+          "score": 0.5404967209910173
+        },
+        {
+          "path": "NORMAL/NORMAL-2705520-1.jpeg",
+          "label": 0,
+          "score": 0.9530063240611595
+        },
+        {
+          "path": "NORMAL/NORMAL-2709055-1.jpeg",
+          "label": 0,
+          "score": 0.16469416460798209
+        },
+        {
+          "path": "NORMAL/NORMAL-2733663-1.jpeg",
+          "label": 0,
+          "score": -2.2861298456677304
+        },
+        {
+          "path": "NORMAL/NORMAL-2739821-1.jpeg",
+          "label": 0,
+          "score": -0.8012499477833478
+        },
+        {
+          "path": "NORMAL/NORMAL-2769622-1.jpeg",
+          "label": 0,
+          "score": 0.06242632088310762
+        },
+        {
+          "path": "NORMAL/NORMAL-2769622-2.jpeg",
+          "label": 0,
+          "score": 0.1987416002523357
+        },
+        {
+          "path": "NORMAL/NORMAL-279206-1.jpeg",
+          "label": 0,
+          "score": -1.235885792307321
+        },
+        {
+          "path": "NORMAL/NORMAL-283376-1.jpeg",
+          "label": 0,
+          "score": -1.4221302660333057
+        },
+        {
+          "path": "NORMAL/NORMAL-285896-1.jpeg",
+          "label": 0,
+          "score": -1.5251221352087792
+        },
+        {
+          "path": "NORMAL/NORMAL-2973935-1.jpeg",
+          "label": 0,
+          "score": 0.8421211800478849
+        },
+        {
+          "path": "NORMAL/NORMAL-3059523-1.jpeg",
+          "label": 0,
+          "score": -1.3588935973881306
+        },
+        {
+          "path": "NORMAL/NORMAL-307151-1.jpeg",
+          "label": 0,
+          "score": -2.7993189599065205
+        },
+        {
+          "path": "NORMAL/NORMAL-307151-2.jpeg",
+          "label": 0,
+          "score": -1.5749763754120503
+        },
+        {
+          "path": "NORMAL/NORMAL-3077276-1.jpeg",
+          "label": 0,
+          "score": 0.10968782038204877
+        },
+        {
+          "path": "NORMAL/NORMAL-3100637-1.jpeg",
+          "label": 0,
+          "score": 0.12411753445237879
+        },
+        {
+          "path": "NORMAL/NORMAL-3103940-1.jpeg",
+          "label": 0,
+          "score": -1.6199941940583056
+        },
+        {
+          "path": "NORMAL/NORMAL-3108564-1.jpeg",
+          "label": 0,
+          "score": -2.2980936566141863
+        },
+        {
+          "path": "NORMAL/NORMAL-3134896-1.jpeg",
+          "label": 0,
+          "score": -0.9898751521926257
+        },
+        {
+          "path": "NORMAL/NORMAL-3166591-1.jpeg",
+          "label": 0,
+          "score": 0.0741781791776288
+        },
+        {
+          "path": "NORMAL/NORMAL-3220509-1.jpeg",
+          "label": 0,
+          "score": -1.410574268328257
+        },
+        {
+          "path": "NORMAL/NORMAL-3244919-1.jpeg",
+          "label": 0,
+          "score": -1.5211893533475478
+        },
+        {
+          "path": "NORMAL/NORMAL-3256489-1.jpeg",
+          "label": 0,
+          "score": -0.9302103042310113
+        },
+        {
+          "path": "NORMAL/NORMAL-3277704-1.jpeg",
+          "label": 0,
+          "score": -1.5547640301164645
+        },
+        {
+          "path": "NORMAL/NORMAL-3300015-1.jpeg",
+          "label": 0,
+          "score": -1.4619392871770263
+        },
+        {
+          "path": "NORMAL/NORMAL-3307598-1.jpeg",
+          "label": 0,
+          "score": -1.3770032988597887
+        },
+        {
+          "path": "NORMAL/NORMAL-3307598-2.jpeg",
+          "label": 0,
+          "score": -0.08131997136539604
+        },
+        {
+          "path": "NORMAL/NORMAL-3308307-1.jpeg",
+          "label": 0,
+          "score": 0.8222695887255558
+        },
+        {
+          "path": "NORMAL/NORMAL-330905-1.jpeg",
+          "label": 0,
+          "score": -0.1112278656565377
+        },
+        {
+          "path": "NORMAL/NORMAL-3320960-1.jpeg",
+          "label": 0,
+          "score": -2.4251205503129194
+        },
+        {
+          "path": "NORMAL/NORMAL-3326661-1.jpeg",
+          "label": 0,
+          "score": -1.4643269474180063
+        },
+        {
+          "path": "NORMAL/NORMAL-3330006-1.jpeg",
+          "label": 0,
+          "score": 0.8801947359612783
+        },
+        {
+          "path": "NORMAL/NORMAL-3332063-1.jpeg",
+          "label": 0,
+          "score": -2.1350596612794006
+        },
+        {
+          "path": "NORMAL/NORMAL-33350-1.jpeg",
+          "label": 0,
+          "score": -0.08087253635402475
+        },
+        {
+          "path": "NORMAL/NORMAL-33350-2.jpeg",
+          "label": 0,
+          "score": 0.20625167025970878
+        },
+        {
+          "path": "NORMAL/NORMAL-33350-3.jpeg",
+          "label": 0,
+          "score": 2.876798008150847
+        },
+        {
+          "path": "NORMAL/NORMAL-3340309-1.jpeg",
+          "label": 0,
+          "score": -1.7252452997398757
+        },
+        {
+          "path": "NORMAL/NORMAL-3346049-1.jpeg",
+          "label": 0,
+          "score": -0.34039008578125907
+        },
+        {
+          "path": "NORMAL/NORMAL-3347645-1.jpeg",
+          "label": 0,
+          "score": -1.8203283356486355
+        },
+        {
+          "path": "NORMAL/NORMAL-3354044-1.jpeg",
+          "label": 0,
+          "score": -1.40327163947599
+        },
+        {
+          "path": "NORMAL/NORMAL-3361560-1.jpeg",
+          "label": 0,
+          "score": 0.9338440121463611
+        },
+        {
+          "path": "NORMAL/NORMAL-3361750-1.jpeg",
+          "label": 0,
+          "score": -0.8964568523829419
+        },
+        {
+          "path": "NORMAL/NORMAL-33637-1.jpeg",
+          "label": 0,
+          "score": 0.21949990674495792
+        },
+        {
+          "path": "NORMAL/NORMAL-3373954-1.jpeg",
+          "label": 0,
+          "score": -0.44774512682512013
+        },
+        {
+          "path": "NORMAL/NORMAL-3380901-1.jpeg",
+          "label": 0,
+          "score": -2.195397724930732
+        },
+        {
+          "path": "NORMAL/NORMAL-338568-1.jpeg",
+          "label": 0,
+          "score": -0.7925324669931718
+        },
+        {
+          "path": "NORMAL/NORMAL-3390782-1.jpeg",
+          "label": 0,
+          "score": -1.6255878631684904
+        },
+        {
+          "path": "NORMAL/NORMAL-3398969-1.jpeg",
+          "label": 0,
+          "score": -1.2039710088982574
+        },
+        {
+          "path": "NORMAL/NORMAL-3399839-1.jpeg",
+          "label": 0,
+          "score": -0.1948631265949969
+        },
+        {
+          "path": "NORMAL/NORMAL-3416330-1.jpeg",
+          "label": 0,
+          "score": -0.08824635648390788
+        },
+        {
+          "path": "NORMAL/NORMAL-3431386-1.jpeg",
+          "label": 0,
+          "score": 0.34065987926209007
+        },
+        {
+          "path": "NORMAL/NORMAL-3451887-1.jpeg",
+          "label": 0,
+          "score": -1.4692562905678461
+        },
+        {
+          "path": "NORMAL/NORMAL-3465750-1.jpeg",
+          "label": 0,
+          "score": -0.45957065360452937
+        },
+        {
+          "path": "NORMAL/NORMAL-3466714-1.jpeg",
+          "label": 0,
+          "score": -1.843404810736132
+        },
+        {
+          "path": "NORMAL/NORMAL-3475211-1.jpeg",
+          "label": 0,
+          "score": -2.2210696978249826
+        },
+        {
+          "path": "NORMAL/NORMAL-348347-1.jpeg",
+          "label": 0,
+          "score": -2.416856690927792
+        },
+        {
+          "path": "NORMAL/NORMAL-349021-1.jpeg",
+          "label": 0,
+          "score": -0.27078094550496695
+        },
+        {
+          "path": "NORMAL/NORMAL-351109-1.jpeg",
+          "label": 0,
+          "score": -1.5133965198218935
+        },
+        {
+          "path": "NORMAL/NORMAL-351109-2.jpeg",
+          "label": 0,
+          "score": -1.843621621959277
+        },
+        {
+          "path": "NORMAL/NORMAL-3531215-1.jpeg",
+          "label": 0,
+          "score": -0.7809578320714672
+        },
+        {
+          "path": "NORMAL/NORMAL-3538316-1.jpeg",
+          "label": 0,
+          "score": -1.8790633573271935
+        },
+        {
+          "path": "NORMAL/NORMAL-3561306-1.jpeg",
+          "label": 0,
+          "score": -1.0092322443848138
+        },
+        {
+          "path": "NORMAL/NORMAL-3561306-2.jpeg",
+          "label": 0,
+          "score": -0.47616183896556075
+        },
+        {
+          "path": "NORMAL/NORMAL-366503-1.jpeg",
+          "label": 0,
+          "score": -1.011357604026834
+        },
+        {
+          "path": "NORMAL/NORMAL-366503-2.jpeg",
+          "label": 0,
+          "score": -1.3782053034465211
+        },
+        {
+          "path": "NORMAL/NORMAL-36734-1.jpeg",
+          "label": 0,
+          "score": 1.2665255479741864
+        },
+        {
+          "path": "NORMAL/NORMAL-37818-1.jpeg",
+          "label": 0,
+          "score": -1.0684534183684415
+        },
+        {
+          "path": "NORMAL/NORMAL-395557-1.jpeg",
+          "label": 0,
+          "score": 0.3028916855802575
+        },
+        {
+          "path": "NORMAL/NORMAL-402066-1.jpeg",
+          "label": 0,
+          "score": -1.3376812186726565
+        },
+        {
+          "path": "NORMAL/NORMAL-402066-2.jpeg",
+          "label": 0,
+          "score": 0.16624363460030278
+        },
+        {
+          "path": "NORMAL/NORMAL-402066-3.jpeg",
+          "label": 0,
+          "score": -2.0854353040295384
+        },
+        {
+          "path": "NORMAL/NORMAL-402066-4.jpeg",
+          "label": 0,
+          "score": -0.2245756821171762
+        },
+        {
+          "path": "NORMAL/NORMAL-402066-5.jpeg",
+          "label": 0,
+          "score": -1.514336375819091
+        },
+        {
+          "path": "NORMAL/NORMAL-438684-1.jpeg",
+          "label": 0,
+          "score": -0.4273100973809009
+        },
+        {
+          "path": "NORMAL/NORMAL-438684-2.jpeg",
+          "label": 0,
+          "score": -2.3912055510959815
+        },
+        {
+          "path": "NORMAL/NORMAL-438684-3.jpeg",
+          "label": 0,
+          "score": -1.9309721954218007
+        },
+        {
+          "path": "NORMAL/NORMAL-443980-1.jpeg",
+          "label": 0,
+          "score": -1.147828312629758
+        },
+        {
+          "path": "NORMAL/NORMAL-446851-1.jpeg",
+          "label": 0,
+          "score": -2.1184391880809907
+        },
+        {
+          "path": "NORMAL/NORMAL-446851-2.jpeg",
+          "label": 0,
+          "score": -0.5199326605957905
+        },
+        {
+          "path": "NORMAL/NORMAL-447690-1.jpeg",
+          "label": 0,
+          "score": -2.1029307711453367
+        },
+        {
+          "path": "NORMAL/NORMAL-447690-2.jpeg",
+          "label": 0,
+          "score": -0.5808508605913489
+        },
+        {
+          "path": "NORMAL/NORMAL-450532-1.jpeg",
+          "label": 0,
+          "score": -0.9899838379339211
+        },
+        {
+          "path": "NORMAL/NORMAL-450923-1.jpeg",
+          "label": 0,
+          "score": -1.2980191745834173
+        },
+        {
+          "path": "NORMAL/NORMAL-450923-2.jpeg",
+          "label": 0,
+          "score": -0.790774471823618
+        },
+        {
+          "path": "NORMAL/NORMAL-460711-1.jpeg",
+          "label": 0,
+          "score": 0.9425566703093305
+        },
+        {
+          "path": "NORMAL/NORMAL-460844-1.jpeg",
+          "label": 0,
+          "score": -0.31179742009791
+        },
+        {
+          "path": "NORMAL/NORMAL-466978-1.jpeg",
+          "label": 0,
+          "score": -1.8809757007619294
+        },
+        {
+          "path": "NORMAL/NORMAL-469935-1.jpeg",
+          "label": 0,
+          "score": -0.6266745378967953
+        },
+        {
+          "path": "NORMAL/NORMAL-4761187-1.jpeg",
+          "label": 0,
+          "score": -1.7357201079231481
+        },
+        {
+          "path": "NORMAL/NORMAL-4790999-1.jpeg",
+          "label": 0,
+          "score": -1.4656017192611845
+        },
+        {
+          "path": "NORMAL/NORMAL-48053-1.jpeg",
+          "label": 0,
+          "score": -0.3203310740993873
+        },
+        {
+          "path": "NORMAL/NORMAL-4839633-1.jpeg",
+          "label": 0,
+          "score": -1.647545902171911
+        },
+        {
+          "path": "NORMAL/NORMAL-486271-1.jpeg",
+          "label": 0,
+          "score": -2.1934652582424716
+        },
+        {
+          "path": "NORMAL/NORMAL-4872585-1.jpeg",
+          "label": 0,
+          "score": -1.4394999270564497
+        },
+        {
+          "path": "NORMAL/NORMAL-508852-1.jpeg",
+          "label": 0,
+          "score": -0.8855029231534023
+        },
+        {
+          "path": "NORMAL/NORMAL-508852-2.jpeg",
+          "label": 0,
+          "score": -0.2842981776898239
+        },
+        {
+          "path": "NORMAL/NORMAL-5156112-1.jpeg",
+          "label": 0,
+          "score": 0.04965783690781894
+        },
+        {
+          "path": "NORMAL/NORMAL-5171640-1.jpeg",
+          "label": 0,
+          "score": -2.006346134978959
+        },
+        {
+          "path": "NORMAL/NORMAL-519372-1.jpeg",
+          "label": 0,
+          "score": -0.7573653823109684
+        },
+        {
+          "path": "NORMAL/NORMAL-5193994-1.jpeg",
+          "label": 0,
+          "score": -0.5221518881385199
+        },
+        {
+          "path": "NORMAL/NORMAL-524640-1.jpeg",
+          "label": 0,
+          "score": -1.0649880820209374
+        },
+        {
+          "path": "NORMAL/NORMAL-5246808-1.jpeg",
+          "label": 0,
+          "score": -1.0124505501954308
+        },
+        {
+          "path": "NORMAL/NORMAL-5246808-2.jpeg",
+          "label": 0,
+          "score": -0.28731720251921267
+        },
+        {
+          "path": "NORMAL/NORMAL-5324912-1.jpeg",
+          "label": 0,
+          "score": -0.2654382524206211
+        },
+        {
+          "path": "NORMAL/NORMAL-544457-1.jpeg",
+          "label": 0,
+          "score": 1.370104984006808
+        },
+        {
+          "path": "NORMAL/NORMAL-544711-1.jpeg",
+          "label": 0,
+          "score": -2.074087782925132
+        },
+        {
+          "path": "NORMAL/NORMAL-547422-1.jpeg",
+          "label": 0,
+          "score": 1.657630024407768
+        },
+        {
+          "path": "NORMAL/NORMAL-547422-2.jpeg",
+          "label": 0,
+          "score": 1.0041262407907894
+        },
+        {
+          "path": "NORMAL/NORMAL-549356-1.jpeg",
+          "label": 0,
+          "score": -1.0626270387580803
+        },
+        {
+          "path": "NORMAL/NORMAL-549356-2.jpeg",
+          "label": 0,
+          "score": -1.2669351099579322
+        },
+        {
+          "path": "NORMAL/NORMAL-549356-3.jpeg",
+          "label": 0,
+          "score": -0.9596713602982446
+        },
+        {
+          "path": "NORMAL/NORMAL-552739-1.jpeg",
+          "label": 0,
+          "score": -0.47374979617804897
+        },
+        {
+          "path": "NORMAL/NORMAL-557437-1.jpeg",
+          "label": 0,
+          "score": -2.5838796290946524
+        },
+        {
+          "path": "NORMAL/NORMAL-557437-2.jpeg",
+          "label": 0,
+          "score": -0.1836682680640485
+        },
+        {
+          "path": "NORMAL/NORMAL-565818-1.jpeg",
+          "label": 0,
+          "score": -2.2889383013377906
+        },
+        {
+          "path": "NORMAL/NORMAL-566040-1.jpeg",
+          "label": 0,
+          "score": -0.13671789525599515
+        },
+        {
+          "path": "NORMAL/NORMAL-568518-1.jpeg",
+          "label": 0,
+          "score": -1.2994985074848062
+        },
+        {
+          "path": "NORMAL/NORMAL-568518-2.jpeg",
+          "label": 0,
+          "score": 0.25969402548622145
+        },
+        {
+          "path": "NORMAL/NORMAL-571157-1.jpeg",
+          "label": 0,
+          "score": -2.2585053743413708
+        },
+        {
+          "path": "NORMAL/NORMAL-571484-1.jpeg",
+          "label": 0,
+          "score": 2.2902500303271074
+        },
+        {
+          "path": "NORMAL/NORMAL-572972-1.jpeg",
+          "label": 0,
+          "score": -1.2928664654979611
+        },
+        {
+          "path": "NORMAL/NORMAL-574089-1.jpeg",
+          "label": 0,
+          "score": -1.2119975953169109
+        },
+        {
+          "path": "NORMAL/NORMAL-582215-1.jpeg",
+          "label": 0,
+          "score": -1.049074455319575
+        },
+        {
+          "path": "NORMAL/NORMAL-588227-1.jpeg",
+          "label": 0,
+          "score": -1.5561444744416533
+        },
+        {
+          "path": "NORMAL/NORMAL-60471-1.jpeg",
+          "label": 0,
+          "score": -0.9291085408866379
+        },
+        {
+          "path": "NORMAL/NORMAL-605310-1.jpeg",
+          "label": 0,
+          "score": 0.3894950900168851
+        },
+        {
+          "path": "NORMAL/NORMAL-626127-1.jpeg",
+          "label": 0,
+          "score": -0.4694146545480131
+        },
+        {
+          "path": "NORMAL/NORMAL-628048-1.jpeg",
+          "label": 0,
+          "score": -1.558443244654336
+        },
+        {
+          "path": "NORMAL/NORMAL-629493-1.jpeg",
+          "label": 0,
+          "score": -0.9187718072490659
+        },
+        {
+          "path": "NORMAL/NORMAL-651257-1.jpeg",
+          "label": 0,
+          "score": -1.1340865729244902
+        },
+        {
+          "path": "NORMAL/NORMAL-655117-1.jpeg",
+          "label": 0,
+          "score": -1.7501377877771687
+        },
+        {
+          "path": "NORMAL/NORMAL-655447-1.jpeg",
+          "label": 0,
+          "score": 0.04119172647672742
+        },
+        {
+          "path": "NORMAL/NORMAL-664536-1.jpeg",
+          "label": 0,
+          "score": -1.2327266074515995
+        },
+        {
+          "path": "NORMAL/NORMAL-66515-1.jpeg",
+          "label": 0,
+          "score": -1.4497689646253686
+        },
+        {
+          "path": "NORMAL/NORMAL-672619-1.jpeg",
+          "label": 0,
+          "score": -2.151620163373087
+        },
+        {
+          "path": "NORMAL/NORMAL-692554-1.jpeg",
+          "label": 0,
+          "score": -2.5106889553609197
+        },
+        {
+          "path": "NORMAL/NORMAL-693575-1.jpeg",
+          "label": 0,
+          "score": -2.348378105348912
+        },
+        {
+          "path": "NORMAL/NORMAL-697826-1.jpeg",
+          "label": 0,
+          "score": -0.5670309421833432
+        },
+        {
+          "path": "NORMAL/NORMAL-744709-1.jpeg",
+          "label": 0,
+          "score": 2.9660764067668857
+        },
+        {
+          "path": "NORMAL/NORMAL-755659-1.jpeg",
+          "label": 0,
+          "score": -1.8983951406129098
+        },
+        {
+          "path": "NORMAL/NORMAL-758272-1.jpeg",
+          "label": 0,
+          "score": 0.9823733383539541
+        },
+        {
+          "path": "NORMAL/NORMAL-76914-1.jpeg",
+          "label": 0,
+          "score": -2.039322239456752
+        },
+        {
+          "path": "NORMAL/NORMAL-772481-1.jpeg",
+          "label": 0,
+          "score": -2.4234299440758176
+        },
+        {
+          "path": "NORMAL/NORMAL-84466-1.jpeg",
+          "label": 0,
+          "score": -1.4931739173393646
+        },
+        {
+          "path": "NORMAL/NORMAL-85367-1.jpeg",
+          "label": 0,
+          "score": -0.7408718111841996
+        },
+        {
+          "path": "NORMAL/NORMAL-9053621-1.jpeg",
+          "label": 0,
+          "score": -1.0003079023284729
+        },
+        {
+          "path": "NORMAL/NORMAL-9251-1.jpeg",
+          "label": 0,
+          "score": -1.707639820342114
+        },
+        {
+          "path": "NORMAL/NORMAL-98720-1.jpeg",
+          "label": 0,
+          "score": -0.8592603722383798
+        }
+      ]
+    }
+  }
+}
