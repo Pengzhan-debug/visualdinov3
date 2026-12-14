@@ -1,0 +1,24 @@
+26-12-14 11:26:57.817 - INFO: Training: mvtec | Backbone: ViT-L/14@336px | Stage1 Epochs: 3 | Stage2 Epochs: 6 | Total Epochs: 9 | BS: 8 | Image: 518 | Layers: [6, 12, 18, 24]
+26-12-14 11:26:59.367 - INFO: Cross-attention loaded (23,121,940 params)
+26-12-14 11:26:59.368 - INFO: SpatialRefinement module loaded (10 params, identity-init)
+26-12-14 11:27:04.829 - INFO: DINOv3 teacher loaded (frozen, regularity-weighted seg_loss)
+26-12-14 11:27:04.830 - INFO: Tokens initialized randomly (text init removed — proven harmful on MVTec)
+26-12-14 11:27:04.928 - INFO: Epoch 1/9 - Stage 1 (token separation)
+26-12-14 11:34:11.085 - INFO: Epoch [1/9] - Stage 1 (token separation) - seg: 3.8684, cls: 0.0000, sep: 0.0432
+26-12-14 11:34:11.087 - INFO: Epoch 2/9 - Stage 1 (token separation)
+26-12-14 11:41:11.767 - INFO: Epoch [2/9] - Stage 1 (token separation) - seg: 2.2111, cls: 0.0000, sep: 0.0000
+26-12-14 11:41:11.769 - INFO: Epoch 3/9 - Stage 1 (token separation)
+26-12-14 11:48:12.122 - INFO: Epoch [3/9] - Stage 1 (token separation) - seg: 0.8147, cls: 0.0000, sep: 0.0000
+26-12-14 11:48:12.124 - INFO: Epoch 4/9 - Stage 2 (SCA/SAF training)
+26-12-14 11:52:22.608 - INFO: Epoch [4/9] - Stage 2 (SCA/SAF training) - seg: 1.5248, cls: 0.5292, sep: 0.0000
+26-12-14 11:52:22.614 - INFO: Epoch 5/9 - Stage 2 (SCA/SAF training)
+26-12-14 11:56:32.407 - INFO: Epoch [5/9] - Stage 2 (SCA/SAF training) - seg: 1.2744, cls: 0.1998, sep: 0.0000
+26-12-14 11:56:32.412 - INFO: Epoch 6/9 - Stage 2 (SCA/SAF training)
+26-12-14 12:00:35.462 - INFO: Epoch [6/9] - Stage 2 (SCA/SAF training) - seg: 1.0804, cls: 0.1556, sep: 0.0000
+26-12-14 12:00:35.464 - INFO: Epoch 7/9 - Stage 2 (SCA/SAF training)
+26-12-14 12:04:37.791 - INFO: Epoch [7/9] - Stage 2 (SCA/SAF training) - seg: 0.9895, cls: 0.0722, sep: 0.0000
+26-12-14 12:04:37.796 - INFO: Epoch 8/9 - Stage 2 (SCA/SAF training)
+26-12-14 12:08:40.311 - INFO: Epoch [8/9] - Stage 2 (SCA/SAF training) - seg: 0.8933, cls: 0.0568, sep: 0.0000
+26-12-14 12:08:40.313 - INFO: Epoch 9/9 - Stage 2 (SCA/SAF training)
+26-12-14 12:12:42.979 - INFO: Epoch [9/9] - Stage 2 (SCA/SAF training) - seg: 0.8335, cls: 0.0521, sep: 0.0000
+26-12-14 12:12:46.479 - INFO: Training completed! Model saved to /media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_mvtec_to_visa/source/.visualad-4_kbrtb2/visualad/final_model.pth

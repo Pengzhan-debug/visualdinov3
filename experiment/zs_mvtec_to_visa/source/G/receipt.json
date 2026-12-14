@@ -1,0 +1,101 @@
+{
+  "inputs": {
+    "source_root": "/media/lenovo/sda7/pz/data/mvtec",
+    "manifest_sha256": "bfcdbf64043e03f26dd3ec7db1d6d843a6da461f5619fb99fb37ef6be51a4450",
+    "device": "cuda:0",
+    "visualad": {
+      "final_model.pth": "f3281d51d01f26ac934d6dccd44d413455caf105f8b2ef02cca20fec4d29b2c9"
+    },
+    "local": {
+      "evidence.pth": "1460c114a00f47606e56b397eb033a5cdd931fbb8ff44e59a70760cec7c2d382"
+    },
+    "relation": {
+      "selection.json": "ea039ff6bdc23a7b5a5d0602cf5c71be505a8d877dde115859067c7133fa1cdc",
+      "4x4.pth": "060cbfc79cfffacafb1dd6c4b07e9df4eacb9899f8778a3fcac38abfc0fae768",
+      "4x4_structured.pth": "1a2391714941790b39b01c50d21e9360c4583dbbfa8d4b9a8059dd5aa2398dbc"
+    },
+    "structure": {
+      "structural_map.pth": "7cc16191e1d813e39c8ac2041a124fb66f913fd16a5f02a444ad4d07c419ae11"
+    },
+    "F": {
+      "shared_head.pth": "6c2107fe3f68f42ef8f66ec7beec0980a1556b30580c28fbe2a5337b67da04ab"
+    },
+    "config": {
+      "seed": 42,
+      "epochs": 3,
+      "steps_per_epoch": 150,
+      "learning_rate": 0.0001,
+      "image_margin": 0.25,
+      "keep_teacher_gap": 0.5,
+      "anchor_weight": 0.5,
+      "pairs_per_step": 2,
+      "pool_per_label": 24,
+      "hard_count": 8
+    }
+  },
+  "files": {
+    "region_relation.pth": "940e81cd8f95421060776d2392b20edb6b325e1a53743d43d92e8bb9d3f73922"
+  },
+  "details": {
+    "initial_max_abs_score_error": 0.0,
+    "epochs": [
+      {
+        "losses": {
+          "image_rank": 0.07083313147295316,
+          "image_anchor": 0.0
+        },
+        "cached_images": 576
+      },
+      {
+        "losses": {
+          "image_rank": 0.044387693720798316,
+          "image_anchor": 0.0
+        },
+        "cached_images": 1014
+      },
+      {
+        "losses": {
+          "image_rank": 0.045792151593661796,
+          "image_anchor": 0.0
+        },
+        "cached_images": 1362
+      }
+    ],
+    "calibration": {
+      "z0": {
+        "mean": -57.25480651855469,
+        "std": 19.777544021606445
+      },
+      "patch": {
+        "mean": -8.786398887634277,
+        "std": 6.095907688140869
+      },
+      "pixel": {
+        "mean": -18.720182418823242,
+        "std": 6.24699592590332
+      },
+      "relation": {
+        "mean": 0.865032970905304,
+        "std": 3.0848309993743896
+      },
+      "structure_pixel": {
+        "mean": -28.343692779541016,
+        "std": 4.908754825592041
+      }
+    },
+    "training_classes": {
+      "cable": 344,
+      "capsule": 324,
+      "carpet": 373,
+      "hazelnut": 479,
+      "leather": 345,
+      "metal_nut": 312,
+      "pill": 401,
+      "screw": 448,
+      "tile": 323,
+      "toothbrush": 94,
+      "wood": 310,
+      "zipper": 361
+    }
+  }
+}

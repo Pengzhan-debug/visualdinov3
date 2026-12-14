@@ -1,0 +1,29 @@
+{
+  "inputs": {
+    "source_root": "/media/lenovo/sda7/pz/data/mvtec",
+    "manifest_sha256": "bfcdbf64043e03f26dd3ec7db1d6d843a6da461f5619fb99fb37ef6be51a4450",
+    "device": "cuda:0",
+    "visualad": {
+      "final_model.pth": "f3281d51d01f26ac934d6dccd44d413455caf105f8b2ef02cca20fec4d29b2c9"
+    },
+    "config": [
+      "--patch_input",
+      "dino",
+      "--patch_layers",
+      "12",
+      "18",
+      "--seed",
+      "42",
+      "--epochs",
+      "5",
+      "--pairs_per_epoch",
+      "400",
+      "--calibration_per_class",
+      "8"
+    ]
+  },
+  "files": {
+    "evidence.pth": "1460c114a00f47606e56b397eb033a5cdd931fbb8ff44e59a70760cec7c2d382"
+  },
+  "details": null
+}

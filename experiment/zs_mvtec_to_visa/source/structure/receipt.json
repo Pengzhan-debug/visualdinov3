@@ -1,0 +1,171 @@
+{
+  "inputs": {
+    "source_root": "/media/lenovo/sda7/pz/data/mvtec",
+    "manifest_sha256": "bfcdbf64043e03f26dd3ec7db1d6d843a6da461f5619fb99fb37ef6be51a4450",
+    "device": "cuda:0",
+    "relation": {
+      "selection.json": "ea039ff6bdc23a7b5a5d0602cf5c71be505a8d877dde115859067c7133fa1cdc",
+      "4x4.pth": "060cbfc79cfffacafb1dd6c4b07e9df4eacb9899f8778a3fcac38abfc0fae768",
+      "4x4_structured.pth": "1a2391714941790b39b01c50d21e9360c4583dbbfa8d4b9a8059dd5aa2398dbc"
+    },
+    "config": {
+      "layers": [
+        12,
+        18
+      ],
+      "seed": 42,
+      "epochs": 5,
+      "steps_per_epoch": 300,
+      "calibration_per_class": 8,
+      "patch_ratio": 0.01,
+      "edit_grids": [
+        4,
+        6
+      ],
+      "min_edit_pixels": 64
+    }
+  },
+  "files": {
+    "structural_map.pth": "7cc16191e1d813e39c8ac2041a124fb66f913fd16a5f02a444ad4d07c419ae11"
+  },
+  "details": {
+    "training_classes": [
+      "cable",
+      "capsule",
+      "carpet",
+      "hazelnut",
+      "leather",
+      "metal_nut",
+      "pill",
+      "screw",
+      "tile",
+      "toothbrush",
+      "wood",
+      "zipper"
+    ],
+    "holdout_classes": [
+      "bottle",
+      "grid",
+      "transistor"
+    ],
+    "structure_layers": [
+      12,
+      18
+    ],
+    "edit_donor_layer": 24,
+    "calibration_paths": [
+      "cable/train/good/138.png",
+      "cable/train/good/048.png",
+      "cable/train/good/066.png",
+      "cable/test/good/019.png",
+      "cable/train/good/181.png",
+      "cable/train/good/061.png",
+      "cable/train/good/121.png",
+      "cable/train/good/200.png",
+      "capsule/test/good/006.png",
+      "capsule/train/good/096.png",
+      "capsule/train/good/193.png",
+      "capsule/train/good/170.png",
+      "capsule/train/good/007.png",
+      "capsule/train/good/147.png",
+      "capsule/train/good/118.png",
+      "capsule/train/good/182.png",
+      "carpet/train/good/212.png",
+      "carpet/train/good/211.png",
+      "carpet/train/good/095.png",
+      "carpet/train/good/248.png",
+      "carpet/train/good/190.png",
+      "carpet/test/good/025.png",
+      "carpet/train/good/141.png",
+      "carpet/train/good/231.png",
+      "hazelnut/train/good/312.png",
+      "hazelnut/train/good/347.png",
+      "hazelnut/train/good/233.png",
+      "hazelnut/train/good/109.png",
+      "hazelnut/train/good/299.png",
+      "hazelnut/test/good/009.png",
+      "hazelnut/train/good/212.png",
+      "hazelnut/train/good/011.png",
+      "leather/train/good/159.png",
+      "leather/train/good/203.png",
+      "leather/train/good/242.png",
+      "leather/test/good/008.png",
+      "leather/train/good/225.png",
+      "leather/train/good/200.png",
+      "leather/train/good/224.png",
+      "leather/train/good/164.png",
+      "metal_nut/train/good/111.png",
+      "metal_nut/train/good/035.png",
+      "metal_nut/train/good/128.png",
+      "metal_nut/train/good/003.png",
+      "metal_nut/train/good/072.png",
+      "metal_nut/train/good/008.png",
+      "metal_nut/train/good/165.png",
+      "metal_nut/train/good/059.png",
+      "pill/train/good/219.png",
+      "pill/train/good/147.png",
+      "pill/train/good/117.png",
+      "pill/train/good/133.png",
+      "pill/train/good/141.png",
+      "pill/test/good/005.png",
+      "pill/train/good/213.png",
+      "pill/train/good/182.png",
+      "screw/train/good/000.png",
+      "screw/train/good/172.png",
+      "screw/train/good/121.png",
+      "screw/train/good/239.png",
+      "screw/train/good/301.png",
+      "screw/train/good/305.png",
+      "screw/train/good/270.png",
+      "screw/train/good/200.png",
+      "tile/train/good/075.png",
+      "tile/train/good/138.png",
+      "tile/train/good/159.png",
+      "tile/train/good/079.png",
+      "tile/train/good/019.png",
+      "tile/train/good/046.png",
+      "tile/test/good/016.png",
+      "tile/train/good/181.png",
+      "toothbrush/train/good/015.png",
+      "toothbrush/train/good/039.png",
+      "toothbrush/train/good/048.png",
+      "toothbrush/train/good/057.png",
+      "toothbrush/train/good/024.png",
+      "toothbrush/train/good/052.png",
+      "toothbrush/test/good/010.png",
+      "toothbrush/train/good/046.png",
+      "wood/train/good/211.png",
+      "wood/train/good/072.png",
+      "wood/train/good/168.png",
+      "wood/train/good/246.png",
+      "wood/train/good/093.png",
+      "wood/train/good/064.png",
+      "wood/train/good/219.png",
+      "wood/train/good/131.png",
+      "zipper/train/good/126.png",
+      "zipper/train/good/218.png",
+      "zipper/train/good/132.png",
+      "zipper/train/good/188.png",
+      "zipper/train/good/186.png",
+      "zipper/train/good/086.png",
+      "zipper/train/good/006.png",
+      "zipper/test/good/011.png"
+    ],
+    "edit_operation_counts": {
+      "flip": 504,
+      "displace": 492,
+      "replace": 504
+    },
+    "skipped_edits": 0,
+    "calibration": {
+      "image": {
+        "mean": -19.001258850097656,
+        "std": 3.1925082206726074
+      },
+      "pixel": {
+        "mean": -28.343692779541016,
+        "std": 4.908754825592041
+      }
+    }
+  }
+}

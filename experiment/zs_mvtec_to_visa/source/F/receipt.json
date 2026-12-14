@@ -1,0 +1,144 @@
+{
+  "inputs": {
+    "source_root": "/media/lenovo/sda7/pz/data/mvtec",
+    "manifest_sha256": "bfcdbf64043e03f26dd3ec7db1d6d843a6da461f5619fb99fb37ef6be51a4450",
+    "device": "cuda:0",
+    "visualad": {
+      "final_model.pth": "f3281d51d01f26ac934d6dccd44d413455caf105f8b2ef02cca20fec4d29b2c9"
+    },
+    "local": {
+      "evidence.pth": "1460c114a00f47606e56b397eb033a5cdd931fbb8ff44e59a70760cec7c2d382"
+    },
+    "relation": {
+      "selection.json": "ea039ff6bdc23a7b5a5d0602cf5c71be505a8d877dde115859067c7133fa1cdc",
+      "4x4.pth": "060cbfc79cfffacafb1dd6c4b07e9df4eacb9899f8778a3fcac38abfc0fae768",
+      "4x4_structured.pth": "1a2391714941790b39b01c50d21e9360c4583dbbfa8d4b9a8059dd5aa2398dbc"
+    },
+    "structure": {
+      "structural_map.pth": "7cc16191e1d813e39c8ac2041a124fb66f913fd16a5f02a444ad4d07c419ae11"
+    },
+    "config": {
+      "layers": [
+        12,
+        18
+      ],
+      "seed": 42,
+      "epochs": 3,
+      "steps_per_epoch": 150,
+      "pairs_per_step": 2,
+      "learning_rate": 0.0001,
+      "image_margin": 0.25,
+      "keep_teacher_gap": 0.5,
+      "anchor_weight": 0.5,
+      "region_margin": 0.5,
+      "background_fraction": 0.01,
+      "region_weight": 0.25,
+      "edit_grids": [
+        4,
+        6
+      ],
+      "min_edit_pixels": 64,
+      "edit_weight": 0.5,
+      "photometric_span": 0.1,
+      "background_weight": 0.1
+    }
+  },
+  "files": {
+    "shared_head.pth": "6c2107fe3f68f42ef8f66ec7beec0980a1556b30580c28fbe2a5337b67da04ab"
+  },
+  "details": {
+    "initial_max_abs_logit_error": {
+      "local": 3.814697265625e-06,
+      "structure": 0.0
+    },
+    "epochs": [
+      {
+        "losses": {
+          "local_mask": 0.38334800422191617,
+          "structure_mask": 0.3905112374822299,
+          "structure_edit": 0.4418247053275506,
+          "image_rank": 0.02380753480077448,
+          "image_anchor": 0.0,
+          "small_region": 1.8866632302602133,
+          "background_consistency": 0.16242396039616627
+        },
+        "structure_edits": {
+          "flip": 54,
+          "displace": 59,
+          "replace": 37
+        },
+        "skipped_structure_edits": 0
+      },
+      {
+        "losses": {
+          "local_mask": 0.3445596769452095,
+          "structure_mask": 0.37466264034310975,
+          "structure_edit": 0.47123895610372224,
+          "image_rank": 0.0370256068612031,
+          "image_anchor": 0.0,
+          "small_region": 1.710595508714517,
+          "background_consistency": 0.16570858644942443
+        },
+        "structure_edits": {
+          "flip": 55,
+          "displace": 56,
+          "replace": 38
+        },
+        "skipped_structure_edits": 1
+      },
+      {
+        "losses": {
+          "local_mask": 0.33780368864536287,
+          "structure_mask": 0.38244663710395493,
+          "structure_edit": 0.41576598435640333,
+          "image_rank": 0.029656302553119983,
+          "image_anchor": 0.0,
+          "small_region": 2.088508452574412,
+          "background_consistency": 0.1815385692566633
+        },
+        "structure_edits": {
+          "replace": 51,
+          "displace": 57,
+          "flip": 42
+        },
+        "skipped_structure_edits": 0
+      }
+    ],
+    "calibration": {
+      "z0": {
+        "mean": -57.25480651855469,
+        "std": 19.777544021606445
+      },
+      "patch": {
+        "mean": -8.786398887634277,
+        "std": 6.095907688140869
+      },
+      "pixel": {
+        "mean": -18.720182418823242,
+        "std": 6.24699592590332
+      },
+      "relation": {
+        "mean": 0.865032970905304,
+        "std": 3.0848309993743896
+      },
+      "structure_pixel": {
+        "mean": -28.343692779541016,
+        "std": 4.908754825592041
+      }
+    },
+    "training_classes": {
+      "cable": 344,
+      "capsule": 324,
+      "carpet": 373,
+      "hazelnut": 479,
+      "leather": 345,
+      "metal_nut": 312,
+      "pill": 401,
+      "screw": 448,
+      "tile": 323,
+      "toothbrush": 94,
+      "wood": 310,
+      "zipper": 361
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "inputs": {
+    "source_root": "/media/lenovo/sda7/pz/data/mvtec",
+    "manifest_sha256": "bfcdbf64043e03f26dd3ec7db1d6d843a6da461f5619fb99fb37ef6be51a4450",
+    "device": "cuda:0",
+    "local": {
+      "evidence.pth": "1460c114a00f47606e56b397eb033a5cdd931fbb8ff44e59a70760cec7c2d382"
+    },
+    "config": [
+      "--holdout_classes",
+      "bottle",
+      "grid",
+      "transistor",
+      "--structured_negatives",
+      "--seed",
+      "42",
+      "--epochs",
+      "5",
+      "--pairs_per_epoch",
+      "400",
+      "--calibration_per_class",
+      "8"
+    ]
+  },
+  "files": {
+    "selection.json": "ea039ff6bdc23a7b5a5d0602cf5c71be505a8d877dde115859067c7133fa1cdc",
+    "4x4.pth": "060cbfc79cfffacafb1dd6c4b07e9df4eacb9899f8778a3fcac38abfc0fae768",
+    "4x4_structured.pth": "1a2391714941790b39b01c50d21e9360c4583dbbfa8d4b9a8059dd5aa2398dbc"
+  },
+  "details": null
+}

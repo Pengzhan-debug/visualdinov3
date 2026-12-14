@@ -1,0 +1,27 @@
+{
+  "inputs": {
+    "source_root": "/media/lenovo/sda7/pz/data/mvtec",
+    "manifest_sha256": "bfcdbf64043e03f26dd3ec7db1d6d843a6da461f5619fb99fb37ef6be51a4450",
+    "device": "cuda:0",
+    "config": [
+      "--train_dataset",
+      "mvtec",
+      "--image_size",
+      "518",
+      "--stage1_epochs",
+      "3",
+      "--stage2_epochs",
+      "6",
+      "--seed",
+      "111",
+      "--batch_size",
+      "8",
+      "--save_freq",
+      "10"
+    ]
+  },
+  "files": {
+    "final_model.pth": "f3281d51d01f26ac934d6dccd44d413455caf105f8b2ef02cca20fec4d29b2c9"
+  },
+  "details": null
+}

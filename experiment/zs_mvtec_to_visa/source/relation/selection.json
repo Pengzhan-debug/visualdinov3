@@ -1,0 +1,107 @@
+{
+  "selected": "deployed",
+  "candidates": {
+    "4x4": {
+      "checkpoint": "4x4.pth",
+      "sha256": "060cbfc79cfffacafb1dd6c4b07e9df4eacb9899f8778a3fcac38abfc0fae768",
+      "mean": {
+        "auroc": 0.9420405982905984,
+        "ap": 0.9528311965811965,
+        "f1": 0.9125925876158355
+      },
+      "per_class": {
+        "bottle": {
+          "n": 17,
+          "auroc": 0.9615384615384616,
+          "f1": 0.959999995008,
+          "ap": 0.9897435897435898
+        },
+        "grid": {
+          "n": 15,
+          "auroc": 1.0,
+          "f1": 0.999999995,
+          "ap": 1.0
+        },
+        "transistor": {
+          "n": 20,
+          "auroc": 0.8645833333333334,
+          "f1": 0.7777777728395062,
+          "ap": 0.86875
+        }
+      }
+    },
+    "4x4_structured": {
+      "checkpoint": "4x4_structured.pth",
+      "sha256": "1a2391714941790b39b01c50d21e9360c4583dbbfa8d4b9a8059dd5aa2398dbc",
+      "mean": {
+        "auroc": 0.9375,
+        "ap": 0.9397467320261438,
+        "f1": 0.9047618997959184
+      },
+      "per_class": {
+        "bottle": {
+          "n": 17,
+          "auroc": 1.0,
+          "f1": 0.999999995,
+          "ap": 1.0
+        },
+        "grid": {
+          "n": 15,
+          "auroc": 1.0,
+          "f1": 0.999999995,
+          "ap": 1.0
+        },
+        "transistor": {
+          "n": 20,
+          "auroc": 0.8125,
+          "f1": 0.7142857093877552,
+          "ap": 0.8192401960784315
+        }
+      }
+    }
+  },
+  "config": {
+    "evidence_ckpt": "/media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_mvtec_to_visa/source/local/evidence.pth",
+    "source_root": "/media/lenovo/sda7/pz/data/mvtec",
+    "manifest": "/media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_mvtec_to_visa/source/source_manifest.json",
+    "holdout_classes": [
+      "bottle",
+      "grid",
+      "transistor"
+    ],
+    "out": "/media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_mvtec_to_visa/source/.relation-93r53vuh/relation",
+    "device": "cuda:0",
+    "epochs": 5,
+    "pairs_per_epoch": 400,
+    "calibration_per_class": 8,
+    "seed": 42,
+    "structured_negatives": true
+  },
+  "training_classes": [
+    "cable",
+    "capsule",
+    "carpet",
+    "hazelnut",
+    "leather",
+    "metal_nut",
+    "pill",
+    "screw",
+    "tile",
+    "toothbrush",
+    "wood",
+    "zipper"
+  ],
+  "holdout_classes": [
+    "bottle",
+    "grid",
+    "transistor"
+  ],
+  "relation_calibration_count": 96,
+  "evidence_sha256": "1460c114a00f47606e56b397eb033a5cdd931fbb8ff44e59a70760cec7c2d382",
+  "source_manifest_sha256": "bfcdbf64043e03f26dd3ec7db1d6d843a6da461f5619fb99fb37ef6be51a4450",
+  "structure_operation_counts": {
+    "flip": 622,
+    "displace": 662,
+    "replace": 716
+  }
+}
