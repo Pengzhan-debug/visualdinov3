@@ -1,0 +1,3143 @@
+{
+  "inputs": {
+    "structured_sha256": "5f5d696f4975a8f371005fa5889901e2157ebd0e7ed83caae865eee3f5a21ab5",
+    "checkpoint_sha256": "5a97de387c00984be6727dbb1d3c458f33acd4827bc0f57a67fd71fb058c26af",
+    "structure_sha256": "8604bfd4edf11a8babfb175528488001420c4b79ab41dcdc93185c56d24e5579",
+    "source_manifest_sha256": "1e2148fd1604a3e4b9c2f52e263e80ca83868242aab4036af211ade91fcafb89",
+    "settings": {
+      "variant": "a1",
+      "propagation": "replace",
+      "alpha": 0.3,
+      "topk": 8,
+      "window": 5,
+      "dino_layer": -1,
+      "z0_mode": "sum",
+      "topk_ratio": 0.01,
+      "image_score": "evidence",
+      "patch_weight": 0.25,
+      "relation_weight": 0.25,
+      "pixel_weight": 0.5,
+      "structure_image_weight": 0.0,
+      "structure_pixel_weight": 0.5,
+      "window_weight": 0.0,
+      "pixel_gate_strength": 0.0,
+      "alternate_evidence_ckpt": null,
+      "visualad_baseline": false,
+      "restored_ln_post": true,
+      "image_size": 518,
+      "limit_per_class": 0,
+      "shuffle_check": false,
+      "pro_mode": "visualad"
+    },
+    "calibration": {
+      "z0": {
+        "mean": -8.04056167602539,
+        "std": 4.900292873382568
+      },
+      "patch": {
+        "mean": -15.138309478759766,
+        "std": 2.2642486095428467
+      },
+      "pixel": {
+        "mean": -26.726572036743164,
+        "std": 4.461294651031494
+      },
+      "relation": {
+        "mean": -10.830232620239258,
+        "std": 2.0444648265838623
+      },
+      "structure_pixel": {
+        "mean": -33.326786041259766,
+        "std": 5.911771297454834
+      }
+    },
+    "f_checkpoint_sha256": "2cfbe1d677dadcd89c281bf0f1e99f1e0f8772093b476d221417b3e2a62dfb07",
+    "g_checkpoint_sha256": "c84778d04b43b06965bc89919476f34844564cb9e6566a7ac0e3ca5b6b5b108f",
+    "protocol": "region_relation_g_medical_v1",
+    "device": "cuda:0",
+    "split": "eval",
+    "layout": "meta",
+    "target_root": "/media/lenovo/sda7/pz/data/clinicdb",
+    "target_manifest_sha256": "903c3c2f5115cce23dfb96c774757d9d4561ef68e3a1bed4ec900e7959f21c6e",
+    "metrics": "pixel-only"
+  },
+  "means": {
+    "px_auroc": 0.8422650857606498,
+    "px_f1": 0.4615800349121379,
+    "px_ap": 0.42397317665090617,
+    "px_aupro": 0.6921975007320877
+  },
+  "per_class": {
+    "ClinicDB": {
+      "images": 612,
+      "metrics": {
+        "px_auroc": 0.8422650857606498,
+        "px_f1": 0.4615800349121379,
+        "px_ap": 0.42397317665090617,
+        "px_aupro": 0.6921975007320877
+      },
+      "diag": [
+        {
+          "path": "ClinicDB/test/defect/1.tif",
+          "label": 1,
+          "score": 8.307896563755587
+        },
+        {
+          "path": "ClinicDB/test/defect/10.tif",
+          "label": 1,
+          "score": 9.427557844468204
+        },
+        {
+          "path": "ClinicDB/test/defect/100.tif",
+          "label": 1,
+          "score": 8.362965999073342
+        },
+        {
+          "path": "ClinicDB/test/defect/101.tif",
+          "label": 1,
+          "score": 9.469718617686132
+        },
+        {
+          "path": "ClinicDB/test/defect/102.tif",
+          "label": 1,
+          "score": 10.092531761216694
+        },
+        {
+          "path": "ClinicDB/test/defect/103.tif",
+          "label": 1,
+          "score": 8.48534278548313
+        },
+        {
+          "path": "ClinicDB/test/defect/104.tif",
+          "label": 1,
+          "score": 9.450033048088383
+        },
+        {
+          "path": "ClinicDB/test/defect/105.tif",
+          "label": 1,
+          "score": 9.382098851455257
+        },
+        {
+          "path": "ClinicDB/test/defect/106.tif",
+          "label": 1,
+          "score": 9.295339834803238
+        },
+        {
+          "path": "ClinicDB/test/defect/107.tif",
+          "label": 1,
+          "score": 10.341579727413151
+        },
+        {
+          "path": "ClinicDB/test/defect/108.tif",
+          "label": 1,
+          "score": 10.06125221029732
+        },
+        {
+          "path": "ClinicDB/test/defect/109.tif",
+          "label": 1,
+          "score": 9.715774813686762
+        },
+        {
+          "path": "ClinicDB/test/defect/11.tif",
+          "label": 1,
+          "score": 8.004079511566346
+        },
+        {
+          "path": "ClinicDB/test/defect/110.tif",
+          "label": 1,
+          "score": 9.800937955693467
+        },
+        {
+          "path": "ClinicDB/test/defect/111.tif",
+          "label": 1,
+          "score": 9.454063666545423
+        },
+        {
+          "path": "ClinicDB/test/defect/112.tif",
+          "label": 1,
+          "score": 8.846712571516408
+        },
+        {
+          "path": "ClinicDB/test/defect/113.tif",
+          "label": 1,
+          "score": 8.79836450669084
+        },
+        {
+          "path": "ClinicDB/test/defect/114.tif",
+          "label": 1,
+          "score": 9.01281512480097
+        },
+        {
+          "path": "ClinicDB/test/defect/115.tif",
+          "label": 1,
+          "score": 5.971443369307417
+        },
+        {
+          "path": "ClinicDB/test/defect/116.tif",
+          "label": 1,
+          "score": 7.313880406854754
+        },
+        {
+          "path": "ClinicDB/test/defect/117.tif",
+          "label": 1,
+          "score": 8.149429102464808
+        },
+        {
+          "path": "ClinicDB/test/defect/118.tif",
+          "label": 1,
+          "score": 7.57036839945513
+        },
+        {
+          "path": "ClinicDB/test/defect/119.tif",
+          "label": 1,
+          "score": 6.884242778640451
+        },
+        {
+          "path": "ClinicDB/test/defect/12.tif",
+          "label": 1,
+          "score": 9.524219589375203
+        },
+        {
+          "path": "ClinicDB/test/defect/120.tif",
+          "label": 1,
+          "score": 7.525545967919797
+        },
+        {
+          "path": "ClinicDB/test/defect/121.tif",
+          "label": 1,
+          "score": 9.070399159696873
+        },
+        {
+          "path": "ClinicDB/test/defect/122.tif",
+          "label": 1,
+          "score": 8.76146614278414
+        },
+        {
+          "path": "ClinicDB/test/defect/123.tif",
+          "label": 1,
+          "score": 9.72189522851292
+        },
+        {
+          "path": "ClinicDB/test/defect/124.tif",
+          "label": 1,
+          "score": 10.590693087821178
+        },
+        {
+          "path": "ClinicDB/test/defect/125.tif",
+          "label": 1,
+          "score": 9.0163715480612
+        },
+        {
+          "path": "ClinicDB/test/defect/126.tif",
+          "label": 1,
+          "score": 9.7045525757931
+        },
+        {
+          "path": "ClinicDB/test/defect/127.tif",
+          "label": 1,
+          "score": 8.067173345485585
+        },
+        {
+          "path": "ClinicDB/test/defect/128.tif",
+          "label": 1,
+          "score": 8.001495405476577
+        },
+        {
+          "path": "ClinicDB/test/defect/129.tif",
+          "label": 1,
+          "score": 8.924949893524516
+        },
+        {
+          "path": "ClinicDB/test/defect/13.tif",
+          "label": 1,
+          "score": 6.411272851019737
+        },
+        {
+          "path": "ClinicDB/test/defect/130.tif",
+          "label": 1,
+          "score": 9.747882602977665
+        },
+        {
+          "path": "ClinicDB/test/defect/131.tif",
+          "label": 1,
+          "score": 8.59083462389928
+        },
+        {
+          "path": "ClinicDB/test/defect/132.tif",
+          "label": 1,
+          "score": 9.171220684118506
+        },
+        {
+          "path": "ClinicDB/test/defect/133.tif",
+          "label": 1,
+          "score": 8.579326795315707
+        },
+        {
+          "path": "ClinicDB/test/defect/134.tif",
+          "label": 1,
+          "score": 8.608731165658249
+        },
+        {
+          "path": "ClinicDB/test/defect/135.tif",
+          "label": 1,
+          "score": 4.616680487900841
+        },
+        {
+          "path": "ClinicDB/test/defect/136.tif",
+          "label": 1,
+          "score": 7.110943756631678
+        },
+        {
+          "path": "ClinicDB/test/defect/137.tif",
+          "label": 1,
+          "score": 7.92192294156624
+        },
+        {
+          "path": "ClinicDB/test/defect/138.tif",
+          "label": 1,
+          "score": 8.856931672519663
+        },
+        {
+          "path": "ClinicDB/test/defect/139.tif",
+          "label": 1,
+          "score": 10.834453565178727
+        },
+        {
+          "path": "ClinicDB/test/defect/14.tif",
+          "label": 1,
+          "score": 8.059518824957134
+        },
+        {
+          "path": "ClinicDB/test/defect/140.tif",
+          "label": 1,
+          "score": 10.268411174660827
+        },
+        {
+          "path": "ClinicDB/test/defect/141.tif",
+          "label": 1,
+          "score": 10.503335011448085
+        },
+        {
+          "path": "ClinicDB/test/defect/142.tif",
+          "label": 1,
+          "score": 11.128847830844414
+        },
+        {
+          "path": "ClinicDB/test/defect/143.tif",
+          "label": 1,
+          "score": 8.730081841741244
+        },
+        {
+          "path": "ClinicDB/test/defect/144.tif",
+          "label": 1,
+          "score": 8.345708289383483
+        },
+        {
+          "path": "ClinicDB/test/defect/145.tif",
+          "label": 1,
+          "score": 9.848781435256168
+        },
+        {
+          "path": "ClinicDB/test/defect/146.tif",
+          "label": 1,
+          "score": 10.071363669859657
+        },
+        {
+          "path": "ClinicDB/test/defect/147.tif",
+          "label": 1,
+          "score": 10.015531240501263
+        },
+        {
+          "path": "ClinicDB/test/defect/148.tif",
+          "label": 1,
+          "score": 9.534655002544557
+        },
+        {
+          "path": "ClinicDB/test/defect/149.tif",
+          "label": 1,
+          "score": 10.299735147496484
+        },
+        {
+          "path": "ClinicDB/test/defect/15.tif",
+          "label": 1,
+          "score": 6.871543215326039
+        },
+        {
+          "path": "ClinicDB/test/defect/150.tif",
+          "label": 1,
+          "score": 10.843909264855213
+        },
+        {
+          "path": "ClinicDB/test/defect/151.tif",
+          "label": 1,
+          "score": 9.013882589492395
+        },
+        {
+          "path": "ClinicDB/test/defect/152.tif",
+          "label": 1,
+          "score": 2.9556845035454167
+        },
+        {
+          "path": "ClinicDB/test/defect/153.tif",
+          "label": 1,
+          "score": 7.208855364244103
+        },
+        {
+          "path": "ClinicDB/test/defect/154.tif",
+          "label": 1,
+          "score": 7.059291904991358
+        },
+        {
+          "path": "ClinicDB/test/defect/155.tif",
+          "label": 1,
+          "score": 8.288831075735564
+        },
+        {
+          "path": "ClinicDB/test/defect/156.tif",
+          "label": 1,
+          "score": 9.799861148215093
+        },
+        {
+          "path": "ClinicDB/test/defect/157.tif",
+          "label": 1,
+          "score": 10.343261949615284
+        },
+        {
+          "path": "ClinicDB/test/defect/158.tif",
+          "label": 1,
+          "score": 10.899573495042812
+        },
+        {
+          "path": "ClinicDB/test/defect/159.tif",
+          "label": 1,
+          "score": 9.37480838841322
+        },
+        {
+          "path": "ClinicDB/test/defect/16.tif",
+          "label": 1,
+          "score": 11.000959971493026
+        },
+        {
+          "path": "ClinicDB/test/defect/160.tif",
+          "label": 1,
+          "score": 9.679068729153792
+        },
+        {
+          "path": "ClinicDB/test/defect/161.tif",
+          "label": 1,
+          "score": 9.972324570786432
+        },
+        {
+          "path": "ClinicDB/test/defect/162.tif",
+          "label": 1,
+          "score": 8.769180438577955
+        },
+        {
+          "path": "ClinicDB/test/defect/163.tif",
+          "label": 1,
+          "score": 10.19285065672165
+        },
+        {
+          "path": "ClinicDB/test/defect/164.tif",
+          "label": 1,
+          "score": 9.622465376538447
+        },
+        {
+          "path": "ClinicDB/test/defect/165.tif",
+          "label": 1,
+          "score": 9.615081698999589
+        },
+        {
+          "path": "ClinicDB/test/defect/166.tif",
+          "label": 1,
+          "score": 8.70803634260964
+        },
+        {
+          "path": "ClinicDB/test/defect/167.tif",
+          "label": 1,
+          "score": 10.312752928326988
+        },
+        {
+          "path": "ClinicDB/test/defect/168.tif",
+          "label": 1,
+          "score": 8.198000224413331
+        },
+        {
+          "path": "ClinicDB/test/defect/169.tif",
+          "label": 1,
+          "score": 9.297729423561687
+        },
+        {
+          "path": "ClinicDB/test/defect/17.tif",
+          "label": 1,
+          "score": 7.849999628688623
+        },
+        {
+          "path": "ClinicDB/test/defect/170.tif",
+          "label": 1,
+          "score": 10.432778008011134
+        },
+        {
+          "path": "ClinicDB/test/defect/171.tif",
+          "label": 1,
+          "score": 9.94365671681117
+        },
+        {
+          "path": "ClinicDB/test/defect/172.tif",
+          "label": 1,
+          "score": 9.556173655821322
+        },
+        {
+          "path": "ClinicDB/test/defect/173.tif",
+          "label": 1,
+          "score": 7.435364103682409
+        },
+        {
+          "path": "ClinicDB/test/defect/174.tif",
+          "label": 1,
+          "score": 7.138393676441609
+        },
+        {
+          "path": "ClinicDB/test/defect/175.tif",
+          "label": 1,
+          "score": 7.454723643599938
+        },
+        {
+          "path": "ClinicDB/test/defect/176.tif",
+          "label": 1,
+          "score": 7.21591919473618
+        },
+        {
+          "path": "ClinicDB/test/defect/177.tif",
+          "label": 1,
+          "score": 7.35343471864967
+        },
+        {
+          "path": "ClinicDB/test/defect/178.tif",
+          "label": 1,
+          "score": 9.181840068060641
+        },
+        {
+          "path": "ClinicDB/test/defect/179.tif",
+          "label": 1,
+          "score": 9.833420523987497
+        },
+        {
+          "path": "ClinicDB/test/defect/18.tif",
+          "label": 1,
+          "score": 8.195431647385778
+        },
+        {
+          "path": "ClinicDB/test/defect/180.tif",
+          "label": 1,
+          "score": 8.775266072296008
+        },
+        {
+          "path": "ClinicDB/test/defect/181.tif",
+          "label": 1,
+          "score": 8.993255339453208
+        },
+        {
+          "path": "ClinicDB/test/defect/182.tif",
+          "label": 1,
+          "score": 8.937247551925314
+        },
+        {
+          "path": "ClinicDB/test/defect/183.tif",
+          "label": 1,
+          "score": 8.85505418745661
+        },
+        {
+          "path": "ClinicDB/test/defect/184.tif",
+          "label": 1,
+          "score": 8.486934275896116
+        },
+        {
+          "path": "ClinicDB/test/defect/185.tif",
+          "label": 1,
+          "score": 9.706906652779551
+        },
+        {
+          "path": "ClinicDB/test/defect/186.tif",
+          "label": 1,
+          "score": 8.807581689312673
+        },
+        {
+          "path": "ClinicDB/test/defect/187.tif",
+          "label": 1,
+          "score": 9.42900131803757
+        },
+        {
+          "path": "ClinicDB/test/defect/188.tif",
+          "label": 1,
+          "score": 10.93755581943391
+        },
+        {
+          "path": "ClinicDB/test/defect/189.tif",
+          "label": 1,
+          "score": 8.046628699025835
+        },
+        {
+          "path": "ClinicDB/test/defect/19.tif",
+          "label": 1,
+          "score": 8.924292037800539
+        },
+        {
+          "path": "ClinicDB/test/defect/190.tif",
+          "label": 1,
+          "score": 8.460129948954105
+        },
+        {
+          "path": "ClinicDB/test/defect/191.tif",
+          "label": 1,
+          "score": 7.494198940191733
+        },
+        {
+          "path": "ClinicDB/test/defect/192.tif",
+          "label": 1,
+          "score": 8.956180006675982
+        },
+        {
+          "path": "ClinicDB/test/defect/193.tif",
+          "label": 1,
+          "score": 8.936999336882758
+        },
+        {
+          "path": "ClinicDB/test/defect/194.tif",
+          "label": 1,
+          "score": 8.673009476842275
+        },
+        {
+          "path": "ClinicDB/test/defect/195.tif",
+          "label": 1,
+          "score": 9.509628954075641
+        },
+        {
+          "path": "ClinicDB/test/defect/196.tif",
+          "label": 1,
+          "score": 9.62572284169303
+        },
+        {
+          "path": "ClinicDB/test/defect/197.tif",
+          "label": 1,
+          "score": 9.817803493752361
+        },
+        {
+          "path": "ClinicDB/test/defect/198.tif",
+          "label": 1,
+          "score": 8.92456806561318
+        },
+        {
+          "path": "ClinicDB/test/defect/199.tif",
+          "label": 1,
+          "score": 9.012953821804564
+        },
+        {
+          "path": "ClinicDB/test/defect/2.tif",
+          "label": 1,
+          "score": 7.151038105428367
+        },
+        {
+          "path": "ClinicDB/test/defect/20.tif",
+          "label": 1,
+          "score": 7.623452710753056
+        },
+        {
+          "path": "ClinicDB/test/defect/200.tif",
+          "label": 1,
+          "score": 10.369166750494845
+        },
+        {
+          "path": "ClinicDB/test/defect/201.tif",
+          "label": 1,
+          "score": 11.296221469575169
+        },
+        {
+          "path": "ClinicDB/test/defect/202.tif",
+          "label": 1,
+          "score": 10.229279143171059
+        },
+        {
+          "path": "ClinicDB/test/defect/203.tif",
+          "label": 1,
+          "score": 10.041438833818848
+        },
+        {
+          "path": "ClinicDB/test/defect/204.tif",
+          "label": 1,
+          "score": 8.98870715934682
+        },
+        {
+          "path": "ClinicDB/test/defect/205.tif",
+          "label": 1,
+          "score": 10.014778541710815
+        },
+        {
+          "path": "ClinicDB/test/defect/206.tif",
+          "label": 1,
+          "score": 6.152087488236427
+        },
+        {
+          "path": "ClinicDB/test/defect/207.tif",
+          "label": 1,
+          "score": 7.695027942337658
+        },
+        {
+          "path": "ClinicDB/test/defect/208.tif",
+          "label": 1,
+          "score": 8.645389750618524
+        },
+        {
+          "path": "ClinicDB/test/defect/209.tif",
+          "label": 1,
+          "score": 7.299819461140214
+        },
+        {
+          "path": "ClinicDB/test/defect/21.tif",
+          "label": 1,
+          "score": 10.744346706815708
+        },
+        {
+          "path": "ClinicDB/test/defect/210.tif",
+          "label": 1,
+          "score": 9.430352414042318
+        },
+        {
+          "path": "ClinicDB/test/defect/211.tif",
+          "label": 1,
+          "score": 10.817930070460344
+        },
+        {
+          "path": "ClinicDB/test/defect/212.tif",
+          "label": 1,
+          "score": 9.623183493903989
+        },
+        {
+          "path": "ClinicDB/test/defect/213.tif",
+          "label": 1,
+          "score": 11.21077263747708
+        },
+        {
+          "path": "ClinicDB/test/defect/214.tif",
+          "label": 1,
+          "score": 8.765816532368781
+        },
+        {
+          "path": "ClinicDB/test/defect/215.tif",
+          "label": 1,
+          "score": 9.579954565778307
+        },
+        {
+          "path": "ClinicDB/test/defect/216.tif",
+          "label": 1,
+          "score": 9.817826697326993
+        },
+        {
+          "path": "ClinicDB/test/defect/217.tif",
+          "label": 1,
+          "score": 9.958337366216139
+        },
+        {
+          "path": "ClinicDB/test/defect/218.tif",
+          "label": 1,
+          "score": 9.595129370422145
+        },
+        {
+          "path": "ClinicDB/test/defect/219.tif",
+          "label": 1,
+          "score": 9.808748739890088
+        },
+        {
+          "path": "ClinicDB/test/defect/22.tif",
+          "label": 1,
+          "score": 11.172306823090134
+        },
+        {
+          "path": "ClinicDB/test/defect/220.tif",
+          "label": 1,
+          "score": 9.237911082424553
+        },
+        {
+          "path": "ClinicDB/test/defect/221.tif",
+          "label": 1,
+          "score": 9.342342769744345
+        },
+        {
+          "path": "ClinicDB/test/defect/222.tif",
+          "label": 1,
+          "score": 9.482079594622821
+        },
+        {
+          "path": "ClinicDB/test/defect/223.tif",
+          "label": 1,
+          "score": 9.94645063483085
+        },
+        {
+          "path": "ClinicDB/test/defect/224.tif",
+          "label": 1,
+          "score": 9.026938942221438
+        },
+        {
+          "path": "ClinicDB/test/defect/225.tif",
+          "label": 1,
+          "score": 8.659114559870359
+        },
+        {
+          "path": "ClinicDB/test/defect/226.tif",
+          "label": 1,
+          "score": 7.681114667026793
+        },
+        {
+          "path": "ClinicDB/test/defect/227.tif",
+          "label": 1,
+          "score": 9.481387828163358
+        },
+        {
+          "path": "ClinicDB/test/defect/228.tif",
+          "label": 1,
+          "score": 8.742772299870264
+        },
+        {
+          "path": "ClinicDB/test/defect/229.tif",
+          "label": 1,
+          "score": 9.267476461153503
+        },
+        {
+          "path": "ClinicDB/test/defect/23.tif",
+          "label": 1,
+          "score": 9.410831717764125
+        },
+        {
+          "path": "ClinicDB/test/defect/230.tif",
+          "label": 1,
+          "score": 9.910697444388946
+        },
+        {
+          "path": "ClinicDB/test/defect/231.tif",
+          "label": 1,
+          "score": 9.984713692076792
+        },
+        {
+          "path": "ClinicDB/test/defect/232.tif",
+          "label": 1,
+          "score": 9.39501298476641
+        },
+        {
+          "path": "ClinicDB/test/defect/233.tif",
+          "label": 1,
+          "score": 8.679645012973616
+        },
+        {
+          "path": "ClinicDB/test/defect/234.tif",
+          "label": 1,
+          "score": 9.726482483203903
+        },
+        {
+          "path": "ClinicDB/test/defect/235.tif",
+          "label": 1,
+          "score": 9.993949478928487
+        },
+        {
+          "path": "ClinicDB/test/defect/236.tif",
+          "label": 1,
+          "score": 12.042208801037322
+        },
+        {
+          "path": "ClinicDB/test/defect/237.tif",
+          "label": 1,
+          "score": 10.386762433763248
+        },
+        {
+          "path": "ClinicDB/test/defect/238.tif",
+          "label": 1,
+          "score": 9.028308482527418
+        },
+        {
+          "path": "ClinicDB/test/defect/239.tif",
+          "label": 1,
+          "score": 10.039309565005311
+        },
+        {
+          "path": "ClinicDB/test/defect/24.tif",
+          "label": 1,
+          "score": 8.342238675938507
+        },
+        {
+          "path": "ClinicDB/test/defect/240.tif",
+          "label": 1,
+          "score": 10.933800070434412
+        },
+        {
+          "path": "ClinicDB/test/defect/241.tif",
+          "label": 1,
+          "score": 11.057130465155765
+        },
+        {
+          "path": "ClinicDB/test/defect/242.tif",
+          "label": 1,
+          "score": 9.905230302087286
+        },
+        {
+          "path": "ClinicDB/test/defect/243.tif",
+          "label": 1,
+          "score": 10.359864576781069
+        },
+        {
+          "path": "ClinicDB/test/defect/244.tif",
+          "label": 1,
+          "score": 9.548920018562436
+        },
+        {
+          "path": "ClinicDB/test/defect/245.tif",
+          "label": 1,
+          "score": 9.301429754920669
+        },
+        {
+          "path": "ClinicDB/test/defect/246.tif",
+          "label": 1,
+          "score": 9.889562763217974
+        },
+        {
+          "path": "ClinicDB/test/defect/247.tif",
+          "label": 1,
+          "score": 8.92341985544569
+        },
+        {
+          "path": "ClinicDB/test/defect/248.tif",
+          "label": 1,
+          "score": 8.749936597027551
+        },
+        {
+          "path": "ClinicDB/test/defect/249.tif",
+          "label": 1,
+          "score": 9.7841832395286
+        },
+        {
+          "path": "ClinicDB/test/defect/25.tif",
+          "label": 1,
+          "score": 9.569753213366882
+        },
+        {
+          "path": "ClinicDB/test/defect/250.tif",
+          "label": 1,
+          "score": 6.64340754550512
+        },
+        {
+          "path": "ClinicDB/test/defect/251.tif",
+          "label": 1,
+          "score": 7.523032862636622
+        },
+        {
+          "path": "ClinicDB/test/defect/252.tif",
+          "label": 1,
+          "score": 8.944355485724056
+        },
+        {
+          "path": "ClinicDB/test/defect/253.tif",
+          "label": 1,
+          "score": 10.64727904061838
+        },
+        {
+          "path": "ClinicDB/test/defect/254.tif",
+          "label": 1,
+          "score": 9.427050079587206
+        },
+        {
+          "path": "ClinicDB/test/defect/255.tif",
+          "label": 1,
+          "score": 9.622033832869937
+        },
+        {
+          "path": "ClinicDB/test/defect/256.tif",
+          "label": 1,
+          "score": 8.971697136998756
+        },
+        {
+          "path": "ClinicDB/test/defect/257.tif",
+          "label": 1,
+          "score": 10.194597326646242
+        },
+        {
+          "path": "ClinicDB/test/defect/258.tif",
+          "label": 1,
+          "score": 10.37349897315011
+        },
+        {
+          "path": "ClinicDB/test/defect/259.tif",
+          "label": 1,
+          "score": 11.00564231980905
+        },
+        {
+          "path": "ClinicDB/test/defect/26.tif",
+          "label": 1,
+          "score": 7.371353948081277
+        },
+        {
+          "path": "ClinicDB/test/defect/260.tif",
+          "label": 1,
+          "score": 12.014252061781125
+        },
+        {
+          "path": "ClinicDB/test/defect/261.tif",
+          "label": 1,
+          "score": 11.192423254979028
+        },
+        {
+          "path": "ClinicDB/test/defect/262.tif",
+          "label": 1,
+          "score": 11.361873974065642
+        },
+        {
+          "path": "ClinicDB/test/defect/263.tif",
+          "label": 1,
+          "score": 8.449365896880618
+        },
+        {
+          "path": "ClinicDB/test/defect/264.tif",
+          "label": 1,
+          "score": 8.668013273312024
+        },
+        {
+          "path": "ClinicDB/test/defect/265.tif",
+          "label": 1,
+          "score": 10.240668454947206
+        },
+        {
+          "path": "ClinicDB/test/defect/266.tif",
+          "label": 1,
+          "score": 10.626846389467255
+        },
+        {
+          "path": "ClinicDB/test/defect/267.tif",
+          "label": 1,
+          "score": 10.575490268381325
+        },
+        {
+          "path": "ClinicDB/test/defect/268.tif",
+          "label": 1,
+          "score": 8.488725675320593
+        },
+        {
+          "path": "ClinicDB/test/defect/269.tif",
+          "label": 1,
+          "score": 8.795987365999075
+        },
+        {
+          "path": "ClinicDB/test/defect/27.tif",
+          "label": 1,
+          "score": 8.253609148234403
+        },
+        {
+          "path": "ClinicDB/test/defect/270.tif",
+          "label": 1,
+          "score": 9.493100465056708
+        },
+        {
+          "path": "ClinicDB/test/defect/271.tif",
+          "label": 1,
+          "score": 10.01484489125736
+        },
+        {
+          "path": "ClinicDB/test/defect/272.tif",
+          "label": 1,
+          "score": 9.64319145548863
+        },
+        {
+          "path": "ClinicDB/test/defect/273.tif",
+          "label": 1,
+          "score": 8.897742421368887
+        },
+        {
+          "path": "ClinicDB/test/defect/274.tif",
+          "label": 1,
+          "score": 10.099198342355075
+        },
+        {
+          "path": "ClinicDB/test/defect/275.tif",
+          "label": 1,
+          "score": 10.821699598931296
+        },
+        {
+          "path": "ClinicDB/test/defect/276.tif",
+          "label": 1,
+          "score": 9.853471578705372
+        },
+        {
+          "path": "ClinicDB/test/defect/277.tif",
+          "label": 1,
+          "score": 11.01038951295086
+        },
+        {
+          "path": "ClinicDB/test/defect/278.tif",
+          "label": 1,
+          "score": 11.028999147414613
+        },
+        {
+          "path": "ClinicDB/test/defect/279.tif",
+          "label": 1,
+          "score": 8.403338726882238
+        },
+        {
+          "path": "ClinicDB/test/defect/28.tif",
+          "label": 1,
+          "score": 10.57869259932836
+        },
+        {
+          "path": "ClinicDB/test/defect/280.tif",
+          "label": 1,
+          "score": 9.128321821648672
+        },
+        {
+          "path": "ClinicDB/test/defect/281.tif",
+          "label": 1,
+          "score": 10.5326829175642
+        },
+        {
+          "path": "ClinicDB/test/defect/282.tif",
+          "label": 1,
+          "score": 10.418974269078227
+        },
+        {
+          "path": "ClinicDB/test/defect/283.tif",
+          "label": 1,
+          "score": 9.180425839620442
+        },
+        {
+          "path": "ClinicDB/test/defect/284.tif",
+          "label": 1,
+          "score": 8.61010554762289
+        },
+        {
+          "path": "ClinicDB/test/defect/285.tif",
+          "label": 1,
+          "score": 10.492231582229243
+        },
+        {
+          "path": "ClinicDB/test/defect/286.tif",
+          "label": 1,
+          "score": 9.889001362460222
+        },
+        {
+          "path": "ClinicDB/test/defect/287.tif",
+          "label": 1,
+          "score": 8.345961298965547
+        },
+        {
+          "path": "ClinicDB/test/defect/288.tif",
+          "label": 1,
+          "score": 9.496673568824948
+        },
+        {
+          "path": "ClinicDB/test/defect/289.tif",
+          "label": 1,
+          "score": 9.549504021621654
+        },
+        {
+          "path": "ClinicDB/test/defect/29.tif",
+          "label": 1,
+          "score": 9.54692997071529
+        },
+        {
+          "path": "ClinicDB/test/defect/290.tif",
+          "label": 1,
+          "score": 8.077596092865155
+        },
+        {
+          "path": "ClinicDB/test/defect/291.tif",
+          "label": 1,
+          "score": 8.907769036187162
+        },
+        {
+          "path": "ClinicDB/test/defect/292.tif",
+          "label": 1,
+          "score": 8.31341298068207
+        },
+        {
+          "path": "ClinicDB/test/defect/293.tif",
+          "label": 1,
+          "score": 8.749187943941735
+        },
+        {
+          "path": "ClinicDB/test/defect/294.tif",
+          "label": 1,
+          "score": 8.943885376567444
+        },
+        {
+          "path": "ClinicDB/test/defect/295.tif",
+          "label": 1,
+          "score": 10.362828505064998
+        },
+        {
+          "path": "ClinicDB/test/defect/296.tif",
+          "label": 1,
+          "score": 8.039218755517448
+        },
+        {
+          "path": "ClinicDB/test/defect/297.tif",
+          "label": 1,
+          "score": 8.962477478581363
+        },
+        {
+          "path": "ClinicDB/test/defect/298.tif",
+          "label": 1,
+          "score": 9.477900824944482
+        },
+        {
+          "path": "ClinicDB/test/defect/299.tif",
+          "label": 1,
+          "score": 8.226952187482997
+        },
+        {
+          "path": "ClinicDB/test/defect/3.tif",
+          "label": 1,
+          "score": 7.894250041505984
+        },
+        {
+          "path": "ClinicDB/test/defect/30.tif",
+          "label": 1,
+          "score": 8.83545925722955
+        },
+        {
+          "path": "ClinicDB/test/defect/300.tif",
+          "label": 1,
+          "score": 9.690604363577862
+        },
+        {
+          "path": "ClinicDB/test/defect/301.tif",
+          "label": 1,
+          "score": 10.478521243420916
+        },
+        {
+          "path": "ClinicDB/test/defect/302.tif",
+          "label": 1,
+          "score": 8.897249209277199
+        },
+        {
+          "path": "ClinicDB/test/defect/303.tif",
+          "label": 1,
+          "score": 5.9741610758463946
+        },
+        {
+          "path": "ClinicDB/test/defect/304.tif",
+          "label": 1,
+          "score": 9.244619338834985
+        },
+        {
+          "path": "ClinicDB/test/defect/305.tif",
+          "label": 1,
+          "score": 9.597899681288894
+        },
+        {
+          "path": "ClinicDB/test/defect/306.tif",
+          "label": 1,
+          "score": 9.70426984047375
+        },
+        {
+          "path": "ClinicDB/test/defect/307.tif",
+          "label": 1,
+          "score": 7.480757462095836
+        },
+        {
+          "path": "ClinicDB/test/defect/308.tif",
+          "label": 1,
+          "score": 8.491667678543008
+        },
+        {
+          "path": "ClinicDB/test/defect/309.tif",
+          "label": 1,
+          "score": 9.812200894428953
+        },
+        {
+          "path": "ClinicDB/test/defect/31.tif",
+          "label": 1,
+          "score": 7.822792201456653
+        },
+        {
+          "path": "ClinicDB/test/defect/310.tif",
+          "label": 1,
+          "score": 7.063087448496179
+        },
+        {
+          "path": "ClinicDB/test/defect/311.tif",
+          "label": 1,
+          "score": 9.378188447820701
+        },
+        {
+          "path": "ClinicDB/test/defect/312.tif",
+          "label": 1,
+          "score": 7.973141298661959
+        },
+        {
+          "path": "ClinicDB/test/defect/313.tif",
+          "label": 1,
+          "score": 8.847643965487654
+        },
+        {
+          "path": "ClinicDB/test/defect/314.tif",
+          "label": 1,
+          "score": 8.975477748215217
+        },
+        {
+          "path": "ClinicDB/test/defect/315.tif",
+          "label": 1,
+          "score": 10.418786586857369
+        },
+        {
+          "path": "ClinicDB/test/defect/316.tif",
+          "label": 1,
+          "score": 10.611600639102637
+        },
+        {
+          "path": "ClinicDB/test/defect/317.tif",
+          "label": 1,
+          "score": 11.230955154163615
+        },
+        {
+          "path": "ClinicDB/test/defect/318.tif",
+          "label": 1,
+          "score": 6.820859524694521
+        },
+        {
+          "path": "ClinicDB/test/defect/319.tif",
+          "label": 1,
+          "score": 8.03978562102806
+        },
+        {
+          "path": "ClinicDB/test/defect/32.tif",
+          "label": 1,
+          "score": 9.372206415030808
+        },
+        {
+          "path": "ClinicDB/test/defect/320.tif",
+          "label": 1,
+          "score": 7.259984250551632
+        },
+        {
+          "path": "ClinicDB/test/defect/321.tif",
+          "label": 1,
+          "score": 9.070065004909189
+        },
+        {
+          "path": "ClinicDB/test/defect/322.tif",
+          "label": 1,
+          "score": 9.324453573658362
+        },
+        {
+          "path": "ClinicDB/test/defect/323.tif",
+          "label": 1,
+          "score": 9.938877725396688
+        },
+        {
+          "path": "ClinicDB/test/defect/324.tif",
+          "label": 1,
+          "score": 10.46501016539012
+        },
+        {
+          "path": "ClinicDB/test/defect/325.tif",
+          "label": 1,
+          "score": 9.54705847781865
+        },
+        {
+          "path": "ClinicDB/test/defect/326.tif",
+          "label": 1,
+          "score": 8.981561530799455
+        },
+        {
+          "path": "ClinicDB/test/defect/327.tif",
+          "label": 1,
+          "score": 10.619676792284892
+        },
+        {
+          "path": "ClinicDB/test/defect/328.tif",
+          "label": 1,
+          "score": 9.892982601335408
+        },
+        {
+          "path": "ClinicDB/test/defect/329.tif",
+          "label": 1,
+          "score": 9.423837310927816
+        },
+        {
+          "path": "ClinicDB/test/defect/33.tif",
+          "label": 1,
+          "score": 8.643695835369465
+        },
+        {
+          "path": "ClinicDB/test/defect/330.tif",
+          "label": 1,
+          "score": 10.206066611365767
+        },
+        {
+          "path": "ClinicDB/test/defect/331.tif",
+          "label": 1,
+          "score": 10.656235157166828
+        },
+        {
+          "path": "ClinicDB/test/defect/332.tif",
+          "label": 1,
+          "score": 9.484826278020485
+        },
+        {
+          "path": "ClinicDB/test/defect/333.tif",
+          "label": 1,
+          "score": 10.045743773029084
+        },
+        {
+          "path": "ClinicDB/test/defect/334.tif",
+          "label": 1,
+          "score": 9.008336688985192
+        },
+        {
+          "path": "ClinicDB/test/defect/335.tif",
+          "label": 1,
+          "score": 8.284998889734108
+        },
+        {
+          "path": "ClinicDB/test/defect/336.tif",
+          "label": 1,
+          "score": 8.451165166420706
+        },
+        {
+          "path": "ClinicDB/test/defect/337.tif",
+          "label": 1,
+          "score": 8.855701377213983
+        },
+        {
+          "path": "ClinicDB/test/defect/338.tif",
+          "label": 1,
+          "score": 9.79894636065446
+        },
+        {
+          "path": "ClinicDB/test/defect/339.tif",
+          "label": 1,
+          "score": 8.961612380421407
+        },
+        {
+          "path": "ClinicDB/test/defect/34.tif",
+          "label": 1,
+          "score": 7.923760074262633
+        },
+        {
+          "path": "ClinicDB/test/defect/340.tif",
+          "label": 1,
+          "score": 7.751351699776352
+        },
+        {
+          "path": "ClinicDB/test/defect/341.tif",
+          "label": 1,
+          "score": 6.742428116187607
+        },
+        {
+          "path": "ClinicDB/test/defect/342.tif",
+          "label": 1,
+          "score": 9.137204314409876
+        },
+        {
+          "path": "ClinicDB/test/defect/343.tif",
+          "label": 1,
+          "score": 7.838307768282727
+        },
+        {
+          "path": "ClinicDB/test/defect/344.tif",
+          "label": 1,
+          "score": 8.03488423779203
+        },
+        {
+          "path": "ClinicDB/test/defect/345.tif",
+          "label": 1,
+          "score": 12.5875501418273
+        },
+        {
+          "path": "ClinicDB/test/defect/346.tif",
+          "label": 1,
+          "score": 8.647561848287424
+        },
+        {
+          "path": "ClinicDB/test/defect/347.tif",
+          "label": 1,
+          "score": 9.964281311562917
+        },
+        {
+          "path": "ClinicDB/test/defect/348.tif",
+          "label": 1,
+          "score": 9.92798657278107
+        },
+        {
+          "path": "ClinicDB/test/defect/349.tif",
+          "label": 1,
+          "score": 10.00291266105229
+        },
+        {
+          "path": "ClinicDB/test/defect/35.tif",
+          "label": 1,
+          "score": 8.89352316917547
+        },
+        {
+          "path": "ClinicDB/test/defect/350.tif",
+          "label": 1,
+          "score": 9.480406133427795
+        },
+        {
+          "path": "ClinicDB/test/defect/351.tif",
+          "label": 1,
+          "score": 9.988309409874056
+        },
+        {
+          "path": "ClinicDB/test/defect/352.tif",
+          "label": 1,
+          "score": 7.8495596427176295
+        },
+        {
+          "path": "ClinicDB/test/defect/353.tif",
+          "label": 1,
+          "score": 7.5537088670687975
+        },
+        {
+          "path": "ClinicDB/test/defect/354.tif",
+          "label": 1,
+          "score": 6.893616271778381
+        },
+        {
+          "path": "ClinicDB/test/defect/355.tif",
+          "label": 1,
+          "score": 11.478143747925083
+        },
+        {
+          "path": "ClinicDB/test/defect/356.tif",
+          "label": 1,
+          "score": 11.906074777213679
+        },
+        {
+          "path": "ClinicDB/test/defect/357.tif",
+          "label": 1,
+          "score": 12.13959001016234
+        },
+        {
+          "path": "ClinicDB/test/defect/358.tif",
+          "label": 1,
+          "score": 9.04926673989198
+        },
+        {
+          "path": "ClinicDB/test/defect/359.tif",
+          "label": 1,
+          "score": 6.660342748105812
+        },
+        {
+          "path": "ClinicDB/test/defect/36.tif",
+          "label": 1,
+          "score": 8.092335780713107
+        },
+        {
+          "path": "ClinicDB/test/defect/360.tif",
+          "label": 1,
+          "score": 8.932379592091989
+        },
+        {
+          "path": "ClinicDB/test/defect/361.tif",
+          "label": 1,
+          "score": 10.655501556164564
+        },
+        {
+          "path": "ClinicDB/test/defect/362.tif",
+          "label": 1,
+          "score": 9.780934040059778
+        },
+        {
+          "path": "ClinicDB/test/defect/363.tif",
+          "label": 1,
+          "score": 9.124559117436693
+        },
+        {
+          "path": "ClinicDB/test/defect/364.tif",
+          "label": 1,
+          "score": 8.235952519911109
+        },
+        {
+          "path": "ClinicDB/test/defect/365.tif",
+          "label": 1,
+          "score": 7.884387396961171
+        },
+        {
+          "path": "ClinicDB/test/defect/366.tif",
+          "label": 1,
+          "score": 7.706903612543661
+        },
+        {
+          "path": "ClinicDB/test/defect/367.tif",
+          "label": 1,
+          "score": 8.012651241681267
+        },
+        {
+          "path": "ClinicDB/test/defect/368.tif",
+          "label": 1,
+          "score": 8.681847206563756
+        },
+        {
+          "path": "ClinicDB/test/defect/369.tif",
+          "label": 1,
+          "score": 8.612662666284349
+        },
+        {
+          "path": "ClinicDB/test/defect/37.tif",
+          "label": 1,
+          "score": 7.442202956911597
+        },
+        {
+          "path": "ClinicDB/test/defect/370.tif",
+          "label": 1,
+          "score": 8.032829171644494
+        },
+        {
+          "path": "ClinicDB/test/defect/371.tif",
+          "label": 1,
+          "score": 8.078168870646254
+        },
+        {
+          "path": "ClinicDB/test/defect/372.tif",
+          "label": 1,
+          "score": 7.761644240903702
+        },
+        {
+          "path": "ClinicDB/test/defect/373.tif",
+          "label": 1,
+          "score": 8.139963632872497
+        },
+        {
+          "path": "ClinicDB/test/defect/374.tif",
+          "label": 1,
+          "score": 7.848402615399989
+        },
+        {
+          "path": "ClinicDB/test/defect/375.tif",
+          "label": 1,
+          "score": 7.291554564812309
+        },
+        {
+          "path": "ClinicDB/test/defect/376.tif",
+          "label": 1,
+          "score": 8.796538854425103
+        },
+        {
+          "path": "ClinicDB/test/defect/377.tif",
+          "label": 1,
+          "score": 8.387296964910798
+        },
+        {
+          "path": "ClinicDB/test/defect/378.tif",
+          "label": 1,
+          "score": 7.921655690464319
+        },
+        {
+          "path": "ClinicDB/test/defect/379.tif",
+          "label": 1,
+          "score": 8.022388463245747
+        },
+        {
+          "path": "ClinicDB/test/defect/38.tif",
+          "label": 1,
+          "score": 8.91301263850644
+        },
+        {
+          "path": "ClinicDB/test/defect/380.tif",
+          "label": 1,
+          "score": 6.335617493452343
+        },
+        {
+          "path": "ClinicDB/test/defect/381.tif",
+          "label": 1,
+          "score": 6.786474883228813
+        },
+        {
+          "path": "ClinicDB/test/defect/382.tif",
+          "label": 1,
+          "score": 8.045584113491156
+        },
+        {
+          "path": "ClinicDB/test/defect/383.tif",
+          "label": 1,
+          "score": 7.520924560279999
+        },
+        {
+          "path": "ClinicDB/test/defect/384.tif",
+          "label": 1,
+          "score": 6.735515159614994
+        },
+        {
+          "path": "ClinicDB/test/defect/385.tif",
+          "label": 1,
+          "score": 6.644515079208806
+        },
+        {
+          "path": "ClinicDB/test/defect/386.tif",
+          "label": 1,
+          "score": 6.588458559366471
+        },
+        {
+          "path": "ClinicDB/test/defect/387.tif",
+          "label": 1,
+          "score": 7.010222164834522
+        },
+        {
+          "path": "ClinicDB/test/defect/388.tif",
+          "label": 1,
+          "score": 7.787096941049249
+        },
+        {
+          "path": "ClinicDB/test/defect/389.tif",
+          "label": 1,
+          "score": 7.94554084224734
+        },
+        {
+          "path": "ClinicDB/test/defect/39.tif",
+          "label": 1,
+          "score": 9.136495842247072
+        },
+        {
+          "path": "ClinicDB/test/defect/390.tif",
+          "label": 1,
+          "score": 5.846736660522564
+        },
+        {
+          "path": "ClinicDB/test/defect/391.tif",
+          "label": 1,
+          "score": 7.183672166690529
+        },
+        {
+          "path": "ClinicDB/test/defect/392.tif",
+          "label": 1,
+          "score": 6.811265126617907
+        },
+        {
+          "path": "ClinicDB/test/defect/393.tif",
+          "label": 1,
+          "score": 7.514105976537703
+        },
+        {
+          "path": "ClinicDB/test/defect/394.tif",
+          "label": 1,
+          "score": 6.314712466915484
+        },
+        {
+          "path": "ClinicDB/test/defect/395.tif",
+          "label": 1,
+          "score": 8.335695078581463
+        },
+        {
+          "path": "ClinicDB/test/defect/396.tif",
+          "label": 1,
+          "score": 8.900690409183657
+        },
+        {
+          "path": "ClinicDB/test/defect/397.tif",
+          "label": 1,
+          "score": 7.491626009239962
+        },
+        {
+          "path": "ClinicDB/test/defect/398.tif",
+          "label": 1,
+          "score": 6.7715499635522525
+        },
+        {
+          "path": "ClinicDB/test/defect/399.tif",
+          "label": 1,
+          "score": 7.577921290125943
+        },
+        {
+          "path": "ClinicDB/test/defect/4.tif",
+          "label": 1,
+          "score": 7.78617772912421
+        },
+        {
+          "path": "ClinicDB/test/defect/40.tif",
+          "label": 1,
+          "score": 9.773883817613447
+        },
+        {
+          "path": "ClinicDB/test/defect/400.tif",
+          "label": 1,
+          "score": 7.801286835373212
+        },
+        {
+          "path": "ClinicDB/test/defect/401.tif",
+          "label": 1,
+          "score": 6.218121412819812
+        },
+        {
+          "path": "ClinicDB/test/defect/402.tif",
+          "label": 1,
+          "score": 7.484375795345697
+        },
+        {
+          "path": "ClinicDB/test/defect/403.tif",
+          "label": 1,
+          "score": 7.491208998156518
+        },
+        {
+          "path": "ClinicDB/test/defect/404.tif",
+          "label": 1,
+          "score": 5.882650741632948
+        },
+        {
+          "path": "ClinicDB/test/defect/405.tif",
+          "label": 1,
+          "score": 6.977147252924016
+        },
+        {
+          "path": "ClinicDB/test/defect/406.tif",
+          "label": 1,
+          "score": 7.211291199935235
+        },
+        {
+          "path": "ClinicDB/test/defect/407.tif",
+          "label": 1,
+          "score": 6.684354811103862
+        },
+        {
+          "path": "ClinicDB/test/defect/408.tif",
+          "label": 1,
+          "score": 5.2221249411235995
+        },
+        {
+          "path": "ClinicDB/test/defect/409.tif",
+          "label": 1,
+          "score": 8.419506408675819
+        },
+        {
+          "path": "ClinicDB/test/defect/41.tif",
+          "label": 1,
+          "score": 8.371154506986018
+        },
+        {
+          "path": "ClinicDB/test/defect/410.tif",
+          "label": 1,
+          "score": 9.190472552421626
+        },
+        {
+          "path": "ClinicDB/test/defect/411.tif",
+          "label": 1,
+          "score": 8.938020440310503
+        },
+        {
+          "path": "ClinicDB/test/defect/412.tif",
+          "label": 1,
+          "score": 8.928531819577342
+        },
+        {
+          "path": "ClinicDB/test/defect/413.tif",
+          "label": 1,
+          "score": 8.321381896943617
+        },
+        {
+          "path": "ClinicDB/test/defect/414.tif",
+          "label": 1,
+          "score": 9.459165777532906
+        },
+        {
+          "path": "ClinicDB/test/defect/415.tif",
+          "label": 1,
+          "score": 9.355182582500909
+        },
+        {
+          "path": "ClinicDB/test/defect/416.tif",
+          "label": 1,
+          "score": 9.082817662165619
+        },
+        {
+          "path": "ClinicDB/test/defect/417.tif",
+          "label": 1,
+          "score": 10.71041076729758
+        },
+        {
+          "path": "ClinicDB/test/defect/418.tif",
+          "label": 1,
+          "score": 10.093919436163837
+        },
+        {
+          "path": "ClinicDB/test/defect/419.tif",
+          "label": 1,
+          "score": 9.501378191643663
+        },
+        {
+          "path": "ClinicDB/test/defect/42.tif",
+          "label": 1,
+          "score": 10.805256183288662
+        },
+        {
+          "path": "ClinicDB/test/defect/420.tif",
+          "label": 1,
+          "score": 9.749980333771466
+        },
+        {
+          "path": "ClinicDB/test/defect/421.tif",
+          "label": 1,
+          "score": 9.658637274173277
+        },
+        {
+          "path": "ClinicDB/test/defect/422.tif",
+          "label": 1,
+          "score": 9.726489091341547
+        },
+        {
+          "path": "ClinicDB/test/defect/423.tif",
+          "label": 1,
+          "score": 8.656078470804651
+        },
+        {
+          "path": "ClinicDB/test/defect/424.tif",
+          "label": 1,
+          "score": 6.779828689130628
+        },
+        {
+          "path": "ClinicDB/test/defect/425.tif",
+          "label": 1,
+          "score": 9.62340970961141
+        },
+        {
+          "path": "ClinicDB/test/defect/426.tif",
+          "label": 1,
+          "score": 9.97057393823705
+        },
+        {
+          "path": "ClinicDB/test/defect/427.tif",
+          "label": 1,
+          "score": 8.822794866778553
+        },
+        {
+          "path": "ClinicDB/test/defect/428.tif",
+          "label": 1,
+          "score": 9.336997465526748
+        },
+        {
+          "path": "ClinicDB/test/defect/429.tif",
+          "label": 1,
+          "score": 9.091951912943792
+        },
+        {
+          "path": "ClinicDB/test/defect/43.tif",
+          "label": 1,
+          "score": 8.73977380717113
+        },
+        {
+          "path": "ClinicDB/test/defect/430.tif",
+          "label": 1,
+          "score": 8.634962730314825
+        },
+        {
+          "path": "ClinicDB/test/defect/431.tif",
+          "label": 1,
+          "score": 9.849770519402142
+        },
+        {
+          "path": "ClinicDB/test/defect/432.tif",
+          "label": 1,
+          "score": 8.693490724227926
+        },
+        {
+          "path": "ClinicDB/test/defect/433.tif",
+          "label": 1,
+          "score": 9.282045531625792
+        },
+        {
+          "path": "ClinicDB/test/defect/434.tif",
+          "label": 1,
+          "score": 8.571979207510871
+        },
+        {
+          "path": "ClinicDB/test/defect/435.tif",
+          "label": 1,
+          "score": 9.542215609537674
+        },
+        {
+          "path": "ClinicDB/test/defect/436.tif",
+          "label": 1,
+          "score": 10.233974395333416
+        },
+        {
+          "path": "ClinicDB/test/defect/437.tif",
+          "label": 1,
+          "score": 9.719556006263097
+        },
+        {
+          "path": "ClinicDB/test/defect/438.tif",
+          "label": 1,
+          "score": 10.39877581710067
+        },
+        {
+          "path": "ClinicDB/test/defect/439.tif",
+          "label": 1,
+          "score": 8.487345201893136
+        },
+        {
+          "path": "ClinicDB/test/defect/44.tif",
+          "label": 1,
+          "score": 9.987698596177108
+        },
+        {
+          "path": "ClinicDB/test/defect/440.tif",
+          "label": 1,
+          "score": 8.3912021059585
+        },
+        {
+          "path": "ClinicDB/test/defect/441.tif",
+          "label": 1,
+          "score": 9.864740025083005
+        },
+        {
+          "path": "ClinicDB/test/defect/442.tif",
+          "label": 1,
+          "score": 8.403641114550691
+        },
+        {
+          "path": "ClinicDB/test/defect/443.tif",
+          "label": 1,
+          "score": 8.792333365867504
+        },
+        {
+          "path": "ClinicDB/test/defect/444.tif",
+          "label": 1,
+          "score": 9.184588778048152
+        },
+        {
+          "path": "ClinicDB/test/defect/445.tif",
+          "label": 1,
+          "score": 9.979788361198716
+        },
+        {
+          "path": "ClinicDB/test/defect/446.tif",
+          "label": 1,
+          "score": 11.16520821089371
+        },
+        {
+          "path": "ClinicDB/test/defect/447.tif",
+          "label": 1,
+          "score": 9.322560544787097
+        },
+        {
+          "path": "ClinicDB/test/defect/448.tif",
+          "label": 1,
+          "score": 7.657744159702162
+        },
+        {
+          "path": "ClinicDB/test/defect/449.tif",
+          "label": 1,
+          "score": 8.282991362459121
+        },
+        {
+          "path": "ClinicDB/test/defect/45.tif",
+          "label": 1,
+          "score": 7.429809076693902
+        },
+        {
+          "path": "ClinicDB/test/defect/450.tif",
+          "label": 1,
+          "score": 8.04830483699373
+        },
+        {
+          "path": "ClinicDB/test/defect/451.tif",
+          "label": 1,
+          "score": 8.166225662743605
+        },
+        {
+          "path": "ClinicDB/test/defect/452.tif",
+          "label": 1,
+          "score": 8.121391100883686
+        },
+        {
+          "path": "ClinicDB/test/defect/453.tif",
+          "label": 1,
+          "score": 7.468731435063994
+        },
+        {
+          "path": "ClinicDB/test/defect/454.tif",
+          "label": 1,
+          "score": 7.287458997486289
+        },
+        {
+          "path": "ClinicDB/test/defect/455.tif",
+          "label": 1,
+          "score": 8.0646424793752
+        },
+        {
+          "path": "ClinicDB/test/defect/456.tif",
+          "label": 1,
+          "score": 8.742182771764353
+        },
+        {
+          "path": "ClinicDB/test/defect/457.tif",
+          "label": 1,
+          "score": 9.625938477351095
+        },
+        {
+          "path": "ClinicDB/test/defect/458.tif",
+          "label": 1,
+          "score": 8.22746567343852
+        },
+        {
+          "path": "ClinicDB/test/defect/459.tif",
+          "label": 1,
+          "score": 7.205512144052252
+        },
+        {
+          "path": "ClinicDB/test/defect/46.tif",
+          "label": 1,
+          "score": 8.553164136611192
+        },
+        {
+          "path": "ClinicDB/test/defect/460.tif",
+          "label": 1,
+          "score": 8.741611502426347
+        },
+        {
+          "path": "ClinicDB/test/defect/461.tif",
+          "label": 1,
+          "score": 7.8315788863914095
+        },
+        {
+          "path": "ClinicDB/test/defect/462.tif",
+          "label": 1,
+          "score": 8.89328448035779
+        },
+        {
+          "path": "ClinicDB/test/defect/463.tif",
+          "label": 1,
+          "score": 9.177646468503479
+        },
+        {
+          "path": "ClinicDB/test/defect/464.tif",
+          "label": 1,
+          "score": 7.952427559762238
+        },
+        {
+          "path": "ClinicDB/test/defect/465.tif",
+          "label": 1,
+          "score": 8.565451629955117
+        },
+        {
+          "path": "ClinicDB/test/defect/466.tif",
+          "label": 1,
+          "score": 7.815588524853766
+        },
+        {
+          "path": "ClinicDB/test/defect/467.tif",
+          "label": 1,
+          "score": 8.069291588759308
+        },
+        {
+          "path": "ClinicDB/test/defect/468.tif",
+          "label": 1,
+          "score": 9.16995102482539
+        },
+        {
+          "path": "ClinicDB/test/defect/469.tif",
+          "label": 1,
+          "score": 8.105736898892618
+        },
+        {
+          "path": "ClinicDB/test/defect/47.tif",
+          "label": 1,
+          "score": 10.085484365809663
+        },
+        {
+          "path": "ClinicDB/test/defect/470.tif",
+          "label": 1,
+          "score": 6.609234676741101
+        },
+        {
+          "path": "ClinicDB/test/defect/471.tif",
+          "label": 1,
+          "score": 7.640596318767354
+        },
+        {
+          "path": "ClinicDB/test/defect/472.tif",
+          "label": 1,
+          "score": 8.57695993202083
+        },
+        {
+          "path": "ClinicDB/test/defect/473.tif",
+          "label": 1,
+          "score": 8.87179720637594
+        },
+        {
+          "path": "ClinicDB/test/defect/474.tif",
+          "label": 1,
+          "score": 8.856901026176978
+        },
+        {
+          "path": "ClinicDB/test/defect/475.tif",
+          "label": 1,
+          "score": 9.317624831734678
+        },
+        {
+          "path": "ClinicDB/test/defect/476.tif",
+          "label": 1,
+          "score": 8.535481392712207
+        },
+        {
+          "path": "ClinicDB/test/defect/477.tif",
+          "label": 1,
+          "score": 8.38484313027822
+        },
+        {
+          "path": "ClinicDB/test/defect/478.tif",
+          "label": 1,
+          "score": 8.610702280379295
+        },
+        {
+          "path": "ClinicDB/test/defect/479.tif",
+          "label": 1,
+          "score": 8.89932477990343
+        },
+        {
+          "path": "ClinicDB/test/defect/48.tif",
+          "label": 1,
+          "score": 9.572612919438939
+        },
+        {
+          "path": "ClinicDB/test/defect/480.tif",
+          "label": 1,
+          "score": 8.797093200019795
+        },
+        {
+          "path": "ClinicDB/test/defect/481.tif",
+          "label": 1,
+          "score": 10.471078843870869
+        },
+        {
+          "path": "ClinicDB/test/defect/482.tif",
+          "label": 1,
+          "score": 10.545139710044054
+        },
+        {
+          "path": "ClinicDB/test/defect/483.tif",
+          "label": 1,
+          "score": 9.857620772368694
+        },
+        {
+          "path": "ClinicDB/test/defect/484.tif",
+          "label": 1,
+          "score": 11.47752245331291
+        },
+        {
+          "path": "ClinicDB/test/defect/485.tif",
+          "label": 1,
+          "score": 10.283935728386396
+        },
+        {
+          "path": "ClinicDB/test/defect/486.tif",
+          "label": 1,
+          "score": 9.094129853122913
+        },
+        {
+          "path": "ClinicDB/test/defect/487.tif",
+          "label": 1,
+          "score": 9.635107656979034
+        },
+        {
+          "path": "ClinicDB/test/defect/488.tif",
+          "label": 1,
+          "score": 10.080749262474
+        },
+        {
+          "path": "ClinicDB/test/defect/489.tif",
+          "label": 1,
+          "score": 9.946220757312583
+        },
+        {
+          "path": "ClinicDB/test/defect/49.tif",
+          "label": 1,
+          "score": 5.973091936576228
+        },
+        {
+          "path": "ClinicDB/test/defect/490.tif",
+          "label": 1,
+          "score": 7.75444322909983
+        },
+        {
+          "path": "ClinicDB/test/defect/491.tif",
+          "label": 1,
+          "score": 10.564681159384293
+        },
+        {
+          "path": "ClinicDB/test/defect/492.tif",
+          "label": 1,
+          "score": 10.009776991793192
+        },
+        {
+          "path": "ClinicDB/test/defect/493.tif",
+          "label": 1,
+          "score": 10.443143412767297
+        },
+        {
+          "path": "ClinicDB/test/defect/494.tif",
+          "label": 1,
+          "score": 9.88988579050559
+        },
+        {
+          "path": "ClinicDB/test/defect/495.tif",
+          "label": 1,
+          "score": 9.587253763686995
+        },
+        {
+          "path": "ClinicDB/test/defect/496.tif",
+          "label": 1,
+          "score": 9.463736471789503
+        },
+        {
+          "path": "ClinicDB/test/defect/497.tif",
+          "label": 1,
+          "score": 10.120732000973302
+        },
+        {
+          "path": "ClinicDB/test/defect/498.tif",
+          "label": 1,
+          "score": 9.016002411656427
+        },
+        {
+          "path": "ClinicDB/test/defect/499.tif",
+          "label": 1,
+          "score": 10.944640922465327
+        },
+        {
+          "path": "ClinicDB/test/defect/5.tif",
+          "label": 1,
+          "score": 7.827219710249224
+        },
+        {
+          "path": "ClinicDB/test/defect/50.tif",
+          "label": 1,
+          "score": 7.519084086885574
+        },
+        {
+          "path": "ClinicDB/test/defect/500.tif",
+          "label": 1,
+          "score": 11.058202901315294
+        },
+        {
+          "path": "ClinicDB/test/defect/501.tif",
+          "label": 1,
+          "score": 10.750575951590108
+        },
+        {
+          "path": "ClinicDB/test/defect/502.tif",
+          "label": 1,
+          "score": 11.726316924498086
+        },
+        {
+          "path": "ClinicDB/test/defect/503.tif",
+          "label": 1,
+          "score": 10.872301079221351
+        },
+        {
+          "path": "ClinicDB/test/defect/504.tif",
+          "label": 1,
+          "score": 12.583045629397505
+        },
+        {
+          "path": "ClinicDB/test/defect/505.tif",
+          "label": 1,
+          "score": 11.660440098794998
+        },
+        {
+          "path": "ClinicDB/test/defect/506.tif",
+          "label": 1,
+          "score": 9.513184398093397
+        },
+        {
+          "path": "ClinicDB/test/defect/507.tif",
+          "label": 1,
+          "score": 9.564696133793625
+        },
+        {
+          "path": "ClinicDB/test/defect/508.tif",
+          "label": 1,
+          "score": 11.88575438810373
+        },
+        {
+          "path": "ClinicDB/test/defect/509.tif",
+          "label": 1,
+          "score": 9.980461603808013
+        },
+        {
+          "path": "ClinicDB/test/defect/51.tif",
+          "label": 1,
+          "score": 8.441941861091525
+        },
+        {
+          "path": "ClinicDB/test/defect/510.tif",
+          "label": 1,
+          "score": 10.018177405683009
+        },
+        {
+          "path": "ClinicDB/test/defect/511.tif",
+          "label": 1,
+          "score": 10.942278960698115
+        },
+        {
+          "path": "ClinicDB/test/defect/512.tif",
+          "label": 1,
+          "score": 12.922972852311467
+        },
+        {
+          "path": "ClinicDB/test/defect/513.tif",
+          "label": 1,
+          "score": 9.951940444863379
+        },
+        {
+          "path": "ClinicDB/test/defect/514.tif",
+          "label": 1,
+          "score": 11.363753168465719
+        },
+        {
+          "path": "ClinicDB/test/defect/515.tif",
+          "label": 1,
+          "score": 11.072156502770387
+        },
+        {
+          "path": "ClinicDB/test/defect/516.tif",
+          "label": 1,
+          "score": 11.540184805278821
+        },
+        {
+          "path": "ClinicDB/test/defect/517.tif",
+          "label": 1,
+          "score": 12.223404737140319
+        },
+        {
+          "path": "ClinicDB/test/defect/518.tif",
+          "label": 1,
+          "score": 12.264124263871938
+        },
+        {
+          "path": "ClinicDB/test/defect/519.tif",
+          "label": 1,
+          "score": 12.1971433579108
+        },
+        {
+          "path": "ClinicDB/test/defect/52.tif",
+          "label": 1,
+          "score": 7.5980166055139495
+        },
+        {
+          "path": "ClinicDB/test/defect/520.tif",
+          "label": 1,
+          "score": 11.031266558312474
+        },
+        {
+          "path": "ClinicDB/test/defect/521.tif",
+          "label": 1,
+          "score": 11.967798344869605
+        },
+        {
+          "path": "ClinicDB/test/defect/522.tif",
+          "label": 1,
+          "score": 11.749028696353879
+        },
+        {
+          "path": "ClinicDB/test/defect/523.tif",
+          "label": 1,
+          "score": 11.221381522422373
+        },
+        {
+          "path": "ClinicDB/test/defect/524.tif",
+          "label": 1,
+          "score": 10.412358324918111
+        },
+        {
+          "path": "ClinicDB/test/defect/525.tif",
+          "label": 1,
+          "score": 12.381351941448436
+        },
+        {
+          "path": "ClinicDB/test/defect/526.tif",
+          "label": 1,
+          "score": 11.560167857732495
+        },
+        {
+          "path": "ClinicDB/test/defect/527.tif",
+          "label": 1,
+          "score": 9.692183579142942
+        },
+        {
+          "path": "ClinicDB/test/defect/528.tif",
+          "label": 1,
+          "score": 10.082782864941088
+        },
+        {
+          "path": "ClinicDB/test/defect/529.tif",
+          "label": 1,
+          "score": 10.960286099059791
+        },
+        {
+          "path": "ClinicDB/test/defect/53.tif",
+          "label": 1,
+          "score": 8.280274780666808
+        },
+        {
+          "path": "ClinicDB/test/defect/530.tif",
+          "label": 1,
+          "score": 10.322249858011054
+        },
+        {
+          "path": "ClinicDB/test/defect/531.tif",
+          "label": 1,
+          "score": 10.5055745710487
+        },
+        {
+          "path": "ClinicDB/test/defect/532.tif",
+          "label": 1,
+          "score": 11.694370432549858
+        },
+        {
+          "path": "ClinicDB/test/defect/533.tif",
+          "label": 1,
+          "score": 10.63616855632014
+        },
+        {
+          "path": "ClinicDB/test/defect/534.tif",
+          "label": 1,
+          "score": 12.103543321295293
+        },
+        {
+          "path": "ClinicDB/test/defect/535.tif",
+          "label": 1,
+          "score": 11.206201099996495
+        },
+        {
+          "path": "ClinicDB/test/defect/536.tif",
+          "label": 1,
+          "score": 10.724658221969639
+        },
+        {
+          "path": "ClinicDB/test/defect/537.tif",
+          "label": 1,
+          "score": 11.268248449403831
+        },
+        {
+          "path": "ClinicDB/test/defect/538.tif",
+          "label": 1,
+          "score": 9.959517298355237
+        },
+        {
+          "path": "ClinicDB/test/defect/539.tif",
+          "label": 1,
+          "score": 11.922370148836254
+        },
+        {
+          "path": "ClinicDB/test/defect/54.tif",
+          "label": 1,
+          "score": 7.8410068356811795
+        },
+        {
+          "path": "ClinicDB/test/defect/540.tif",
+          "label": 1,
+          "score": 9.360530660712211
+        },
+        {
+          "path": "ClinicDB/test/defect/541.tif",
+          "label": 1,
+          "score": 10.896360870624797
+        },
+        {
+          "path": "ClinicDB/test/defect/542.tif",
+          "label": 1,
+          "score": 10.52474490943919
+        },
+        {
+          "path": "ClinicDB/test/defect/543.tif",
+          "label": 1,
+          "score": 10.436769458394707
+        },
+        {
+          "path": "ClinicDB/test/defect/544.tif",
+          "label": 1,
+          "score": 9.880380396068952
+        },
+        {
+          "path": "ClinicDB/test/defect/545.tif",
+          "label": 1,
+          "score": 11.323282425346854
+        },
+        {
+          "path": "ClinicDB/test/defect/546.tif",
+          "label": 1,
+          "score": 10.571533511387301
+        },
+        {
+          "path": "ClinicDB/test/defect/547.tif",
+          "label": 1,
+          "score": 10.106134224309567
+        },
+        {
+          "path": "ClinicDB/test/defect/548.tif",
+          "label": 1,
+          "score": 10.009942953748038
+        },
+        {
+          "path": "ClinicDB/test/defect/549.tif",
+          "label": 1,
+          "score": 10.293055107132613
+        },
+        {
+          "path": "ClinicDB/test/defect/55.tif",
+          "label": 1,
+          "score": 7.657351739661417
+        },
+        {
+          "path": "ClinicDB/test/defect/550.tif",
+          "label": 1,
+          "score": 9.381778161776229
+        },
+        {
+          "path": "ClinicDB/test/defect/551.tif",
+          "label": 1,
+          "score": 8.516414688320673
+        },
+        {
+          "path": "ClinicDB/test/defect/552.tif",
+          "label": 1,
+          "score": 10.283805249988207
+        },
+        {
+          "path": "ClinicDB/test/defect/553.tif",
+          "label": 1,
+          "score": 9.961144267265823
+        },
+        {
+          "path": "ClinicDB/test/defect/554.tif",
+          "label": 1,
+          "score": 10.588108963743277
+        },
+        {
+          "path": "ClinicDB/test/defect/555.tif",
+          "label": 1,
+          "score": 9.561195640345206
+        },
+        {
+          "path": "ClinicDB/test/defect/556.tif",
+          "label": 1,
+          "score": 9.76733043212292
+        },
+        {
+          "path": "ClinicDB/test/defect/557.tif",
+          "label": 1,
+          "score": 9.794888092611757
+        },
+        {
+          "path": "ClinicDB/test/defect/558.tif",
+          "label": 1,
+          "score": 9.118549754929854
+        },
+        {
+          "path": "ClinicDB/test/defect/559.tif",
+          "label": 1,
+          "score": 9.615724978824034
+        },
+        {
+          "path": "ClinicDB/test/defect/56.tif",
+          "label": 1,
+          "score": 10.055980452668031
+        },
+        {
+          "path": "ClinicDB/test/defect/560.tif",
+          "label": 1,
+          "score": 8.682583869146633
+        },
+        {
+          "path": "ClinicDB/test/defect/561.tif",
+          "label": 1,
+          "score": 9.927004184829483
+        },
+        {
+          "path": "ClinicDB/test/defect/562.tif",
+          "label": 1,
+          "score": 10.770097646862288
+        },
+        {
+          "path": "ClinicDB/test/defect/563.tif",
+          "label": 1,
+          "score": 8.44644144686465
+        },
+        {
+          "path": "ClinicDB/test/defect/564.tif",
+          "label": 1,
+          "score": 10.479755537379821
+        },
+        {
+          "path": "ClinicDB/test/defect/565.tif",
+          "label": 1,
+          "score": 10.208955721634268
+        },
+        {
+          "path": "ClinicDB/test/defect/566.tif",
+          "label": 1,
+          "score": 10.003359659273762
+        },
+        {
+          "path": "ClinicDB/test/defect/567.tif",
+          "label": 1,
+          "score": 9.437468060327715
+        },
+        {
+          "path": "ClinicDB/test/defect/568.tif",
+          "label": 1,
+          "score": 9.037236120417568
+        },
+        {
+          "path": "ClinicDB/test/defect/569.tif",
+          "label": 1,
+          "score": 10.043932380963328
+        },
+        {
+          "path": "ClinicDB/test/defect/57.tif",
+          "label": 1,
+          "score": 8.141922714475122
+        },
+        {
+          "path": "ClinicDB/test/defect/570.tif",
+          "label": 1,
+          "score": 9.626964907216319
+        },
+        {
+          "path": "ClinicDB/test/defect/571.tif",
+          "label": 1,
+          "score": 9.625386351639225
+        },
+        {
+          "path": "ClinicDB/test/defect/572.tif",
+          "label": 1,
+          "score": 10.955808195815576
+        },
+        {
+          "path": "ClinicDB/test/defect/573.tif",
+          "label": 1,
+          "score": 7.35468801813405
+        },
+        {
+          "path": "ClinicDB/test/defect/574.tif",
+          "label": 1,
+          "score": 8.651600594986608
+        },
+        {
+          "path": "ClinicDB/test/defect/575.tif",
+          "label": 1,
+          "score": 7.4094731717876
+        },
+        {
+          "path": "ClinicDB/test/defect/576.tif",
+          "label": 1,
+          "score": 6.647400769347241
+        },
+        {
+          "path": "ClinicDB/test/defect/577.tif",
+          "label": 1,
+          "score": 8.281584547840698
+        },
+        {
+          "path": "ClinicDB/test/defect/578.tif",
+          "label": 1,
+          "score": 8.918328576873343
+        },
+        {
+          "path": "ClinicDB/test/defect/579.tif",
+          "label": 1,
+          "score": 9.308094658355582
+        },
+        {
+          "path": "ClinicDB/test/defect/58.tif",
+          "label": 1,
+          "score": 10.394078445264473
+        },
+        {
+          "path": "ClinicDB/test/defect/580.tif",
+          "label": 1,
+          "score": 9.17782221311967
+        },
+        {
+          "path": "ClinicDB/test/defect/581.tif",
+          "label": 1,
+          "score": 8.444253207453286
+        },
+        {
+          "path": "ClinicDB/test/defect/582.tif",
+          "label": 1,
+          "score": 10.611721788349145
+        },
+        {
+          "path": "ClinicDB/test/defect/583.tif",
+          "label": 1,
+          "score": 10.288869447285428
+        },
+        {
+          "path": "ClinicDB/test/defect/584.tif",
+          "label": 1,
+          "score": 9.21258778365459
+        },
+        {
+          "path": "ClinicDB/test/defect/585.tif",
+          "label": 1,
+          "score": 8.288347364731123
+        },
+        {
+          "path": "ClinicDB/test/defect/586.tif",
+          "label": 1,
+          "score": 8.936350194463097
+        },
+        {
+          "path": "ClinicDB/test/defect/587.tif",
+          "label": 1,
+          "score": 9.47528238905079
+        },
+        {
+          "path": "ClinicDB/test/defect/588.tif",
+          "label": 1,
+          "score": 10.369211442900227
+        },
+        {
+          "path": "ClinicDB/test/defect/589.tif",
+          "label": 1,
+          "score": 8.899122632636402
+        },
+        {
+          "path": "ClinicDB/test/defect/59.tif",
+          "label": 1,
+          "score": 7.891842102044841
+        },
+        {
+          "path": "ClinicDB/test/defect/590.tif",
+          "label": 1,
+          "score": 9.602560552466214
+        },
+        {
+          "path": "ClinicDB/test/defect/591.tif",
+          "label": 1,
+          "score": 7.427113588067499
+        },
+        {
+          "path": "ClinicDB/test/defect/592.tif",
+          "label": 1,
+          "score": 10.96038760483985
+        },
+        {
+          "path": "ClinicDB/test/defect/593.tif",
+          "label": 1,
+          "score": 10.051009114768375
+        },
+        {
+          "path": "ClinicDB/test/defect/594.tif",
+          "label": 1,
+          "score": 9.935192399883114
+        },
+        {
+          "path": "ClinicDB/test/defect/595.tif",
+          "label": 1,
+          "score": 7.939004683244833
+        },
+        {
+          "path": "ClinicDB/test/defect/596.tif",
+          "label": 1,
+          "score": 9.060328829391436
+        },
+        {
+          "path": "ClinicDB/test/defect/597.tif",
+          "label": 1,
+          "score": 9.137048869171752
+        },
+        {
+          "path": "ClinicDB/test/defect/598.tif",
+          "label": 1,
+          "score": 9.210669675862919
+        },
+        {
+          "path": "ClinicDB/test/defect/599.tif",
+          "label": 1,
+          "score": 10.58506396475349
+        },
+        {
+          "path": "ClinicDB/test/defect/6.tif",
+          "label": 1,
+          "score": 8.784248042214147
+        },
+        {
+          "path": "ClinicDB/test/defect/60.tif",
+          "label": 1,
+          "score": 8.716731846517812
+        },
+        {
+          "path": "ClinicDB/test/defect/600.tif",
+          "label": 1,
+          "score": 9.412251051796426
+        },
+        {
+          "path": "ClinicDB/test/defect/601.tif",
+          "label": 1,
+          "score": 9.641457134927482
+        },
+        {
+          "path": "ClinicDB/test/defect/602.tif",
+          "label": 1,
+          "score": 8.795283540924265
+        },
+        {
+          "path": "ClinicDB/test/defect/603.tif",
+          "label": 1,
+          "score": 11.093127733960575
+        },
+        {
+          "path": "ClinicDB/test/defect/604.tif",
+          "label": 1,
+          "score": 8.976681673580387
+        },
+        {
+          "path": "ClinicDB/test/defect/605.tif",
+          "label": 1,
+          "score": 7.47098850579073
+        },
+        {
+          "path": "ClinicDB/test/defect/606.tif",
+          "label": 1,
+          "score": 8.096883329805634
+        },
+        {
+          "path": "ClinicDB/test/defect/607.tif",
+          "label": 1,
+          "score": 8.398534008246852
+        },
+        {
+          "path": "ClinicDB/test/defect/608.tif",
+          "label": 1,
+          "score": 7.518859014410721
+        },
+        {
+          "path": "ClinicDB/test/defect/609.tif",
+          "label": 1,
+          "score": 7.287618940700928
+        },
+        {
+          "path": "ClinicDB/test/defect/61.tif",
+          "label": 1,
+          "score": 7.475799161693236
+        },
+        {
+          "path": "ClinicDB/test/defect/610.tif",
+          "label": 1,
+          "score": 6.459185490615814
+        },
+        {
+          "path": "ClinicDB/test/defect/611.tif",
+          "label": 1,
+          "score": 7.985111641835015
+        },
+        {
+          "path": "ClinicDB/test/defect/612.tif",
+          "label": 1,
+          "score": 6.811452563774521
+        },
+        {
+          "path": "ClinicDB/test/defect/62.tif",
+          "label": 1,
+          "score": 8.408392163653701
+        },
+        {
+          "path": "ClinicDB/test/defect/63.tif",
+          "label": 1,
+          "score": 8.194768698786746
+        },
+        {
+          "path": "ClinicDB/test/defect/64.tif",
+          "label": 1,
+          "score": 8.191747458871156
+        },
+        {
+          "path": "ClinicDB/test/defect/65.tif",
+          "label": 1,
+          "score": 9.035517952085641
+        },
+        {
+          "path": "ClinicDB/test/defect/66.tif",
+          "label": 1,
+          "score": 8.865413611789062
+        },
+        {
+          "path": "ClinicDB/test/defect/67.tif",
+          "label": 1,
+          "score": 8.793244273795462
+        },
+        {
+          "path": "ClinicDB/test/defect/68.tif",
+          "label": 1,
+          "score": 7.896592274446226
+        },
+        {
+          "path": "ClinicDB/test/defect/69.tif",
+          "label": 1,
+          "score": 9.252293553408991
+        },
+        {
+          "path": "ClinicDB/test/defect/7.tif",
+          "label": 1,
+          "score": 10.972296908940399
+        },
+        {
+          "path": "ClinicDB/test/defect/70.tif",
+          "label": 1,
+          "score": 11.150347437641908
+        },
+        {
+          "path": "ClinicDB/test/defect/71.tif",
+          "label": 1,
+          "score": 6.902086239584273
+        },
+        {
+          "path": "ClinicDB/test/defect/72.tif",
+          "label": 1,
+          "score": 8.51922463369409
+        },
+        {
+          "path": "ClinicDB/test/defect/73.tif",
+          "label": 1,
+          "score": 6.46270497430451
+        },
+        {
+          "path": "ClinicDB/test/defect/74.tif",
+          "label": 1,
+          "score": 8.854101971402805
+        },
+        {
+          "path": "ClinicDB/test/defect/75.tif",
+          "label": 1,
+          "score": 7.838718318613651
+        },
+        {
+          "path": "ClinicDB/test/defect/76.tif",
+          "label": 1,
+          "score": 7.82944802780425
+        },
+        {
+          "path": "ClinicDB/test/defect/77.tif",
+          "label": 1,
+          "score": 9.170316125174788
+        },
+        {
+          "path": "ClinicDB/test/defect/78.tif",
+          "label": 1,
+          "score": 10.508630794483516
+        },
+        {
+          "path": "ClinicDB/test/defect/79.tif",
+          "label": 1,
+          "score": 4.794521669480323
+        },
+        {
+          "path": "ClinicDB/test/defect/8.tif",
+          "label": 1,
+          "score": 6.7619855555216155
+        },
+        {
+          "path": "ClinicDB/test/defect/80.tif",
+          "label": 1,
+          "score": 6.83399652628667
+        },
+        {
+          "path": "ClinicDB/test/defect/81.tif",
+          "label": 1,
+          "score": 8.576924033773464
+        },
+        {
+          "path": "ClinicDB/test/defect/82.tif",
+          "label": 1,
+          "score": 7.718211426879729
+        },
+        {
+          "path": "ClinicDB/test/defect/83.tif",
+          "label": 1,
+          "score": 10.528324980972137
+        },
+        {
+          "path": "ClinicDB/test/defect/84.tif",
+          "label": 1,
+          "score": 7.039968229247005
+        },
+        {
+          "path": "ClinicDB/test/defect/85.tif",
+          "label": 1,
+          "score": 7.737304474952747
+        },
+        {
+          "path": "ClinicDB/test/defect/86.tif",
+          "label": 1,
+          "score": 7.42239204368408
+        },
+        {
+          "path": "ClinicDB/test/defect/87.tif",
+          "label": 1,
+          "score": 8.148213581058421
+        },
+        {
+          "path": "ClinicDB/test/defect/88.tif",
+          "label": 1,
+          "score": 7.295608418502903
+        },
+        {
+          "path": "ClinicDB/test/defect/89.tif",
+          "label": 1,
+          "score": 7.572936373973598
+        },
+        {
+          "path": "ClinicDB/test/defect/9.tif",
+          "label": 1,
+          "score": 6.37345372881503
+        },
+        {
+          "path": "ClinicDB/test/defect/90.tif",
+          "label": 1,
+          "score": 7.900474893778439
+        },
+        {
+          "path": "ClinicDB/test/defect/91.tif",
+          "label": 1,
+          "score": 8.629692215353149
+        },
+        {
+          "path": "ClinicDB/test/defect/92.tif",
+          "label": 1,
+          "score": 9.414044097667029
+        },
+        {
+          "path": "ClinicDB/test/defect/93.tif",
+          "label": 1,
+          "score": 7.350431900223385
+        },
+        {
+          "path": "ClinicDB/test/defect/94.tif",
+          "label": 1,
+          "score": 7.6941789210769755
+        },
+        {
+          "path": "ClinicDB/test/defect/95.tif",
+          "label": 1,
+          "score": 9.002835318454567
+        },
+        {
+          "path": "ClinicDB/test/defect/96.tif",
+          "label": 1,
+          "score": 8.491522138978572
+        },
+        {
+          "path": "ClinicDB/test/defect/97.tif",
+          "label": 1,
+          "score": 8.745097658480091
+        },
+        {
+          "path": "ClinicDB/test/defect/98.tif",
+          "label": 1,
+          "score": 8.784268676201616
+        },
+        {
+          "path": "ClinicDB/test/defect/99.tif",
+          "label": 1,
+          "score": 8.315929207945048
+        }
+      ]
+    }
+  }
+}

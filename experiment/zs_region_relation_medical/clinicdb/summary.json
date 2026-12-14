@@ -1,0 +1,87 @@
+{
+  "model": "G",
+  "inputs": {
+    "structured_sha256": "5f5d696f4975a8f371005fa5889901e2157ebd0e7ed83caae865eee3f5a21ab5",
+    "checkpoint_sha256": "5a97de387c00984be6727dbb1d3c458f33acd4827bc0f57a67fd71fb058c26af",
+    "structure_sha256": "8604bfd4edf11a8babfb175528488001420c4b79ab41dcdc93185c56d24e5579",
+    "source_manifest_sha256": "1e2148fd1604a3e4b9c2f52e263e80ca83868242aab4036af211ade91fcafb89",
+    "settings": {
+      "variant": "a1",
+      "propagation": "replace",
+      "alpha": 0.3,
+      "topk": 8,
+      "window": 5,
+      "dino_layer": -1,
+      "z0_mode": "sum",
+      "topk_ratio": 0.01,
+      "image_score": "evidence",
+      "patch_weight": 0.25,
+      "relation_weight": 0.25,
+      "pixel_weight": 0.5,
+      "structure_image_weight": 0.0,
+      "structure_pixel_weight": 0.5,
+      "window_weight": 0.0,
+      "pixel_gate_strength": 0.0,
+      "alternate_evidence_ckpt": null,
+      "visualad_baseline": false,
+      "restored_ln_post": true,
+      "image_size": 518,
+      "limit_per_class": 0,
+      "shuffle_check": false,
+      "pro_mode": "visualad"
+    },
+    "calibration": {
+      "z0": {
+        "mean": -8.04056167602539,
+        "std": 4.900292873382568
+      },
+      "patch": {
+        "mean": -15.138309478759766,
+        "std": 2.2642486095428467
+      },
+      "pixel": {
+        "mean": -26.726572036743164,
+        "std": 4.461294651031494
+      },
+      "relation": {
+        "mean": -10.830232620239258,
+        "std": 2.0444648265838623
+      },
+      "structure_pixel": {
+        "mean": -33.326786041259766,
+        "std": 5.911771297454834
+      }
+    },
+    "f_checkpoint_sha256": "2cfbe1d677dadcd89c281bf0f1e99f1e0f8772093b476d221417b3e2a62dfb07",
+    "g_checkpoint_sha256": "c84778d04b43b06965bc89919476f34844564cb9e6566a7ac0e3ca5b6b5b108f",
+    "protocol": "region_relation_g_medical_v1",
+    "device": "cuda:0",
+    "split": "eval",
+    "layout": "meta",
+    "target_root": "/media/lenovo/sda7/pz/data/clinicdb",
+    "target_manifest_sha256": "903c3c2f5115cce23dfb96c774757d9d4561ef68e3a1bed4ec900e7959f21c6e",
+    "metrics": "pixel-only"
+  },
+  "classes": 1,
+  "images": 612,
+  "macro_average": {
+    "px_auroc": 0.8422650857606498,
+    "px_f1": 0.4615800349121379,
+    "px_ap": 0.42397317665090617,
+    "px_aupro": 0.6921975007320877
+  },
+  "per_class": {
+    "ClinicDB": {
+      "images": 612,
+      "metrics": {
+        "px_auroc": 0.8422650857606498,
+        "px_f1": 0.4615800349121379,
+        "px_ap": 0.42397317665090617,
+        "px_aupro": 0.6921975007320877
+      },
+      "normal": 0,
+      "abnormal": 612
+    }
+  },
+  "pixel_grid": 518
+}

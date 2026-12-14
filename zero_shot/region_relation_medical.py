@@ -1,16 +1,19 @@
-"""Image-level evaluation of the saved G model on maskless medical test splits.
+"""Evaluation of the saved G model on medical test splits.
 
 The archived G weights are loaded and verified exactly as in
-`region_relation_transfer`; only sample metrics are reported because the
-substituted datasets carry no anomaly masks.
+`region_relation_transfer`. ``--metrics sample`` reports image AUROC/AP/F1 for
+maskless splits; ``--metrics pixel`` reports pixel AUROC/AP/F1/AUPRO against
+the anomaly masks of lesion-segmentation splits that carry no normal images.
 """
 
 import argparse
 from pathlib import Path
 
 import numpy as np
+import torch
+import torch.nn.functional as F
 
-from zero_shot.metrics import sample_metrics, summarize
+from zero_shot.metrics import pixel_metrics, sample_metrics, summarize
 from zero_shot.pixel_sweep import _digest, _read, _write
 from zero_shot.region_relation import CANDIDATE, RegionRelationModel
 from zero_shot.region_relation_transfer import _weights
@@ -20,7 +23,7 @@ from zero_shot.saf_full_model_study import EXPERIMENT
 OCT17_LAYOUT = (('CNV', 1), ('DME', 1), ('DRUSEN', 1), ('NORMAL', 0))
 
 
-def _manifest(root, layout):
+def _manifest(root, layout, metrics):
     entries = []
     if layout == 'meta':
         by_class = _read(root / 'meta.json').get('test')
@@ -46,8 +49,17 @@ def _manifest(root, layout):
         if path.is_absolute() or '..' in path.parts or not (root / path).is_file():
             raise ValueError(f'Expected a relative test file under {root}: {path}')
     labels = {int(row['anomaly']) for row in entries}
-    if labels != {0, 1}:
-        raise ValueError(f'Expected normal and abnormal images, found labels {sorted(labels)}')
+    if metrics == 'sample':
+        if labels != {0, 1}:
+            raise ValueError(f'Expected normal and abnormal images, found labels {sorted(labels)}')
+    else:
+        anomalies = [row for row in entries if int(row['anomaly'])]
+        if not anomalies:
+            raise ValueError('Expected at least one abnormal image with an anomaly mask')
+        for row in anomalies:
+            mask = row.get('mask_path') or ''
+            if not mask or not (root / mask).is_file():
+                raise ValueError(f'Expected an anomaly mask for {row["img_path"]}')
     return sorted(entries, key=lambda row: (row['cls_name'], row['img_path']))
 
 
@@ -57,6 +69,9 @@ def main():
     parser.add_argument('--target_root', type=Path, required=True, help='Target dataset directory')
     parser.add_argument('--layout', choices=('meta', 'oct17'), default='meta',
                         help='meta: use meta.json test entries; oct17: scan CNV/DME/DRUSEN/NORMAL')
+    parser.add_argument('--metrics', choices=('sample', 'pixel'), default='sample',
+                        help='sample: image-level on maskless splits; pixel: mask metrics on lesion splits')
+    parser.add_argument('--pixel_size', type=int, help='Optional square grid size for pixel metrics only')
     parser.add_argument('--out', type=Path, required=True, help='Dedicated results directory for this dataset')
     parser.add_argument('--source_manifest', type=Path, default=EXPERIMENT.parent / 'zero_shot/manifests/source.json')
     parser.add_argument('--relation_selection', type=Path, default=EXPERIMENT / 'zs_structured_residual/relation/selection.json')
@@ -69,7 +84,9 @@ def main():
     root = args.target_root.resolve()
     if not root.is_dir():
         parser.error(f'Target dataset directory does not exist: {root}')
-    entries = _manifest(root, args.layout)
+    if args.pixel_size is not None and args.pixel_size < 1:
+        parser.error('--pixel_size must be positive')
+    entries = _manifest(root, args.layout, args.metrics)
     model_args, g_checkpoint, provenance = _weights(args)
 
     import torch
@@ -85,7 +102,10 @@ def main():
         _write(manifest_path, manifest)
     inputs = {**provenance, 'protocol': 'region_relation_g_medical_v1', 'device': args.device,
               'split': 'eval', 'layout': args.layout, 'target_root': str(root),
-              'target_manifest_sha256': _digest(manifest_path), 'metrics': 'sample-only'}
+              'target_manifest_sha256': _digest(manifest_path),
+              'metrics': 'sample-only' if args.metrics == 'sample' else 'pixel-only'}
+    if args.pixel_size is not None:
+        inputs['pixel_size'] = args.pixel_size
     results_path = out / 'results.json'
     if results_path.exists():
         result = _read(results_path)
@@ -101,15 +121,33 @@ def main():
         groups = {}
         for row in entries:
             groups.setdefault(row['cls_name'], []).append(row)
+        native = model.scorer.image_size
+        size = native if args.pixel_size is None else args.pixel_size
+        if not 1 <= size <= native:
+            raise ValueError(f'Pixel metric grid size must be in [1, {native}]')
+        grid = (size, size)
+        reduce_grid = size != native
         per_class = {}
         for cls, rows in sorted(groups.items()):
             ds = _dataset(model.scorer, root, rows)
             diag = []
+            masks = np.empty((len(ds), *grid), dtype=bool) if args.metrics == 'pixel' else None
+            amaps = np.empty(masks.shape, dtype=np.float32) if masks is not None else None
             for i, item in enumerate(ds):
-                _, score, _ = next(model._relation_predictions(item['img'].unsqueeze(0), reference=False))
+                _, score, amap = next(model._relation_predictions(item['img'].unsqueeze(0), reference=False))
+                if masks is not None:
+                    mask = F.adaptive_max_pool2d(item['img_mask'], grid) if reduce_grid else item['img_mask']
+                    masks[i] = mask[0].numpy() > 0.5
+                    if reduce_grid:
+                        amap = F.adaptive_avg_pool2d(torch.from_numpy(amap)[None], grid)[0].numpy()
+                    amaps[i] = amap
                 diag.append({'path': rows[i]['img_path'], 'label': int(item['anomaly']), 'score': float(score)})
-            labels = [row['label'] for row in diag]
-            metrics = sample_metrics(labels, [row['score'] for row in diag])
+            if masks is not None:
+                pixel = pixel_metrics(masks, amaps, pro_mode='visualad')
+                metrics = {f'px_{key}': value for key, value in pixel.items()}
+            else:
+                labels = [row['label'] for row in diag]
+                metrics = sample_metrics(labels, [row['score'] for row in diag])
             per_class[cls] = {'images': len(diag), 'metrics': metrics, 'diag': diag}
             print(f'Medical evaluation {cls} ({len(ds)} images)', flush=True)
         means = summarize([row['metrics'] for row in per_class.values()])
@@ -122,11 +160,17 @@ def main():
                                   'normal': sum(1 for r in row['diag'] if r['label'] == 0),
                                   'abnormal': sum(1 for r in row['diag'] if r['label'] == 1)}
                             for cls, row in result['per_class'].items()}}
+    if args.metrics == 'pixel':
+        report['pixel_grid'] = size
     _write(out / 'summary.json', report)
     print(f'{root.name}: {report["classes"]} classes, {report["images"]} images', flush=True)
     metrics = report['macro_average']
-    print(f'G: I-AUROC={100 * metrics["auroc"]:.4f} I-AP={100 * metrics["ap"]:.4f} '
-          f'I-F1={100 * metrics["f1"]:.4f}', flush=True)
+    if args.metrics == 'pixel':
+        print(f'G: P-AUROC={100 * metrics["px_auroc"]:.4f} P-AP={100 * metrics["px_ap"]:.4f} '
+              f'P-F1={100 * metrics["px_f1"]:.4f} PRO={100 * metrics["px_aupro"]:.4f}', flush=True)
+    else:
+        print(f'G: I-AUROC={100 * metrics["auroc"]:.4f} I-AP={100 * metrics["ap"]:.4f} '
+              f'I-F1={100 * metrics["f1"]:.4f}', flush=True)
     print(f'Report: {out / "summary.json"}', flush=True)
 
 
