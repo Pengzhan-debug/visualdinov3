@@ -84,8 +84,10 @@ class RegionRelationModel(SharedEvidenceModel):
         relation = standardize(self._relation(regions, clues).double(), self.calibration['relation'])
         return fused_image_score(topk, self.calibration['z0'], patch, relation)
 
-    def _relation_predictions(self, image, *, reference=True):
+    def _relation_predictions(self, image, *, reference=True, visualad=False):
         item, logits, z0, last = self._image_evidence(image, reference=reference)
+        if visualad:
+            yield 'visualad', item.topk, z0.numpy()
         amap = self.pixel_map_from_propagated(logits, propagate_base_map(z0, last)).numpy()
         if reference:
             yield 'frozen', self.reference_score(item), amap

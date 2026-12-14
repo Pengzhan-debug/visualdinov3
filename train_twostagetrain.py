@@ -4,6 +4,7 @@ os.environ['HF_ENDPOINT'] = 'https://hf-mirror.com'  # DINOv3 download mirror
 import torch
 from torch.cuda.amp import autocast
 import argparse
+from pathlib import Path
 import torch.nn.functional as F
 from utils.loss import FocalLoss, BinaryDiceLoss
 from utils.dino_teacher import DINOTeacher
@@ -234,8 +235,17 @@ def train(args):
     logger.info("Tokens initialized randomly (text init removed — proven harmful on MVTec)")
 
     # Load dataset
-    train_data = Dataset(root=args.train_data_path, transform=preprocess,
-                         target_transform=target_transform, dataset_name=args.train_dataset)
+    if getattr(args, 'train_manifest', None):
+        from zero_shot.manifest import ManifestDataset, load_manifest
+
+        manifest = load_manifest(args.train_manifest)
+        if (manifest.get('source') is not True or not manifest.get('train')
+                or Path(manifest['root']).resolve() != Path(args.train_data_path).resolve()):
+            raise ValueError('Expected a source training manifest for --train_data_path')
+        train_data = ManifestDataset(args.train_data_path, manifest['train'], preprocess, target_transform)
+    else:
+        train_data = Dataset(root=args.train_data_path, transform=preprocess,
+                             target_transform=target_transform, dataset_name=args.train_dataset)
     train_dataloader = torch.utils.data.DataLoader(
         train_data, batch_size=args.batch_size, shuffle=True,
         num_workers=4, pin_memory=True, persistent_workers=True)
@@ -512,6 +522,7 @@ if __name__ == '__main__':
                         help="train dataset path (must contain meta.json)")
     parser.add_argument("--save_path", type=str, default='/media/lenovo/sda6/data/pz/visualad_dinov3/experiment/train_mvtec_stage3_6', help='path to save results')
     parser.add_argument("--train_dataset", type=str, default='mvtec', help="train dataset name")
+    parser.add_argument("--train_manifest", help="Optional source manifest. Only its train split is read.")
     parser.add_argument("--backbone", type=str, default="ViT-L/14@336px",
                         choices=VisualAD_lib.available_models(), help="CLIP backbone to use")
     parser.add_argument("--features_list", type=int, nargs="*", default=[6, 12, 18, 24],

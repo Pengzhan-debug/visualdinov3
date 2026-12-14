@@ -993,3 +993,18 @@ BMAD_ROOT=/path/to/BMAD bash experiment/run_zs_bmad_transfer.sh Brain
 运行前生成 `bmad_test.json`，按文件名配对并检查异常掩码。图像分数沿用原输入分辨率。全量医学测试的像素指标默认在 `128×128` 网格上计算，以降低大量切片一起排序的内存占用。热图使用区域平均，二值掩码使用最大池化。输出记录网格大小。若使用 `BMAD_PIXEL_SIZE` 改变网格，另设 `BMAD_RUN` 保存结果。不同网格的像素指标应分开报告。
 
 结果输出到 `experiment/zs_region_relation_bmad/<模态>/`。`summary.json` 记录图像 AUROC、AP、F1 与像素 AUROC、AP、F1、VisualAD AUPRO。汇总时以相同测试划分、网格和指标定义进行对比。
+
+## 30. MVTec AD → VisA 反向跨域验证
+
+从通用 CLIP 和 DINOv3 权重开始，在 MVTec 上重训 VisualAD 两阶段底座、局部证据头、4×4 结构关系头、12/18 层结构定位头、共享投影 F 和区域关系投影 G。原有传播参数、融合权重和训练预算沿用正向配置。MVTec 官方训练正常图与按类别和异常标签分层抽取的 80% 官方测试图构成源域训练集，其余 20% 用于源域验证，划分种子为 42。底座和初始局部证据头使用全部源域训练类别。关系头、结构头、F 和 G 的训练留出 `bottle`、`grid`、`transistor`，使用这三类的源域验证样本记录关系头对照。反向实验预先固定 G 的 4×4 结构关系配置，源域对照结果单独归档。
+
+所有分数校准均来自 MVTec。最终在 [VisA 官方 `1cls.csv` 测试划分](https://github.com/amazon-science/spot-diff/blob/main/split_csv/1cls.csv)上逐图比较同底座 VisualAD（原始 Z0 与 Top 1%）、F 和 G。三组共享测试清单、输入分辨率和指标口径。报告包括每类及宏平均的图像 AUROC、AP、F1，像素 AUROC、AP、F1 和 VisualAD AUPRO，以及 `F−VisualAD`、`G−F`、`G−VisualAD` 的百分点差。程序校验 F 与 G 的像素热图哈希一致。
+
+在已有 VisualAD GPU 环境的机器运行。`MVTEC_ROOT` 下需要 `meta.json`，`VISA_ROOT` 下需要官方测试图片、掩码和 `split_csv/1cls.csv`。可用 `PYTHON_BIN` 覆盖 Python 路径，用 `--visa_csv` 指定 CSV 的实际位置。
+
+```bash
+git pull --ff-only
+MVTEC_ROOT=/path/to/mvtec VISA_ROOT=/path/to/visa bash experiment/run_zs_mvtec_to_visa.sh
+```
+
+带 `--prepare_only` 可先核对数据并固定清单。默认输出在 `experiment/zs_mvtec_to_visa/`。每个完成的训练阶段记录输入与权重哈希，再次运行复用通过核验的阶段。实验汇总在 `visa/comparison.json`，逐图和逐类结果在 `visa/results.json`，训练来源在 `source/summary.json` 和各阶段的 `receipt.json`。
