@@ -4,6 +4,8 @@
 >
 > 一句话：**不用任何目标域正常样本建库、也不用测试流跨图聚合**；只在源域缺陷掩码上训练两个轻量模块（局部校正头 + 跨边界传播门），把"哪些相邻 patch 可以共享异常证据"的先验迁移到目标域。每张目标图独立推理。
 
+当前模型 G 的像素定位分支见第 25 节，图像关系分支见第 27 节，跨域评估入口见第 28、29 节。前面的章节记录早期对照与迭代。
+
 ---
 
 ## 0. TL;DR
@@ -338,7 +340,7 @@ done
 
 图像级和像素级使用同一张输入图的特征，分别选择评分方式。所有拟合和配置选择在源域完成，目标域评测使用冻结的配置。
 
-![VisualAD + DINOv3 模型框架](docs/visualdinov3-model-framework.png)
+早期对标配置见[历史框架图](https://github.com/Pengzhan-debug/visualdinov3/blob/2d4b34dd1d074430593767451022b10f3279f9e1/docs/visualdinov3-model-framework.png)。
 
 - CLIP 推理默认恢复检查点中的 `ln_post`。原六组结果使用 `--legacy_ln_post` 复现。
 - A1 默认保留原图传播方式 `replace`。切换 `--propagation` 可以测试纯重采样 `resample`、相同窗口与邻居数的空间平均增量 `spatial`、DINO 相似度传播增量 `residual`。两个增量模式将网格上的变化量上采样后加回原热图。

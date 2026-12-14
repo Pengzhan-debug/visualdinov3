@@ -221,7 +221,7 @@ final = (1 − w) · z_bank + w · z_clip        # w = zero_fuse_w，默认 0.5
 
 10/15 类提升，最大赢家是 legacy 最弱的结构/纹理类（hazelnut、toothbrush、screw、cable）；回退集中在本已很强的类（zipper −10、wood −3），属于"融合把过拟合 CLIP 的好类略微拉平"。
 
-### 6.3 离线消融（`probe_test_bank.py`，MVTec，Pixel）
+### 6.3 离线消融（MVTec 像素级）
 
 | 变体 | AUROC | F1 | AP |
 |---|---:|---:|---:|
@@ -274,12 +274,9 @@ experiment/run_zeromode_fullckpt_all.sh            # mvtec mpdd btad sdd dagm dt
 experiment/run_zeromode_fullckpt_all.sh mvtec      # 子集
 ```
 
-### 离线消融（不跑 test.py，直接出 probe 报告）
-```bash
-$PY probe_test_bank.py --dataset_root /media/lenovo/sda7/pz/data/mvtec \
-  --dataset_name mvtec --checkpoint_path experiment/train_visa_stage3_6/final_model.pth \
-  --out experiment/test_bank_probe_v2
-```
+### 离线消融
+
+离线探测的运行参数见[历史复现脚本](https://github.com/Pengzhan-debug/visualdinov3/blob/2d4b34dd1d074430593767451022b10f3279f9e1/experiment/run_test_bank_probe_v2.sh)。
 
 ---
 
@@ -291,6 +288,6 @@ $PY probe_test_bank.py --dataset_root /media/lenovo/sda7/pz/data/mvtec \
 | `test.py`（`--dual_branch_mode zero`） | 阶段 A 缓存 + 阶段 C 替换像素图（:362-378, :494-526） |
 | `utils/mutual_scoring_faithful.py` | 图像级 MuSc 稀有度（原链） |
 | `utils/rscin.py` | 图像级 RsCIN 图重打分 |
-| `probe_test_bank.py` | 离线消融，输出各 bank/融合变体指标 |
+| [历史离线探测脚本](https://github.com/Pengzhan-debug/visualdinov3/blob/2d4b34dd1d074430593767451022b10f3279f9e1/probe_test_bank.py) | 离线消融，输出各 bank/融合变体指标 |
 | `experiment/run_zeromode_fullckpt_all.sh` | 跨域批量评测脚本 |
 | `experiment/eval_*_zeromode_fus*/log.txt` | 实验日志 |

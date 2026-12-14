@@ -199,7 +199,7 @@ fused  = z_d + w · z_c · agree           # w=0.5, a=1.0, τ=0.5
 
 ### 4.1 固定权重在不同域会翻车
 
-离线融合（`evaluate_dual_branch.py`，MVTec 零样本，15 类均值，Pixel-AP）：
+离线融合（MVTec 零样本，15 类均值，Pixel-AP）。[历史评估脚本](https://github.com/Pengzhan-debug/visualdinov3/blob/2d4b34dd1d074430593767451022b10f3279f9e1/evaluate_dual_branch.py)
 
 | 方案 | Pixel-AP |
 |---|---:|
@@ -287,7 +287,7 @@ VisA 域内（在样本内，仅用于比较趋势）最优 w 约 0.5，MVTec �
 - `utils/dino_memory.py`：DINOv3 特征提取（含 CLIP→DINO 归一化修正）+ 类别 patch 记忆。
 - `utils/dual_branch_fusion.py`：`GatedDualBranch`，构建记忆、正常校准、逐像素门控融合。
 - `test.py`：`--dual_branch`、`--memory_data_path/--memory_dataset`、`--dual_branch_gate_{w,a,tau}`、`--dual_branch_decouple_sample`（层级解耦）。
-- `evaluate_dual_branch.py`：离线融合对比、互补性诊断、`clip_conf` 统计。
+- 离线融合对比、互补性诊断和 `clip_conf` 统计见[历史评估脚本](https://github.com/Pengzhan-debug/visualdinov3/blob/2d4b34dd1d074430593767451022b10f3279f9e1/evaluate_dual_branch.py)。
 
 **脚本 / 日志（均在 `experiment/`）**
 - `run_visa_split_queue.sh` → `visa_split_queue.log`：等待 GPU → 训练 → legacy + 共享融合评测。

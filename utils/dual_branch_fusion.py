@@ -1,6 +1,6 @@
 """Gated fusion of the CLIP branch and a DINOv3 patch memory (inference only).
 
-Validated offline in ``evaluate_dual_branch.py``:
+The offline comparison in ``DUAL_BRANCH_METHOD.md`` uses:
 
   * CLIP maps and DINO patch-memory maps are standardized with per-class
     statistics measured on held-out *normal* images;

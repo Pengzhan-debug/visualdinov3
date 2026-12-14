@@ -7,8 +7,8 @@ compared (cosine) with every patch of the *other* test images of the same class
 do not.  This is the dense counterpart of the image-level mutual scoring already
 implemented in ``utils/mutual_scoring_faithful.py``.
 
-Validated offline in ``probe_test_bank.py``: on MVTec (cross-domain, i.e. truly
-zero-shot) this pixel branch lifts px-AP 41.5 -> 52.2 over the CLIP map.
+The MVTec offline ablation in ``ZERO_MODE_METHOD.md`` reports pixel AP of 52.2
+for the test-stream bank and 41.5 for the CLIP map.
 """
 
 from __future__ import annotations
