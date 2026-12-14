@@ -1,0 +1,185 @@
+"""Jointly fit the deployed F/G architecture from a frozen VisualAD checkpoint."""
+
+from copy import deepcopy
+import random
+
+import torch
+from torch import nn
+
+from zero_shot.correction import focal_dice_loss
+from zero_shot.dino_extractor import DINOExtractor
+from zero_shot.evidence import PatchRelationHead, patch_score, resize_logits, standardize
+from zero_shot.region_relation import RegionRelationModel, region_clues
+from zero_shot.saf_boundary import _dataset, _load, _paired_datasets, _sample_pairs
+from zero_shot.saf_full_model import fused_image_score
+from zero_shot.shared_evidence import SharedEvidenceHead, propagate_base_map
+from zero_shot.structural_map import STRUCTURE_OPERATIONS, StructuralMapHead, structure_edit
+from zero_shot.train_evidence import _rank, _training_split
+from zero_shot.train_saf_full_model import image_rank_loss, small_region_loss
+from zero_shot.train_shared_evidence import _background_term, _photometric_view
+
+
+class JointStage3Model(RegionRelationModel):
+    """Use the existing F/G inference with randomly initialized task heads."""
+
+    def __init__(self, checkpoint, device):
+        self.scorer = _load(checkpoint, device)
+        self.arms = {'frozen': self.scorer.layer_transforms}
+        self.config = {'patch_layers': [12, 18], 'patch_ratio': 0.01}
+        self.dino = DINOExtractor(layers=self.scorer.features_list, device=device)
+        self.evidence = PatchRelationHead(patch_dim=1024, layer_count=2)
+        self.head = SharedEvidenceHead(self.evidence.local_heads, StructuralMapHead([12, 18])).to(device)
+        # The deployed local output lives entirely in the shared projection.
+        self.evidence.local_heads = nn.ModuleList()
+        self.evidence.to(device)
+        self._init_clue_projection()
+
+    def save(self, path):
+        state = {name: {key: value.detach().cpu() for key, value in getattr(self, name).state_dict().items()}
+                 for name in ('head', 'evidence', 'clue_projection')}
+        torch.save({**state, 'calibration': self.calibration, 'structure_stats': self.structure_stats}, path)
+
+    def restore(self, path):
+        saved = torch.load(path, map_location='cpu')
+        for name in ('head', 'evidence', 'clue_projection'):
+            getattr(self, name).load_state_dict(saved[name])
+            getattr(self, name).requires_grad_(False).eval()
+        self.calibration = saved['calibration']
+        self.structure_stats = saved['structure_stats']
+
+
+@torch.no_grad()
+def _calibrate(model, root, entries):
+    samples = {key: [] for key in ('z0', 'patch', 'pixel', 'relation', 'structure')}
+    for item in _dataset(model.scorer, root, entries):
+        image = item['img'].unsqueeze(0)
+        _, features, tokens = model._dino_inputs(image)
+        local, structure = model.head(features)
+        _, z0, score = next(model._z0(image, model.arms))
+        samples['z0'].append(torch.tensor([score]))
+        samples['patch'].append(patch_score(local, model.config['patch_ratio']).cpu())
+        samples['pixel'].append(local.flatten().cpu())
+        samples['relation'].append(model.evidence.relation_score(tokens).cpu())
+        samples['structure'].append(resize_logits(structure, z0.shape)[0, 0, ::4, ::4].flatten().cpu())
+    stats = {}
+    for key, chunks in samples.items():
+        values = torch.cat(chunks)
+        if not torch.isfinite(values).all():
+            raise ValueError(f'Non-finite source calibration for {key}')
+        stats[key] = {'mean': values.mean().item(), 'std': values.std(unbiased=False).clamp_min(1e-3).item()}
+    model.structure_stats = {'pixel': stats.pop('structure')}
+    model.calibration = stats
+
+
+def _joint_losses(model, relation_reader, images, masks, outputs, tokens, relation, donors, settings, view_rng):
+    local, structure = outputs
+    calibration = model.calibration
+    structure_stats = model.structure_stats['pixel']
+    with torch.no_grad():
+        base = [next(model._z0(image.unsqueeze(0), model.arms)) for image in images]
+        propagated = [propagate_base_map(z0, donor) for (_, z0, _), donor in zip(base, donors)]
+        topk = local.new_tensor([score for _, _, score in base])
+        clues = torch.cat([region_clues(l[None], s[None], z0, calibration, structure_stats)
+                           for l, s, (_, z0, _) in zip(local.detach(), structure.detach(), base)])
+
+    patch = standardize(patch_score(local, model.config['patch_ratio']), calibration['patch'])
+    f_score = fused_image_score(topk, calibration['z0'], patch, standardize(relation, calibration['relation']))
+    rank_options = {'margin': settings['image_margin'], 'keep_fraction': settings['keep_teacher_gap']}
+    f_rank, f_anchor = image_rank_loss(f_score, standardize(topk, calibration['z0']), **rank_options)
+
+    # A frozen copy supplies the current relation function, preserving a gradient only to the projection.
+    relation_reader.load_state_dict(model.evidence.state_dict())
+    g_relation = relation_reader.relation_score(tokens, token_residual=model.clue_projection(clues))
+    g_score = fused_image_score(topk, calibration['z0'], patch.detach(), standardize(g_relation, calibration['relation']))
+    g_rank, g_anchor = image_rank_loss(g_score, f_score.detach(), **rank_options)
+    maps = torch.stack([model.pixel_map_from_propagated((l[None], s[None]), amap)
+                        for l, s, amap in zip(local, structure, propagated)])
+    small = small_region_loss(maps, masks, margin=settings['region_margin'],
+                              background_fraction=settings['background_fraction']).to(local)
+    view = _photometric_view(images[0], settings['photometric_span'], view_rng)
+    _, view_features, _ = model._dino_inputs(view.unsqueeze(0))
+    consistency = torch.stack([_background_term(after, before[:1].detach(), masks[0], stats)
+                               for after, before, stats in zip(model.head(view_features), outputs,
+                                                               (calibration['pixel'], structure_stats))]).mean()
+    return {'f_rank': f_rank, 'f_anchor': f_anchor, 'g_rank': g_rank, 'g_anchor': g_anchor,
+            'small_region': small, 'background_consistency': consistency}
+
+
+def fit(model, root, manifest, holdout, settings):
+    seed = settings['seed']
+    split_rng, pair_rng, edit_rng, view_rng = (random.Random(seed + offset) for offset in range(4))
+    pairs, normals = _training_split(manifest, set(holdout), settings['calibration_per_class'], split_rng)
+    groups = {cls: normal + anomaly for cls, (normal, anomaly) in pairs.items()}
+    datasets = _paired_datasets(model.scorer, root, groups)
+    classes = sorted(datasets)
+    relation_reader = deepcopy(model.evidence).requires_grad_(False).eval()
+    optimizer = torch.optim.AdamW([
+        {'params': model.head.parameters(), 'lr': settings['head_lr']},
+        {'params': model.evidence.parameters(), 'lr': settings['relation_lr']},
+        {'params': model.clue_projection.parameters(), 'lr': settings['projection_lr']},
+    ], weight_decay=0.01)
+    history = []
+    for epoch in range(settings['warmup_epochs'] + settings['joint_epochs']):
+        joint = epoch >= settings['warmup_epochs']
+        if epoch == settings['warmup_epochs']:
+            model.head.eval()
+            model.evidence.eval()
+            _calibrate(model, root, normals)
+        model.head.train()
+        model.evidence.train()
+        totals, effective_edits = {}, 0
+        for step in range(settings['steps_per_epoch']):
+            items = _sample_pairs(datasets, classes, pair_rng, settings['pairs_per_step'])
+            images = [item['img'] for item in items]
+            masks = torch.stack([item['img_mask'][0] for item in items]) > 0.5
+            extracted = [model._dino_inputs(image.unsqueeze(0)) for image in images]
+            donors = [feats[-1] for feats, _, _ in extracted]
+            features = [torch.cat(layer) for layer in zip(*(features for _, features, _ in extracted))]
+            tokens = torch.cat([regions for _, _, regions in extracted])
+            local, structure = model.head(features)
+            labels = masks[:, None].to(local)
+            size = masks.shape[-2:]
+            terms = {'local_mask': focal_dice_loss(resize_logits(local, size), labels),
+                     'structure_mask': focal_dice_loss(resize_logits(structure, size), labels)}
+            relation = model.evidence.relation_score(tokens)
+            terms['relation'] = _rank(relation[0::2], relation[1::2])
+            image, mask = structure_edit(images[0], donors[0], edit_rng.choice(STRUCTURE_OPERATIONS),
+                                         edit_rng, grid=edit_rng.choice(settings['edit_grids']))
+            if mask.sum().item() >= settings['min_edit_pixels']:
+                _, edit_features, edit_tokens = model._dino_inputs(image.unsqueeze(0))
+                _, edited_structure = model.head(edit_features)
+                terms['structure_edit'] = focal_dice_loss(resize_logits(edited_structure, size), mask[None].to(local))
+                terms['relation_edit'] = _rank(relation[0:1], model.evidence.relation_score(edit_tokens))
+                effective_edits += 1
+            loss = (0.5 * (terms['local_mask'] + terms['structure_mask']) + 0.5 * terms['relation']
+                    + settings['edit_weight'] * terms.get('structure_edit', 0.)
+                    + 0.5 * terms.get('relation_edit', 0.))
+            if joint:
+                extra = _joint_losses(model, relation_reader, images, masks, (local, structure), tokens,
+                                      relation, donors, settings, view_rng)
+                g_loss = extra['g_rank'] + settings['anchor_weight'] * extra['g_anchor']
+                if epoch == settings['warmup_epochs'] and step == 0:
+                    projected, pixel, relation_grad = torch.autograd.grad(
+                        g_loss, (model.clue_projection.weight, model.head.projections[0].weight,
+                                 model.evidence.region_projection.weight), retain_graph=True, allow_unused=True)
+                    if projected is None or pixel is not None or relation_grad is not None:
+                        raise RuntimeError('G loss must update only the region projection')
+                loss = (loss + extra['f_rank'] + settings['anchor_weight'] * extra['f_anchor'] + g_loss
+                        + settings['region_weight'] * extra['small_region']
+                        + settings['background_weight'] * extra['background_consistency'])
+                terms.update(extra)
+            if not torch.isfinite(loss):
+                raise RuntimeError('Non-finite joint stage-3 loss')
+            optimizer.zero_grad(set_to_none=True)
+            loss.backward()
+            optimizer.step()
+            for key, value in terms.items():
+                totals[key] = totals.get(key, 0.) + float(value.detach())
+        losses = {key: value / settings['steps_per_epoch'] for key, value in totals.items()}
+        history.append({'phase': 'joint' if joint else 'warmup', 'losses': losses, 'effective_edits': effective_edits})
+        print(f'Stage 3 epoch {epoch + 1}: {history[-1]}', flush=True)
+    if not any(row['effective_edits'] for row in history):
+        raise RuntimeError('Joint stage 3 did not produce usable structure edits')
+    return {'epochs': history, 'calibration_paths': [row['img_path'] for row in normals],
+            'training_counts': {cls: len(rows) for cls, rows in groups.items()},
+            'calibration': model.calibration, 'structure_stats': model.structure_stats}

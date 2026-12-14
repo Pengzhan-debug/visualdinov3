@@ -40,6 +40,9 @@ class RegionRelationModel(SharedEvidenceModel):
         self.head.load_state_dict(torch.load(f_checkpoint, map_location='cpu'))
         self.head.requires_grad_(False).eval()
         self.evidence.requires_grad_(False).eval()
+        self._init_clue_projection()
+
+    def _init_clue_projection(self):
         if self.evidence.relation_grids != (4,):
             raise ValueError('Expected F’s 4×4 relation grid')
         projection = self.evidence.region_projection
@@ -93,9 +96,9 @@ class RegionRelationModel(SharedEvidenceModel):
             yield 'frozen', self.reference_score(item), amap
         yield CANDIDATE, self.adapted_score(item), amap
 
-    def evaluate(self, root, groups, out, stats):
+    def evaluate(self, root, groups, out, stats, *, audit_fpr=True):
         return self._evaluate_predictions(root, groups, out, ('frozen', CANDIDATE), self._relation_predictions,
-                                          shared_maps=True)
+                                          shared_maps=True, audit_fpr=audit_fpr)
 
     def evaluate_transfer(self, root, groups, out, *, pixel_size=None):
         return self._evaluate_predictions(root, groups, out, (CANDIDATE,),

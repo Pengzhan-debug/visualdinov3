@@ -1008,3 +1008,20 @@ MVTEC_ROOT=/path/to/mvtec VISA_ROOT=/path/to/visa bash experiment/run_zs_mvtec_t
 ```
 
 带 `--prepare_only` 可先核对数据并固定清单。默认输出在 `experiment/zs_mvtec_to_visa/`。每个完成的训练阶段记录输入与权重哈希，再次运行复用通过核验的阶段。实验汇总在 `visa/comparison.json`，逐图和逐类结果在 `visa/results.json`，训练来源在 `source/summary.json` 和各阶段的 `receipt.json`。
+
+## 31. 第三阶段联合训练对照
+
+**VisA 作为测试集时使用 MVTec 训练。MVTec、其他工业集和医学集作为测试集时使用 VisA 训练。** 前两阶段加载对应源域的 VisualAD 检查点，第三阶段直接初始化共享局部／结构头、4×4 关系头和零初始化的区域投影。每轮 300 步，每步两个同类正常／异常对。固定在源域预热 2 轮，再联合训练 4 轮。同一来源的目标数据集复用这一次训练的结果。
+
+预热使用真实掩码、结构编辑掩码和关系排序损失。预热后用每个训练类预留的 8 张正常图计算分数尺度，并固定到训练完成和目标域评估。联合训练继续使用上述监督，并加入 F 的图像排序、小缺陷覆盖和背景一致性，以及 G 的图像排序和 F 分差保护。G 损失对局部、结构和 VisualAD 证据停止梯度，使用一份同步的冻结关系读出计算得分。首个联合训练批次检查 G 的损失只对区域投影产生梯度。A1 图传播沿用固定参数。
+
+在保存原 VisualAD 源域权重的 GPU 机器上运行。程序核对源域检查点、训练清单、目标域测试清单和归档结果的来源。各数据集沿用原测试划分和指标，医学图像级与像素级按已有标注分别评估。
+
+```bash
+git pull --ff-only
+TARGET_DATASET=visa bash experiment/run_zs_joint_stage3.sh   # MVTec → VisA
+TARGET_DATASET=mvtec bash experiment/run_zs_joint_stage3.sh  # VisA → MVTec
+TARGET_DATASET=btad bash experiment/run_zs_joint_stage3.sh   # 复用上一行的 VisA 联合权重
+```
+
+目标目录还可选 `mpdd`、`dagm`、`dtd`、`sdd`、`brain_mri`、`headct`、`OCT17`、`clinicdb`、`endo` 和 `Kvasir`。可设 `MVTEC_ROOT`、`VISA_ROOT`、`TARGET_ROOT`、`REVERSE_RUN` 和 `JOINT_RUN` 覆盖路径，以 `--checkpoint` 指定同一份源域权重的其他位置。`--prepare_only` 仅运行输入检查。默认输出按来源分到 `experiment/zs_joint_stage3/mvtec_source/` 和 `experiment/zs_joint_stage3/visa_source/`。`source/receipt.json` 记录每轮损失与校准，`<目标集>/comparison.json` 比较联合版 F/G 与归档结果。在含像素指标的测试中校验联合版 F/G 像素热图完全一致。

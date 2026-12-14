@@ -135,7 +135,8 @@ class FullModelArms:
         return self._evaluate_predictions(root, groups, out, self.arms, lambda image: self._predictions(image, stats))
 
     @torch.no_grad()
-    def _evaluate_predictions(self, root, groups, out, names, predict, *, shared_maps=False, pixel_size=None):
+    def _evaluate_predictions(self, root, groups, out, names, predict, *, shared_maps=False, pixel_size=None,
+                              audit_fpr=True):
         has_baseline = 'frozen' in names
         map_names = ('frozen',) if shared_maps else names
         per_class = {}
@@ -184,7 +185,7 @@ class FullModelArms:
                     if any(value != per_class[cls]['frozen_map_sha256'] for value in digests.values()):
                         raise ValueError(f'Expected the same final pixel heatmaps for {cls}')
                     per_class[cls]['map_sha256'] = digests
-                if has_baseline:
+                if has_baseline and audit_fpr:
                     path = Path(tmp) / f'{len(cache)}.npz'
                     np.savez(path, masks=masks, **maps)
                     cache.append(path)
@@ -193,6 +194,6 @@ class FullModelArms:
                 print(f'Full-model evaluation {cls} ({len(ds)} images)', flush=True)
             audits = {name: matched_fpr_audit(cache, [0.01, 0.04], reference_key='frozen',
                                               candidate_key='frozen' if shared_maps else name)
-                      for name in names if has_baseline and name != 'frozen'}
+                      for name in names if cache and name != 'frozen'}
         means = {name: summarize([row['metrics'][name] for row in per_class.values()]) for name in names}
         return {'means': means, 'per_class': per_class, 'matched_fpr_vs_frozen': audits}
