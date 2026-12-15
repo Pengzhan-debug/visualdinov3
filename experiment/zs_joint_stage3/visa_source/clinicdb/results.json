@@ -1,0 +1,4984 @@
+{
+  "means": {
+    "frozen": {
+      "px_auroc": 0.8424280850398971,
+      "px_f1": 0.4607942872425374,
+      "px_ap": 0.42315951216339065,
+      "px_aupro": 0.6873469113361173
+    },
+    "region_relation": {
+      "px_auroc": 0.8424280850398971,
+      "px_f1": 0.4607942872425374,
+      "px_ap": 0.42315951216339065,
+      "px_aupro": 0.6873469113361173
+    }
+  },
+  "per_class": {
+    "ClinicDB": {
+      "metrics": {
+        "frozen": {
+          "px_auroc": 0.8424280850398971,
+          "px_f1": 0.4607942872425374,
+          "px_ap": 0.42315951216339065,
+          "px_aupro": 0.6873469113361173
+        },
+        "region_relation": {
+          "px_auroc": 0.8424280850398971,
+          "px_f1": 0.4607942872425374,
+          "px_ap": 0.42315951216339065,
+          "px_aupro": 0.6873469113361173
+        }
+      },
+      "diag": [
+        {
+          "path": "ClinicDB/test/defect/1.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.7013857847979015,
+            "region_relation": 6.797558922282333
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/10.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.552301245819702,
+            "region_relation": 7.636016691997154
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/100.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.8327270402470415,
+            "region_relation": 6.825769554687527
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/101.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.718918131781413,
+            "region_relation": 7.7139597489894465
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/102.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.536175427600728,
+            "region_relation": 8.530808038079787
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/103.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.900961481403714,
+            "region_relation": 6.898059631788131
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/104.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.5479083703274865,
+            "region_relation": 7.571728809245102
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/105.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.384054773726588,
+            "region_relation": 7.396617171294174
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/106.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.107755157649449,
+            "region_relation": 7.341522946869896
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/107.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.928808210614816,
+            "region_relation": 8.953118018484544
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/108.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.411007387020657,
+            "region_relation": 8.462991052844004
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/109.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.191237494084865,
+            "region_relation": 8.325548390711406
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/11.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.161438327878525,
+            "region_relation": 6.207748756991949
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/110.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.081467211966029,
+            "region_relation": 8.111374265489488
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/111.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.797313355734663,
+            "region_relation": 7.830229789580649
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/112.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.252475470724281,
+            "region_relation": 7.303912807927734
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/113.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.244975326211478,
+            "region_relation": 7.288489351705873
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/114.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.58534610931112,
+            "region_relation": 7.59642573980091
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/115.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 3.800244898619705,
+            "region_relation": 3.864326542334495
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/116.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.493081512333857,
+            "region_relation": 5.539178762997619
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/117.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.093990941727657,
+            "region_relation": 6.220777647811939
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/118.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.763320473058093,
+            "region_relation": 6.245850969849287
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/119.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.145961627724738,
+            "region_relation": 5.2100018462265965
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/12.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.9852322682698755,
+            "region_relation": 8.012588241513223
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/120.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.5007558975919135,
+            "region_relation": 5.7065095503239505
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/121.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.951075011683446,
+            "region_relation": 7.067539375139656
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/122.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.628933494605096,
+            "region_relation": 6.894287201701
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/123.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.45929223969107,
+            "region_relation": 7.664257939144022
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/124.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.544157548825199,
+            "region_relation": 8.588300484370459
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/125.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.9035015885611895,
+            "region_relation": 6.962264261835088
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/126.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.648206745022821,
+            "region_relation": 7.672645334195737
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/127.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.217881406792879,
+            "region_relation": 6.413986683591646
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/128.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.00116156844987,
+            "region_relation": 6.243130339353715
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/129.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.692726425449101,
+            "region_relation": 6.967483857626579
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/13.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 4.709521596581687,
+            "region_relation": 5.037346071498619
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/130.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.898136760580678,
+            "region_relation": 7.938561312524296
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/131.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.59774485780303,
+            "region_relation": 6.711062384548351
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/132.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.025752615824125,
+            "region_relation": 7.060283556994875
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/133.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.716436629360893,
+            "region_relation": 6.803340068467276
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/134.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.298365765539258,
+            "region_relation": 6.633321496714105
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/135.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 2.5890133606545143,
+            "region_relation": 2.9313388793052413
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/136.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 4.706834328927606,
+            "region_relation": 5.037925343281106
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/137.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.958570055541598,
+            "region_relation": 6.098576111961527
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/138.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.592812620768009,
+            "region_relation": 6.969652402906358
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/139.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.541051181378123,
+            "region_relation": 8.869859841345786
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/14.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.328970458541837,
+            "region_relation": 6.5101087252100545
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/140.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.304606910532161,
+            "region_relation": 8.413164370967554
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/141.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.393566549012561,
+            "region_relation": 8.411373876177798
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/142.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.259747225278904,
+            "region_relation": 9.261430326300406
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/143.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.803486474033563,
+            "region_relation": 6.875301384568217
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/144.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.896426718049144,
+            "region_relation": 6.188578839231878
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/145.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.731312640627216,
+            "region_relation": 7.82188046261124
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/146.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.029598408570628,
+            "region_relation": 8.06804584807889
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/147.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.148097582286615,
+            "region_relation": 8.292521543517458
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/148.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.212973836595334,
+            "region_relation": 7.41558616701171
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/149.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.36896228356314,
+            "region_relation": 8.480805247574786
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/15.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 4.588945294408443,
+            "region_relation": 5.28906155399954
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/150.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.586578246707942,
+            "region_relation": 8.753076802777002
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/151.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.705136685139729,
+            "region_relation": 6.800802700009363
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/152.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 2.9180826736153556,
+            "region_relation": 2.9791504985919484
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/153.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.422554271194404,
+            "region_relation": 5.4293594383979285
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/154.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.494398182918529,
+            "region_relation": 5.497581804680511
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/155.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.4233481369218355,
+            "region_relation": 6.426254761196701
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/156.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.047518927990266,
+            "region_relation": 8.056733684162202
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/157.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.861003355678632,
+            "region_relation": 8.85557228161768
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/158.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.430750114204036,
+            "region_relation": 9.428430302279883
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/159.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.850571427800831,
+            "region_relation": 7.854081004119758
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/16.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.560395386656694,
+            "region_relation": 9.608350854014802
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/160.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.160455943883733,
+            "region_relation": 8.159439613943748
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/161.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.987325729273271,
+            "region_relation": 7.98995535606102
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/162.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.293447433801164,
+            "region_relation": 7.292465871450604
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/163.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.674948040490259,
+            "region_relation": 8.672482029843845
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/164.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.950440732052874,
+            "region_relation": 7.950844560630232
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/165.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.773863904702784,
+            "region_relation": 7.794781821517594
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/166.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.991863615328054,
+            "region_relation": 6.997765228698875
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/167.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.626784137506712,
+            "region_relation": 8.625481597004658
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/168.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.316758207478254,
+            "region_relation": 6.327951152065105
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/169.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.577715451266619,
+            "region_relation": 7.583092860847181
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/17.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.328116894201079,
+            "region_relation": 6.397651266065397
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/170.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.965904148804015,
+            "region_relation": 8.983725530952208
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/171.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.506754086306222,
+            "region_relation": 8.52359168689602
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/172.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.088695176180757,
+            "region_relation": 8.097175509056552
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/173.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.471290503071706,
+            "region_relation": 5.531278649811915
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/174.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.378126932722034,
+            "region_relation": 5.418688201318071
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/175.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.5851417951582185,
+            "region_relation": 5.611401546979499
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/176.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.532905762416005,
+            "region_relation": 5.549336373738498
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/177.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.541639085913568,
+            "region_relation": 5.5914878065503375
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/178.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.376128006952288,
+            "region_relation": 7.407140696718935
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/179.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.947685440954446,
+            "region_relation": 7.964115312540994
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/18.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.71996996511079,
+            "region_relation": 6.761283814157986
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/180.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.923458398406025,
+            "region_relation": 6.948716346011335
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/181.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.268034058238976,
+            "region_relation": 7.2863717088282
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/182.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.156981347995517,
+            "region_relation": 7.159858786324908
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/183.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.019493502913488,
+            "region_relation": 7.044458178840887
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/184.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.681341465303404,
+            "region_relation": 6.696567383014774
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/185.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.712497525044599,
+            "region_relation": 7.7371075312106345
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/186.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.751933793855429,
+            "region_relation": 6.772566172595392
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/187.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.690096353309488,
+            "region_relation": 7.693943787209205
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/188.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.114545706957063,
+            "region_relation": 9.11650869716074
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/189.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.85070966621711,
+            "region_relation": 5.8697499987055535
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/19.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.32972788028899,
+            "region_relation": 7.401785222467503
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/190.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.522125784012463,
+            "region_relation": 6.550818258362623
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/191.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.594847148029643,
+            "region_relation": 5.665832142082502
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/192.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.888978980533413,
+            "region_relation": 6.921624872769622
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/193.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.082655970622852,
+            "region_relation": 7.107737323083426
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/194.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.903344641031452,
+            "region_relation": 6.922308982463705
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/195.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.412502507490891,
+            "region_relation": 7.444683173066291
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/196.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.74925208040737,
+            "region_relation": 7.765557407360235
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/197.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.881870044130519,
+            "region_relation": 7.896923805112824
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/198.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.135865153167289,
+            "region_relation": 7.138565592859611
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/199.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.155271411371389,
+            "region_relation": 7.176924423969563
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/2.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.402530844134885,
+            "region_relation": 5.496331715691776
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/20.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.541410937770307,
+            "region_relation": 5.751653375466551
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/200.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.154141596715942,
+            "region_relation": 8.21596159865136
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/201.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.22505234213011,
+            "region_relation": 9.24768234416573
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/202.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.043463996008605,
+            "region_relation": 8.091979914218287
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/203.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.843736437371481,
+            "region_relation": 7.867844162830725
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/204.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.163913479650571,
+            "region_relation": 7.18383631712164
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/205.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.963074099565889,
+            "region_relation": 8.011243754104495
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/206.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 4.041201792112669,
+            "region_relation": 4.625967797829752
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/207.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.661883984208595,
+            "region_relation": 6.089942410705506
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/208.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.905293445798848,
+            "region_relation": 7.2495824253943075
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/209.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 4.665935763024082,
+            "region_relation": 5.708379029143886
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/21.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.17933314990238,
+            "region_relation": 9.182226795173843
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/210.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.913423643076076,
+            "region_relation": 7.917464551549824
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/211.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.236718931651305,
+            "region_relation": 9.252503820742358
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/212.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.865902908740781,
+            "region_relation": 7.9305949018590844
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/213.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.47778226123108,
+            "region_relation": 9.506474264840186
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/214.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.066942256603204,
+            "region_relation": 7.215412775200468
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/215.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.76862852537811,
+            "region_relation": 7.815289992821895
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/216.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.342667441144542,
+            "region_relation": 8.435129323391894
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/217.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.646153410250975,
+            "region_relation": 8.684878317987408
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/218.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.922311522211815,
+            "region_relation": 7.999316218391838
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/219.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.082124582419324,
+            "region_relation": 8.263959949342812
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/22.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.944361465951395,
+            "region_relation": 9.946058890950745
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/220.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.685984780756677,
+            "region_relation": 7.781831223948217
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/221.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.4728188629083085,
+            "region_relation": 7.643170703515924
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/222.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.7736172897058236,
+            "region_relation": 7.907663966102484
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/223.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.286216655477734,
+            "region_relation": 8.396463874558133
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/224.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.281027114188616,
+            "region_relation": 7.507774809289096
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/225.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.434721820797995,
+            "region_relation": 6.948367830652219
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/226.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.774673013416379,
+            "region_relation": 6.047563419316889
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/227.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.213349913973259,
+            "region_relation": 7.685742329635459
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/228.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.991685364018336,
+            "region_relation": 7.014371989478124
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/229.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.5835196078914535,
+            "region_relation": 7.593692860102205
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/23.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.78863065167504,
+            "region_relation": 7.801884298859056
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/230.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.05119331920775,
+            "region_relation": 8.074836087001072
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/231.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.191451625946256,
+            "region_relation": 8.198423166488729
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/232.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.667527750353855,
+            "region_relation": 7.685722631905655
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/233.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.80926813101058,
+            "region_relation": 6.862137260760331
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/234.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.425155554317231,
+            "region_relation": 7.482973853783996
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/235.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.711843981286485,
+            "region_relation": 7.836900646741105
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/236.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 10.06471444440568,
+            "region_relation": 10.100592444732644
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/237.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.53590207608846,
+            "region_relation": 8.614975880955935
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/238.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.200589868727781,
+            "region_relation": 7.294275879466999
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/239.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.04803654927629,
+            "region_relation": 8.148880379518728
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/24.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.592580052996024,
+            "region_relation": 6.655228559190069
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/240.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.95311723069033,
+            "region_relation": 9.012901479304553
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/241.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.040305737914712,
+            "region_relation": 9.071110091139703
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/242.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.011217030954196,
+            "region_relation": 8.036623194743436
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/243.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.594367531715912,
+            "region_relation": 8.783531126404903
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/244.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.964413997088643,
+            "region_relation": 8.023650572108528
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/245.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.440729727076907,
+            "region_relation": 7.5762874822634485
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/246.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.985096226073874,
+            "region_relation": 8.03787921021037
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/247.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.373451832113195,
+            "region_relation": 7.662809634387292
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/248.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.865643868938946,
+            "region_relation": 7.191979927885411
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/249.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.994274518893492,
+            "region_relation": 8.112727696062738
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/25.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.676307620291715,
+            "region_relation": 7.768773268467516
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/250.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.335659143718382,
+            "region_relation": 5.838742968376484
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/251.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.7383542878038645,
+            "region_relation": 5.971581195550924
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/252.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.9761508440055096,
+            "region_relation": 7.052666776471922
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/253.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.338736128745072,
+            "region_relation": 9.38403453183674
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/254.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.590382152548389,
+            "region_relation": 7.604483066384551
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/255.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.886866662563487,
+            "region_relation": 7.962248848820794
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/256.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.999647130842382,
+            "region_relation": 7.025364925210718
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/257.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.757156128938457,
+            "region_relation": 8.833468634019939
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/258.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.922505354621581,
+            "region_relation": 9.004417391813352
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/259.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.430663564774356,
+            "region_relation": 9.602421643413802
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/26.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.715712922495168,
+            "region_relation": 5.7281568950628
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/260.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 10.67069084708632,
+            "region_relation": 10.759998024522275
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/261.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.799609953753615,
+            "region_relation": 9.904978345280519
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/262.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.555424101906041,
+            "region_relation": 9.98287634842022
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/263.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.238328454962833,
+            "region_relation": 6.476983007086006
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/264.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.878911375618895,
+            "region_relation": 7.073990705910389
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/265.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.738608942338432,
+            "region_relation": 8.849959242210574
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/266.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.120965080452653,
+            "region_relation": 9.235436124531432
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/267.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.21672078419914,
+            "region_relation": 9.22717896924624
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/268.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.957486823115392,
+            "region_relation": 6.9962210111755025
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/269.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.694322720221589,
+            "region_relation": 6.914038956168035
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/27.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.519949464387355,
+            "region_relation": 6.526507223541571
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/270.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.530358994978253,
+            "region_relation": 7.569404342876405
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/271.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.311985132549824,
+            "region_relation": 8.3326214789644
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/272.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.210837338699703,
+            "region_relation": 8.25365345695416
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/273.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.426319841469298,
+            "region_relation": 7.469238110532915
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/274.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.81932582816029,
+            "region_relation": 8.857039247864744
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/275.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.305653070115232,
+            "region_relation": 9.528848822201741
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/276.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.34704545125717,
+            "region_relation": 8.452387481284934
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/277.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.696384595296944,
+            "region_relation": 9.799269424260913
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/278.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.266563170516518,
+            "region_relation": 9.269247941256545
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/279.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.836925424733836,
+            "region_relation": 6.8404323783525935
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/28.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.656077756817545,
+            "region_relation": 8.648384570236166
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/280.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.313736651464658,
+            "region_relation": 7.3300313531194
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/281.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.654779840591598,
+            "region_relation": 8.673801814178855
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/282.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.369665872072913,
+            "region_relation": 8.377094434932076
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/283.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.692085467613026,
+            "region_relation": 7.712299693797783
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/284.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.8934134122384085,
+            "region_relation": 6.893109515262375
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/285.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.864912904810957,
+            "region_relation": 8.867217787518761
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/286.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.28351738928441,
+            "region_relation": 8.288053988090168
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/287.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.450911642178064,
+            "region_relation": 6.473471638293778
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/288.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.488917807268603,
+            "region_relation": 7.515916286304251
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/289.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.453450398283097,
+            "region_relation": 7.458708172386704
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/29.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.3871595599357205,
+            "region_relation": 7.3911074634265415
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/290.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.488687341804099,
+            "region_relation": 6.504152732215548
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/291.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.5432814338915,
+            "region_relation": 7.581453086389645
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/292.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.624089003146112,
+            "region_relation": 6.632788499607855
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/293.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.119122810085598,
+            "region_relation": 7.125071699308189
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/294.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.394643931810716,
+            "region_relation": 7.425217083928469
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/295.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.843849082838215,
+            "region_relation": 8.87031266553676
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/296.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.48858745952863,
+            "region_relation": 6.512843132176913
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/297.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.054158285298172,
+            "region_relation": 7.065364545132036
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/298.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.2311591505655635,
+            "region_relation": 7.749777833565241
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/299.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.680126345922547,
+            "region_relation": 6.890492117775473
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/3.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.12609232257459,
+            "region_relation": 6.248969994929535
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/30.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.956960537857437,
+            "region_relation": 6.957021330702388
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/300.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.012976177082567,
+            "region_relation": 8.111907857155378
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/301.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.678856823470287,
+            "region_relation": 8.703227760428577
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/302.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.658066325519406,
+            "region_relation": 7.193766856468243
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/303.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 3.8677991066005197,
+            "region_relation": 4.163645670839761
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/304.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.113272162865754,
+            "region_relation": 7.781413336225496
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/305.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.895232402138298,
+            "region_relation": 8.155274670650206
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/306.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.252706792679708,
+            "region_relation": 8.286694229676902
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/307.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.795009695107712,
+            "region_relation": 5.8203697935221825
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/308.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.443523817511779,
+            "region_relation": 6.527897830426626
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/309.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.301948447454787,
+            "region_relation": 8.316438126154514
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/31.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.162229175818283,
+            "region_relation": 6.156703953546124
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/310.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 4.950357427784537,
+            "region_relation": 5.331405971207474
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/311.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.55794046009451,
+            "region_relation": 7.591739600669289
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/312.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.894715717439084,
+            "region_relation": 6.341863836986599
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/313.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.236302432561742,
+            "region_relation": 7.370164443966991
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/314.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.328996401145251,
+            "region_relation": 7.481744678216174
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/315.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.79191409152696,
+            "region_relation": 8.849328495167645
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/316.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.058188489988527,
+            "region_relation": 9.161381183603147
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/317.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.434309185594467,
+            "region_relation": 9.514155207540012
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/318.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 4.906937311062929,
+            "region_relation": 4.912082107313086
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/319.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.289072187408969,
+            "region_relation": 6.292810274886242
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/32.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.562983688744671,
+            "region_relation": 7.563060352288082
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/320.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.5364858490735145,
+            "region_relation": 5.541932726584203
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/321.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.49366887560966,
+            "region_relation": 7.494266716750827
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/322.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.724659340206971,
+            "region_relation": 7.731868268739131
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/323.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.158976360610952,
+            "region_relation": 8.179575518482102
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/324.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.788571627336548,
+            "region_relation": 8.79386766596314
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/325.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.06176457114133,
+            "region_relation": 8.0728248339991
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/326.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.263533362932992,
+            "region_relation": 7.278134002024499
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/327.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.999168487235645,
+            "region_relation": 9.004764522412376
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/328.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.298878201583557,
+            "region_relation": 8.29970690758835
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/329.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.865381666670214,
+            "region_relation": 7.88165269677471
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/33.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.859453101386711,
+            "region_relation": 6.854036620298498
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/330.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.293256598563133,
+            "region_relation": 8.292846246859712
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/331.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.807335293610492,
+            "region_relation": 8.809556384410323
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/332.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.427552481156502,
+            "region_relation": 7.435521454747995
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/333.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.283536167456093,
+            "region_relation": 8.283927420522382
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/334.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.541253554453709,
+            "region_relation": 7.5437778024936275
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/335.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.451803471569853,
+            "region_relation": 6.453483949891185
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/336.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.767415596991003,
+            "region_relation": 6.777426847029755
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/337.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.102305513214622,
+            "region_relation": 7.117786976070699
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/338.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.360721735807891,
+            "region_relation": 8.365895852500968
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/339.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.910419201815035,
+            "region_relation": 6.914406445808396
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/34.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.085564629918758,
+            "region_relation": 6.087631317652208
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/340.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.268771134996675,
+            "region_relation": 6.269710061657303
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/341.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.131937687659869,
+            "region_relation": 5.134786141789952
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/342.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.247846609671859,
+            "region_relation": 7.255238320231205
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/343.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.924015031082535,
+            "region_relation": 6.058816708884357
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/344.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.010127868227393,
+            "region_relation": 6.212565957204312
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/345.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 10.513712025728406,
+            "region_relation": 10.55741481838627
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/346.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.906296059749712,
+            "region_relation": 7.151523501989616
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/347.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.695537535046291,
+            "region_relation": 7.805959668053369
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/348.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.8886031551036675,
+            "region_relation": 7.967768956223238
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/349.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.9484437284122675,
+            "region_relation": 8.068844092335453
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/35.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.969394023935804,
+            "region_relation": 6.972077785944997
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/350.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.364396297530399,
+            "region_relation": 7.403160949261707
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/351.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.150096629387154,
+            "region_relation": 8.19555710189954
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/352.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.743290495774746,
+            "region_relation": 5.96857775037323
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/353.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.806515414690726,
+            "region_relation": 5.92566562486652
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/354.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.193453552836606,
+            "region_relation": 5.336792792176893
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/355.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.527249676652705,
+            "region_relation": 9.597253511847338
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/356.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.733209932377891,
+            "region_relation": 9.75071242108498
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/357.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 10.132231745459801,
+            "region_relation": 10.175315446380255
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/358.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.084327508686792,
+            "region_relation": 7.2127758634501635
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/359.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 4.802573115945061,
+            "region_relation": 4.88249412021596
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/36.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.292006665060621,
+            "region_relation": 6.310378612498212
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/360.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.216495937987447,
+            "region_relation": 7.327346983345298
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/361.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.653170953028079,
+            "region_relation": 8.718048485371183
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/362.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.853591442467978,
+            "region_relation": 7.959400582120776
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/363.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.303073552275624,
+            "region_relation": 7.339982744510198
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/364.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.417168283208931,
+            "region_relation": 6.442456223744383
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/365.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.051096741256148,
+            "region_relation": 6.084079549591035
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/366.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.909025576127927,
+            "region_relation": 5.959363463970643
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/367.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.27804878305733,
+            "region_relation": 6.303474314478589
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/368.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.066682030250568,
+            "region_relation": 7.077661325646701
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/369.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.009988933993522,
+            "region_relation": 7.032094732238882
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/37.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.599077986145434,
+            "region_relation": 5.607882995852451
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/370.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.431412080436488,
+            "region_relation": 6.442720087587179
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/371.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.273118188951558,
+            "region_relation": 6.337837552299834
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/372.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.9497036984528995,
+            "region_relation": 6.004005293236174
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/373.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.454125340854717,
+            "region_relation": 6.512883777459112
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/374.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.841586030117245,
+            "region_relation": 5.877639482360666
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/375.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.330215548069746,
+            "region_relation": 5.396568920872252
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/376.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.699422468665615,
+            "region_relation": 6.714425591360035
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/377.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.415172041827532,
+            "region_relation": 6.479095180303882
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/378.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.983687486460335,
+            "region_relation": 6.011374861407132
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/379.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.357255782706677,
+            "region_relation": 6.42403853860101
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/38.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.077024570571766,
+            "region_relation": 7.103282237682655
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/380.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 4.566664968519496,
+            "region_relation": 4.59438247089388
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/381.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 4.962718282345483,
+            "region_relation": 4.9706343984412555
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/382.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.408607224497158,
+            "region_relation": 6.410267191958191
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/383.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.892696191512081,
+            "region_relation": 5.912651241121127
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/384.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.001661372840577,
+            "region_relation": 5.108910576632518
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/385.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 4.878787799609274,
+            "region_relation": 5.118006097771413
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/386.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 4.696467091996254,
+            "region_relation": 4.768714815307574
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/387.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.1125135641932795,
+            "region_relation": 5.185023086780478
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/388.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.102412817836971,
+            "region_relation": 6.159055004399587
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/389.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.448185101403647,
+            "region_relation": 6.142466626478241
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/39.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.596006676206412,
+            "region_relation": 7.607560477437077
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/390.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 3.3501848841752797,
+            "region_relation": 4.035460897477346
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/391.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.440737367741247,
+            "region_relation": 5.584164366664124
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/392.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 4.947546682313158,
+            "region_relation": 5.2944649524527545
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/393.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.1649998679790246,
+            "region_relation": 5.502640638888787
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/394.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 4.269381848545196,
+            "region_relation": 4.494415373714476
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/395.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.342811470534496,
+            "region_relation": 6.58029253245369
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/396.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.074868640183774,
+            "region_relation": 7.209871257167801
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/397.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.603287761358751,
+            "region_relation": 5.740611669738823
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/398.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 4.635779985707364,
+            "region_relation": 5.110537942424876
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/399.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.668466258530782,
+            "region_relation": 5.923172071934004
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/4.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.236837587872832,
+            "region_relation": 6.331128635366502
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/40.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.890045759744519,
+            "region_relation": 7.891154556677654
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/400.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.078303501693646,
+            "region_relation": 6.329193555345348
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/401.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 4.109161896516796,
+            "region_relation": 5.055733164930589
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/402.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.539071569560266,
+            "region_relation": 5.751335503848581
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/403.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.085545722184829,
+            "region_relation": 5.842394954113635
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/404.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 3.6025931514721874,
+            "region_relation": 5.040968406201941
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/405.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 4.286902397346479,
+            "region_relation": 5.850040642360608
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/406.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 4.524672886376072,
+            "region_relation": 5.550733086020044
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/407.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 3.990088614159717,
+            "region_relation": 5.3643187087564765
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/408.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 3.5373065561798827,
+            "region_relation": 4.741768697200319
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/409.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.66985840033374,
+            "region_relation": 6.780605680913096
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/41.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.643988570919213,
+            "region_relation": 6.640977845622241
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/410.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.283283839941941,
+            "region_relation": 7.377253976532838
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/411.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.98159191079484,
+            "region_relation": 7.005480136424525
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/412.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.1901724403190155,
+            "region_relation": 7.211510728896867
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/413.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.716136537614907,
+            "region_relation": 6.720699363422357
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/414.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.649085515405787,
+            "region_relation": 7.713949598004434
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/415.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.637181379073016,
+            "region_relation": 7.6660570389426965
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/416.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.211198491966533,
+            "region_relation": 7.249496773808752
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/417.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.933719767697353,
+            "region_relation": 8.93897518809568
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/418.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.140533107429944,
+            "region_relation": 8.250951810752184
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/419.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.724078620345326,
+            "region_relation": 7.80965947883041
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/42.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.083443608685563,
+            "region_relation": 9.082823104724984
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/420.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.950565301019779,
+            "region_relation": 7.989538692785079
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/421.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.857069609358509,
+            "region_relation": 7.891269081577086
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/422.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.801721818416535,
+            "region_relation": 7.811320699290198
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/423.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.98374048364266,
+            "region_relation": 7.007889499817391
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/424.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 4.667683469557062,
+            "region_relation": 4.956796419233296
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/425.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.6009724782858825,
+            "region_relation": 7.684509849846707
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/426.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.164717445986055,
+            "region_relation": 8.187178451982557
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/427.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.633901729509423,
+            "region_relation": 6.891558551344223
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/428.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.610311292227012,
+            "region_relation": 7.6187653308523915
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/429.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.088276145285619,
+            "region_relation": 7.226059833179995
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/43.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.0550568253494985,
+            "region_relation": 7.056760907972355
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/430.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.718629461082312,
+            "region_relation": 6.785966144702158
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/431.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.789497001855579,
+            "region_relation": 7.911952217737091
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/432.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.712006995689501,
+            "region_relation": 6.779044556992596
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/433.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.247663223386887,
+            "region_relation": 7.321479724891812
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/434.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.477364772488738,
+            "region_relation": 6.556554245158555
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/435.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.623716436758814,
+            "region_relation": 7.692428222252067
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/436.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.37708842011774,
+            "region_relation": 8.435005373460106
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/437.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.835118518358441,
+            "region_relation": 7.894305732816163
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/438.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.527685185025977,
+            "region_relation": 8.634834322719147
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/439.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.9563053815289075,
+            "region_relation": 6.974249896087617
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/44.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.987281238042098,
+            "region_relation": 7.98946245034961
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/440.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.760944169041422,
+            "region_relation": 6.782889444586673
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/441.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.404088626717746,
+            "region_relation": 8.410495950480197
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/442.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.570819376571341,
+            "region_relation": 6.658645266401391
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/443.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.906708090254485,
+            "region_relation": 7.108719486088466
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/444.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.516958612746312,
+            "region_relation": 7.562316261962316
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/445.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.17373581009528,
+            "region_relation": 8.185196001104515
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/446.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.365279204934993,
+            "region_relation": 9.396613007350581
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/447.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.915328973457806,
+            "region_relation": 7.967813844008386
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/448.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.912502220570409,
+            "region_relation": 5.9233893852170025
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/449.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.570215630874788,
+            "region_relation": 6.690805098205057
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/45.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.697789321917853,
+            "region_relation": 5.6972051995160315
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/450.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.204050085227431,
+            "region_relation": 6.37516486258944
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/451.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.182225447245558,
+            "region_relation": 6.344407711323086
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/452.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.11320793896668,
+            "region_relation": 6.541449147490779
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/453.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.732113119974246,
+            "region_relation": 6.088374524096633
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/454.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.394270120262832,
+            "region_relation": 5.615993327077334
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/455.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.531722314311154,
+            "region_relation": 6.5956217812372575
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/456.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.9948236311074306,
+            "region_relation": 7.034574014610081
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/457.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.951206610911646,
+            "region_relation": 8.022912511267466
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/458.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.444906259302879,
+            "region_relation": 6.551318082004851
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/459.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.5842614933921775,
+            "region_relation": 5.660499688635527
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/46.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.965043775000284,
+            "region_relation": 6.967695661115111
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/460.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.107990609097069,
+            "region_relation": 7.229410194655298
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/461.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.010351658125019,
+            "region_relation": 6.170771803932354
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/462.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.227797353040662,
+            "region_relation": 7.280616651487196
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/463.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.577183105677977,
+            "region_relation": 7.642852155482449
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/464.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.038446739839776,
+            "region_relation": 6.2787300560168395
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/465.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.895376219166911,
+            "region_relation": 6.9448432360559575
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/466.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.876178668870054,
+            "region_relation": 6.036703924430329
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/467.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.360854539228703,
+            "region_relation": 6.4210342103299975
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/468.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.487218481678406,
+            "region_relation": 7.492143172860504
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/469.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.229698999616187,
+            "region_relation": 6.280167686223758
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/47.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.129249187609927,
+            "region_relation": 8.123816297833475
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/470.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 4.833572644792322,
+            "region_relation": 5.060608635165264
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/471.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.7296822090162856,
+            "region_relation": 5.7592273971650965
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/472.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.797176122242773,
+            "region_relation": 6.808026636335718
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/473.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.078737505795393,
+            "region_relation": 7.094206460389123
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/474.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.096587287829919,
+            "region_relation": 7.120017011671023
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/475.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.484243817594285,
+            "region_relation": 7.483703070618342
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/476.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.611609218097426,
+            "region_relation": 6.639402173538221
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/477.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.534275093246599,
+            "region_relation": 6.548062695285607
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/478.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.739841340521026,
+            "region_relation": 6.755487764492882
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/479.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.178183155270508,
+            "region_relation": 7.193589434055062
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/48.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.626769929018398,
+            "region_relation": 7.6264851979282176
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/480.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.176721225020038,
+            "region_relation": 7.201393839746526
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/481.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.90772885038937,
+            "region_relation": 8.933709654510587
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/482.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.823150367143011,
+            "region_relation": 8.855583282675726
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/483.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.24497092635483,
+            "region_relation": 8.294281522715828
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/484.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.789111545393308,
+            "region_relation": 9.792716278654277
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/485.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.32454318833668,
+            "region_relation": 8.350119693139483
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/486.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.970705727593485,
+            "region_relation": 6.983724743985428
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/487.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.844730641555929,
+            "region_relation": 7.929448631685295
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/488.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.924949442778726,
+            "region_relation": 7.992486998332055
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/489.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.509607269341364,
+            "region_relation": 8.522509609200132
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/49.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 4.13810330047768,
+            "region_relation": 4.134680609507953
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/490.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.967607080776241,
+            "region_relation": 5.987338730129836
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/491.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.646074698646203,
+            "region_relation": 8.70293678853071
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/492.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.26050429819583,
+            "region_relation": 8.301810010147628
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/493.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.67537700311465,
+            "region_relation": 8.735302474045685
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/494.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.99359384506287,
+            "region_relation": 8.007610832493613
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/495.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.803592228122664,
+            "region_relation": 7.874255222684058
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/496.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.617373711356128,
+            "region_relation": 7.749655714031148
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/497.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.310571633816007,
+            "region_relation": 8.314313487221728
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/498.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.0865862809819635,
+            "region_relation": 7.32421737480059
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/499.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.0199659487282,
+            "region_relation": 9.132183689869173
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/5.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.028274581580202,
+            "region_relation": 6.125696998578635
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/50.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.629728122333609,
+            "region_relation": 5.63069179652404
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/500.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.234796370670328,
+            "region_relation": 9.258682713335789
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/501.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.966553799338863,
+            "region_relation": 9.069375347255159
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/502.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.994740670329646,
+            "region_relation": 10.137716363077228
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/503.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.08579306156156,
+            "region_relation": 9.250035624743921
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/504.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 10.606120812711444,
+            "region_relation": 11.019031733507177
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/505.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.83440565478292,
+            "region_relation": 10.014254158206317
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/506.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.133073920965959,
+            "region_relation": 8.127714332296803
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/507.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.7960793808495,
+            "region_relation": 7.799739527057637
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/508.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 10.347879535289836,
+            "region_relation": 10.354115711054055
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/509.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.10253444326385,
+            "region_relation": 8.183241921341944
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/51.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.747068616489271,
+            "region_relation": 6.894490593008573
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/510.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.887910277708945,
+            "region_relation": 8.022752573739032
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/511.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.829429769232474,
+            "region_relation": 8.917890554249674
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/512.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 10.931225737911038,
+            "region_relation": 11.461497145011872
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/513.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.767396560559473,
+            "region_relation": 8.341022983550843
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/514.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.828672625925268,
+            "region_relation": 9.86029364763376
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/515.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.485328948804904,
+            "region_relation": 9.542061383152834
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/516.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.828250596559752,
+            "region_relation": 9.997993230992133
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/517.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 10.487527016482892,
+            "region_relation": 10.615779542966951
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/518.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 10.496710695139177,
+            "region_relation": 10.673392187234997
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/519.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 10.676387259764041,
+            "region_relation": 10.71660159220178
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/52.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.445105833496533,
+            "region_relation": 5.744971248628612
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/520.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.763189078578309,
+            "region_relation": 9.806862147300922
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/521.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 10.368036755328864,
+            "region_relation": 10.51533526319404
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/522.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 10.1090477098209,
+            "region_relation": 10.135687349674402
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/523.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.361120448909125,
+            "region_relation": 9.458916365311161
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/524.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.98717163990271,
+            "region_relation": 9.062939564831078
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/525.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 10.769132791141491,
+            "region_relation": 10.975700018915806
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/526.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.931348391807912,
+            "region_relation": 10.0805798296979
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/527.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.395852821768017,
+            "region_relation": 8.331961264972874
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/528.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.361077555804576,
+            "region_relation": 8.550352716123848
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/529.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.326295558405638,
+            "region_relation": 9.325609486940825
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/53.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.486077646281711,
+            "region_relation": 6.558831752471882
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/530.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.473671753543272,
+            "region_relation": 8.486712827516126
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/531.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.936904701758323,
+            "region_relation": 8.931330387918893
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/532.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.812854444116473,
+            "region_relation": 9.813704198971344
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/533.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.01273360252367,
+            "region_relation": 9.010052126971036
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/534.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 10.5448236744908,
+            "region_relation": 10.544165443997015
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/535.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.596808171031547,
+            "region_relation": 9.596731103995802
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/536.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.093049734683657,
+            "region_relation": 9.0886440691402
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/537.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.382131070531436,
+            "region_relation": 9.381447352771902
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/538.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.183795628921832,
+            "region_relation": 8.178953855414317
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/539.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 10.0903300907288,
+            "region_relation": 10.088489358702248
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/54.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.034957194788547,
+            "region_relation": 6.123452209405393
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/540.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.744862439512774,
+            "region_relation": 7.752919374433025
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/541.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.274177835959422,
+            "region_relation": 9.266245042180522
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/542.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.033600494261524,
+            "region_relation": 9.02832368876951
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/543.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.739671877868126,
+            "region_relation": 8.741120617092443
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/544.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.210253261394984,
+            "region_relation": 8.214266328897704
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/545.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.667332899861245,
+            "region_relation": 9.664718269538566
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/546.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.920325747730296,
+            "region_relation": 8.91511585471696
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/547.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.359963762096083,
+            "region_relation": 8.367530521079553
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/548.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.529686532628512,
+            "region_relation": 8.549424301615835
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/549.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.838708302588907,
+            "region_relation": 8.840297389896646
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/55.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.875476098205216,
+            "region_relation": 5.95412717760437
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/550.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.63109200719193,
+            "region_relation": 7.65345462830772
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/551.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.777177677181072,
+            "region_relation": 6.803944013627371
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/552.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.605969520844912,
+            "region_relation": 8.612201594437073
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/553.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.203477637683758,
+            "region_relation": 8.209442801097143
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/554.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.88350565847195,
+            "region_relation": 8.892828752335497
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/555.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.811674682241138,
+            "region_relation": 7.819501761028598
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/556.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.120827157238367,
+            "region_relation": 8.130755691348702
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/557.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.001242384335978,
+            "region_relation": 8.000772719259496
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/558.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.513144459593735,
+            "region_relation": 7.524439756735913
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/559.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.618876766403889,
+            "region_relation": 7.671661835250777
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/56.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.398584058011847,
+            "region_relation": 8.461316557860034
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/560.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.9919153400935965,
+            "region_relation": 7.016150703627748
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/561.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.472081958124253,
+            "region_relation": 8.481544391340389
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/562.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.126749209236413,
+            "region_relation": 9.129863901058046
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/563.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.975923643203524,
+            "region_relation": 6.979753054445668
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/564.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.888506262315815,
+            "region_relation": 8.895216743318354
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/565.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.397585737945917,
+            "region_relation": 8.397911221761806
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/566.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.60243707665163,
+            "region_relation": 8.617360375112689
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/567.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.855224705751525,
+            "region_relation": 7.907189810927519
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/568.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.6537732969072225,
+            "region_relation": 7.711973972608934
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/569.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.240541848926053,
+            "region_relation": 8.341938665411888
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/57.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.304997678506929,
+            "region_relation": 6.327751687186453
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/570.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.9847426460436735,
+            "region_relation": 8.002726904597257
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/571.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.07978406847646,
+            "region_relation": 8.104629983160292
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/572.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.928454561940645,
+            "region_relation": 8.95344963429052
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/573.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.872156045577243,
+            "region_relation": 5.9484257804713465
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/574.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.856178211150168,
+            "region_relation": 6.8882029269385745
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/575.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.703893238214855,
+            "region_relation": 5.730484391739585
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/576.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 4.940149107425043,
+            "region_relation": 4.972209801279876
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/577.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.604511514165312,
+            "region_relation": 6.664143982413323
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/578.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.182456323813302,
+            "region_relation": 7.309575709326757
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/579.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.295642898409237,
+            "region_relation": 7.513881141937169
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/58.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.25621704574392,
+            "region_relation": 8.27816023657878
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/580.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.290329121676047,
+            "region_relation": 7.373011627479108
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/581.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.613682361923673,
+            "region_relation": 6.768700686864253
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/582.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.99509652628806,
+            "region_relation": 9.036729067030194
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/583.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.544754681111215,
+            "region_relation": 8.597666379302177
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/584.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.881891889531341,
+            "region_relation": 8.058490060460244
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/585.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.653988096539284,
+            "region_relation": 6.702401796691085
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/586.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.274838886357463,
+            "region_relation": 7.326681464361442
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/587.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.798248581078635,
+            "region_relation": 7.848704624926416
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/588.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.699301120442382,
+            "region_relation": 8.712880184193565
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/589.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.371620736943249,
+            "region_relation": 7.426003164690718
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/59.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.8135694084258915,
+            "region_relation": 5.864986772758823
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/590.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.9644407785144535,
+            "region_relation": 8.021862445017145
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/591.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.699698435996108,
+            "region_relation": 5.761310235887313
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/592.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.017641975839148,
+            "region_relation": 9.020443826604684
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/593.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.332279061421048,
+            "region_relation": 8.404082001683134
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/594.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.027012683449957,
+            "region_relation": 8.024589846483254
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/595.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.157212000719022,
+            "region_relation": 6.174973128012043
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/596.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.241801056089771,
+            "region_relation": 7.265595335254415
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/597.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.202995899135628,
+            "region_relation": 7.220895962288902
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/598.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.2273365960701375,
+            "region_relation": 7.238561013059021
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/599.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.972757287785303,
+            "region_relation": 8.976302640424489
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/6.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.009467141902219,
+            "region_relation": 7.159585590439226
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/60.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.94872645306548,
+            "region_relation": 6.980873225284845
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/600.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.764963404207502,
+            "region_relation": 7.7777731425756755
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/601.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.823873468702712,
+            "region_relation": 7.830481866144813
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/602.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.168841024869452,
+            "region_relation": 7.187873220262498
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/603.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.591037664684338,
+            "region_relation": 9.629385441586162
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/604.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.165489247514248,
+            "region_relation": 7.177323005175811
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/605.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.923291060819267,
+            "region_relation": 5.978441536224022
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/606.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.343504221993145,
+            "region_relation": 6.370971222876995
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/607.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.468881958085899,
+            "region_relation": 6.501094768550553
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/608.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.545775786565687,
+            "region_relation": 5.564411214497215
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/609.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.2598391735083485,
+            "region_relation": 5.292391388274406
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/61.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.732276476624695,
+            "region_relation": 5.738667660693796
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/610.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 4.549968745125653,
+            "region_relation": 4.552835961649256
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/611.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.069182286573454,
+            "region_relation": 6.0932341283444735
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/612.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 4.9355230203020986,
+            "region_relation": 4.957015039459107
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/62.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.530711600425054,
+            "region_relation": 6.563989899645689
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/63.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.377483185941364,
+            "region_relation": 6.41471322182999
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/64.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.201313908695937,
+            "region_relation": 6.211877203495977
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/65.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.034550213398423,
+            "region_relation": 7.046611271741329
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/66.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.09955133685873,
+            "region_relation": 7.113894211597696
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/67.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.92490360694095,
+            "region_relation": 6.9336839363668865
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/68.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.116484359780027,
+            "region_relation": 6.148436110704747
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/69.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.7076738812694465,
+            "region_relation": 7.718258157670841
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/7.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.405093859269586,
+            "region_relation": 9.495328665580825
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/70.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 9.832420216108856,
+            "region_relation": 9.833320743749056
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/71.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.301045958202352,
+            "region_relation": 5.338669869857437
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/72.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.720084302856987,
+            "region_relation": 6.774224298960596
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/73.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 4.340710503481814,
+            "region_relation": 4.371543235667611
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/74.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.8085896187049,
+            "region_relation": 6.980635118383418
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/75.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.067384612791329,
+            "region_relation": 6.110008668694923
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/76.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.0201794760650245,
+            "region_relation": 6.041168811022907
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/77.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.621230288348153,
+            "region_relation": 7.664266377173224
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/78.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.933033520197064,
+            "region_relation": 8.931273217642373
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/79.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 3.2303992905066683,
+            "region_relation": 3.957485347553356
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/8.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.0758803304342415,
+            "region_relation": 5.195581240396878
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/80.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 4.48183777307987,
+            "region_relation": 4.81351116136841
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/81.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.652600569465475,
+            "region_relation": 6.663656124912686
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/82.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.563393860047964,
+            "region_relation": 5.596934160290644
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/83.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 8.712623904302047,
+            "region_relation": 8.720320386070817
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/84.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.127446230077465,
+            "region_relation": 5.191183963826457
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/85.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.97366800452862,
+            "region_relation": 6.020154827040614
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/86.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.537024565529802,
+            "region_relation": 5.63858903308031
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/87.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.158952975381126,
+            "region_relation": 6.200706698320829
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/88.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.388709131151075,
+            "region_relation": 5.428102020446027
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/89.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.827326507378283,
+            "region_relation": 5.844472174364896
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/9.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 4.59562257420428,
+            "region_relation": 4.641919150080913
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/90.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.063664470928275,
+            "region_relation": 6.079302152566234
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/91.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.7855094550724715,
+            "region_relation": 6.803187799188353
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/92.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.5494300944647525,
+            "region_relation": 7.603232300236294
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/93.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.291234050544425,
+            "region_relation": 5.34538009903304
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/94.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 5.255148124222491,
+            "region_relation": 5.344651600678814
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/95.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.692234885580385,
+            "region_relation": 6.742981981898242
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/96.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.032629983696064,
+            "region_relation": 6.097236234693447
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/97.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.965821011546742,
+            "region_relation": 6.997369942624939
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/98.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 7.126548675205112,
+            "region_relation": 7.1297728479466365
+          }
+        },
+        {
+          "path": "ClinicDB/test/defect/99.tif",
+          "label": 1,
+          "scores": {
+            "frozen": 6.755164278509855,
+            "region_relation": 6.749558828512003
+          }
+        }
+      ],
+      "frozen_map_sha256": "5a4e3761e173fce1de3587564b187bce4bd42a40c7e2ff5725b6bfd25c4407de",
+      "map_sha256": {
+        "frozen": "5a4e3761e173fce1de3587564b187bce4bd42a40c7e2ff5725b6bfd25c4407de",
+        "region_relation": "5a4e3761e173fce1de3587564b187bce4bd42a40c7e2ff5725b6bfd25c4407de"
+      }
+    }
+  },
+  "matched_fpr_vs_frozen": {},
+  "inputs": {
+    "protocol": "joint_stage3_v1",
+    "source_dataset": "visa",
+    "source_root": "/media/lenovo/sda7/pz/data/visa",
+    "source_manifest_sha256": "1e2148fd1604a3e4b9c2f52e263e80ca83868242aab4036af211ade91fcafb89",
+    "visualad_sha256": "5a97de387c00984be6727dbb1d3c458f33acd4827bc0f57a67fd71fb058c26af",
+    "holdout_classes": [
+      "capsules",
+      "macaroni2",
+      "pcb2"
+    ],
+    "device": "cuda:0",
+    "settings": {
+      "seed": 42,
+      "pairs_per_step": 2,
+      "image_margin": 0.25,
+      "keep_teacher_gap": 0.5,
+      "anchor_weight": 0.5,
+      "region_margin": 0.5,
+      "background_fraction": 0.01,
+      "region_weight": 0.25,
+      "edit_grids": [
+        4,
+        6
+      ],
+      "min_edit_pixels": 64,
+      "edit_weight": 0.5,
+      "photometric_span": 0.1,
+      "background_weight": 0.1,
+      "calibration_per_class": 8,
+      "head_lr": 0.0003,
+      "relation_lr": 0.0003,
+      "projection_lr": 0.0001,
+      "warmup_epochs": 2,
+      "joint_epochs": 4,
+      "steps_per_epoch": 300
+    },
+    "weights": {
+      "joint_stage3.pth": "0262e7dadf18136b6a3098b2b137f49486063a375c932b43817dcf4d6b8e6ff7"
+    },
+    "target_dataset": "clinicdb",
+    "target_root": "/media/lenovo/sda7/pz/data/clinicdb",
+    "target_manifest_sha256": "903c3c2f5115cce23dfb96c774757d9d4561ef68e3a1bed4ec900e7959f21c6e",
+    "archived_results_sha256": "00a79f41a6e2169499b0913ab39c2b1fe1390ca4fb07fe3cf4aff2961155f1cc",
+    "metric_mode": "pixel"
+  }
+}

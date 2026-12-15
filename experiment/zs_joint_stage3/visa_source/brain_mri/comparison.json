@@ -1,0 +1,45 @@
+{
+  "measured_on_same_target_manifest": true,
+  "metric_mode": "image",
+  "means": {
+    "G": {
+      "smp_auroc": 0.9321263989466755,
+      "smp_f1": 0.92459015893577,
+      "smp_ap": 0.9317838095943209
+    },
+    "F_joint": {
+      "smp_auroc": 0.9375905200789995,
+      "smp_f1": 0.9190938461327385,
+      "smp_ap": 0.9381270921602631
+    },
+    "G_joint": {
+      "smp_auroc": 0.9194206714944042,
+      "smp_f1": 0.9079365029377677,
+      "smp_ap": 0.9259374287808368
+    }
+  },
+  "delta_pp": {
+    "G_joint_minus_G": {
+      "smp_auroc": -1.2705727452271276,
+      "smp_f1": -1.6653655998002281,
+      "smp_ap": -0.5846380813484098
+    },
+    "G_joint_minus_F_joint": {
+      "smp_auroc": -1.816984858459525,
+      "smp_f1": -1.1157343194970748,
+      "smp_ap": -1.2189663379426285
+    }
+  },
+  "per_class_G_joint_minus_G_pp": {
+    "brainmri": {
+      "smp_auroc": -1.2705727452271276,
+      "smp_f1": -1.6653655998002281,
+      "smp_ap": -0.5846380813484098
+    }
+  },
+  "pixel_maps_identical_F_joint_G_joint": null,
+  "matches_or_exceeds_G": {
+    "smp_auroc": false,
+    "smp_ap": false
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "inputs": {
+    "protocol": "joint_stage3_v1",
+    "source_dataset": "mvtec",
+    "source_root": "/media/lenovo/sda7/pz/data/mvtec",
+    "source_manifest_sha256": "bfcdbf64043e03f26dd3ec7db1d6d843a6da461f5619fb99fb37ef6be51a4450",
+    "visualad_sha256": "f3281d51d01f26ac934d6dccd44d413455caf105f8b2ef02cca20fec4d29b2c9",
+    "holdout_classes": [
+      "bottle",
+      "grid",
+      "transistor"
+    ],
+    "device": "cuda:0",
+    "settings": {
+      "seed": 42,
+      "pairs_per_step": 2,
+      "image_margin": 0.25,
+      "keep_teacher_gap": 0.5,
+      "anchor_weight": 0.5,
+      "region_margin": 0.5,
+      "background_fraction": 0.01,
+      "region_weight": 0.25,
+      "edit_grids": [
+        4,
+        6
+      ],
+      "min_edit_pixels": 64,
+      "edit_weight": 0.5,
+      "photometric_span": 0.1,
+      "background_weight": 0.1,
+      "calibration_per_class": 8,
+      "head_lr": 0.0003,
+      "relation_lr": 0.0003,
+      "projection_lr": 0.0001,
+      "warmup_epochs": 2,
+      "joint_epochs": 4,
+      "steps_per_epoch": 300
+    }
+  },
+  "files": {
+    "joint_stage3.pth": "0922815bd69cdea2914744f3c867c5ffe26161e4126a03b1c07d01f8a316b2b7"
+  },
+  "details": {
+    "epochs": [
+      {
+        "phase": "warmup",
+        "losses": {
+          "local_mask": 0.6797148698568344,
+          "structure_mask": 0.6279477309435606,
+          "relation": 0.44560251036361476,
+          "structure_edit": 0.6153038727740446,
+          "relation_edit": 0.4612347250670185
+        },
+        "effective_edits": 300
+      },
+      {
+        "phase": "warmup",
+        "losses": {
+          "local_mask": 0.41373599680761497,
+          "structure_mask": 0.4390782011051973,
+          "relation": 0.18436554610463646,
+          "structure_edit": 0.47280837075163923,
+          "relation_edit": 0.25640053598455853
+        },
+        "effective_edits": 300
+      },
+      {
+        "phase": "joint",
+        "losses": {
+          "local_mask": 0.3359849744538466,
+          "structure_mask": 0.3696987242499987,
+          "relation": 0.13356256735157146,
+          "structure_edit": 0.41515209317207336,
+          "relation_edit": 0.21103888402302806,
+          "f_rank": 0.028990295167823206,
+          "f_anchor": 0.0,
+          "g_rank": 0.027817467343629686,
+          "g_anchor": 0.0,
+          "small_region": 2.6028262549638748,
+          "background_consistency": 0.000230440605850859
+        },
+        "effective_edits": 300
+      },
+      {
+        "phase": "joint",
+        "losses": {
+          "local_mask": 0.3339318656052152,
+          "structure_mask": 0.3532727749024828,
+          "relation": 0.10753996028010637,
+          "structure_edit": 0.40055757455527785,
+          "relation_edit": 0.17581696435006422,
+          "f_rank": 0.02227682829121477,
+          "f_anchor": 0.0,
+          "g_rank": 0.017902753927288965,
+          "g_anchor": 0.0,
+          "small_region": 1.3777596399188041,
+          "background_consistency": 0.0003572296686685187
+        },
+        "effective_edits": 300
+      },
+      {
+        "phase": "joint",
+        "losses": {
+          "local_mask": 0.30161426703135175,
+          "structure_mask": 0.3177243101845185,
+          "relation": 0.1129845113594436,
+          "structure_edit": 0.42952025252083936,
+          "relation_edit": 0.1682273050541159,
+          "f_rank": 0.025936798902324275,
+          "f_anchor": 0.0,
+          "g_rank": 0.02040123090756121,
+          "g_anchor": 0.00021586755911509196,
+          "small_region": 2.5732557074228923,
+          "background_consistency": 0.0003688285801717939
+        },
+        "effective_edits": 300
+      },
+      {
+        "phase": "joint",
+        "losses": {
+          "local_mask": 0.2849045855924487,
+          "structure_mask": 0.29993929374963046,
+          "relation": 0.07586593981130352,
+          "structure_edit": 0.4176625433315833,
+          "relation_edit": 0.14599494663903606,
+          "f_rank": 0.021917051304117193,
+          "f_anchor": 0.0,
+          "g_rank": 0.012944252483283283,
+          "g_anchor": 0.0,
+          "small_region": 1.5806025918324789,
+          "background_consistency": 0.00046589875458835194
+        },
+        "effective_edits": 300
+      }
+    ],
+    "calibration_paths": [
+      "cable/train/good/138.png",
+      "cable/train/good/048.png",
+      "cable/train/good/066.png",
+      "cable/test/good/019.png",
+      "cable/train/good/181.png",
+      "cable/train/good/061.png",
+      "cable/train/good/121.png",
+      "cable/train/good/200.png",
+      "capsule/test/good/006.png",
+      "capsule/train/good/096.png",
+      "capsule/train/good/193.png",
+      "capsule/train/good/170.png",
+      "capsule/train/good/007.png",
+      "capsule/train/good/147.png",
+      "capsule/train/good/118.png",
+      "capsule/train/good/182.png",
+      "carpet/train/good/212.png",
+      "carpet/train/good/211.png",
+      "carpet/train/good/095.png",
+      "carpet/train/good/248.png",
+      "carpet/train/good/190.png",
+      "carpet/test/good/025.png",
+      "carpet/train/good/141.png",
+      "carpet/train/good/231.png",
+      "hazelnut/train/good/312.png",
+      "hazelnut/train/good/347.png",
+      "hazelnut/train/good/233.png",
+      "hazelnut/train/good/109.png",
+      "hazelnut/train/good/299.png",
+      "hazelnut/test/good/009.png",
+      "hazelnut/train/good/212.png",
+      "hazelnut/train/good/011.png",
+      "leather/train/good/159.png",
+      "leather/train/good/203.png",
+      "leather/train/good/242.png",
+      "leather/test/good/008.png",
+      "leather/train/good/225.png",
+      "leather/train/good/200.png",
+      "leather/train/good/224.png",
+      "leather/train/good/164.png",
+      "metal_nut/train/good/111.png",
+      "metal_nut/train/good/035.png",
+      "metal_nut/train/good/128.png",
+      "metal_nut/train/good/003.png",
+      "metal_nut/train/good/072.png",
+      "metal_nut/train/good/008.png",
+      "metal_nut/train/good/165.png",
+      "metal_nut/train/good/059.png",
+      "pill/train/good/219.png",
+      "pill/train/good/147.png",
+      "pill/train/good/117.png",
+      "pill/train/good/133.png",
+      "pill/train/good/141.png",
+      "pill/test/good/005.png",
+      "pill/train/good/213.png",
+      "pill/train/good/182.png",
+      "screw/train/good/000.png",
+      "screw/train/good/172.png",
+      "screw/train/good/121.png",
+      "screw/train/good/239.png",
+      "screw/train/good/301.png",
+      "screw/train/good/305.png",
+      "screw/train/good/270.png",
+      "screw/train/good/200.png",
+      "tile/train/good/075.png",
+      "tile/train/good/138.png",
+      "tile/train/good/159.png",
+      "tile/train/good/079.png",
+      "tile/train/good/019.png",
+      "tile/train/good/046.png",
+      "tile/test/good/016.png",
+      "tile/train/good/181.png",
+      "toothbrush/train/good/015.png",
+      "toothbrush/train/good/039.png",
+      "toothbrush/train/good/048.png",
+      "toothbrush/train/good/057.png",
+      "toothbrush/train/good/024.png",
+      "toothbrush/train/good/052.png",
+      "toothbrush/test/good/010.png",
+      "toothbrush/train/good/046.png",
+      "wood/train/good/211.png",
+      "wood/train/good/072.png",
+      "wood/train/good/168.png",
+      "wood/train/good/246.png",
+      "wood/train/good/093.png",
+      "wood/train/good/064.png",
+      "wood/train/good/219.png",
+      "wood/train/good/131.png",
+      "zipper/train/good/126.png",
+      "zipper/train/good/218.png",
+      "zipper/train/good/132.png",
+      "zipper/train/good/188.png",
+      "zipper/train/good/186.png",
+      "zipper/train/good/086.png",
+      "zipper/train/good/006.png",
+      "zipper/test/good/011.png"
+    ],
+    "training_counts": {
+      "cable": 336,
+      "capsule": 316,
+      "carpet": 365,
+      "hazelnut": 471,
+      "leather": 337,
+      "metal_nut": 304,
+      "pill": 393,
+      "screw": 440,
+      "tile": 315,
+      "toothbrush": 86,
+      "wood": 302,
+      "zipper": 353
+    },
+    "calibration": {
+      "z0": {
+        "mean": -55.041595458984375,
+        "std": 21.90285873413086
+      },
+      "patch": {
+        "mean": -2.532229423522949,
+        "std": 2.1694555282592773
+      },
+      "pixel": {
+        "mean": -10.55898380279541,
+        "std": 3.113781452178955
+      },
+      "relation": {
+        "mean": -3.936732530593872,
+        "std": 3.0477428436279297
+      }
+    },
+    "structure_stats": {
+      "pixel": {
+        "mean": -11.44156265258789,
+        "std": 3.2745649814605713
+      }
+    }
+  }
+}

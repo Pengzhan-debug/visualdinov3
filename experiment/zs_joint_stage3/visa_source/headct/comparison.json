@@ -1,0 +1,45 @@
+{
+  "measured_on_same_target_manifest": true,
+  "metric_mode": "image",
+  "means": {
+    "G": {
+      "smp_auroc": 0.9266,
+      "smp_f1": 0.8543689270430767,
+      "smp_ap": 0.9076319793349122
+    },
+    "F_joint": {
+      "smp_auroc": 0.9211999999999999,
+      "smp_f1": 0.8502415408994376,
+      "smp_ap": 0.9090124055352002
+    },
+    "G_joint": {
+      "smp_auroc": 0.912,
+      "smp_f1": 0.8325791805655086,
+      "smp_ap": 0.8993634350475743
+    }
+  },
+  "delta_pp": {
+    "G_joint_minus_G": {
+      "smp_auroc": -1.4599999999999946,
+      "smp_f1": -2.178974647756804,
+      "smp_ap": -0.826854428733792
+    },
+    "G_joint_minus_F_joint": {
+      "smp_auroc": -0.9199999999999875,
+      "smp_f1": -1.7662360333928984,
+      "smp_ap": -0.9648970487625919
+    }
+  },
+  "per_class_G_joint_minus_G_pp": {
+    "headct": {
+      "smp_auroc": -1.4599999999999946,
+      "smp_f1": -2.178974647756804,
+      "smp_ap": -0.826854428733792
+    }
+  },
+  "pixel_maps_identical_F_joint_G_joint": null,
+  "matches_or_exceeds_G": {
+    "smp_auroc": false,
+    "smp_ap": false
+  }
+}

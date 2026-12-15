@@ -1,0 +1,3909 @@
+{
+  "means": {
+    "frozen": {
+      "px_auroc": 0.9674868977196659,
+      "px_f1": 0.32380053007483056,
+      "px_ap": 0.2846565117015128,
+      "px_aupro": 0.9061734785238227,
+      "smp_auroc": 0.6812241303887054,
+      "smp_f1": 0.7917800813443193,
+      "smp_ap": 0.7427484829208574
+    },
+    "region_relation": {
+      "px_auroc": 0.9674868977196659,
+      "px_f1": 0.32380053007483056,
+      "px_ap": 0.2846565117015128,
+      "px_aupro": 0.9061734785238227,
+      "smp_auroc": 0.681388858762166,
+      "smp_f1": 0.7917800813443193,
+      "smp_ap": 0.7429283099261453
+    }
+  },
+  "per_class": {
+    "bracket_black": {
+      "metrics": {
+        "frozen": {
+          "px_auroc": 0.9845191497785395,
+          "px_f1": 0.15399532524622953,
+          "px_ap": 0.0686427304850101,
+          "px_aupro": 0.9299440372376847,
+          "smp_auroc": 0.5664893617021277,
+          "smp_f1": 0.7460317413542453,
+          "smp_ap": 0.7179712739977481
+        },
+        "region_relation": {
+          "px_auroc": 0.9845191497785395,
+          "px_f1": 0.15399532524622953,
+          "px_ap": 0.0686427304850101,
+          "px_aupro": 0.9299440372376847,
+          "smp_auroc": 0.5651595744680851,
+          "smp_f1": 0.7460317413542453,
+          "smp_ap": 0.7175529456340403
+        }
+      },
+      "diag": [
+        {
+          "path": "bracket_black/test/good/000.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.325288916507993,
+            "region_relation": 5.323814824515372
+          }
+        },
+        {
+          "path": "bracket_black/test/good/001.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.215120869903706,
+            "region_relation": 5.212852099759772
+          }
+        },
+        {
+          "path": "bracket_black/test/good/002.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.511984330541154,
+            "region_relation": 4.510011925516357
+          }
+        },
+        {
+          "path": "bracket_black/test/good/003.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.274141930008845,
+            "region_relation": 4.2746202029217795
+          }
+        },
+        {
+          "path": "bracket_black/test/good/004.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.8875378532269735,
+            "region_relation": 4.886665637298858
+          }
+        },
+        {
+          "path": "bracket_black/test/good/005.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.997947833021762,
+            "region_relation": 4.99639358055217
+          }
+        },
+        {
+          "path": "bracket_black/test/good/006.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.3956278482238,
+            "region_relation": 5.393872185830947
+          }
+        },
+        {
+          "path": "bracket_black/test/good/007.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.485171836473396,
+            "region_relation": 5.482640863561248
+          }
+        },
+        {
+          "path": "bracket_black/test/good/008.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.49397420136933,
+            "region_relation": 5.491535964445221
+          }
+        },
+        {
+          "path": "bracket_black/test/good/009.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.5835719440190585,
+            "region_relation": 5.581416622469629
+          }
+        },
+        {
+          "path": "bracket_black/test/good/010.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.364248186232588,
+            "region_relation": 5.36220678401872
+          }
+        },
+        {
+          "path": "bracket_black/test/good/011.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.5623349600988075,
+            "region_relation": 5.561487962441551
+          }
+        },
+        {
+          "path": "bracket_black/test/good/012.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.932193051836805,
+            "region_relation": 5.928538621770063
+          }
+        },
+        {
+          "path": "bracket_black/test/good/013.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.316531510003925,
+            "region_relation": 5.313359791265787
+          }
+        },
+        {
+          "path": "bracket_black/test/good/014.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.6907423464436,
+            "region_relation": 4.691548187882814
+          }
+        },
+        {
+          "path": "bracket_black/test/good/015.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.485103701684873,
+            "region_relation": 4.484913656795679
+          }
+        },
+        {
+          "path": "bracket_black/test/good/016.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.124144655896662,
+            "region_relation": 5.123099879747148
+          }
+        },
+        {
+          "path": "bracket_black/test/good/017.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.0827088851245,
+            "region_relation": 5.079735617365844
+          }
+        },
+        {
+          "path": "bracket_black/test/good/018.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.678781128497299,
+            "region_relation": 5.674926431735574
+          }
+        },
+        {
+          "path": "bracket_black/test/good/019.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.124482047496993,
+            "region_relation": 5.1191568901736515
+          }
+        },
+        {
+          "path": "bracket_black/test/good/020.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.955501557729223,
+            "region_relation": 4.952378459817303
+          }
+        },
+        {
+          "path": "bracket_black/test/good/021.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.542542014896392,
+            "region_relation": 5.539461216430793
+          }
+        },
+        {
+          "path": "bracket_black/test/good/022.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.03051108985948,
+            "region_relation": 5.026020690925937
+          }
+        },
+        {
+          "path": "bracket_black/test/good/023.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.854311016799806,
+            "region_relation": 5.850872858623951
+          }
+        },
+        {
+          "path": "bracket_black/test/good/024.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.2531468292116275,
+            "region_relation": 4.249993065882342
+          }
+        },
+        {
+          "path": "bracket_black/test/good/025.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.77482917334225,
+            "region_relation": 5.772988508564421
+          }
+        },
+        {
+          "path": "bracket_black/test/good/026.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.2375903643248938,
+            "region_relation": 3.2372422176895927
+          }
+        },
+        {
+          "path": "bracket_black/test/good/027.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.499985124761262,
+            "region_relation": 3.5008878716092973
+          }
+        },
+        {
+          "path": "bracket_black/test/good/028.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.554940135992981,
+            "region_relation": 5.5515416545632785
+          }
+        },
+        {
+          "path": "bracket_black/test/good/029.png",
+          "label": 0,
+          "scores": {
+            "frozen": 6.153641698483121,
+            "region_relation": 6.147940419056004
+          }
+        },
+        {
+          "path": "bracket_black/test/good/030.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.3607033454885435,
+            "region_relation": 5.355177047236828
+          }
+        },
+        {
+          "path": "bracket_black/test/good/031.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.926720406188114,
+            "region_relation": 5.924983438940057
+          }
+        },
+        {
+          "path": "bracket_black/test/hole/000.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.517327848399187,
+            "region_relation": 5.511728047294008
+          }
+        },
+        {
+          "path": "bracket_black/test/hole/001.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.767157575928631,
+            "region_relation": 5.763753580103701
+          }
+        },
+        {
+          "path": "bracket_black/test/hole/002.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.368433946672508,
+            "region_relation": 5.365638417286867
+          }
+        },
+        {
+          "path": "bracket_black/test/hole/003.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.1994213483425735,
+            "region_relation": 5.196367314868446
+          }
+        },
+        {
+          "path": "bracket_black/test/hole/004.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.219504022287868,
+            "region_relation": 5.2184000000140145
+          }
+        },
+        {
+          "path": "bracket_black/test/hole/005.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.378563894247179,
+            "region_relation": 5.375955450806952
+          }
+        },
+        {
+          "path": "bracket_black/test/hole/006.png",
+          "label": 1,
+          "scores": {
+            "frozen": 3.28224357983309,
+            "region_relation": 3.2828825771922996
+          }
+        },
+        {
+          "path": "bracket_black/test/hole/007.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.134136498552855,
+            "region_relation": 6.130581731092548
+          }
+        },
+        {
+          "path": "bracket_black/test/hole/008.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.414795943369217,
+            "region_relation": 5.411378497799829
+          }
+        },
+        {
+          "path": "bracket_black/test/hole/009.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.660617744670961,
+            "region_relation": 5.656593513880339
+          }
+        },
+        {
+          "path": "bracket_black/test/hole/010.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.9397362376385425,
+            "region_relation": 5.93671260058689
+          }
+        },
+        {
+          "path": "bracket_black/test/hole/011.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.433512090988361,
+            "region_relation": 5.428896609431357
+          }
+        },
+        {
+          "path": "bracket_black/test/scratches/000.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.47811687548481,
+            "region_relation": 4.47434099422561
+          }
+        },
+        {
+          "path": "bracket_black/test/scratches/001.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.818522600516653,
+            "region_relation": 4.815492709333828
+          }
+        },
+        {
+          "path": "bracket_black/test/scratches/002.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.955871728290848,
+            "region_relation": 4.952286900651677
+          }
+        },
+        {
+          "path": "bracket_black/test/scratches/003.png",
+          "label": 1,
+          "scores": {
+            "frozen": 2.7407989088319793,
+            "region_relation": 2.737713201209653
+          }
+        },
+        {
+          "path": "bracket_black/test/scratches/004.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.922486677971651,
+            "region_relation": 4.916206992284109
+          }
+        },
+        {
+          "path": "bracket_black/test/scratches/005.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.9915190792404776,
+            "region_relation": 4.98890619738458
+          }
+        },
+        {
+          "path": "bracket_black/test/scratches/006.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.052471261630478,
+            "region_relation": 4.051776582329211
+          }
+        },
+        {
+          "path": "bracket_black/test/scratches/007.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.494930621496753,
+            "region_relation": 4.490541835382592
+          }
+        },
+        {
+          "path": "bracket_black/test/scratches/008.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.417435895343067,
+            "region_relation": 4.414686834824529
+          }
+        },
+        {
+          "path": "bracket_black/test/scratches/009.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.746419849993174,
+            "region_relation": 4.7443858451387575
+          }
+        },
+        {
+          "path": "bracket_black/test/scratches/010.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.793714451975296,
+            "region_relation": 4.790506015434787
+          }
+        },
+        {
+          "path": "bracket_black/test/scratches/011.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.447612717959965,
+            "region_relation": 5.444110068259434
+          }
+        },
+        {
+          "path": "bracket_black/test/scratches/012.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.895321819829259,
+            "region_relation": 4.892291794148989
+          }
+        },
+        {
+          "path": "bracket_black/test/scratches/013.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.875704488532759,
+            "region_relation": 4.872808355058571
+          }
+        },
+        {
+          "path": "bracket_black/test/scratches/014.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.70750496476487,
+            "region_relation": 5.704580990319654
+          }
+        },
+        {
+          "path": "bracket_black/test/scratches/015.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.63133655816819,
+            "region_relation": 6.6266434043369395
+          }
+        },
+        {
+          "path": "bracket_black/test/scratches/016.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.697345736858698,
+            "region_relation": 6.692749891928602
+          }
+        },
+        {
+          "path": "bracket_black/test/scratches/017.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.551306823124402,
+            "region_relation": 6.546921802938689
+          }
+        },
+        {
+          "path": "bracket_black/test/scratches/018.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.500642111027993,
+            "region_relation": 6.496183386242649
+          }
+        },
+        {
+          "path": "bracket_black/test/scratches/019.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.3986400700841,
+            "region_relation": 6.394150679881392
+          }
+        },
+        {
+          "path": "bracket_black/test/scratches/020.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.62823247702091,
+            "region_relation": 6.625947499934902
+          }
+        },
+        {
+          "path": "bracket_black/test/scratches/021.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.174977196967,
+            "region_relation": 6.171258678867915
+          }
+        },
+        {
+          "path": "bracket_black/test/scratches/022.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.893526698472229,
+            "region_relation": 5.890574076071316
+          }
+        },
+        {
+          "path": "bracket_black/test/scratches/023.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.082351548958774,
+            "region_relation": 6.080216402026031
+          }
+        },
+        {
+          "path": "bracket_black/test/scratches/024.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.408336549156189,
+            "region_relation": 5.4067040864225735
+          }
+        },
+        {
+          "path": "bracket_black/test/scratches/025.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.578765242541376,
+            "region_relation": 5.575693253658397
+          }
+        },
+        {
+          "path": "bracket_black/test/scratches/026.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.229379831237456,
+            "region_relation": 5.225982627533478
+          }
+        },
+        {
+          "path": "bracket_black/test/scratches/027.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.474329242282428,
+            "region_relation": 5.470792631977139
+          }
+        },
+        {
+          "path": "bracket_black/test/scratches/028.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.414460386510527,
+            "region_relation": 5.411822353632492
+          }
+        },
+        {
+          "path": "bracket_black/test/scratches/029.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.216563379885138,
+            "region_relation": 5.214351972901318
+          }
+        },
+        {
+          "path": "bracket_black/test/scratches/030.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.911218395737589,
+            "region_relation": 4.907217634751047
+          }
+        },
+        {
+          "path": "bracket_black/test/scratches/031.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.945228868442309,
+            "region_relation": 5.940356631263597
+          }
+        },
+        {
+          "path": "bracket_black/test/scratches/032.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.992059134076575,
+            "region_relation": 5.987070691105744
+          }
+        },
+        {
+          "path": "bracket_black/test/scratches/033.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.694757500157296,
+            "region_relation": 4.691318064255719
+          }
+        },
+        {
+          "path": "bracket_black/test/scratches/034.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.8028550339341844,
+            "region_relation": 4.79893376093739
+          }
+        }
+      ],
+      "frozen_map_sha256": "bf72e8533d16018c99ecfa55ec2be76e1f73f86b549a5556af58969bda4a5c08",
+      "map_sha256": {
+        "frozen": "bf72e8533d16018c99ecfa55ec2be76e1f73f86b549a5556af58969bda4a5c08",
+        "region_relation": "bf72e8533d16018c99ecfa55ec2be76e1f73f86b549a5556af58969bda4a5c08"
+      }
+    },
+    "bracket_brown": {
+      "metrics": {
+        "frozen": {
+          "px_auroc": 0.9386511902384872,
+          "px_f1": 0.12459848220310418,
+          "px_ap": 0.05855145691517023,
+          "px_aupro": 0.8720812797806751,
+          "smp_auroc": 0.4110105580693816,
+          "smp_f1": 0.7999999951692801,
+          "smp_ap": 0.6267491230426333
+        },
+        "region_relation": {
+          "px_auroc": 0.9386511902384872,
+          "px_f1": 0.12459848220310418,
+          "px_ap": 0.05855145691517023,
+          "px_aupro": 0.8720812797806751,
+          "smp_auroc": 0.4117647058823529,
+          "smp_f1": 0.7999999951692801,
+          "smp_ap": 0.6271204837081117
+        }
+      },
+      "diag": [
+        {
+          "path": "bracket_brown/test/bend_and_parts_mismatch/000.png",
+          "label": 1,
+          "scores": {
+            "frozen": 3.83700398215524,
+            "region_relation": 3.8361575224877615
+          }
+        },
+        {
+          "path": "bracket_brown/test/bend_and_parts_mismatch/001.png",
+          "label": 1,
+          "scores": {
+            "frozen": 2.831134657111015,
+            "region_relation": 2.830941317034428
+          }
+        },
+        {
+          "path": "bracket_brown/test/bend_and_parts_mismatch/002.png",
+          "label": 1,
+          "scores": {
+            "frozen": 3.397516899969613,
+            "region_relation": 3.3984877697733293
+          }
+        },
+        {
+          "path": "bracket_brown/test/bend_and_parts_mismatch/003.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.924350520035753,
+            "region_relation": 4.924166662029009
+          }
+        },
+        {
+          "path": "bracket_brown/test/bend_and_parts_mismatch/004.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.983864875509339,
+            "region_relation": 4.983866422229952
+          }
+        },
+        {
+          "path": "bracket_brown/test/bend_and_parts_mismatch/005.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.697900655217602,
+            "region_relation": 4.699937820761965
+          }
+        },
+        {
+          "path": "bracket_brown/test/bend_and_parts_mismatch/006.png",
+          "label": 1,
+          "scores": {
+            "frozen": 3.841703211393588,
+            "region_relation": 3.8443560389905267
+          }
+        },
+        {
+          "path": "bracket_brown/test/bend_and_parts_mismatch/007.png",
+          "label": 1,
+          "scores": {
+            "frozen": 3.965310629927758,
+            "region_relation": 3.9684640570134317
+          }
+        },
+        {
+          "path": "bracket_brown/test/bend_and_parts_mismatch/008.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.384784390820431,
+            "region_relation": 4.385499513733275
+          }
+        },
+        {
+          "path": "bracket_brown/test/bend_and_parts_mismatch/009.png",
+          "label": 1,
+          "scores": {
+            "frozen": 3.9572913952064157,
+            "region_relation": 3.95754599886901
+          }
+        },
+        {
+          "path": "bracket_brown/test/bend_and_parts_mismatch/010.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.142484777807629,
+            "region_relation": 4.141799042586426
+          }
+        },
+        {
+          "path": "bracket_brown/test/bend_and_parts_mismatch/011.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.3712588093976406,
+            "region_relation": 4.370827341595421
+          }
+        },
+        {
+          "path": "bracket_brown/test/bend_and_parts_mismatch/012.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.843909351135251,
+            "region_relation": 4.844390246748354
+          }
+        },
+        {
+          "path": "bracket_brown/test/bend_and_parts_mismatch/013.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.708052933172323,
+            "region_relation": 4.708990851102117
+          }
+        },
+        {
+          "path": "bracket_brown/test/bend_and_parts_mismatch/014.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.102927369482608,
+            "region_relation": 5.102285682174506
+          }
+        },
+        {
+          "path": "bracket_brown/test/bend_and_parts_mismatch/015.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.642103407896032,
+            "region_relation": 5.643014426336909
+          }
+        },
+        {
+          "path": "bracket_brown/test/bend_and_parts_mismatch/016.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.254204987867264,
+            "region_relation": 5.253850116359734
+          }
+        },
+        {
+          "path": "bracket_brown/test/good/000.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.146719569605387,
+            "region_relation": 5.146293414452229
+          }
+        },
+        {
+          "path": "bracket_brown/test/good/001.png",
+          "label": 0,
+          "scores": {
+            "frozen": 2.9942662314113075,
+            "region_relation": 2.9941030860110294
+          }
+        },
+        {
+          "path": "bracket_brown/test/good/002.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.246314569909506,
+            "region_relation": 4.245028370846967
+          }
+        },
+        {
+          "path": "bracket_brown/test/good/003.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.472816311076759,
+            "region_relation": 4.4718288980873595
+          }
+        },
+        {
+          "path": "bracket_brown/test/good/004.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.9234829130738085,
+            "region_relation": 4.923709675765375
+          }
+        },
+        {
+          "path": "bracket_brown/test/good/005.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.547417701944596,
+            "region_relation": 5.546848845002735
+          }
+        },
+        {
+          "path": "bracket_brown/test/good/006.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.561720453861161,
+            "region_relation": 5.559608238742721
+          }
+        },
+        {
+          "path": "bracket_brown/test/good/007.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.908508921292171,
+            "region_relation": 4.909116311751904
+          }
+        },
+        {
+          "path": "bracket_brown/test/good/008.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.463827177443642,
+            "region_relation": 4.463232160748811
+          }
+        },
+        {
+          "path": "bracket_brown/test/good/009.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.469734864332787,
+            "region_relation": 4.468804007518834
+          }
+        },
+        {
+          "path": "bracket_brown/test/good/010.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.791222365224069,
+            "region_relation": 4.788768795591279
+          }
+        },
+        {
+          "path": "bracket_brown/test/good/011.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.139023738153153,
+            "region_relation": 5.1382801690307796
+          }
+        },
+        {
+          "path": "bracket_brown/test/good/012.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.194818623435465,
+            "region_relation": 5.194429925820622
+          }
+        },
+        {
+          "path": "bracket_brown/test/good/013.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.69608674180364,
+            "region_relation": 4.696451969614403
+          }
+        },
+        {
+          "path": "bracket_brown/test/good/014.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.41983927731549,
+            "region_relation": 5.41820143468409
+          }
+        },
+        {
+          "path": "bracket_brown/test/good/015.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.960100427409742,
+            "region_relation": 4.957753715996672
+          }
+        },
+        {
+          "path": "bracket_brown/test/good/016.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.203705313260949,
+            "region_relation": 3.203675925569308
+          }
+        },
+        {
+          "path": "bracket_brown/test/good/017.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.115555692301975,
+            "region_relation": 5.114709905121721
+          }
+        },
+        {
+          "path": "bracket_brown/test/good/018.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.11766931766612,
+            "region_relation": 5.11763085139697
+          }
+        },
+        {
+          "path": "bracket_brown/test/good/019.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.710021611259157,
+            "region_relation": 4.710089061727615
+          }
+        },
+        {
+          "path": "bracket_brown/test/good/020.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.285136294552653,
+            "region_relation": 5.28384558982572
+          }
+        },
+        {
+          "path": "bracket_brown/test/good/021.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.855095384582559,
+            "region_relation": 5.85364570387613
+          }
+        },
+        {
+          "path": "bracket_brown/test/good/022.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.993685924641502,
+            "region_relation": 4.992293136354132
+          }
+        },
+        {
+          "path": "bracket_brown/test/good/023.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.0753021668751375,
+            "region_relation": 5.075380040895551
+          }
+        },
+        {
+          "path": "bracket_brown/test/good/024.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.960958630501575,
+            "region_relation": 4.960637585101358
+          }
+        },
+        {
+          "path": "bracket_brown/test/good/025.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.564803812236382,
+            "region_relation": 5.564250893241704
+          }
+        },
+        {
+          "path": "bracket_brown/test/parts_mismatch/000.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.809721014733946,
+            "region_relation": 4.812049098250942
+          }
+        },
+        {
+          "path": "bracket_brown/test/parts_mismatch/001.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.684002119757543,
+            "region_relation": 5.682873820694944
+          }
+        },
+        {
+          "path": "bracket_brown/test/parts_mismatch/002.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.513491983793405,
+            "region_relation": 4.5126449861361495
+          }
+        },
+        {
+          "path": "bracket_brown/test/parts_mismatch/003.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.439682366375793,
+            "region_relation": 4.4407767720823585
+          }
+        },
+        {
+          "path": "bracket_brown/test/parts_mismatch/004.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.3431340550847555,
+            "region_relation": 5.3419308409455235
+          }
+        },
+        {
+          "path": "bracket_brown/test/parts_mismatch/005.png",
+          "label": 1,
+          "scores": {
+            "frozen": 3.744330655343916,
+            "region_relation": 3.7442709384785218
+          }
+        },
+        {
+          "path": "bracket_brown/test/parts_mismatch/006.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.993083348299689,
+            "region_relation": 4.992399966783767
+          }
+        },
+        {
+          "path": "bracket_brown/test/parts_mismatch/007.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.098891668544417,
+            "region_relation": 4.101645638219682
+          }
+        },
+        {
+          "path": "bracket_brown/test/parts_mismatch/008.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.127797362687882,
+            "region_relation": 5.1262888393494475
+          }
+        },
+        {
+          "path": "bracket_brown/test/parts_mismatch/009.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.593614185447663,
+            "region_relation": 4.593802750864968
+          }
+        },
+        {
+          "path": "bracket_brown/test/parts_mismatch/010.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.200473193986856,
+            "region_relation": 4.20255790437788
+          }
+        },
+        {
+          "path": "bracket_brown/test/parts_mismatch/011.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.277502638006048,
+            "region_relation": 5.278207606361826
+          }
+        },
+        {
+          "path": "bracket_brown/test/parts_mismatch/012.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.841160823468749,
+            "region_relation": 4.8414779684430735
+          }
+        },
+        {
+          "path": "bracket_brown/test/parts_mismatch/013.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.400813576232996,
+            "region_relation": 5.40016294484483
+          }
+        },
+        {
+          "path": "bracket_brown/test/parts_mismatch/014.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.461950809772546,
+            "region_relation": 5.460853041629866
+          }
+        },
+        {
+          "path": "bracket_brown/test/parts_mismatch/015.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.035651084356031,
+            "region_relation": 5.0362442180866385
+          }
+        },
+        {
+          "path": "bracket_brown/test/parts_mismatch/016.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.229472913222714,
+            "region_relation": 5.229950042907369
+          }
+        },
+        {
+          "path": "bracket_brown/test/parts_mismatch/017.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.419927759794447,
+            "region_relation": 5.420050757707517
+          }
+        },
+        {
+          "path": "bracket_brown/test/parts_mismatch/018.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.053701136878571,
+            "region_relation": 5.054299717755684
+          }
+        },
+        {
+          "path": "bracket_brown/test/parts_mismatch/019.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.897526839236327,
+            "region_relation": 4.8980882988187355
+          }
+        },
+        {
+          "path": "bracket_brown/test/parts_mismatch/020.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.547901694056434,
+            "region_relation": 4.5480655119439355
+          }
+        },
+        {
+          "path": "bracket_brown/test/parts_mismatch/021.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.911630999301849,
+            "region_relation": 4.914052491294107
+          }
+        },
+        {
+          "path": "bracket_brown/test/parts_mismatch/022.png",
+          "label": 1,
+          "scores": {
+            "frozen": 3.5876717797391393,
+            "region_relation": 3.5884876412379745
+          }
+        },
+        {
+          "path": "bracket_brown/test/parts_mismatch/023.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.408123564249727,
+            "region_relation": 4.408577694871358
+          }
+        },
+        {
+          "path": "bracket_brown/test/parts_mismatch/024.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.488212867195803,
+            "region_relation": 5.489288779503738
+          }
+        },
+        {
+          "path": "bracket_brown/test/parts_mismatch/025.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.1516456301630935,
+            "region_relation": 5.151572060060907
+          }
+        },
+        {
+          "path": "bracket_brown/test/parts_mismatch/026.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.459724739551096,
+            "region_relation": 5.459887077966707
+          }
+        },
+        {
+          "path": "bracket_brown/test/parts_mismatch/027.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.21440202265028,
+            "region_relation": 5.215478271201826
+          }
+        },
+        {
+          "path": "bracket_brown/test/parts_mismatch/028.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.498283433665557,
+            "region_relation": 4.498511474082846
+          }
+        },
+        {
+          "path": "bracket_brown/test/parts_mismatch/029.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.18487850458723,
+            "region_relation": 4.184988456248176
+          }
+        },
+        {
+          "path": "bracket_brown/test/parts_mismatch/030.png",
+          "label": 1,
+          "scores": {
+            "frozen": 3.398663520399659,
+            "region_relation": 3.3991528221030487
+          }
+        },
+        {
+          "path": "bracket_brown/test/parts_mismatch/031.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.122982400217095,
+            "region_relation": 4.124545596766751
+          }
+        },
+        {
+          "path": "bracket_brown/test/parts_mismatch/032.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.689582049694724,
+            "region_relation": 5.687572926867555
+          }
+        },
+        {
+          "path": "bracket_brown/test/parts_mismatch/033.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.456991834226678,
+            "region_relation": 5.4552442416805
+          }
+        }
+      ],
+      "frozen_map_sha256": "507d22b49c77c8db754a2bd0aee7b5c809bb32143030a8bd6aa0353fd8d6302a",
+      "map_sha256": {
+        "frozen": "507d22b49c77c8db754a2bd0aee7b5c809bb32143030a8bd6aa0353fd8d6302a",
+        "region_relation": "507d22b49c77c8db754a2bd0aee7b5c809bb32143030a8bd6aa0353fd8d6302a"
+      }
+    },
+    "bracket_white": {
+      "metrics": {
+        "frozen": {
+          "px_auroc": 0.9880429779505272,
+          "px_f1": 0.03405855794980118,
+          "px_ap": 0.014202388715263045,
+          "px_aupro": 0.9287627835567649,
+          "smp_auroc": 0.6911111111111111,
+          "smp_f1": 0.8115941979836171,
+          "smp_ap": 0.582168960511872
+        },
+        "region_relation": {
+          "px_auroc": 0.9880429779505272,
+          "px_f1": 0.03405855794980118,
+          "px_ap": 0.014202388715263045,
+          "px_aupro": 0.9287627835567649,
+          "smp_auroc": 0.6922222222222223,
+          "smp_f1": 0.8115941979836171,
+          "smp_ap": 0.5831213414642529
+        }
+      },
+      "diag": [
+        {
+          "path": "bracket_white/test/defective_painting/000.png",
+          "label": 1,
+          "scores": {
+            "frozen": 3.754331800575156,
+            "region_relation": 3.754020169996059
+          }
+        },
+        {
+          "path": "bracket_white/test/defective_painting/001.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.585712028170175,
+            "region_relation": 4.586548804021643
+          }
+        },
+        {
+          "path": "bracket_white/test/defective_painting/002.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.958785465405254,
+            "region_relation": 4.957179229673331
+          }
+        },
+        {
+          "path": "bracket_white/test/defective_painting/003.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.056485392502814,
+            "region_relation": 5.059858924656546
+          }
+        },
+        {
+          "path": "bracket_white/test/defective_painting/004.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.390148683805318,
+            "region_relation": 5.393809973241734
+          }
+        },
+        {
+          "path": "bracket_white/test/defective_painting/005.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.244403880656247,
+            "region_relation": 4.24539667354343
+          }
+        },
+        {
+          "path": "bracket_white/test/defective_painting/006.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.808016895795864,
+            "region_relation": 4.807857718070202
+          }
+        },
+        {
+          "path": "bracket_white/test/defective_painting/007.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.863466219696027,
+            "region_relation": 4.863622640224077
+          }
+        },
+        {
+          "path": "bracket_white/test/defective_painting/008.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.34494397477707,
+            "region_relation": 4.343544058125136
+          }
+        },
+        {
+          "path": "bracket_white/test/defective_painting/009.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.521117837682331,
+            "region_relation": 4.520056249352244
+          }
+        },
+        {
+          "path": "bracket_white/test/defective_painting/010.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.98422495820897,
+            "region_relation": 4.983592820219434
+          }
+        },
+        {
+          "path": "bracket_white/test/defective_painting/011.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.472188539477172,
+            "region_relation": 5.474364977125401
+          }
+        },
+        {
+          "path": "bracket_white/test/defective_painting/012.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.669038440257251,
+            "region_relation": 6.669079663724015
+          }
+        },
+        {
+          "path": "bracket_white/test/good/000.png",
+          "label": 0,
+          "scores": {
+            "frozen": 2.3338736249036467,
+            "region_relation": 2.336905197304529
+          }
+        },
+        {
+          "path": "bracket_white/test/good/001.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.105135835237956,
+            "region_relation": 4.106896944777315
+          }
+        },
+        {
+          "path": "bracket_white/test/good/002.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.42303536211546,
+            "region_relation": 5.421950976468516
+          }
+        },
+        {
+          "path": "bracket_white/test/good/003.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.0021145298190826,
+            "region_relation": 4.002308407885447
+          }
+        },
+        {
+          "path": "bracket_white/test/good/004.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.119387922867683,
+            "region_relation": 5.118549600295603
+          }
+        },
+        {
+          "path": "bracket_white/test/good/005.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.548773598838476,
+            "region_relation": 5.548694850584673
+          }
+        },
+        {
+          "path": "bracket_white/test/good/006.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.528193606655303,
+            "region_relation": 3.5287992486482564
+          }
+        },
+        {
+          "path": "bracket_white/test/good/007.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.0705997679367196,
+            "region_relation": 3.071385502007969
+          }
+        },
+        {
+          "path": "bracket_white/test/good/008.png",
+          "label": 0,
+          "scores": {
+            "frozen": 6.034340797886568,
+            "region_relation": 6.035009317434864
+          }
+        },
+        {
+          "path": "bracket_white/test/good/009.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.2242214166592063,
+            "region_relation": 3.224442194214488
+          }
+        },
+        {
+          "path": "bracket_white/test/good/010.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.650918849553653,
+            "region_relation": 4.652346270933004
+          }
+        },
+        {
+          "path": "bracket_white/test/good/011.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.527238745389443,
+            "region_relation": 4.527998521453888
+          }
+        },
+        {
+          "path": "bracket_white/test/good/012.png",
+          "label": 0,
+          "scores": {
+            "frozen": 2.7050054942034882,
+            "region_relation": 2.704877788879857
+          }
+        },
+        {
+          "path": "bracket_white/test/good/013.png",
+          "label": 0,
+          "scores": {
+            "frozen": 6.4873489469218875,
+            "region_relation": 6.486421721538939
+          }
+        },
+        {
+          "path": "bracket_white/test/good/014.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.383164515353512,
+            "region_relation": 3.3837899957195416
+          }
+        },
+        {
+          "path": "bracket_white/test/good/015.png",
+          "label": 0,
+          "scores": {
+            "frozen": 7.18317911839568,
+            "region_relation": 7.184304593011944
+          }
+        },
+        {
+          "path": "bracket_white/test/good/016.png",
+          "label": 0,
+          "scores": {
+            "frozen": 2.2725143449959626,
+            "region_relation": 2.2734329625424587
+          }
+        },
+        {
+          "path": "bracket_white/test/good/017.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.451928717535611,
+            "region_relation": 3.4553758870402524
+          }
+        },
+        {
+          "path": "bracket_white/test/good/018.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.8169069094329213,
+            "region_relation": 3.816997157218236
+          }
+        },
+        {
+          "path": "bracket_white/test/good/019.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.028082149749027,
+            "region_relation": 3.027935883778044
+          }
+        },
+        {
+          "path": "bracket_white/test/good/020.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.86418918351035,
+            "region_relation": 4.862917980912881
+          }
+        },
+        {
+          "path": "bracket_white/test/good/021.png",
+          "label": 0,
+          "scores": {
+            "frozen": 2.7771253151912245,
+            "region_relation": 2.7772054084194733
+          }
+        },
+        {
+          "path": "bracket_white/test/good/022.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.685767665997276,
+            "region_relation": 5.686416481669941
+          }
+        },
+        {
+          "path": "bracket_white/test/good/023.png",
+          "label": 0,
+          "scores": {
+            "frozen": 2.904561956494873,
+            "region_relation": 2.904063979706307
+          }
+        },
+        {
+          "path": "bracket_white/test/good/024.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.088562590509986,
+            "region_relation": 4.09074387006622
+          }
+        },
+        {
+          "path": "bracket_white/test/good/025.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.5941567881477745,
+            "region_relation": 5.594664650498517
+          }
+        },
+        {
+          "path": "bracket_white/test/good/026.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.836071324712793,
+            "region_relation": 3.836071257464071
+          }
+        },
+        {
+          "path": "bracket_white/test/good/027.png",
+          "label": 0,
+          "scores": {
+            "frozen": 2.249353368537716,
+            "region_relation": 2.249713081953251
+          }
+        },
+        {
+          "path": "bracket_white/test/good/028.png",
+          "label": 0,
+          "scores": {
+            "frozen": 2.795306097573425,
+            "region_relation": 2.7963009751709995
+          }
+        },
+        {
+          "path": "bracket_white/test/good/029.png",
+          "label": 0,
+          "scores": {
+            "frozen": 2.2893881610622944,
+            "region_relation": 2.2897566840604497
+          }
+        },
+        {
+          "path": "bracket_white/test/scratches/000.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.977167012521541,
+            "region_relation": 5.976206633518501
+          }
+        },
+        {
+          "path": "bracket_white/test/scratches/001.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.740110652823684,
+            "region_relation": 4.7367572280379155
+          }
+        },
+        {
+          "path": "bracket_white/test/scratches/002.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.366454715628501,
+            "region_relation": 4.364432950041542
+          }
+        },
+        {
+          "path": "bracket_white/test/scratches/003.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.8648929989267025,
+            "region_relation": 4.864310423245494
+          }
+        },
+        {
+          "path": "bracket_white/test/scratches/004.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.45781779356159,
+            "region_relation": 4.457534407445856
+          }
+        },
+        {
+          "path": "bracket_white/test/scratches/005.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.897199915958813,
+            "region_relation": 4.897216459144497
+          }
+        },
+        {
+          "path": "bracket_white/test/scratches/006.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.109805083053534,
+            "region_relation": 5.109685313079134
+          }
+        },
+        {
+          "path": "bracket_white/test/scratches/007.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.551340679349231,
+            "region_relation": 4.54953605988655
+          }
+        },
+        {
+          "path": "bracket_white/test/scratches/008.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.290447254521164,
+            "region_relation": 4.288849559376971
+          }
+        },
+        {
+          "path": "bracket_white/test/scratches/009.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.250556960536383,
+            "region_relation": 4.247474682598893
+          }
+        },
+        {
+          "path": "bracket_white/test/scratches/010.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.23231328580748,
+            "region_relation": 4.230083654419919
+          }
+        },
+        {
+          "path": "bracket_white/test/scratches/011.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.678481612563343,
+            "region_relation": 4.676336445570979
+          }
+        },
+        {
+          "path": "bracket_white/test/scratches/012.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.732446571647726,
+            "region_relation": 4.731527954101229
+          }
+        },
+        {
+          "path": "bracket_white/test/scratches/013.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.928820858733962,
+            "region_relation": 4.928313198129387
+          }
+        },
+        {
+          "path": "bracket_white/test/scratches/014.png",
+          "label": 1,
+          "scores": {
+            "frozen": 3.9206830015694596,
+            "region_relation": 3.917546521161803
+          }
+        },
+        {
+          "path": "bracket_white/test/scratches/015.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.1919238812912925,
+            "region_relation": 4.188002070304721
+          }
+        },
+        {
+          "path": "bracket_white/test/scratches/016.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.206578445135202,
+            "region_relation": 4.207392490918536
+          }
+        }
+      ],
+      "frozen_map_sha256": "70cd5d0c2c5d28bb0ac1dbb4176dda9f607820521f3d482b02e1aef1443f65a1",
+      "map_sha256": {
+        "frozen": "70cd5d0c2c5d28bb0ac1dbb4176dda9f607820521f3d482b02e1aef1443f65a1",
+        "region_relation": "70cd5d0c2c5d28bb0ac1dbb4176dda9f607820521f3d482b02e1aef1443f65a1"
+      }
+    },
+    "connector": {
+      "metrics": {
+        "frozen": {
+          "px_auroc": 0.97733377751101,
+          "px_f1": 0.3058757950280487,
+          "px_ap": 0.275301397152314,
+          "px_aupro": 0.9208505673673586,
+          "smp_auroc": 0.6714285714285714,
+          "smp_f1": 0.5925925875994514,
+          "smp_ap": 0.6272969721043028
+        },
+        "region_relation": {
+          "px_auroc": 0.97733377751101,
+          "px_f1": 0.3058757950280487,
+          "px_ap": 0.275301397152314,
+          "px_aupro": 0.9208505673673586,
+          "smp_auroc": 0.6714285714285714,
+          "smp_f1": 0.5925925875994514,
+          "smp_ap": 0.6272969721043028
+        }
+      },
+      "diag": [
+        {
+          "path": "connector/test/good/000.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.272837348055922,
+            "region_relation": 5.2756929305505675
+          }
+        },
+        {
+          "path": "connector/test/good/001.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.89862856638098,
+            "region_relation": 4.900865057138215
+          }
+        },
+        {
+          "path": "connector/test/good/002.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.746934896622408,
+            "region_relation": 5.74831067098304
+          }
+        },
+        {
+          "path": "connector/test/good/003.png",
+          "label": 0,
+          "scores": {
+            "frozen": 6.038221081216348,
+            "region_relation": 6.040794488072262
+          }
+        },
+        {
+          "path": "connector/test/good/004.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.849542302861607,
+            "region_relation": 4.851292249113067
+          }
+        },
+        {
+          "path": "connector/test/good/005.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.024599292945985,
+            "region_relation": 3.0265289950321277
+          }
+        },
+        {
+          "path": "connector/test/good/006.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.239847219914125,
+            "region_relation": 4.2413740349050215
+          }
+        },
+        {
+          "path": "connector/test/good/007.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.0706810796869535,
+            "region_relation": 4.071038708392098
+          }
+        },
+        {
+          "path": "connector/test/good/008.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.495774844087432,
+            "region_relation": 4.497228088976142
+          }
+        },
+        {
+          "path": "connector/test/good/009.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.319684538264694,
+            "region_relation": 4.319723609772344
+          }
+        },
+        {
+          "path": "connector/test/good/010.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.71505386991834,
+            "region_relation": 4.71602104104233
+          }
+        },
+        {
+          "path": "connector/test/good/011.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.9286538495745438,
+            "region_relation": 3.9292814146509643
+          }
+        },
+        {
+          "path": "connector/test/good/012.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.363029163690004,
+            "region_relation": 3.3626874056833205
+          }
+        },
+        {
+          "path": "connector/test/good/013.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.651652507779021,
+            "region_relation": 4.6522415393375685
+          }
+        },
+        {
+          "path": "connector/test/good/014.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.893842952468857,
+            "region_relation": 3.894388339606638
+          }
+        },
+        {
+          "path": "connector/test/good/015.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.583804343777684,
+            "region_relation": 4.584724171801182
+          }
+        },
+        {
+          "path": "connector/test/good/016.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.653493112315153,
+            "region_relation": 4.653876430032212
+          }
+        },
+        {
+          "path": "connector/test/good/017.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.400637381660925,
+            "region_relation": 4.399713115221756
+          }
+        },
+        {
+          "path": "connector/test/good/018.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.2113332134527965,
+            "region_relation": 4.210943910599454
+          }
+        },
+        {
+          "path": "connector/test/good/019.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.919642905968145,
+            "region_relation": 4.91834776282554
+          }
+        },
+        {
+          "path": "connector/test/good/020.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.023705197156902,
+            "region_relation": 5.024059059933598
+          }
+        },
+        {
+          "path": "connector/test/good/021.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.166001127398715,
+            "region_relation": 4.165222521692029
+          }
+        },
+        {
+          "path": "connector/test/good/022.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.57744502962064,
+            "region_relation": 4.57675378000421
+          }
+        },
+        {
+          "path": "connector/test/good/023.png",
+          "label": 0,
+          "scores": {
+            "frozen": 2.60732314436122,
+            "region_relation": 2.607564769020412
+          }
+        },
+        {
+          "path": "connector/test/good/024.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.260597766325296,
+            "region_relation": 4.26030758808861
+          }
+        },
+        {
+          "path": "connector/test/good/025.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.086959329179317,
+            "region_relation": 5.087780772322103
+          }
+        },
+        {
+          "path": "connector/test/good/026.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.3628378541286255,
+            "region_relation": 3.3615371965907936
+          }
+        },
+        {
+          "path": "connector/test/good/027.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.8117959090888567,
+            "region_relation": 3.810957183024442
+          }
+        },
+        {
+          "path": "connector/test/good/028.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.390112171026001,
+            "region_relation": 3.3895312093141285
+          }
+        },
+        {
+          "path": "connector/test/good/029.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.217976812570304,
+            "region_relation": 4.216304538593091
+          }
+        },
+        {
+          "path": "connector/test/parts_mismatch/000.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.189744214459148,
+            "region_relation": 6.188362185967344
+          }
+        },
+        {
+          "path": "connector/test/parts_mismatch/001.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.983452941742326,
+            "region_relation": 4.982830554817522
+          }
+        },
+        {
+          "path": "connector/test/parts_mismatch/002.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.174814320780052,
+            "region_relation": 5.172744405107932
+          }
+        },
+        {
+          "path": "connector/test/parts_mismatch/003.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.695845173158064,
+            "region_relation": 4.695015592919881
+          }
+        },
+        {
+          "path": "connector/test/parts_mismatch/004.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.486119186765286,
+            "region_relation": 5.487221662318527
+          }
+        },
+        {
+          "path": "connector/test/parts_mismatch/005.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.197174140253344,
+            "region_relation": 4.197398616488352
+          }
+        },
+        {
+          "path": "connector/test/parts_mismatch/006.png",
+          "label": 1,
+          "scores": {
+            "frozen": 3.712744577542443,
+            "region_relation": 3.715103259228081
+          }
+        },
+        {
+          "path": "connector/test/parts_mismatch/007.png",
+          "label": 1,
+          "scores": {
+            "frozen": 3.4035721680016486,
+            "region_relation": 3.4053902372087883
+          }
+        },
+        {
+          "path": "connector/test/parts_mismatch/008.png",
+          "label": 1,
+          "scores": {
+            "frozen": 3.626759375804766,
+            "region_relation": 3.627774562516472
+          }
+        },
+        {
+          "path": "connector/test/parts_mismatch/009.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.093661450631776,
+            "region_relation": 4.093973686449374
+          }
+        },
+        {
+          "path": "connector/test/parts_mismatch/010.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.662271806916928,
+            "region_relation": 5.660303705810358
+          }
+        },
+        {
+          "path": "connector/test/parts_mismatch/011.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.818247674592067,
+            "region_relation": 5.815858327489065
+          }
+        },
+        {
+          "path": "connector/test/parts_mismatch/012.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.18689826884043,
+            "region_relation": 6.18495014060438
+          }
+        },
+        {
+          "path": "connector/test/parts_mismatch/013.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.281394075796322,
+            "region_relation": 6.277687057228748
+          }
+        }
+      ],
+      "frozen_map_sha256": "78c7e9e5b770ab63794244dd5ebf0e7ae7301f880eb4978a99942dc6fc66d9ba",
+      "map_sha256": {
+        "frozen": "78c7e9e5b770ab63794244dd5ebf0e7ae7301f880eb4978a99942dc6fc66d9ba",
+        "region_relation": "78c7e9e5b770ab63794244dd5ebf0e7ae7301f880eb4978a99942dc6fc66d9ba"
+      }
+    },
+    "metal_plate": {
+      "metrics": {
+        "frozen": {
+          "px_auroc": 0.9251747363778599,
+          "px_f1": 0.6106563925992846,
+          "px_ap": 0.5349198716229181,
+          "px_aupro": 0.8168402184626873,
+          "smp_auroc": 0.7708559046587216,
+          "smp_f1": 0.8452380903578515,
+          "smp_ap": 0.9118969861806279
+        },
+        "region_relation": {
+          "px_auroc": 0.9251747363778599,
+          "px_f1": 0.6106563925992846,
+          "px_ap": 0.5349198716229181,
+          "px_aupro": 0.8168402184626873,
+          "smp_auroc": 0.7708559046587216,
+          "smp_f1": 0.8452380903578515,
+          "smp_ap": 0.9119271040918822
+        }
+      },
+      "diag": [
+        {
+          "path": "metal_plate/test/good/000.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.08433203694337,
+            "region_relation": 5.08598575027323
+          }
+        },
+        {
+          "path": "metal_plate/test/good/001.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.525133302306001,
+            "region_relation": 5.5281650092043275
+          }
+        },
+        {
+          "path": "metal_plate/test/good/002.png",
+          "label": 0,
+          "scores": {
+            "frozen": 6.298935366654096,
+            "region_relation": 6.299974157667326
+          }
+        },
+        {
+          "path": "metal_plate/test/good/003.png",
+          "label": 0,
+          "scores": {
+            "frozen": 6.1225914539414275,
+            "region_relation": 6.123129510968479
+          }
+        },
+        {
+          "path": "metal_plate/test/good/004.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.660607368379192,
+            "region_relation": 4.662304053642596
+          }
+        },
+        {
+          "path": "metal_plate/test/good/005.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.752156675503204,
+            "region_relation": 4.754722012512442
+          }
+        },
+        {
+          "path": "metal_plate/test/good/006.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.596808312162228,
+            "region_relation": 5.598763636011563
+          }
+        },
+        {
+          "path": "metal_plate/test/good/007.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.743074536453436,
+            "region_relation": 4.744129332662572
+          }
+        },
+        {
+          "path": "metal_plate/test/good/008.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.969536586176215,
+            "region_relation": 4.974996913431362
+          }
+        },
+        {
+          "path": "metal_plate/test/good/009.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.531100795751039,
+            "region_relation": 5.530483452480407
+          }
+        },
+        {
+          "path": "metal_plate/test/good/010.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.737375860527994,
+            "region_relation": 5.738441887273753
+          }
+        },
+        {
+          "path": "metal_plate/test/good/011.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.6354526067679105,
+            "region_relation": 5.633240729043035
+          }
+        },
+        {
+          "path": "metal_plate/test/good/012.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.484695524578264,
+            "region_relation": 4.484716909671953
+          }
+        },
+        {
+          "path": "metal_plate/test/good/013.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.895753748217196,
+            "region_relation": 5.89397044659948
+          }
+        },
+        {
+          "path": "metal_plate/test/good/014.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.26469381003661,
+            "region_relation": 5.266336561824736
+          }
+        },
+        {
+          "path": "metal_plate/test/good/015.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.47091003851884,
+            "region_relation": 5.468896813519612
+          }
+        },
+        {
+          "path": "metal_plate/test/good/016.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.3429376990707045,
+            "region_relation": 5.340927702010146
+          }
+        },
+        {
+          "path": "metal_plate/test/good/017.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.898430279916532,
+            "region_relation": 5.896280136518719
+          }
+        },
+        {
+          "path": "metal_plate/test/good/018.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.717899115814701,
+            "region_relation": 4.716192343242953
+          }
+        },
+        {
+          "path": "metal_plate/test/good/019.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.748491214154157,
+            "region_relation": 5.746007046352725
+          }
+        },
+        {
+          "path": "metal_plate/test/good/020.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.037811270776348,
+            "region_relation": 5.035616406978211
+          }
+        },
+        {
+          "path": "metal_plate/test/good/021.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.543168043447917,
+            "region_relation": 5.5431332086097695
+          }
+        },
+        {
+          "path": "metal_plate/test/good/022.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.966955675775764,
+            "region_relation": 4.965291673391393
+          }
+        },
+        {
+          "path": "metal_plate/test/good/023.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.368201429229858,
+            "region_relation": 4.367412130976327
+          }
+        },
+        {
+          "path": "metal_plate/test/good/024.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.608126459932235,
+            "region_relation": 4.6052049064410205
+          }
+        },
+        {
+          "path": "metal_plate/test/good/025.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.46910933499772,
+            "region_relation": 4.46610573806531
+          }
+        },
+        {
+          "path": "metal_plate/test/major_rust/000.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.651974670490485,
+            "region_relation": 4.651465059672963
+          }
+        },
+        {
+          "path": "metal_plate/test/major_rust/001.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.083327365825993,
+            "region_relation": 6.082496575110809
+          }
+        },
+        {
+          "path": "metal_plate/test/major_rust/002.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.476520933686958,
+            "region_relation": 5.47479156554452
+          }
+        },
+        {
+          "path": "metal_plate/test/major_rust/003.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.730092460784878,
+            "region_relation": 5.72706660452539
+          }
+        },
+        {
+          "path": "metal_plate/test/major_rust/004.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.953289516631142,
+            "region_relation": 6.956714763052316
+          }
+        },
+        {
+          "path": "metal_plate/test/major_rust/005.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.855087953366436,
+            "region_relation": 5.8561711957851
+          }
+        },
+        {
+          "path": "metal_plate/test/major_rust/006.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.068479551570275,
+            "region_relation": 5.07211293278694
+          }
+        },
+        {
+          "path": "metal_plate/test/major_rust/007.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.746374458367763,
+            "region_relation": 5.750090219269235
+          }
+        },
+        {
+          "path": "metal_plate/test/major_rust/008.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.501928823515343,
+            "region_relation": 5.503510378966185
+          }
+        },
+        {
+          "path": "metal_plate/test/major_rust/009.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.787802509107044,
+            "region_relation": 5.789726226056903
+          }
+        },
+        {
+          "path": "metal_plate/test/major_rust/010.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.786252375183738,
+            "region_relation": 4.791861792856205
+          }
+        },
+        {
+          "path": "metal_plate/test/major_rust/011.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.605774337794687,
+            "region_relation": 4.609292992691123
+          }
+        },
+        {
+          "path": "metal_plate/test/major_rust/012.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.692988634710198,
+            "region_relation": 4.694394267503526
+          }
+        },
+        {
+          "path": "metal_plate/test/major_rust/013.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.207843846534243,
+            "region_relation": 5.207625557181687
+          }
+        },
+        {
+          "path": "metal_plate/test/scratches/000.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.455473024478416,
+            "region_relation": 5.45280708338063
+          }
+        },
+        {
+          "path": "metal_plate/test/scratches/001.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.952972063450474,
+            "region_relation": 5.950883587131002
+          }
+        },
+        {
+          "path": "metal_plate/test/scratches/002.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.869159061410841,
+            "region_relation": 4.86714987133495
+          }
+        },
+        {
+          "path": "metal_plate/test/scratches/003.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.18660705816609,
+            "region_relation": 4.183678376310313
+          }
+        },
+        {
+          "path": "metal_plate/test/scratches/004.png",
+          "label": 1,
+          "scores": {
+            "frozen": 7.3805819297397495,
+            "region_relation": 7.376317083020771
+          }
+        },
+        {
+          "path": "metal_plate/test/scratches/005.png",
+          "label": 1,
+          "scores": {
+            "frozen": 7.363216797891813,
+            "region_relation": 7.357893792527584
+          }
+        },
+        {
+          "path": "metal_plate/test/scratches/006.png",
+          "label": 1,
+          "scores": {
+            "frozen": 7.836338927351787,
+            "region_relation": 7.831328695794934
+          }
+        },
+        {
+          "path": "metal_plate/test/scratches/007.png",
+          "label": 1,
+          "scores": {
+            "frozen": 8.375104697968297,
+            "region_relation": 8.36836610699984
+          }
+        },
+        {
+          "path": "metal_plate/test/scratches/008.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.532069761788399,
+            "region_relation": 6.528255481508771
+          }
+        },
+        {
+          "path": "metal_plate/test/scratches/009.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.098180206984027,
+            "region_relation": 6.092062590717207
+          }
+        },
+        {
+          "path": "metal_plate/test/scratches/010.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.522436678752765,
+            "region_relation": 6.515983155118101
+          }
+        },
+        {
+          "path": "metal_plate/test/scratches/011.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.83477320030068,
+            "region_relation": 6.8277332005589155
+          }
+        },
+        {
+          "path": "metal_plate/test/scratches/012.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.449653937546635,
+            "region_relation": 6.4433377358028885
+          }
+        },
+        {
+          "path": "metal_plate/test/scratches/013.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.096804138186188,
+            "region_relation": 6.090356868682697
+          }
+        },
+        {
+          "path": "metal_plate/test/scratches/014.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.628984427773033,
+            "region_relation": 5.622726530671514
+          }
+        },
+        {
+          "path": "metal_plate/test/scratches/015.png",
+          "label": 1,
+          "scores": {
+            "frozen": 7.233737797029824,
+            "region_relation": 7.227865773096811
+          }
+        },
+        {
+          "path": "metal_plate/test/scratches/016.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.705377121817319,
+            "region_relation": 6.698855475226974
+          }
+        },
+        {
+          "path": "metal_plate/test/scratches/017.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.905823697983657,
+            "region_relation": 5.899339239936738
+          }
+        },
+        {
+          "path": "metal_plate/test/scratches/018.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.364968027514735,
+            "region_relation": 6.359506220787696
+          }
+        },
+        {
+          "path": "metal_plate/test/scratches/019.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.912438229479629,
+            "region_relation": 6.907731155162864
+          }
+        },
+        {
+          "path": "metal_plate/test/scratches/020.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.368757895153166,
+            "region_relation": 6.364417595367778
+          }
+        },
+        {
+          "path": "metal_plate/test/scratches/021.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.535588109205015,
+            "region_relation": 6.532014512102466
+          }
+        },
+        {
+          "path": "metal_plate/test/scratches/022.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.174241872969281,
+            "region_relation": 4.171547956403023
+          }
+        },
+        {
+          "path": "metal_plate/test/scratches/023.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.142612923218327,
+            "region_relation": 4.139299713168491
+          }
+        },
+        {
+          "path": "metal_plate/test/scratches/024.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.01008937464383,
+            "region_relation": 6.008466057736445
+          }
+        },
+        {
+          "path": "metal_plate/test/scratches/025.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.9967565324858265,
+            "region_relation": 5.991320213024537
+          }
+        },
+        {
+          "path": "metal_plate/test/scratches/026.png",
+          "label": 1,
+          "scores": {
+            "frozen": 7.327959939747885,
+            "region_relation": 7.32417336594184
+          }
+        },
+        {
+          "path": "metal_plate/test/scratches/027.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.266387415395089,
+            "region_relation": 6.263884350702692
+          }
+        },
+        {
+          "path": "metal_plate/test/scratches/028.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.407152372849104,
+            "region_relation": 6.402455991079185
+          }
+        },
+        {
+          "path": "metal_plate/test/scratches/029.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.164001806719441,
+            "region_relation": 6.158858893433508
+          }
+        },
+        {
+          "path": "metal_plate/test/scratches/030.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.980744600299921,
+            "region_relation": 5.978089486246425
+          }
+        },
+        {
+          "path": "metal_plate/test/scratches/031.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.556599815428705,
+            "region_relation": 6.555220207890904
+          }
+        },
+        {
+          "path": "metal_plate/test/scratches/032.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.372014023463566,
+            "region_relation": 6.369128918779834
+          }
+        },
+        {
+          "path": "metal_plate/test/scratches/033.png",
+          "label": 1,
+          "scores": {
+            "frozen": 7.158126617808252,
+            "region_relation": 7.1545197998368915
+          }
+        },
+        {
+          "path": "metal_plate/test/total_rust/000.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.352297222315828,
+            "region_relation": 6.350543846379532
+          }
+        },
+        {
+          "path": "metal_plate/test/total_rust/001.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.974006309538402,
+            "region_relation": 4.973223265416045
+          }
+        },
+        {
+          "path": "metal_plate/test/total_rust/002.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.724532813748044,
+            "region_relation": 5.720316924098893
+          }
+        },
+        {
+          "path": "metal_plate/test/total_rust/003.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.8886988683878965,
+            "region_relation": 5.885837368005689
+          }
+        },
+        {
+          "path": "metal_plate/test/total_rust/004.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.045281175030194,
+            "region_relation": 6.042518059528698
+          }
+        },
+        {
+          "path": "metal_plate/test/total_rust/005.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.8685839971194715,
+            "region_relation": 5.866234999249844
+          }
+        },
+        {
+          "path": "metal_plate/test/total_rust/006.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.687318086145757,
+            "region_relation": 5.6838986903634225
+          }
+        },
+        {
+          "path": "metal_plate/test/total_rust/007.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.8646913262665645,
+            "region_relation": 5.8608823586359975
+          }
+        },
+        {
+          "path": "metal_plate/test/total_rust/008.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.652936190832564,
+            "region_relation": 6.648749285382721
+          }
+        },
+        {
+          "path": "metal_plate/test/total_rust/009.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.647697791869377,
+            "region_relation": 5.645346440294469
+          }
+        },
+        {
+          "path": "metal_plate/test/total_rust/010.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.602671561099247,
+            "region_relation": 5.59826643354557
+          }
+        },
+        {
+          "path": "metal_plate/test/total_rust/011.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.2133734355881955,
+            "region_relation": 6.210766000878803
+          }
+        },
+        {
+          "path": "metal_plate/test/total_rust/012.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.9942419469348955,
+            "region_relation": 5.990901904644864
+          }
+        },
+        {
+          "path": "metal_plate/test/total_rust/013.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.9522891827273625,
+            "region_relation": 5.9489089257014
+          }
+        },
+        {
+          "path": "metal_plate/test/total_rust/014.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.956160145851502,
+            "region_relation": 5.95528039806649
+          }
+        },
+        {
+          "path": "metal_plate/test/total_rust/015.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.419281953535081,
+            "region_relation": 5.419783292759761
+          }
+        },
+        {
+          "path": "metal_plate/test/total_rust/016.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.709260824848457,
+            "region_relation": 5.705255625446244
+          }
+        },
+        {
+          "path": "metal_plate/test/total_rust/017.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.566669507715803,
+            "region_relation": 5.569230809801704
+          }
+        },
+        {
+          "path": "metal_plate/test/total_rust/018.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.225407166762729,
+            "region_relation": 5.224415046362768
+          }
+        },
+        {
+          "path": "metal_plate/test/total_rust/019.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.541207690431446,
+            "region_relation": 5.539446782638254
+          }
+        },
+        {
+          "path": "metal_plate/test/total_rust/020.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.398902229789968,
+            "region_relation": 5.3958028706770165
+          }
+        },
+        {
+          "path": "metal_plate/test/total_rust/021.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.695501327838359,
+            "region_relation": 6.692395916340401
+          }
+        },
+        {
+          "path": "metal_plate/test/total_rust/022.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.308482885089303,
+            "region_relation": 5.305278685218299
+          }
+        }
+      ],
+      "frozen_map_sha256": "02227e83a312035a4f74de82d84236183999657c0b97357d9e77a5688c35319c",
+      "map_sha256": {
+        "frozen": "02227e83a312035a4f74de82d84236183999657c0b97357d9e77a5688c35319c",
+        "region_relation": "02227e83a312035a4f74de82d84236183999657c0b97357d9e77a5688c35319c"
+      }
+    },
+    "tubes": {
+      "metrics": {
+        "frozen": {
+          "px_auroc": 0.9911995544615717,
+          "px_f1": 0.7136186274225151,
+          "px_ap": 0.7563212253184015,
+          "px_aupro": 0.9685619847377651,
+          "smp_auroc": 0.9764492753623188,
+          "smp_f1": 0.9552238756014703,
+          "smp_ap": 0.9904075816879603
+        },
+        "region_relation": {
+          "px_auroc": 0.9911995544615717,
+          "px_f1": 0.7136186274225151,
+          "px_ap": 0.7563212253184015,
+          "px_aupro": 0.9685619847377651,
+          "smp_auroc": 0.9769021739130435,
+          "smp_f1": 0.9552238756014703,
+          "smp_ap": 0.9905510125542828
+        }
+      },
+      "diag": [
+        {
+          "path": "tubes/test/anomalous/000.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.86706129749583,
+            "region_relation": 5.875616545448257
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/001.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.356266853983454,
+            "region_relation": 6.357281031964326
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/002.png",
+          "label": 1,
+          "scores": {
+            "frozen": 7.424492862205145,
+            "region_relation": 7.423807732222444
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/003.png",
+          "label": 1,
+          "scores": {
+            "frozen": 7.037027464288286,
+            "region_relation": 7.0364009079427
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/004.png",
+          "label": 1,
+          "scores": {
+            "frozen": 7.449354839788425,
+            "region_relation": 7.449914954396387
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/005.png",
+          "label": 1,
+          "scores": {
+            "frozen": 8.561189723499984,
+            "region_relation": 8.560657517111771
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/006.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.780511368213925,
+            "region_relation": 6.780688165104829
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/007.png",
+          "label": 1,
+          "scores": {
+            "frozen": 7.848132532039314,
+            "region_relation": 7.8463121091268935
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/008.png",
+          "label": 1,
+          "scores": {
+            "frozen": 7.891681786370782,
+            "region_relation": 7.891320929726968
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/009.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.499897456933202,
+            "region_relation": 6.500449837938101
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/010.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.937696019294633,
+            "region_relation": 6.937141351833176
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/011.png",
+          "label": 1,
+          "scores": {
+            "frozen": 8.518677976225657,
+            "region_relation": 8.515913582998436
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/012.png",
+          "label": 1,
+          "scores": {
+            "frozen": 10.025928475272185,
+            "region_relation": 10.02520245806633
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/013.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.0780916991864,
+            "region_relation": 5.0806766728225465
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/014.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.178058134579419,
+            "region_relation": 5.180739273888443
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/015.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.408205223644185,
+            "region_relation": 6.413235629817725
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/016.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.377200532665924,
+            "region_relation": 5.385224381214808
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/017.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.3774570954281895,
+            "region_relation": 5.384908657350376
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/018.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.954667513800837,
+            "region_relation": 4.959800070783538
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/019.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.429052715668188,
+            "region_relation": 5.431682947694438
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/020.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.6619680513375545,
+            "region_relation": 5.665454897588347
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/021.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.825408472205915,
+            "region_relation": 5.825766100911059
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/022.png",
+          "label": 1,
+          "scores": {
+            "frozen": 7.3502065582800915,
+            "region_relation": 7.351383814412519
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/023.png",
+          "label": 1,
+          "scores": {
+            "frozen": 7.37549359609538,
+            "region_relation": 7.373995361811456
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/024.png",
+          "label": 1,
+          "scores": {
+            "frozen": 8.280877317207967,
+            "region_relation": 8.276581872320346
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/025.png",
+          "label": 1,
+          "scores": {
+            "frozen": 9.073276203112528,
+            "region_relation": 9.069384250558652
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/026.png",
+          "label": 1,
+          "scores": {
+            "frozen": 9.13480698581055,
+            "region_relation": 9.132816894371791
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/027.png",
+          "label": 1,
+          "scores": {
+            "frozen": 9.017743102059246,
+            "region_relation": 9.012106650400417
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/028.png",
+          "label": 1,
+          "scores": {
+            "frozen": 10.233241059665863,
+            "region_relation": 10.22989543573188
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/029.png",
+          "label": 1,
+          "scores": {
+            "frozen": 10.674711033195644,
+            "region_relation": 10.675662064626286
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/030.png",
+          "label": 1,
+          "scores": {
+            "frozen": 8.570817775761624,
+            "region_relation": 8.572792265496812
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/031.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.820485386755824,
+            "region_relation": 5.824262478492026
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/032.png",
+          "label": 1,
+          "scores": {
+            "frozen": 7.780075342225626,
+            "region_relation": 7.782385268587602
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/033.png",
+          "label": 1,
+          "scores": {
+            "frozen": 10.136660330387045,
+            "region_relation": 10.136564904450113
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/034.png",
+          "label": 1,
+          "scores": {
+            "frozen": 9.137431656015366,
+            "region_relation": 9.141411838892886
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/035.png",
+          "label": 1,
+          "scores": {
+            "frozen": 8.395648250526957,
+            "region_relation": 8.396458395884398
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/036.png",
+          "label": 1,
+          "scores": {
+            "frozen": 7.496947405839771,
+            "region_relation": 7.498775495106533
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/037.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.965862900526158,
+            "region_relation": 6.969083643582845
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/038.png",
+          "label": 1,
+          "scores": {
+            "frozen": 9.589806399169593,
+            "region_relation": 9.588610918633425
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/039.png",
+          "label": 1,
+          "scores": {
+            "frozen": 7.335850433364499,
+            "region_relation": 7.337024327060813
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/040.png",
+          "label": 1,
+          "scores": {
+            "frozen": 8.65472226005058,
+            "region_relation": 8.65829800911224
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/041.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.198769425167365,
+            "region_relation": 6.202856331767161
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/042.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.453039775625957,
+            "region_relation": 6.457082701561375
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/043.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.770285692749855,
+            "region_relation": 5.770985482954016
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/044.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.5462167222192065,
+            "region_relation": 5.548316899816357
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/045.png",
+          "label": 1,
+          "scores": {
+            "frozen": 7.265359874607693,
+            "region_relation": 7.266498126481192
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/046.png",
+          "label": 1,
+          "scores": {
+            "frozen": 7.479654437373544,
+            "region_relation": 7.481407140822616
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/047.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.668012376178736,
+            "region_relation": 6.67168886382639
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/048.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.954334012330401,
+            "region_relation": 6.955763316673975
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/049.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.679359704872543,
+            "region_relation": 6.686058484597403
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/050.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.779776535141698,
+            "region_relation": 5.790106813118999
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/051.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.888168235398584,
+            "region_relation": 4.896500015846838
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/052.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.474158580566964,
+            "region_relation": 5.482752832778321
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/053.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.436246927417502,
+            "region_relation": 5.443795932738288
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/054.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.696529762216863,
+            "region_relation": 6.697539165538451
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/055.png",
+          "label": 1,
+          "scores": {
+            "frozen": 7.484270721613044,
+            "region_relation": 7.484871118205659
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/056.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.127260402443168,
+            "region_relation": 4.1356978978828645
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/057.png",
+          "label": 1,
+          "scores": {
+            "frozen": 5.374999649508458,
+            "region_relation": 5.383475207724971
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/058.png",
+          "label": 1,
+          "scores": {
+            "frozen": 3.4560947900064316,
+            "region_relation": 3.4672534377449145
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/059.png",
+          "label": 1,
+          "scores": {
+            "frozen": 3.4331956832109394,
+            "region_relation": 3.4408051451330652
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/060.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.294415714841204,
+            "region_relation": 4.300994657342941
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/061.png",
+          "label": 1,
+          "scores": {
+            "frozen": 3.8749400686796003,
+            "region_relation": 3.8844366642466586
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/062.png",
+          "label": 1,
+          "scores": {
+            "frozen": 6.634221152267508,
+            "region_relation": 6.635907951968735
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/063.png",
+          "label": 1,
+          "scores": {
+            "frozen": 8.03310545344916,
+            "region_relation": 8.033631405706197
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/064.png",
+          "label": 1,
+          "scores": {
+            "frozen": 9.837648319589405,
+            "region_relation": 9.835494813755478
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/065.png",
+          "label": 1,
+          "scores": {
+            "frozen": 10.083531346320587,
+            "region_relation": 10.080555724856652
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/066.png",
+          "label": 1,
+          "scores": {
+            "frozen": 9.45112426592051,
+            "region_relation": 9.448967330401747
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/067.png",
+          "label": 1,
+          "scores": {
+            "frozen": 9.84996498052209,
+            "region_relation": 9.847728422516132
+          }
+        },
+        {
+          "path": "tubes/test/anomalous/068.png",
+          "label": 1,
+          "scores": {
+            "frozen": 9.441562007680682,
+            "region_relation": 9.437127223440474
+          }
+        },
+        {
+          "path": "tubes/test/good/000.png",
+          "label": 0,
+          "scores": {
+            "frozen": 2.7801283347496595,
+            "region_relation": 2.790762240708105
+          }
+        },
+        {
+          "path": "tubes/test/good/001.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.8717791279641465,
+            "region_relation": 3.8819790779176473
+          }
+        },
+        {
+          "path": "tubes/test/good/002.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.01548202230453,
+            "region_relation": 4.028032113355938
+          }
+        },
+        {
+          "path": "tubes/test/good/003.png",
+          "label": 0,
+          "scores": {
+            "frozen": 2.018701458084764,
+            "region_relation": 2.0401472773695586
+          }
+        },
+        {
+          "path": "tubes/test/good/004.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.9159073174771688,
+            "region_relation": 1.929541525180631
+          }
+        },
+        {
+          "path": "tubes/test/good/005.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.4212627558562074,
+            "region_relation": 3.433347889241694
+          }
+        },
+        {
+          "path": "tubes/test/good/006.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.5294392251810436,
+            "region_relation": 3.539891357843136
+          }
+        },
+        {
+          "path": "tubes/test/good/007.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.238643819997794,
+            "region_relation": 3.250904808792072
+          }
+        },
+        {
+          "path": "tubes/test/good/008.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.296759799244394,
+            "region_relation": 3.308355160185435
+          }
+        },
+        {
+          "path": "tubes/test/good/009.png",
+          "label": 0,
+          "scores": {
+            "frozen": 2.613590530613988,
+            "region_relation": 2.6242000252862416
+          }
+        },
+        {
+          "path": "tubes/test/good/010.png",
+          "label": 0,
+          "scores": {
+            "frozen": 2.0791303483330847,
+            "region_relation": 2.092746802373862
+          }
+        },
+        {
+          "path": "tubes/test/good/011.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.0651110273313913,
+            "region_relation": 3.073707028009527
+          }
+        },
+        {
+          "path": "tubes/test/good/012.png",
+          "label": 0,
+          "scores": {
+            "frozen": 2.47138421015591,
+            "region_relation": 2.4828979311480897
+          }
+        },
+        {
+          "path": "tubes/test/good/013.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.283430028416933,
+            "region_relation": 4.289756586463911
+          }
+        },
+        {
+          "path": "tubes/test/good/014.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.211593591209812,
+            "region_relation": 4.221601546061173
+          }
+        },
+        {
+          "path": "tubes/test/good/015.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.771851508776697,
+            "region_relation": 4.777536446764296
+          }
+        },
+        {
+          "path": "tubes/test/good/016.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.609777081871407,
+            "region_relation": 4.615835586511333
+          }
+        },
+        {
+          "path": "tubes/test/good/017.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.771131542127174,
+            "region_relation": 4.777586208990117
+          }
+        },
+        {
+          "path": "tubes/test/good/018.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.911985725784321,
+            "region_relation": 4.919305345713372
+          }
+        },
+        {
+          "path": "tubes/test/good/019.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.1080382363820225,
+            "region_relation": 3.1175067892318853
+          }
+        },
+        {
+          "path": "tubes/test/good/020.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.062418012723398,
+            "region_relation": 4.0721567036907045
+          }
+        },
+        {
+          "path": "tubes/test/good/021.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.2790618290828846,
+            "region_relation": 3.284367282530595
+          }
+        },
+        {
+          "path": "tubes/test/good/022.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.9214804255694236,
+            "region_relation": 3.9263961726714576
+          }
+        },
+        {
+          "path": "tubes/test/good/023.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.421320926494922,
+            "region_relation": 3.4264283997042075
+          }
+        },
+        {
+          "path": "tubes/test/good/024.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.434242542164029,
+            "region_relation": 3.440613753362609
+          }
+        },
+        {
+          "path": "tubes/test/good/025.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.6851248977290023,
+            "region_relation": 3.6909807147199434
+          }
+        },
+        {
+          "path": "tubes/test/good/026.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.231780796905748,
+            "region_relation": 3.237487119987036
+          }
+        },
+        {
+          "path": "tubes/test/good/027.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.2985321573944724,
+            "region_relation": 3.3045439241724064
+          }
+        },
+        {
+          "path": "tubes/test/good/028.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.2058198573915035,
+            "region_relation": 3.2145968243813248
+          }
+        },
+        {
+          "path": "tubes/test/good/029.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.3427323243255556,
+            "region_relation": 3.3556543008112323
+          }
+        },
+        {
+          "path": "tubes/test/good/030.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.770969024253284,
+            "region_relation": 3.787190626546896
+          }
+        },
+        {
+          "path": "tubes/test/good/031.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.4461437656981655,
+            "region_relation": 4.458548128768369
+          }
+        }
+      ],
+      "frozen_map_sha256": "a1e676f48396124153a0378908cbb3639426fdfd790f870fdfbb00d13e07085f",
+      "map_sha256": {
+        "frozen": "a1e676f48396124153a0378908cbb3639426fdfd790f870fdfbb00d13e07085f",
+        "region_relation": "a1e676f48396124153a0378908cbb3639426fdfd790f870fdfbb00d13e07085f"
+      }
+    }
+  },
+  "matched_fpr_vs_frozen": {},
+  "inputs": {
+    "protocol": "joint_stage3_v1",
+    "source_dataset": "visa",
+    "source_root": "/media/lenovo/sda7/pz/data/visa",
+    "source_manifest_sha256": "1e2148fd1604a3e4b9c2f52e263e80ca83868242aab4036af211ade91fcafb89",
+    "visualad_sha256": "5a97de387c00984be6727dbb1d3c458f33acd4827bc0f57a67fd71fb058c26af",
+    "holdout_classes": [
+      "capsules",
+      "macaroni2",
+      "pcb2"
+    ],
+    "device": "cuda:0",
+    "settings": {
+      "seed": 42,
+      "pairs_per_step": 2,
+      "image_margin": 0.25,
+      "keep_teacher_gap": 0.5,
+      "anchor_weight": 0.5,
+      "region_margin": 0.5,
+      "background_fraction": 0.01,
+      "region_weight": 0.25,
+      "edit_grids": [
+        4,
+        6
+      ],
+      "min_edit_pixels": 64,
+      "edit_weight": 0.5,
+      "photometric_span": 0.1,
+      "background_weight": 0.1,
+      "calibration_per_class": 8,
+      "head_lr": 0.0003,
+      "relation_lr": 0.0003,
+      "projection_lr": 0.0001,
+      "warmup_epochs": 2,
+      "joint_epochs": 4,
+      "steps_per_epoch": 300
+    },
+    "weights": {
+      "joint_stage3.pth": "0262e7dadf18136b6a3098b2b137f49486063a375c932b43817dcf4d6b8e6ff7"
+    },
+    "target_dataset": "mpdd",
+    "target_root": "/media/lenovo/sda7/pz/data/mpdd",
+    "target_manifest_sha256": "63cd2bfb6a9515371d32434fd90acd7e7e94149f11bdca9d1da4ec5ce4c972b8",
+    "archived_results_sha256": "e03dfabed7e7569d626bf47613900011795dd0e5a177e9252cfe6becbde52c4e",
+    "metric_mode": "joint"
+  }
+}

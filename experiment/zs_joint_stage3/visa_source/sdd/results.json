@@ -1,0 +1,2820 @@
+{
+  "means": {
+    "frozen": {
+      "px_auroc": 0.9842713551229488,
+      "px_f1": 0.33350154567729334,
+      "px_ap": 0.19647305156053158,
+      "px_aupro": 0.935408531859211,
+      "smp_auroc": 0.8792411292411292,
+      "smp_f1": 0.6187050312199163,
+      "smp_ap": 0.5229198464024809
+    },
+    "region_relation": {
+      "px_auroc": 0.9842713551229488,
+      "px_f1": 0.33350154567729334,
+      "px_ap": 0.19647305156053158,
+      "px_aupro": 0.935408531859211,
+      "smp_auroc": 0.8793058793058793,
+      "smp_f1": 0.6187050312199163,
+      "smp_ap": 0.5225405509601185
+    }
+  },
+  "per_class": {
+    "SDD": {
+      "metrics": {
+        "frozen": {
+          "px_auroc": 0.9842713551229488,
+          "px_f1": 0.33350154567729334,
+          "px_ap": 0.19647305156053158,
+          "px_aupro": 0.935408531859211,
+          "smp_auroc": 0.8792411292411292,
+          "smp_f1": 0.6187050312199163,
+          "smp_ap": 0.5229198464024809
+        },
+        "region_relation": {
+          "px_auroc": 0.9842713551229488,
+          "px_f1": 0.33350154567729334,
+          "px_ap": 0.19647305156053158,
+          "px_aupro": 0.935408531859211,
+          "smp_auroc": 0.8793058793058793,
+          "smp_f1": 0.6187050312199163,
+          "smp_ap": 0.5225405509601185
+        }
+      },
+      "diag": [
+        {
+          "path": "SDD/test/defect/kos01_Part5_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 2.693240522876284,
+            "region_relation": 2.7035286359047084
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos02_Part6_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 2.956804180309488,
+            "region_relation": 2.9569035066723126
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos03_Part2_0.png",
+          "label": 1,
+          "scores": {
+            "frozen": 1.1093634461559643,
+            "region_relation": 1.1094484485409402
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos03_Part2_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 1.3444803412924844,
+            "region_relation": 1.3452250536431358
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos04_Part3_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 3.7018097168602186,
+            "region_relation": 3.701094459449931
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos05_Part5_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.529291419414292,
+            "region_relation": 4.525648287132895
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos06_Part7_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 3.4141693655548253,
+            "region_relation": 3.436525799788164
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos07_Part1_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 2.2209637924544965,
+            "region_relation": 2.224385810937001
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos08_Part2_2.png",
+          "label": 1,
+          "scores": {
+            "frozen": 3.9511384009201445,
+            "region_relation": 3.9624002081986216
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos09_Part6_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 1.790231585307274,
+            "region_relation": 1.8029611631984765
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos10_Part3_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 1.5405299509581352,
+            "region_relation": 1.548104510793392
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos11_Part4_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 2.274435894568567,
+            "region_relation": 2.2894877053379257
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos12_Part5_2.png",
+          "label": 1,
+          "scores": {
+            "frozen": 2.5828138277877395,
+            "region_relation": 2.5833827519783217
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos13_Part3_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 2.8985137654856397,
+            "region_relation": 2.9133951007439904
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos14_Part7_2.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.5863531873703804,
+            "region_relation": 4.582063660370321
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos15_Part3_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 0.18722492995940454,
+            "region_relation": 0.2768727894224867
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos15_Part3_2.png",
+          "label": 1,
+          "scores": {
+            "frozen": 2.020007294140861,
+            "region_relation": 2.0209585273176685
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos16_Part5_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 2.944337794730159,
+            "region_relation": 2.9512710707496477
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos17_Part5_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 2.9980529812894066,
+            "region_relation": 3.021835021186594
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos18_Part3_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 3.708626829399457,
+            "region_relation": 3.712012600820646
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos19_Part5_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 3.5392411471969583,
+            "region_relation": 3.541719733354441
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos20_Part4_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 2.7258336831453454,
+            "region_relation": 2.724303505718334
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos21_Part5_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 1.8344698749866548,
+            "region_relation": 1.8348373220052532
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos22_Part6_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 1.7348488394249861,
+            "region_relation": 1.7576092367331273
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos23_Part6_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 2.4506438205205363,
+            "region_relation": 2.4517664706904636
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos24_Part1_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 2.8970834128988168,
+            "region_relation": 2.9132360852520804
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos25_Part4_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 2.946737016305551,
+            "region_relation": 2.946647104763848
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos26_Part5_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 2.693240522876284,
+            "region_relation": 2.7035286359047084
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos27_Part0_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.270750032921622,
+            "region_relation": 4.266273487224872
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos28_Part3_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 2.8011962324075634,
+            "region_relation": 2.803367155660564
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos29_Part0_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 2.726633432118267,
+            "region_relation": 2.7312393643567057
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos30_Part0_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 1.6990634971185807,
+            "region_relation": 1.7016736217768647
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos31_Part1_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 1.7737495675110142,
+            "region_relation": 1.773140495833224
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos32_Part2_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 2.518731161832366,
+            "region_relation": 2.5197961798472903
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos33_Part6_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 1.5872230140902812,
+            "region_relation": 1.5908487962013274
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos34_Part0_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 4.270750032921622,
+            "region_relation": 4.266273487224872
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos35_Part5_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 2.838242185935904,
+            "region_relation": 2.8389482975199605
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos36_Part3_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 1.905412333572738,
+            "region_relation": 1.9052068214774165
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos37_Part0_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 1.2323120523892719,
+            "region_relation": 1.2345026122691816
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos38_Part0_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 2.176172426959795,
+            "region_relation": 2.177271876320532
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos38_Part1_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 1.7413255285783755,
+            "region_relation": 1.7411052217641498
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos39_Part6_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 2.2840316081290095,
+            "region_relation": 2.284467379849456
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos39_Part7_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 2.1752621618751466,
+            "region_relation": 2.175050193902485
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos40_Part5_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 1.760321591393726,
+            "region_relation": 1.76663510318858
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos41_Part7_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 1.8285892658843228,
+            "region_relation": 1.8336249174582018
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos42_Part3_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 1.261460027663705,
+            "region_relation": 1.2646336966147882
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos43_Part1_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 3.765064209130818,
+            "region_relation": 3.7638449225469586
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos44_Part6_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 1.551071695199799,
+            "region_relation": 1.551560660659577
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos45_Part3_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 2.107490701459308,
+            "region_relation": 2.1210148230043795
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos46_Part7_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 3.546833061220186,
+            "region_relation": 3.547946229320271
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos47_Part2_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 2.0535225022528403,
+            "region_relation": 2.0540569278488876
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos48_Part5_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 0.6690169879452652,
+            "region_relation": 0.6392687086551347
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos49_Part2_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 1.2343544135014284,
+            "region_relation": 1.2365327341138814
+          }
+        },
+        {
+          "path": "SDD/test/defect/kos50_Part4_1.png",
+          "label": 1,
+          "scores": {
+            "frozen": 1.60505626670079,
+            "region_relation": 1.6099285711282239
+          }
+        },
+        {
+          "path": "SDD/test/good/kos01_Part1_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.36245249927068535,
+            "region_relation": 0.3610129058725998
+          }
+        },
+        {
+          "path": "SDD/test/good/kos01_Part4_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 2.191737085956585,
+            "region_relation": 2.191776426459125
+          }
+        },
+        {
+          "path": "SDD/test/good/kos01_Part5_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 2.427777925653959,
+            "region_relation": 2.434157610191548
+          }
+        },
+        {
+          "path": "SDD/test/good/kos01_Part6_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.3046309908072273,
+            "region_relation": 1.3047989108667881
+          }
+        },
+        {
+          "path": "SDD/test/good/kos01_Part6_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.5757214234865374,
+            "region_relation": 0.5716019012564298
+          }
+        },
+        {
+          "path": "SDD/test/good/kos01_Part7_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.9504870090130284,
+            "region_relation": 0.9506578207676477
+          }
+        },
+        {
+          "path": "SDD/test/good/kos02_Part2_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.6643165782768867,
+            "region_relation": 1.6648550387962713
+          }
+        },
+        {
+          "path": "SDD/test/good/kos02_Part3_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.6883207180952537,
+            "region_relation": 0.6969966102554717
+          }
+        },
+        {
+          "path": "SDD/test/good/kos02_Part6_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.261475731307744,
+            "region_relation": 1.2607281945107562
+          }
+        },
+        {
+          "path": "SDD/test/good/kos02_Part7_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.037421001345847,
+            "region_relation": 1.0388581065412075
+          }
+        },
+        {
+          "path": "SDD/test/good/kos03_Part0_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 2.1157521555900276,
+            "region_relation": 2.1148806121491353
+          }
+        },
+        {
+          "path": "SDD/test/good/kos03_Part1_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.3509008846352093,
+            "region_relation": 1.3528768538422884
+          }
+        },
+        {
+          "path": "SDD/test/good/kos03_Part3_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.5111438590520612,
+            "region_relation": 0.5157984793654389
+          }
+        },
+        {
+          "path": "SDD/test/good/kos03_Part3_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.6165709176777179,
+            "region_relation": 0.6214684403760109
+          }
+        },
+        {
+          "path": "SDD/test/good/kos03_Part5_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.4125432517013685,
+            "region_relation": 0.3847744385518763
+          }
+        },
+        {
+          "path": "SDD/test/good/kos03_Part7_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.1352984424323225,
+            "region_relation": 1.1371900144929263
+          }
+        },
+        {
+          "path": "SDD/test/good/kos03_Part7_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.8546512091729564,
+            "region_relation": 0.8551457562766852
+          }
+        },
+        {
+          "path": "SDD/test/good/kos04_Part2_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 4.865646494489745,
+            "region_relation": 4.864566614507195
+          }
+        },
+        {
+          "path": "SDD/test/good/kos04_Part2_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 2.9924807314886834,
+            "region_relation": 2.992799355934899
+          }
+        },
+        {
+          "path": "SDD/test/good/kos04_Part5_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.7817904751517805,
+            "region_relation": 0.7843808959344333
+          }
+        },
+        {
+          "path": "SDD/test/good/kos04_Part6_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.1253501538980115,
+            "region_relation": 1.1417856743772314
+          }
+        },
+        {
+          "path": "SDD/test/good/kos04_Part7_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 2.010484074716322,
+            "region_relation": 2.0986253610539167
+          }
+        },
+        {
+          "path": "SDD/test/good/kos05_Part1_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.423671296408889,
+            "region_relation": 1.4234283940239736
+          }
+        },
+        {
+          "path": "SDD/test/good/kos05_Part1_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.2042381667765896,
+            "region_relation": 1.2098313102582618
+          }
+        },
+        {
+          "path": "SDD/test/good/kos05_Part3_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.6794869054911602,
+            "region_relation": 0.6959458285257373
+          }
+        },
+        {
+          "path": "SDD/test/good/kos05_Part4_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 2.506829706072751,
+            "region_relation": 2.5068079174867286
+          }
+        },
+        {
+          "path": "SDD/test/good/kos05_Part6_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 2.463215166362644,
+            "region_relation": 2.4678382470252673
+          }
+        },
+        {
+          "path": "SDD/test/good/kos06_Part1_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.45697647665803587,
+            "region_relation": 0.4603968139224829
+          }
+        },
+        {
+          "path": "SDD/test/good/kos06_Part1_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.0716257209748368,
+            "region_relation": 1.0955763534188079
+          }
+        },
+        {
+          "path": "SDD/test/good/kos06_Part2_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.8354123196409136,
+            "region_relation": 0.8365039009011423
+          }
+        },
+        {
+          "path": "SDD/test/good/kos06_Part3_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.39785163603646767,
+            "region_relation": 0.39923359727954955
+          }
+        },
+        {
+          "path": "SDD/test/good/kos06_Part4_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.36769932446904785,
+            "region_relation": 0.3605195818823619
+          }
+        },
+        {
+          "path": "SDD/test/good/kos06_Part5_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.3115563888519648,
+            "region_relation": 1.3171559882109767
+          }
+        },
+        {
+          "path": "SDD/test/good/kos06_Part6_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 2.7269192118504035,
+            "region_relation": 2.725226628759059
+          }
+        },
+        {
+          "path": "SDD/test/good/kos07_Part0_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.6595297009314085,
+            "region_relation": 1.6689269028869207
+          }
+        },
+        {
+          "path": "SDD/test/good/kos07_Part3_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.19194742515649388,
+            "region_relation": 0.17572427614226926
+          }
+        },
+        {
+          "path": "SDD/test/good/kos07_Part4_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.3268046628407706,
+            "region_relation": 0.330850682217414
+          }
+        },
+        {
+          "path": "SDD/test/good/kos07_Part4_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.9081385221444486,
+            "region_relation": 0.9111887224414054
+          }
+        },
+        {
+          "path": "SDD/test/good/kos07_Part6_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.337031923289689,
+            "region_relation": 0.3332956515279186
+          }
+        },
+        {
+          "path": "SDD/test/good/kos07_Part7_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.6004999874078021,
+            "region_relation": 0.6309034709992147
+          }
+        },
+        {
+          "path": "SDD/test/good/kos08_Part0_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.5207592610412881,
+            "region_relation": 1.5519981082610004
+          }
+        },
+        {
+          "path": "SDD/test/good/kos08_Part2_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.82055001333092,
+            "region_relation": 0.8117462141009044
+          }
+        },
+        {
+          "path": "SDD/test/good/kos08_Part6_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.18351758138177,
+            "region_relation": 1.1796916670731854
+          }
+        },
+        {
+          "path": "SDD/test/good/kos08_Part7_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.8204093232371507,
+            "region_relation": 0.8399086282552303
+          }
+        },
+        {
+          "path": "SDD/test/good/kos09_Part1_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.6867695911966549,
+            "region_relation": 0.6862186896636464
+          }
+        },
+        {
+          "path": "SDD/test/good/kos09_Part2_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 2.0938584666206945,
+            "region_relation": 2.0931834239463365
+          }
+        },
+        {
+          "path": "SDD/test/good/kos09_Part2_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.7313971826010452,
+            "region_relation": 1.7310729092621577
+          }
+        },
+        {
+          "path": "SDD/test/good/kos09_Part3_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.9025067271034907,
+            "region_relation": 0.9030530557233835
+          }
+        },
+        {
+          "path": "SDD/test/good/kos09_Part3_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.0846104776030467,
+            "region_relation": 1.0871445439564196
+          }
+        },
+        {
+          "path": "SDD/test/good/kos09_Part4_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 2.2522052599694,
+            "region_relation": 2.25991613296474
+          }
+        },
+        {
+          "path": "SDD/test/good/kos09_Part5_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.9050240165568755,
+            "region_relation": 0.9054030303557079
+          }
+        },
+        {
+          "path": "SDD/test/good/kos09_Part6_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 2.0337389386169016,
+            "region_relation": 2.034429045005053
+          }
+        },
+        {
+          "path": "SDD/test/good/kos10_Part0_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.2884223599679288,
+            "region_relation": 1.3025119760187462
+          }
+        },
+        {
+          "path": "SDD/test/good/kos10_Part1_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.8799514153772237,
+            "region_relation": 0.8781707364596778
+          }
+        },
+        {
+          "path": "SDD/test/good/kos10_Part2_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.59447338104152,
+            "region_relation": 0.5921600922434288
+          }
+        },
+        {
+          "path": "SDD/test/good/kos10_Part3_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 2.318963015203405,
+            "region_relation": 2.3188274417792663
+          }
+        },
+        {
+          "path": "SDD/test/good/kos10_Part5_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.42783540669603926,
+            "region_relation": 0.4269570038854731
+          }
+        },
+        {
+          "path": "SDD/test/good/kos10_Part6_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.5712342726577297,
+            "region_relation": 1.570817061584636
+          }
+        },
+        {
+          "path": "SDD/test/good/kos10_Part7_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 2.796942667012816,
+            "region_relation": 2.7949831737426987
+          }
+        },
+        {
+          "path": "SDD/test/good/kos10_Part7_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 2.354204046291361,
+            "region_relation": 2.3529626348778674
+          }
+        },
+        {
+          "path": "SDD/test/good/kos11_Part0_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.7207942711872302,
+            "region_relation": 1.7414669319118445
+          }
+        },
+        {
+          "path": "SDD/test/good/kos11_Part1_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.9193732794609699,
+            "region_relation": 0.8621914219019682
+          }
+        },
+        {
+          "path": "SDD/test/good/kos11_Part3_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.24423458073741589,
+            "region_relation": 0.11218741060063675
+          }
+        },
+        {
+          "path": "SDD/test/good/kos11_Part5_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.0027018379716446,
+            "region_relation": 1.00212961859367
+          }
+        },
+        {
+          "path": "SDD/test/good/kos11_Part5_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.8891749467995737,
+            "region_relation": 0.9024027704742307
+          }
+        },
+        {
+          "path": "SDD/test/good/kos11_Part6_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.6436573078126759,
+            "region_relation": 0.6497468141135787
+          }
+        },
+        {
+          "path": "SDD/test/good/kos12_Part1_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.5673642994795451,
+            "region_relation": 1.567664632273297
+          }
+        },
+        {
+          "path": "SDD/test/good/kos12_Part1_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.8402733400244533,
+            "region_relation": 0.8413137450070187
+          }
+        },
+        {
+          "path": "SDD/test/good/kos12_Part2_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.9485650436348372,
+            "region_relation": 0.9498519824333218
+          }
+        },
+        {
+          "path": "SDD/test/good/kos12_Part2_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.3395519182942803,
+            "region_relation": 1.3547237007842061
+          }
+        },
+        {
+          "path": "SDD/test/good/kos12_Part2_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.5782627328004208,
+            "region_relation": 1.5795958714711194
+          }
+        },
+        {
+          "path": "SDD/test/good/kos12_Part3_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.1127714913031421,
+            "region_relation": 1.113928034829104
+          }
+        },
+        {
+          "path": "SDD/test/good/kos12_Part4_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.2698842229097491,
+            "region_relation": 1.4437496075109078
+          }
+        },
+        {
+          "path": "SDD/test/good/kos12_Part4_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.0218929797056648,
+            "region_relation": 1.027307577829654
+          }
+        },
+        {
+          "path": "SDD/test/good/kos12_Part5_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.0696850991531077,
+            "region_relation": 1.0750857767915827
+          }
+        },
+        {
+          "path": "SDD/test/good/kos12_Part6_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.260067984940749,
+            "region_relation": 0.21989669168527803
+          }
+        },
+        {
+          "path": "SDD/test/good/kos13_Part5_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 5.518265993267553,
+            "region_relation": 5.516080409793092
+          }
+        },
+        {
+          "path": "SDD/test/good/kos13_Part6_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.8925491219583046,
+            "region_relation": 1.892208036438844
+          }
+        },
+        {
+          "path": "SDD/test/good/kos13_Part7_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.1775005546825592,
+            "region_relation": 1.1793252815132056
+          }
+        },
+        {
+          "path": "SDD/test/good/kos13_Part7_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.5402051065950548,
+            "region_relation": 1.5405796819782163
+          }
+        },
+        {
+          "path": "SDD/test/good/kos14_Part0_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": -0.1994426900675461,
+            "region_relation": -0.5600125180809563
+          }
+        },
+        {
+          "path": "SDD/test/good/kos14_Part3_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.4536250396775119,
+            "region_relation": 0.45116588840077143
+          }
+        },
+        {
+          "path": "SDD/test/good/kos14_Part7_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.532961764544588,
+            "region_relation": 3.533569558496655
+          }
+        },
+        {
+          "path": "SDD/test/good/kos15_Part0_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.4523886080032882,
+            "region_relation": 1.5045905631791903
+          }
+        },
+        {
+          "path": "SDD/test/good/kos15_Part1_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.1312774117948303,
+            "region_relation": 1.135809572184916
+          }
+        },
+        {
+          "path": "SDD/test/good/kos15_Part2_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.1100830851258037,
+            "region_relation": 1.1150165186418002
+          }
+        },
+        {
+          "path": "SDD/test/good/kos15_Part5_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.737235686042214,
+            "region_relation": 0.7369077812723226
+          }
+        },
+        {
+          "path": "SDD/test/good/kos15_Part6_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.2286867151801877,
+            "region_relation": 1.2295885205461112
+          }
+        },
+        {
+          "path": "SDD/test/good/kos16_Part0_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.20359078377451167,
+            "region_relation": 0.18983855456342869
+          }
+        },
+        {
+          "path": "SDD/test/good/kos16_Part3_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.3701812992915239,
+            "region_relation": 0.36940255908739306
+          }
+        },
+        {
+          "path": "SDD/test/good/kos16_Part4_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.035581041931968,
+            "region_relation": 1.0395556431655382
+          }
+        },
+        {
+          "path": "SDD/test/good/kos16_Part6_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.3021732194406153,
+            "region_relation": 3.3031497381370043
+          }
+        },
+        {
+          "path": "SDD/test/good/kos16_Part7_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.3861287784883038,
+            "region_relation": 1.3537463667460314
+          }
+        },
+        {
+          "path": "SDD/test/good/kos17_Part1_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.1192937845285404,
+            "region_relation": 1.1205417863168183
+          }
+        },
+        {
+          "path": "SDD/test/good/kos17_Part1_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.1574612879937285,
+            "region_relation": 1.1594661741513927
+          }
+        },
+        {
+          "path": "SDD/test/good/kos17_Part2_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 2.350642583313209,
+            "region_relation": 2.3502889895314025
+          }
+        },
+        {
+          "path": "SDD/test/good/kos17_Part2_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.6300753368171259,
+            "region_relation": 0.6402475802970429
+          }
+        },
+        {
+          "path": "SDD/test/good/kos17_Part3_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.3306211507315395,
+            "region_relation": 1.4260945652605317
+          }
+        },
+        {
+          "path": "SDD/test/good/kos17_Part3_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.2421428601859479,
+            "region_relation": 1.2490827938289437
+          }
+        },
+        {
+          "path": "SDD/test/good/kos17_Part4_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.685250174098718,
+            "region_relation": 1.6899318956471792
+          }
+        },
+        {
+          "path": "SDD/test/good/kos17_Part5_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.0751406905201955,
+            "region_relation": 1.0796108475883286
+          }
+        },
+        {
+          "path": "SDD/test/good/kos17_Part5_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 2.0451523829837317,
+            "region_relation": 2.0441953664168073
+          }
+        },
+        {
+          "path": "SDD/test/good/kos17_Part7_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.9701960298640265,
+            "region_relation": 0.9668461692605405
+          }
+        },
+        {
+          "path": "SDD/test/good/kos18_Part0_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.0683475390199648,
+            "region_relation": 1.074341283140325
+          }
+        },
+        {
+          "path": "SDD/test/good/kos18_Part1_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.7461353144470816,
+            "region_relation": 0.7498833547352531
+          }
+        },
+        {
+          "path": "SDD/test/good/kos18_Part3_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.045839760049451,
+            "region_relation": 1.0444228294707778
+          }
+        },
+        {
+          "path": "SDD/test/good/kos18_Part3_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.780295777414106,
+            "region_relation": 1.7812059888703158
+          }
+        },
+        {
+          "path": "SDD/test/good/kos18_Part4_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.46357611985059366,
+            "region_relation": 0.4669067473195043
+          }
+        },
+        {
+          "path": "SDD/test/good/kos18_Part5_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.41544326144883714,
+            "region_relation": 0.4197242478611657
+          }
+        },
+        {
+          "path": "SDD/test/good/kos18_Part6_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.4777525150326758,
+            "region_relation": 0.481778628787521
+          }
+        },
+        {
+          "path": "SDD/test/good/kos18_Part7_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.0871771063704836,
+            "region_relation": 1.0939109899283794
+          }
+        },
+        {
+          "path": "SDD/test/good/kos19_Part1_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.14306100017059675,
+            "region_relation": 0.09878471040903314
+          }
+        },
+        {
+          "path": "SDD/test/good/kos19_Part4_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.0146780759735634,
+            "region_relation": 1.0169311771652039
+          }
+        },
+        {
+          "path": "SDD/test/good/kos19_Part6_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.5969772158784544,
+            "region_relation": 0.6536875253967512
+          }
+        },
+        {
+          "path": "SDD/test/good/kos19_Part6_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.7456677598645333,
+            "region_relation": 0.753592752791649
+          }
+        },
+        {
+          "path": "SDD/test/good/kos19_Part7_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.1593046470699877,
+            "region_relation": 0.12328663490321445
+          }
+        },
+        {
+          "path": "SDD/test/good/kos20_Part0_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.5572292795867406,
+            "region_relation": 1.5575074203021366
+          }
+        },
+        {
+          "path": "SDD/test/good/kos20_Part1_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.5955812876758076,
+            "region_relation": 0.5986191142078631
+          }
+        },
+        {
+          "path": "SDD/test/good/kos20_Part2_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.9426983667564568,
+            "region_relation": 0.9481033483131585
+          }
+        },
+        {
+          "path": "SDD/test/good/kos20_Part3_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.7497982513271357,
+            "region_relation": 0.7588317049437754
+          }
+        },
+        {
+          "path": "SDD/test/good/kos20_Part4_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.5945381862267034,
+            "region_relation": 1.5937624049663535
+          }
+        },
+        {
+          "path": "SDD/test/good/kos20_Part6_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.6562852443439469,
+            "region_relation": 1.65646204123485
+          }
+        },
+        {
+          "path": "SDD/test/good/kos20_Part6_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.232039879454005,
+            "region_relation": 1.2310043836281668
+          }
+        },
+        {
+          "path": "SDD/test/good/kos20_Part7_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.0488615508465897,
+            "region_relation": 1.0494233466726097
+          }
+        },
+        {
+          "path": "SDD/test/good/kos21_Part0_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.8847428709538414,
+            "region_relation": 0.887756286199705
+          }
+        },
+        {
+          "path": "SDD/test/good/kos21_Part1_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.7493648266712656,
+            "region_relation": 0.7509483995837762
+          }
+        },
+        {
+          "path": "SDD/test/good/kos21_Part1_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.7802171857116116,
+            "region_relation": 0.7836431718687311
+          }
+        },
+        {
+          "path": "SDD/test/good/kos21_Part2_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.6388593237491469,
+            "region_relation": 0.6412360953410807
+          }
+        },
+        {
+          "path": "SDD/test/good/kos21_Part3_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.5806193949965242,
+            "region_relation": 0.5884598562797199
+          }
+        },
+        {
+          "path": "SDD/test/good/kos21_Part4_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.109776643784665,
+            "region_relation": 1.1492847301409013
+          }
+        },
+        {
+          "path": "SDD/test/good/kos21_Part4_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.002124680343787,
+            "region_relation": 1.011112001336935
+          }
+        },
+        {
+          "path": "SDD/test/good/kos21_Part6_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.749886518832003,
+            "region_relation": 0.7511990121449581
+          }
+        },
+        {
+          "path": "SDD/test/good/kos21_Part6_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.7615699245329176,
+            "region_relation": 0.7716669166925908
+          }
+        },
+        {
+          "path": "SDD/test/good/kos22_Part0_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.0010495213162263,
+            "region_relation": 0.9988964189746327
+          }
+        },
+        {
+          "path": "SDD/test/good/kos22_Part1_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 2.994741748986247,
+            "region_relation": 2.997539026838667
+          }
+        },
+        {
+          "path": "SDD/test/good/kos22_Part4_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.8492412956509174,
+            "region_relation": 0.8538423187326292
+          }
+        },
+        {
+          "path": "SDD/test/good/kos22_Part5_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.25797192440061323,
+            "region_relation": 0.2545712910117973
+          }
+        },
+        {
+          "path": "SDD/test/good/kos23_Part1_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.720218323725856,
+            "region_relation": 0.723606516101048
+          }
+        },
+        {
+          "path": "SDD/test/good/kos23_Part2_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.6703301188617264,
+            "region_relation": 0.6751022226929467
+          }
+        },
+        {
+          "path": "SDD/test/good/kos23_Part3_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.9980358420874649,
+            "region_relation": 0.9978891053754257
+          }
+        },
+        {
+          "path": "SDD/test/good/kos24_Part0_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.2132488519501776,
+            "region_relation": 1.2144004863194127
+          }
+        },
+        {
+          "path": "SDD/test/good/kos24_Part1_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.5415128337942388,
+            "region_relation": 0.5383048007460647
+          }
+        },
+        {
+          "path": "SDD/test/good/kos24_Part1_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.2819530227632845,
+            "region_relation": 1.2896747228029142
+          }
+        },
+        {
+          "path": "SDD/test/good/kos24_Part2_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.0790926190499963,
+            "region_relation": 1.0833927713481777
+          }
+        },
+        {
+          "path": "SDD/test/good/kos24_Part3_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.37987981830964945,
+            "region_relation": 0.38013442197224356
+          }
+        },
+        {
+          "path": "SDD/test/good/kos24_Part3_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.1729248781745167,
+            "region_relation": 1.1841909221224984
+          }
+        },
+        {
+          "path": "SDD/test/good/kos24_Part4_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.298700221103297,
+            "region_relation": 1.2969352783867674
+          }
+        },
+        {
+          "path": "SDD/test/good/kos24_Part5_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.2774485992525484,
+            "region_relation": 1.2760993208884999
+          }
+        },
+        {
+          "path": "SDD/test/good/kos24_Part7_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.8492436402209689,
+            "region_relation": 1.872120445067396
+          }
+        },
+        {
+          "path": "SDD/test/good/kos25_Part0_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.2258356582644243,
+            "region_relation": 0.21625930571272867
+          }
+        },
+        {
+          "path": "SDD/test/good/kos25_Part0_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.8660365861936689,
+            "region_relation": 0.8725230617022558
+          }
+        },
+        {
+          "path": "SDD/test/good/kos25_Part1_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.1588863325614356,
+            "region_relation": 1.160195194443387
+          }
+        },
+        {
+          "path": "SDD/test/good/kos25_Part2_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 2.543776228149844,
+            "region_relation": 2.544549184963858
+          }
+        },
+        {
+          "path": "SDD/test/good/kos25_Part5_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.2293443536208437,
+            "region_relation": 0.20498323497600768
+          }
+        },
+        {
+          "path": "SDD/test/good/kos25_Part6_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.0017109770039134,
+            "region_relation": 0.9979929968946059
+          }
+        },
+        {
+          "path": "SDD/test/good/kos25_Part7_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.3079270215109435,
+            "region_relation": 1.3110536836051454
+          }
+        },
+        {
+          "path": "SDD/test/good/kos26_Part1_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.6703073989748503,
+            "region_relation": 3.6695676630296483
+          }
+        },
+        {
+          "path": "SDD/test/good/kos26_Part1_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.36245249927068535,
+            "region_relation": 0.3610129058725998
+          }
+        },
+        {
+          "path": "SDD/test/good/kos26_Part3_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 2.369080386072307,
+            "region_relation": 2.36742324305761
+          }
+        },
+        {
+          "path": "SDD/test/good/kos26_Part5_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 2.427777925653959,
+            "region_relation": 2.434157610191548
+          }
+        },
+        {
+          "path": "SDD/test/good/kos27_Part0_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.9327964693098794,
+            "region_relation": 0.933843800910841
+          }
+        },
+        {
+          "path": "SDD/test/good/kos27_Part1_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.5712386041386988,
+            "region_relation": 0.5606702656844873
+          }
+        },
+        {
+          "path": "SDD/test/good/kos27_Part1_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.3225195461287127,
+            "region_relation": 0.314992598388838
+          }
+        },
+        {
+          "path": "SDD/test/good/kos27_Part4_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.21517901662416228,
+            "region_relation": 0.20683371918272742
+          }
+        },
+        {
+          "path": "SDD/test/good/kos27_Part6_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.7784922293109735,
+            "region_relation": 0.7868449913605828
+          }
+        },
+        {
+          "path": "SDD/test/good/kos27_Part7_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.8993059623823406,
+            "region_relation": 0.9093974401467858
+          }
+        },
+        {
+          "path": "SDD/test/good/kos27_Part7_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.4622318990178966,
+            "region_relation": 1.4655738242721523
+          }
+        },
+        {
+          "path": "SDD/test/good/kos28_Part1_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.5878381604409185,
+            "region_relation": 0.6008079507681446
+          }
+        },
+        {
+          "path": "SDD/test/good/kos28_Part2_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 2.9890981244320276,
+            "region_relation": 2.992112951901059
+          }
+        },
+        {
+          "path": "SDD/test/good/kos28_Part3_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.2905315747537287,
+            "region_relation": 1.2910756169170636
+          }
+        },
+        {
+          "path": "SDD/test/good/kos28_Part4_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.0418807416436238,
+            "region_relation": 1.0434241670689266
+          }
+        },
+        {
+          "path": "SDD/test/good/kos28_Part6_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.9418128128983521,
+            "region_relation": 0.9783193870325702
+          }
+        },
+        {
+          "path": "SDD/test/good/kos28_Part7_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.4497462130423076,
+            "region_relation": 1.449818438170048
+          }
+        },
+        {
+          "path": "SDD/test/good/kos28_Part7_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.3149553929335855,
+            "region_relation": 1.3193524506405883
+          }
+        },
+        {
+          "path": "SDD/test/good/kos29_Part0_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.19187122430624837,
+            "region_relation": 0.08748782481474282
+          }
+        },
+        {
+          "path": "SDD/test/good/kos29_Part1_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.26610126253034,
+            "region_relation": 3.2647801613809317
+          }
+        },
+        {
+          "path": "SDD/test/good/kos29_Part1_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 2.8037094981698703,
+            "region_relation": 2.811375516267443
+          }
+        },
+        {
+          "path": "SDD/test/good/kos29_Part4_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.9181739950714806,
+            "region_relation": 0.9306869648281834
+          }
+        },
+        {
+          "path": "SDD/test/good/kos29_Part7_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.2483017718559517,
+            "region_relation": 3.257056614016139
+          }
+        },
+        {
+          "path": "SDD/test/good/kos30_Part0_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.15406023369752564,
+            "region_relation": 0.14774060226894292
+          }
+        },
+        {
+          "path": "SDD/test/good/kos30_Part1_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.009996309073463,
+            "region_relation": 1.0126180677607035
+          }
+        },
+        {
+          "path": "SDD/test/good/kos30_Part5_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 2.617908686305144,
+            "region_relation": 2.618396306790477
+          }
+        },
+        {
+          "path": "SDD/test/good/kos30_Part7_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.5165528968343167,
+            "region_relation": 0.516502325795154
+          }
+        },
+        {
+          "path": "SDD/test/good/kos31_Part1_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.6664883286520621,
+            "region_relation": 0.6741457389131816
+          }
+        },
+        {
+          "path": "SDD/test/good/kos31_Part3_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.9045506232737017,
+            "region_relation": 0.9201913311041632
+          }
+        },
+        {
+          "path": "SDD/test/good/kos31_Part3_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.7001801552701273,
+            "region_relation": 0.7025196710699121
+          }
+        },
+        {
+          "path": "SDD/test/good/kos31_Part5_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.24400717014884576,
+            "region_relation": 0.23271301623494645
+          }
+        },
+        {
+          "path": "SDD/test/good/kos31_Part7_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.7424771722030012,
+            "region_relation": 0.7641317987705103
+          }
+        },
+        {
+          "path": "SDD/test/good/kos31_Part7_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.0633649479337783,
+            "region_relation": 1.063390771443138
+          }
+        },
+        {
+          "path": "SDD/test/good/kos32_Part4_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.3749047014876226,
+            "region_relation": 1.382280944840843
+          }
+        },
+        {
+          "path": "SDD/test/good/kos32_Part4_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.8805222292518857,
+            "region_relation": 0.8847493494376588
+          }
+        },
+        {
+          "path": "SDD/test/good/kos32_Part6_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.5347354237694882,
+            "region_relation": 0.5308136800316386
+          }
+        },
+        {
+          "path": "SDD/test/good/kos32_Part7_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.6245776750047738,
+            "region_relation": 0.6277087755146469
+          }
+        },
+        {
+          "path": "SDD/test/good/kos33_Part0_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.2907006250024866,
+            "region_relation": 1.3006404568981655
+          }
+        },
+        {
+          "path": "SDD/test/good/kos33_Part1_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.6545874784864887,
+            "region_relation": 0.6566691626850092
+          }
+        },
+        {
+          "path": "SDD/test/good/kos33_Part1_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.579577239471234,
+            "region_relation": 0.5860339910445684
+          }
+        },
+        {
+          "path": "SDD/test/good/kos33_Part1_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.12983067022544614,
+            "region_relation": -0.04872867519163082
+          }
+        },
+        {
+          "path": "SDD/test/good/kos33_Part3_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.8140118821454179,
+            "region_relation": 0.8135552633210614
+          }
+        },
+        {
+          "path": "SDD/test/good/kos33_Part4_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.5072791318055786,
+            "region_relation": 0.5084154334661312
+          }
+        },
+        {
+          "path": "SDD/test/good/kos33_Part4_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.3451043581653417,
+            "region_relation": 0.3514125573111351
+          }
+        },
+        {
+          "path": "SDD/test/good/kos33_Part6_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.391790512183341,
+            "region_relation": 1.401613465799678
+          }
+        },
+        {
+          "path": "SDD/test/good/kos33_Part6_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.7787279407430867,
+            "region_relation": 0.7805131925737483
+          }
+        },
+        {
+          "path": "SDD/test/good/kos34_Part0_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.7381113035435889,
+            "region_relation": 0.755370957114486
+          }
+        },
+        {
+          "path": "SDD/test/good/kos34_Part2_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.3044201645559106,
+            "region_relation": 0.2960361318504361
+          }
+        },
+        {
+          "path": "SDD/test/good/kos34_Part3_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.8236774038057901,
+            "region_relation": 1.8251825647081092
+          }
+        },
+        {
+          "path": "SDD/test/good/kos34_Part3_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.0912770562039975,
+            "region_relation": 1.0929288193209112
+          }
+        },
+        {
+          "path": "SDD/test/good/kos34_Part6_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.26788785105608637,
+            "region_relation": 0.26858024390079527
+          }
+        },
+        {
+          "path": "SDD/test/good/kos34_Part7_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.4622318990178966,
+            "region_relation": 1.4655738242721523
+          }
+        },
+        {
+          "path": "SDD/test/good/kos35_Part0_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.6618182480438738,
+            "region_relation": 0.6675696950178193
+          }
+        },
+        {
+          "path": "SDD/test/good/kos35_Part1_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.9969240925518182,
+            "region_relation": 0.9974041811802544
+          }
+        },
+        {
+          "path": "SDD/test/good/kos35_Part1_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.7674665337086616,
+            "region_relation": 0.7761539254003912
+          }
+        },
+        {
+          "path": "SDD/test/good/kos35_Part1_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.6161252885695917,
+            "region_relation": 0.6173711383987565
+          }
+        },
+        {
+          "path": "SDD/test/good/kos35_Part2_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.6307706392546658,
+            "region_relation": 0.6376369355467527
+          }
+        },
+        {
+          "path": "SDD/test/good/kos35_Part3_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.2651636165531839,
+            "region_relation": 0.18209456509439437
+          }
+        },
+        {
+          "path": "SDD/test/good/kos36_Part0_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.9906475484920916,
+            "region_relation": 1.0023030297908608
+          }
+        },
+        {
+          "path": "SDD/test/good/kos36_Part1_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.000313920687654,
+            "region_relation": 1.0033812021600728
+          }
+        },
+        {
+          "path": "SDD/test/good/kos36_Part5_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.5542450451268905,
+            "region_relation": 0.5560151659950365
+          }
+        },
+        {
+          "path": "SDD/test/good/kos36_Part6_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.6747013342791103,
+            "region_relation": 0.67990813385122
+          }
+        },
+        {
+          "path": "SDD/test/good/kos36_Part6_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.4046243523202093,
+            "region_relation": 1.4034586629680157
+          }
+        },
+        {
+          "path": "SDD/test/good/kos37_Part1_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.18524233491794462,
+            "region_relation": 0.12816901679672066
+          }
+        },
+        {
+          "path": "SDD/test/good/kos37_Part2_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.32023039715099255,
+            "region_relation": 0.2979543251407917
+          }
+        },
+        {
+          "path": "SDD/test/good/kos38_Part1_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.08335960397728903,
+            "region_relation": 0.002224827517758099
+          }
+        },
+        {
+          "path": "SDD/test/good/kos38_Part2_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": -0.04353155419327215,
+            "region_relation": -0.06014286283256087
+          }
+        },
+        {
+          "path": "SDD/test/good/kos38_Part4_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.5181097569099298,
+            "region_relation": 0.5149735454971625
+          }
+        },
+        {
+          "path": "SDD/test/good/kos38_Part5_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.9053157411241424,
+            "region_relation": 0.9094953837119781
+          }
+        },
+        {
+          "path": "SDD/test/good/kos38_Part5_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.18408691165833546,
+            "region_relation": 0.18004869313347793
+          }
+        },
+        {
+          "path": "SDD/test/good/kos38_Part7_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.21507163598972956,
+            "region_relation": 0.21414077917577634
+          }
+        },
+        {
+          "path": "SDD/test/good/kos39_Part2_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.6439663887860991,
+            "region_relation": 0.6433476332922987
+          }
+        },
+        {
+          "path": "SDD/test/good/kos39_Part5_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.34173016453620053,
+            "region_relation": 0.3285576193112667
+          }
+        },
+        {
+          "path": "SDD/test/good/kos40_Part0_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.1412069481220637,
+            "region_relation": 0.121436160012095
+          }
+        },
+        {
+          "path": "SDD/test/good/kos40_Part3_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": -0.12157659840894142,
+            "region_relation": -0.931023418152978
+          }
+        },
+        {
+          "path": "SDD/test/good/kos40_Part4_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.5111554865779442,
+            "region_relation": 0.49868905293706667
+          }
+        },
+        {
+          "path": "SDD/test/good/kos40_Part5_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.7971017328795158,
+            "region_relation": 0.7965026812613467
+          }
+        },
+        {
+          "path": "SDD/test/good/kos40_Part5_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.15795947741638816,
+            "region_relation": 0.13909937150368545
+          }
+        },
+        {
+          "path": "SDD/test/good/kos40_Part6_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.07993837171810814,
+            "region_relation": 0.06503423914290107
+          }
+        },
+        {
+          "path": "SDD/test/good/kos41_Part0_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.22716930164288618,
+            "region_relation": 0.15943558156663418
+          }
+        },
+        {
+          "path": "SDD/test/good/kos41_Part2_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.0629259970014796,
+            "region_relation": -0.09527594970108355
+          }
+        },
+        {
+          "path": "SDD/test/good/kos41_Part4_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.1303620315401863,
+            "region_relation": 1.1414961334950329
+          }
+        },
+        {
+          "path": "SDD/test/good/kos41_Part5_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.3737980328517979,
+            "region_relation": 0.389194493322898
+          }
+        },
+        {
+          "path": "SDD/test/good/kos41_Part5_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.26649234798159016,
+            "region_relation": 0.21368952547201725
+          }
+        },
+        {
+          "path": "SDD/test/good/kos41_Part6_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.34827003741333196,
+            "region_relation": 0.3507113677786654
+          }
+        },
+        {
+          "path": "SDD/test/good/kos42_Part0_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.0070194364492515,
+            "region_relation": 1.019035370899501
+          }
+        },
+        {
+          "path": "SDD/test/good/kos42_Part0_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": -0.06310687252885216,
+            "region_relation": -0.18659906370809298
+          }
+        },
+        {
+          "path": "SDD/test/good/kos42_Part6_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": -0.5272523540139697,
+            "region_relation": -1.2956409791346897
+          }
+        },
+        {
+          "path": "SDD/test/good/kos43_Part0_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": -0.1282780512994961,
+            "region_relation": -0.26047700180248645
+          }
+        },
+        {
+          "path": "SDD/test/good/kos43_Part1_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.13218391781855976,
+            "region_relation": 0.009796421400394939
+          }
+        },
+        {
+          "path": "SDD/test/good/kos43_Part1_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": -0.16820295166311183,
+            "region_relation": -0.39873184067185286
+          }
+        },
+        {
+          "path": "SDD/test/good/kos43_Part4_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.16862503921098448,
+            "region_relation": 0.019780886712670975
+          }
+        },
+        {
+          "path": "SDD/test/good/kos43_Part6_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.009940190473348931,
+            "region_relation": -0.03628328604215314
+          }
+        },
+        {
+          "path": "SDD/test/good/kos44_Part1_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.7775763997038071,
+            "region_relation": 0.7802544455716051
+          }
+        },
+        {
+          "path": "SDD/test/good/kos44_Part3_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.9141018193416652,
+            "region_relation": 3.9110254592917375
+          }
+        },
+        {
+          "path": "SDD/test/good/kos44_Part4_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.431375317465897,
+            "region_relation": 1.4388980957849895
+          }
+        },
+        {
+          "path": "SDD/test/good/kos44_Part5_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.6253730287463791,
+            "region_relation": 0.640908021585399
+          }
+        },
+        {
+          "path": "SDD/test/good/kos44_Part6_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.3502870329550155,
+            "region_relation": 0.2127147077948004
+          }
+        },
+        {
+          "path": "SDD/test/good/kos44_Part7_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.8503692940730112,
+            "region_relation": 0.8573236189425772
+          }
+        },
+        {
+          "path": "SDD/test/good/kos44_Part7_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.8308873152997416,
+            "region_relation": 0.8285983705391198
+          }
+        },
+        {
+          "path": "SDD/test/good/kos45_Part0_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.4695632629887596,
+            "region_relation": 0.4505711478341996
+          }
+        },
+        {
+          "path": "SDD/test/good/kos45_Part2_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": -0.29678116654450437,
+            "region_relation": -0.9516823105864929
+          }
+        },
+        {
+          "path": "SDD/test/good/kos45_Part3_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.0707889114156413,
+            "region_relation": 1.068315032668719
+          }
+        },
+        {
+          "path": "SDD/test/good/kos45_Part5_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.10711340930434377,
+            "region_relation": -0.07932600689335834
+          }
+        },
+        {
+          "path": "SDD/test/good/kos45_Part5_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.02848795862532194,
+            "region_relation": -0.15211204926967814
+          }
+        },
+        {
+          "path": "SDD/test/good/kos45_Part6_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": -0.2981463124709336,
+            "region_relation": -0.6192656862831111
+          }
+        },
+        {
+          "path": "SDD/test/good/kos45_Part7_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.660521013579853,
+            "region_relation": 3.6611967287414338
+          }
+        },
+        {
+          "path": "SDD/test/good/kos46_Part1_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.6661080224621849,
+            "region_relation": 0.6660027782117994
+          }
+        },
+        {
+          "path": "SDD/test/good/kos46_Part4_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 3.2037386479487653,
+            "region_relation": 3.2033780602998405
+          }
+        },
+        {
+          "path": "SDD/test/good/kos46_Part5_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 2.1973363279136895,
+            "region_relation": 2.1983597862182376
+          }
+        },
+        {
+          "path": "SDD/test/good/kos46_Part6_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.1065228774741103,
+            "region_relation": 1.105332844084447
+          }
+        },
+        {
+          "path": "SDD/test/good/kos47_Part1_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.4042009111211716,
+            "region_relation": 0.43418361945720874
+          }
+        },
+        {
+          "path": "SDD/test/good/kos47_Part4_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.45254495423946606,
+            "region_relation": 0.45475407476672836
+          }
+        },
+        {
+          "path": "SDD/test/good/kos47_Part4_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.367246481161868,
+            "region_relation": 1.4027133228007436
+          }
+        },
+        {
+          "path": "SDD/test/good/kos47_Part5_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.43548537510652563,
+            "region_relation": 0.42174356944739777
+          }
+        },
+        {
+          "path": "SDD/test/good/kos47_Part5_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.7327298807608713,
+            "region_relation": 0.7548737417830478
+          }
+        },
+        {
+          "path": "SDD/test/good/kos47_Part7_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.22645686448552582,
+            "region_relation": 0.21272238893712747
+          }
+        },
+        {
+          "path": "SDD/test/good/kos48_Part1_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.5935952530109216,
+            "region_relation": 0.4536974670338807
+          }
+        },
+        {
+          "path": "SDD/test/good/kos48_Part5_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.1753916261146222,
+            "region_relation": 1.1865756938701306
+          }
+        },
+        {
+          "path": "SDD/test/good/kos48_Part6_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": -0.2045823591774405,
+            "region_relation": -0.3146602459751109
+          }
+        },
+        {
+          "path": "SDD/test/good/kos48_Part7_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.48042523349998056,
+            "region_relation": 0.4869807061976381
+          }
+        },
+        {
+          "path": "SDD/test/good/kos49_Part0_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.4775512596549819,
+            "region_relation": 0.47622659432329206
+          }
+        },
+        {
+          "path": "SDD/test/good/kos49_Part1_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.0006301781388193817,
+            "region_relation": -0.02619069702125776
+          }
+        },
+        {
+          "path": "SDD/test/good/kos49_Part3_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": -0.08977048404792631,
+            "region_relation": -0.2945704154004306
+          }
+        },
+        {
+          "path": "SDD/test/good/kos49_Part6_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.7598247256431938,
+            "region_relation": 1.7672246405466607
+          }
+        },
+        {
+          "path": "SDD/test/good/kos50_Part0_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": -0.4402593290088126,
+            "region_relation": -0.6745306094130528
+          }
+        },
+        {
+          "path": "SDD/test/good/kos50_Part1_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.0823063556291508,
+            "region_relation": 1.1049750929288094
+          }
+        },
+        {
+          "path": "SDD/test/good/kos50_Part3_2.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.04296450429503618,
+            "region_relation": -0.08288899127001148
+          }
+        },
+        {
+          "path": "SDD/test/good/kos50_Part4_0.png",
+          "label": 0,
+          "scores": {
+            "frozen": 1.9698880486113153,
+            "region_relation": 1.9731552605351055
+          }
+        },
+        {
+          "path": "SDD/test/good/kos50_Part6_1.png",
+          "label": 0,
+          "scores": {
+            "frozen": 0.08052956891259289,
+            "region_relation": 0.06581581747019172
+          }
+        }
+      ],
+      "frozen_map_sha256": "709d4a27d1f2d6d72b1fda80e1e4419920c78a88fbab95a6e0298165ae58a6f8",
+      "map_sha256": {
+        "frozen": "709d4a27d1f2d6d72b1fda80e1e4419920c78a88fbab95a6e0298165ae58a6f8",
+        "region_relation": "709d4a27d1f2d6d72b1fda80e1e4419920c78a88fbab95a6e0298165ae58a6f8"
+      }
+    }
+  },
+  "matched_fpr_vs_frozen": {},
+  "inputs": {
+    "protocol": "joint_stage3_v1",
+    "source_dataset": "visa",
+    "source_root": "/media/lenovo/sda7/pz/data/visa",
+    "source_manifest_sha256": "1e2148fd1604a3e4b9c2f52e263e80ca83868242aab4036af211ade91fcafb89",
+    "visualad_sha256": "5a97de387c00984be6727dbb1d3c458f33acd4827bc0f57a67fd71fb058c26af",
+    "holdout_classes": [
+      "capsules",
+      "macaroni2",
+      "pcb2"
+    ],
+    "device": "cuda:0",
+    "settings": {
+      "seed": 42,
+      "pairs_per_step": 2,
+      "image_margin": 0.25,
+      "keep_teacher_gap": 0.5,
+      "anchor_weight": 0.5,
+      "region_margin": 0.5,
+      "background_fraction": 0.01,
+      "region_weight": 0.25,
+      "edit_grids": [
+        4,
+        6
+      ],
+      "min_edit_pixels": 64,
+      "edit_weight": 0.5,
+      "photometric_span": 0.1,
+      "background_weight": 0.1,
+      "calibration_per_class": 8,
+      "head_lr": 0.0003,
+      "relation_lr": 0.0003,
+      "projection_lr": 0.0001,
+      "warmup_epochs": 2,
+      "joint_epochs": 4,
+      "steps_per_epoch": 300
+    },
+    "weights": {
+      "joint_stage3.pth": "0262e7dadf18136b6a3098b2b137f49486063a375c932b43817dcf4d6b8e6ff7"
+    },
+    "target_dataset": "sdd",
+    "target_root": "/media/lenovo/sda7/pz/data/sdd",
+    "target_manifest_sha256": "a2f04dadedcd722d87adc4c9ea97cfe31cfa1d796be6c838732839962104fa5e",
+    "archived_results_sha256": "5330cd0a8a77d15a44f296a7857eb8860acff0290b4aed914ee1c2933a3b985b",
+    "metric_mode": "joint"
+  }
+}

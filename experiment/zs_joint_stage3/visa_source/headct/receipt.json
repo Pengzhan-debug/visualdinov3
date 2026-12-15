@@ -1,0 +1,53 @@
+{
+  "inputs": {
+    "protocol": "joint_stage3_v1",
+    "source_dataset": "visa",
+    "source_root": "/media/lenovo/sda7/pz/data/visa",
+    "source_manifest_sha256": "1e2148fd1604a3e4b9c2f52e263e80ca83868242aab4036af211ade91fcafb89",
+    "visualad_sha256": "5a97de387c00984be6727dbb1d3c458f33acd4827bc0f57a67fd71fb058c26af",
+    "holdout_classes": [
+      "capsules",
+      "macaroni2",
+      "pcb2"
+    ],
+    "device": "cuda:0",
+    "settings": {
+      "seed": 42,
+      "pairs_per_step": 2,
+      "image_margin": 0.25,
+      "keep_teacher_gap": 0.5,
+      "anchor_weight": 0.5,
+      "region_margin": 0.5,
+      "background_fraction": 0.01,
+      "region_weight": 0.25,
+      "edit_grids": [
+        4,
+        6
+      ],
+      "min_edit_pixels": 64,
+      "edit_weight": 0.5,
+      "photometric_span": 0.1,
+      "background_weight": 0.1,
+      "calibration_per_class": 8,
+      "head_lr": 0.0003,
+      "relation_lr": 0.0003,
+      "projection_lr": 0.0001,
+      "warmup_epochs": 2,
+      "joint_epochs": 4,
+      "steps_per_epoch": 300
+    },
+    "weights": {
+      "joint_stage3.pth": "0262e7dadf18136b6a3098b2b137f49486063a375c932b43817dcf4d6b8e6ff7"
+    },
+    "target_dataset": "headct",
+    "target_root": "/media/lenovo/sda7/pz/data/headct",
+    "target_manifest_sha256": "381b4f98b4abd26ed1edc5fa2b9b1ae39425c440698fae873f68d5b35c0756aa",
+    "archived_results_sha256": "4ccd2883182315055e0726a0d79765f44abb3fb3f9802fc38d139b17f9b2bbb0",
+    "metric_mode": "image"
+  },
+  "files": {
+    "results.json": "80bde566eff698db1216df397d4ca07fbb78ae66725cd90c8d79ed9224038d26",
+    "comparison.json": "d209991a03f2d1631920c9668d8af4d41037a026f0bd65120c53403d97e3c2d4"
+  },
+  "details": null
+}
