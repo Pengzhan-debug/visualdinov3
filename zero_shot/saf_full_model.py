@@ -189,7 +189,7 @@ class FullModelArms:
                     path = Path(tmp) / f'{len(cache)}.npz'
                     np.savez(path, masks=masks, **maps)
                     cache.append(path)
-                else:
+                elif not shared_maps:
                     per_class[cls]['map_sha256'] = {name: sha256(values).hexdigest() for name, values in maps.items()}
                 print(f'Full-model evaluation {cls} ({len(ds)} images)', flush=True)
             audits = {name: matched_fpr_audit(cache, [0.01, 0.04], reference_key='frozen',

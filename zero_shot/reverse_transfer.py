@@ -57,9 +57,10 @@ def _stage(directory, inputs, filenames, run):
     return hashes
 
 
-def _validate_files(root, rows):
+def _validate_files(root, rows, *, require_masks=True):
     for row in rows:
-        for key in ('img_path', 'mask_path') if int(row['anomaly']) else ('img_path',):
+        keys = ('img_path', 'mask_path') if require_masks and int(row['anomaly']) else ('img_path',)
+        for key in keys:
             path = Path(row[key])
             if path.is_absolute() or '..' in path.parts or not (root / path).is_file():
                 raise ValueError(f'Expected a relative dataset file under {root}: {path}')

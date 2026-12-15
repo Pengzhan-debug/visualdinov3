@@ -121,7 +121,8 @@ def _image_results(model, root, groups, candidate):
     per_class = {}
     for cls, rows in sorted(groups.items()):
         diag = []
-        for row, item in zip(rows, _dataset(model.scorer, root, rows)):
+        image_rows = [{**row, 'mask_path': ''} for row in rows]
+        for row, item in zip(rows, _dataset(model.scorer, root, image_rows)):
             evidence, _, _, _ = model._image_evidence(item['img'].unsqueeze(0))
             diag.append({'path': row['img_path'], 'label': row['anomaly'], 'scores': {
                 'frozen': model.reference_score(evidence), candidate: model.adapted_score(evidence)}})
@@ -176,13 +177,14 @@ def main():
     _validate_files(source, manifest['train'] + manifest['val'])
     _groups(source, manifest['train'] + manifest['val'])
     _groups(source, manifest['val'], holdout)
-    _validate_files(target, test['eval'])
+    require_masks = mode != 'image'
+    _validate_files(target, test['eval'], require_masks=require_masks)
     if mode == 'pixel':
         groups = {}
         for row in test['eval']:
             groups.setdefault(row['cls_name'], []).append(row)
     else:
-        groups = _groups(target, test['eval'])
+        groups = _groups(target, test['eval'], require_masks=require_masks)
     settings = {**SETTINGS, 'warmup_epochs': args.warmup_epochs, 'joint_epochs': args.joint_epochs,
                 'steps_per_epoch': args.steps_per_epoch}
     inputs = {'protocol': 'joint_stage3_v1', 'source_dataset': source_name, 'source_root': str(source),

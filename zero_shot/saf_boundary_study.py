@@ -13,7 +13,7 @@ GUARDRAILS = ('smp_auroc', 'smp_ap', 'px_auroc', 'px_ap', 'px_aupro')
 EPSILON = 1e-10
 
 
-def _groups(root, entries, classes=None):
+def _groups(root, entries, classes=None, *, require_masks=True):
     groups = {}
     paths = set()
     for item in entries:
@@ -24,7 +24,8 @@ def _groups(root, entries, classes=None):
         if path in paths:
             raise ValueError(f'Duplicate manifest image: {path}')
         paths.add(path)
-        if int(item['anomaly']) and (not item.get('mask_path') or not (root / item['mask_path']).is_file()):
+        needs_mask = require_masks and int(item['anomaly'])
+        if needs_mask and (not item.get('mask_path') or not (root / item['mask_path']).is_file()):
             raise ValueError(f'Expected a mask for {path}')
         groups.setdefault(cls, []).append(item)
     if not groups or (classes is not None and set(groups) != set(classes)):
