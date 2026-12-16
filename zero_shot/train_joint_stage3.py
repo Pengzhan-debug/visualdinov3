@@ -1,6 +1,6 @@
 """Jointly fit the deployed F/G architecture from a frozen VisualAD checkpoint."""
 
-from copy import deepcopy
+from copy import copy, deepcopy
 import random
 
 import torch
@@ -14,7 +14,8 @@ from zero_shot.saf_boundary import _dataset, _load, _paired_datasets, _sample_pa
 from zero_shot.saf_full_model import fused_image_score
 from zero_shot.shared_evidence import SharedEvidenceHead, propagate_base_map
 from zero_shot.structural_map import STRUCTURE_OPERATIONS, StructuralMapHead, structure_edit
-from zero_shot.train_evidence import _rank, _training_split
+from zero_shot.train_evidence import _pixel_loss, _rank, _training_split
+from zero_shot.train_region_relation import _pairs, _source_pools
 from zero_shot.train_saf_full_model import image_rank_loss, small_region_loss
 from zero_shot.train_shared_evidence import _background_term, _photometric_view
 
@@ -71,38 +72,72 @@ def _calibrate(model, root, entries):
     model.calibration = stats
 
 
-def _joint_losses(model, relation_reader, images, masks, outputs, tokens, relation, donors, settings, view_rng):
+def recalibrate(model, root, manifest, holdout, settings, expected_paths):
+    """Use exactly the reserved source normals, without updating any learned weights."""
+    _, normals = _training_split(manifest, set(holdout), settings['calibration_per_class'],
+                                 random.Random(settings['seed']))
+    paths = [row['img_path'] for row in normals]
+    if not paths or paths != expected_paths or any(int(row['anomaly']) for row in normals):
+        raise ValueError('Source calibration split differs from the saved training run')
+    for module in (model.head, model.evidence, model.clue_projection):
+        module.requires_grad_(False).eval()
+    before = {'calibration': model.calibration, 'structure_stats': model.structure_stats}
+    _calibrate(model, root, normals)
+    return {'calibration_paths': paths, 'before_recalibration': before,
+            'calibration': model.calibration, 'structure_stats': model.structure_stats}
+
+
+@torch.no_grad()
+def _hard_threshold(model, root, normals):
+    values = [next(model._z0(item['img'].unsqueeze(0), model.arms))[1][::4, ::4].flatten()
+              for item in _dataset(model.scorer, root, normals)]
+    threshold = torch.quantile(torch.cat(values), 0.99)
+    if not torch.isfinite(threshold):
+        raise ValueError('Invalid source hard-pixel threshold')
+    return float(threshold)
+
+
+def _joint_losses(model, relation_reader, images, masks, outputs, tokens, relation, donors, settings, view_rng,
+                  *, base=None, background_teacher=None, g_batch=None):
     local, structure = outputs
     calibration = model.calibration
     structure_stats = model.structure_stats['pixel']
     with torch.no_grad():
-        base = [next(model._z0(image.unsqueeze(0), model.arms)) for image in images]
+        if base is None:
+            base = [next(model._z0(image.unsqueeze(0), model.arms)) for image in images]
         propagated = [propagate_base_map(z0, donor) for (_, z0, _), donor in zip(base, donors)]
         topk = local.new_tensor([score for _, _, score in base])
-        clues = torch.cat([region_clues(l[None], s[None], z0, calibration, structure_stats)
-                           for l, s, (_, z0, _) in zip(local.detach(), structure.detach(), base)])
 
     patch = standardize(patch_score(local, model.config['patch_ratio']), calibration['patch'])
     f_score = fused_image_score(topk, calibration['z0'], patch, standardize(relation, calibration['relation']))
     rank_options = {'margin': settings['image_margin'], 'keep_fraction': settings['keep_teacher_gap']}
     f_rank, f_anchor = image_rank_loss(f_score, standardize(topk, calibration['z0']), **rank_options)
 
-    # A frozen copy supplies the current relation function, preserving a gradient only to the projection.
-    relation_reader.load_state_dict(model.evidence.state_dict())
-    g_relation = relation_reader.relation_score(tokens, token_residual=model.clue_projection(clues))
-    g_score = fused_image_score(topk, calibration['z0'], patch.detach(), standardize(g_relation, calibration['relation']))
-    g_rank, g_anchor = image_rank_loss(g_score, f_score.detach(), **rank_options)
+    extra = {'f_rank': f_rank, 'f_anchor': f_anchor}
+    if g_batch is not None:
+        reader, samples = g_batch
+        reference, features = zip(*samples)
+        g_score = reader.training_scores(features)
+        extra['g_rank'], extra['g_anchor'] = image_rank_loss(g_score, g_score.new_tensor(reference), **rank_options)
+    elif 'g_start_epoch' not in settings:  # V1 uses the current minibatch and relation weights.
+        clues = torch.cat([region_clues(l[None], s[None], z0, calibration, structure_stats)
+                           for l, s, (_, z0, _) in zip(local.detach(), structure.detach(), base)])
+        relation_reader.load_state_dict(model.evidence.state_dict())
+        g_relation = relation_reader.relation_score(tokens, token_residual=model.clue_projection(clues))
+        g_score = fused_image_score(topk, calibration['z0'], patch.detach(), standardize(g_relation, calibration['relation']))
+        extra['g_rank'], extra['g_anchor'] = image_rank_loss(g_score, f_score.detach(), **rank_options)
     maps = torch.stack([model.pixel_map_from_propagated((l[None], s[None]), amap)
                         for l, s, amap in zip(local, structure, propagated)])
     small = small_region_loss(maps, masks, margin=settings['region_margin'],
                               background_fraction=settings['background_fraction']).to(local)
-    view = _photometric_view(images[0], settings['photometric_span'], view_rng)
-    _, view_features, _ = model._dino_inputs(view.unsqueeze(0))
-    consistency = torch.stack([_background_term(after, before[:1].detach(), masks[0], stats)
-                               for after, before, stats in zip(model.head(view_features), outputs,
-                                                               (calibration['pixel'], structure_stats))]).mean()
-    return {'f_rank': f_rank, 'f_anchor': f_anchor, 'g_rank': g_rank, 'g_anchor': g_anchor,
-            'small_region': small, 'background_consistency': consistency}
+    terms = []
+    teacher = background_teacher if background_teacher is not None else outputs
+    for i in range(len(images) if background_teacher is not None else 1):
+        view = _photometric_view(images[i], settings['photometric_span'], view_rng)
+        _, view_features, _ = model._dino_inputs(view.unsqueeze(0))
+        for after, before, stats in zip(model.head(view_features), teacher, (calibration['pixel'], structure_stats)):
+            terms.append(_background_term(after, before[i:i+1].detach(), masks[i], stats))
+    return {**extra, 'small_region': small, 'background_consistency': torch.stack(terms).mean()}
 
 
 def fit(model, root, manifest, holdout, settings):
@@ -113,6 +148,14 @@ def fit(model, root, manifest, holdout, settings):
     datasets = _paired_datasets(model.scorer, root, groups)
     classes = sorted(datasets)
     relation_reader = deepcopy(model.evidence).requires_grad_(False).eval()
+    v2 = 'g_start_epoch' in settings
+    if v2:
+        threshold = _hard_threshold(model, root, normals)
+        pool_rng, hard_rng = random.Random(seed + 4), random.Random(seed + 5)
+        # Share the trainable projection only. Pool entries contain detached CPU features.
+        reader = copy(model)
+        reader.evidence = relation_reader
+        reader.head = deepcopy(model.head).requires_grad_(False).eval()
     optimizer = torch.optim.AdamW([
         {'params': model.head.parameters(), 'lr': settings['head_lr']},
         {'params': model.evidence.parameters(), 'lr': settings['relation_lr']},
@@ -121,10 +164,20 @@ def fit(model, root, manifest, holdout, settings):
     history = []
     for epoch in range(settings['warmup_epochs'] + settings['joint_epochs']):
         joint = epoch >= settings['warmup_epochs']
+        g_active = epoch + 1 >= settings['g_start_epoch'] if v2 else joint
+        if v2 and epoch + 1 == settings['decay_epoch']:
+            for group in optimizer.param_groups[:2]:
+                group['lr'] = settings['late_lr']
         if epoch == settings['warmup_epochs']:
             model.head.eval()
             model.evidence.eval()
             _calibrate(model, root, normals)
+        if v2 and joint:
+            reader.head.load_state_dict(model.head.state_dict())
+            if g_active:
+                reader.calibration, reader.structure_stats = model.calibration, model.structure_stats
+                relation_reader.load_state_dict(model.evidence.state_dict())
+                pools = _source_pools(reader, datasets, {}, settings, pool_rng)
         model.head.train()
         model.evidence.train()
         totals, effective_edits = {}, 0
@@ -139,8 +192,18 @@ def fit(model, root, manifest, holdout, settings):
             local, structure = model.head(features)
             labels = masks[:, None].to(local)
             size = masks.shape[-2:]
-            terms = {'local_mask': focal_dice_loss(resize_logits(local, size), labels),
-                     'structure_mask': focal_dice_loss(resize_logits(structure, size), labels)}
+            terms = {'structure_mask': focal_dice_loss(resize_logits(structure, size), labels)}
+            base = None
+            if v2:
+                with torch.no_grad():
+                    base = [next(model._z0(image.unsqueeze(0), model.arms)) for image in images]
+                dense = [_pixel_loss(logit[None], item, z0, threshold, settings['hard_weight'])
+                         for logit, item, (_, z0, _) in zip(local, items, base)]
+                terms['local_mask'] = torch.stack([value for value in dense if value is not None]).mean()
+                peaks = patch_score(local, model.config['patch_ratio'])
+                terms['local_rank'] = _rank(peaks[0::2], peaks[1::2])
+            else:
+                terms['local_mask'] = focal_dice_loss(resize_logits(local, size), labels)
             relation = model.evidence.relation_score(tokens)
             terms['relation'] = _rank(relation[0::2], relation[1::2])
             image, mask = structure_edit(images[0], donors[0], edit_rng.choice(STRUCTURE_OPERATIONS),
@@ -154,15 +217,23 @@ def fit(model, root, manifest, holdout, settings):
             loss = (0.5 * (terms['local_mask'] + terms['structure_mask']) + 0.5 * terms['relation']
                     + settings['edit_weight'] * terms.get('structure_edit', 0.)
                     + 0.5 * terms.get('relation_edit', 0.))
+            if v2:
+                loss = loss + settings['local_rank_weight'] * terms['local_rank']
             if joint:
+                g_batch = None
+                if v2 and g_active:
+                    g_batch = reader, _pairs(pools, classes, settings['hard_count'], hard_rng)
                 extra = _joint_losses(model, relation_reader, images, masks, (local, structure), tokens,
-                                      relation, donors, settings, view_rng)
-                g_loss = extra['g_rank'] + settings['anchor_weight'] * extra['g_anchor']
-                if epoch == settings['warmup_epochs'] and step == 0:
+                                      relation, donors, settings, view_rng, base=base,
+                                      background_teacher=reader.head(features) if v2 else None, g_batch=g_batch)
+                g_loss = 0.
+                if g_active:
+                    g_loss = extra['g_rank'] + settings['anchor_weight'] * extra['g_anchor']
+                if g_active and step == 0 and (v2 or epoch == settings['warmup_epochs']):
                     projected, pixel, relation_grad = torch.autograd.grad(
                         g_loss, (model.clue_projection.weight, model.head.projections[0].weight,
                                  model.evidence.region_projection.weight), retain_graph=True, allow_unused=True)
-                    if projected is None or pixel is not None or relation_grad is not None:
+                    if projected is None or not torch.isfinite(projected).all() or pixel is not None or relation_grad is not None:
                         raise RuntimeError('G loss must update only the region projection')
                 loss = (loss + extra['f_rank'] + settings['anchor_weight'] * extra['f_anchor'] + g_loss
                         + settings['region_weight'] * extra['small_region']
@@ -177,9 +248,17 @@ def fit(model, root, manifest, holdout, settings):
                 totals[key] = totals.get(key, 0.) + float(value.detach())
         losses = {key: value / settings['steps_per_epoch'] for key, value in totals.items()}
         history.append({'phase': 'joint' if joint else 'warmup', 'losses': losses, 'effective_edits': effective_edits})
+        if v2:
+            history[-1].update(g_active=g_active, head_lr=optimizer.param_groups[0]['lr'],
+                               relation_lr=optimizer.param_groups[1]['lr'],
+                               hard_pairs=settings['steps_per_epoch'] if g_active else 0)
         print(f'Stage 3 epoch {epoch + 1}: {history[-1]}', flush=True)
     if not any(row['effective_edits'] for row in history):
         raise RuntimeError('Joint stage 3 did not produce usable structure edits')
-    return {'epochs': history, 'calibration_paths': [row['img_path'] for row in normals],
-            'training_counts': {cls: len(rows) for cls, rows in groups.items()},
-            'calibration': model.calibration, 'structure_stats': model.structure_stats}
+    details = {'epochs': history, 'calibration_paths': [row['img_path'] for row in normals],
+               'training_counts': {cls: len(rows) for cls, rows in groups.items()},
+               'calibration': model.calibration, 'structure_stats': model.structure_stats}
+    if v2:
+        details['source_hard_threshold'] = threshold
+        details.update(recalibrate(model, root, manifest, holdout, settings, details['calibration_paths']))
+    return details

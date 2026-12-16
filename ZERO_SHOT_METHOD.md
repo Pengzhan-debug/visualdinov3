@@ -1025,3 +1025,41 @@ TARGET_DATASET=btad bash experiment/run_zs_joint_stage3.sh   # 复用上一行�
 ```
 
 目标目录还可选 `mpdd`、`dagm`、`dtd`、`sdd`、`brain_mri`、`headct`、`OCT17`、`clinicdb`、`endo` 和 `Kvasir`。可设 `MVTEC_ROOT`、`VISA_ROOT`、`TARGET_ROOT`、`REVERSE_RUN` 和 `JOINT_RUN` 覆盖路径，以 `--checkpoint` 指定同一份源域权重的其他位置。`--prepare_only` 仅运行输入检查。默认输出按来源分到 `experiment/zs_joint_stage3/mvtec_source/` 和 `experiment/zs_joint_stage3/visa_source/`。`source/receipt.json` 记录每轮损失与校准，`<目标集>/comparison.json` 比较联合版 F/G 与归档结果。在含像素指标的测试中校验联合版 F/G 像素热图完全一致。
+
+## 32. 训练后校准对照与渐进式联合训练 V2
+
+沿用第 31 节的跨域划分和推理结构。只在测试 VisA 时用 MVTec 训练，其他目标集共用 VisA 模型。图传播、热图融合和图像评分公式保持固定。两组均只用源域训练划分中预留的正常图校准，VisA 为 72 张，MVTec 为 96 张。目标集标签只用于评估。
+
+1. **recalibrated** 从 `experiment/zs_joint_stage3/<源域>_source/source/joint_stage3.pth` 加载 V1，检查权重哈希和预留正常图路径，冻结所有参数，重算最终模型的 Z0、局部峰值、局部像素、关系分数与结构像素统计量。与 V1 比较可单独观察重新校准的影响。
+2. **v2** 复用前两阶段 VisualAD 权重，重新初始化第三阶段。每个源域使用一个 AdamW 和一个训练循环，6 轮 × 300 步。第 2 轮结束时校准供训练使用，全部训练结束再校准供推理使用。V2 单独运行只需源域 VisualAD 权重、DINOv3 等基础权重、数据及仓库中的 V1 结果记录，无需 V1 任务头权重。
+
+| 轮次 | 训练内容 | 共享头与关系头学习率 | G 投影学习率 |
+|---|---|---:|---:|
+| 1–2 | 真实掩码、结构编辑、局部与关系排序 | 3e-4 | 不更新 |
+| 3 | 增加 F 图像排序、分差保护、小缺陷覆盖和全批次背景一致性 | 3e-4 | 不更新 |
+| 4 | 加入 G 随机对与困难对排序、分差保护 | 3e-4 | 1e-4 |
+| 5–6 | 继续联合训练，降低基础头学习率 | 1e-4 | 1e-4 |
+
+局部头以源域正常图 Z0 的第 99 百分位为阈值，对主干漏检和误检像素的 Focal 项赋 3 倍权重，Dice 项保持原权重。局部 Top 1% 排序损失权重为 0.5。结构头继续使用真实掩码与局部编辑掩码。第 3 轮起，每轮开始时冻结共享头副本，为每步两对样本的全部四张图提供背景一致性参考。
+
+第 4 轮起，每轮开始时固定当轮关系头副本。每类正常图与异常图各抽最多 24 张，以当轮 F 分数排序。G 每步使用一对随机样本和一对困难样本，后者来自同类最高分的 8 张正常图与最低分的 8 张异常图。每轮重建源域证据池，G 损失只更新 192 个投影参数。此池只在训练期间存在。优化步数固定，额外的前向计算会增加耗时。
+
+### 在 GPU 机器运行
+
+```bash
+git pull --ff-only
+bash experiment/run_zs_joint_stage3_v2.sh
+```
+
+默认先执行重新校准对照，再执行 V2，每组覆盖 13 个数据集。任一任务失败就停止，修复后重跑原命令会复用已经校验通过的阶段。可按需缩小范围。
+
+```bash
+# 仅检查输入、归档与所需权重
+bash experiment/run_zs_joint_stage3_v2.sh --prepare_only
+# 仅运行 V2，先看两个跨域方向和纹理、医学数据集
+STUDIES=v2 TARGETS="mvtec visa dagm dtd btad brain_mri headct" bash experiment/run_zs_joint_stage3_v2.sh
+# 仅做 V1 最终权重校准对照
+STUDIES=recalibrated bash experiment/run_zs_joint_stage3_v2.sh
+```
+
+`V1_ROOT` 默认指向 `experiment/zs_joint_stage3`，`STUDY_ROOT` 默认指向 `experiment`。其余 GPU 和数据路径沿用第 31 节。输出分别在 `zs_joint_stage3_recalibrated` 和 `zs_joint_stage3_v2` 下，按源域分目录。`source/receipt.json` 中的 `before_recalibration` 和最终统计量可用于检查尺度变化。目标目录的 `comparison.json` 中，`G` 代表原分步训练，`G_v1` 代表第 31 节联合训练，`G_joint` 代表当前实验。各差值单位为百分点。用同一目标集的 V2 和重新校准组比较，可观察统一采用训练后校准时整个训练方案的影响。V2 同时改变多项监督，无法仅凭此比较归因于某一项损失。
