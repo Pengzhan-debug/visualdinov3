@@ -1063,3 +1063,23 @@ STUDIES=recalibrated bash experiment/run_zs_joint_stage3_v2.sh
 ```
 
 `V1_ROOT` 默认指向 `experiment/zs_joint_stage3`，`STUDY_ROOT` 默认指向 `experiment`。其余 GPU 和数据路径沿用第 31 节。输出分别在 `zs_joint_stage3_recalibrated` 和 `zs_joint_stage3_v2` 下，按源域分目录。`source/receipt.json` 中的 `before_recalibration` 和最终统计量可用于检查尺度变化。目标目录的 `comparison.json` 中，`G` 代表原分步训练，`G_v1` 代表第 31 节联合训练，`G_joint` 代表当前实验。各差值单位为百分点。用同一目标集的 V2 和重新校准组比较，可观察统一采用训练后校准时整个训练方案的影响。V2 同时改变多项监督，无法仅凭此比较归因于某一项损失。
+
+## 33. V2 固定权重的校准与区域证据注入对照
+
+在第 32 节的 GPU 机器运行。沿用最终 V2 权重，读取源域训练记录中第 2 轮结束时的 `before_recalibration`，同时切换局部、结构、关系和 Z0 统计量。只补测 A/B，C/D 直接读取原始 V2 评估结果。程序不会创建优化器、重训或覆盖 V2 权重。若缺少原始权重或校验不一致，则停止。
+
+| 组别 | 校准统计 | 区域证据注入 |
+|---|---|---|
+| A | 第 2 轮 | 关闭，保留关系头 |
+| B | 第 2 轮 | 开启 |
+| C | 第 6 轮 | 关闭，保留关系头 |
+| D | 第 6 轮 | 开启 |
+
+```bash
+git pull --ff-only
+STUDIES=v2_warmup bash experiment/run_zs_joint_stage3_v2.sh
+```
+
+默认评估 13 个跨域目标集。只测部分目标可加环境变量 `TARGETS="mvtec visa dagm brain_mri"`。可用 `V2_ROOT` 指定含两个源域子目录的 V2 归档根目录。输出位于 `experiment/zs_joint_stage3_v2_warmup/`。完整运行写入 `summary.json`，部分运行写入 `summary_subset.json`。汇总中的 `macro` 按有对应指标的数据集等权平均，单位为百分数，`datasets` 保留 0–1 原始分数以及百分点差。每个目标的 `comparison.json` 中 `calibration_study` 还提供逐类结果。
+
+A−C 和 B−D 衡量恢复预热统计的影响，B−A 和 D−C 衡量两种校准下 G 的增益。前两项可同时考察图像级与像素级，后两项的像素差应为零。四组共享同一源域最终训练权重，不用目标域样本校准，也不按目标集单独选取最优组。

@@ -21,7 +21,7 @@ if (( $# > 1 )) || [[ $# == 1 && $1 != --prepare_only ]]; then
 fi
 for variant in "${variants[@]}"; do
     case "$variant" in
-        recalibrated|v2) ;;
+        recalibrated|v2|v2_warmup) ;;
         *) echo "Unknown study: $variant" >&2; exit 2 ;;
     esac
     for dataset in "${targets[@]}"; do
@@ -30,6 +30,10 @@ for variant in "${variants[@]}"; do
         echo "=== $variant | $source -> $dataset ==="
         JOINT_RUN="$out_root/zs_joint_stage3_${variant}/${source}_source" \
         TARGET_DATASET="$dataset" bash experiment/run_zs_joint_stage3.sh \
-            --variant "$variant" --v1_root "$v1_root" "$@"
+            --variant "$variant" --v1_root "$v1_root" --v2_root "${V2_ROOT:-$out_root/zs_joint_stage3_v2}" "$@"
     done
+    if [[ $variant == v2_warmup && $# == 0 ]]; then
+        "${PYTHON_BIN:-/media/lenovo/sda7/conda/envs/visualad/bin/python}" -m zero_shot.calibration_study \
+            --root "$out_root/zs_joint_stage3_v2_warmup" --targets "${targets[@]}"
+    fi
 done

@@ -25,27 +25,27 @@ V2_SETTINGS = dict(hard_weight=3., local_rank_weight=0.5, g_start_epoch=4, decay
 WEIGHTS = 'joint_stage3.pth'
 
 
-def _v1_reference(directory, inputs, dataset, target_hash, mode, *, require_weights):
-    """Validate the reference training run and its matching evaluation, even for V2-only runs."""
+def _joint_reference(directory, inputs, dataset, target_hash, mode, *, require_weights):
+    """Verify the requested joint protocol, source and matching target evaluation."""
     source = _read(directory / 'source/receipt.json')
     expected = source['inputs']
-    fields = ('source_dataset', 'source_manifest_sha256', 'visualad_sha256', 'holdout_classes', 'settings')
-    if expected['protocol'] != 'joint_stage3_v1' or any(expected[k] != inputs[k] for k in fields):
-        raise ValueError(f'V1 source or training configuration mismatch in {directory}')
+    fields = ('protocol', 'source_dataset', 'source_manifest_sha256', 'visualad_sha256', 'holdout_classes', 'settings')
+    if any(expected[k] != inputs[k] for k in fields):
+        raise ValueError(f'Source or training configuration mismatch in {directory}')
     path = directory / 'source' / WEIGHTS
     if require_weights and (not path.is_file() or _digest(path) != source['files'][WEIGHTS]):
-        raise ValueError(f'Recalibration requires the original V1 GPU checkpoint with its recorded hash: {path}')
+        raise ValueError(f'Expected the original GPU checkpoint with its recorded hash: {path}')
     run = directory / dataset
     receipt = _read(run / 'receipt.json')
     info = receipt['inputs']
     if (any(info[k] != value for k, value in expected.items()) or info['weights'] != source['files']
             or info['target_dataset'] != dataset or info['target_manifest_sha256'] != target_hash
             or info['metric_mode'] != mode):
-        raise ValueError(f'V1 target or checkpoint mismatch in {run}')
+        raise ValueError(f'Target or checkpoint mismatch in {run}')
     digest = receipt['files']['results.json']
     results = _archived_json(run / 'results.json', digest)
     if results['inputs'] != info:
-        raise ValueError(f'V1 results do not match the receipt in {run}')
+        raise ValueError(f'Results do not match the receipt in {run}')
     return source, results, digest
 
 
@@ -188,7 +188,8 @@ def main():
     parser.add_argument('--archive', type=Path, default=DEFAULT_ARCHIVE)
     parser.add_argument('--checkpoint', type=Path, help='Override the path of the recorded source VisualAD weights')
     parser.add_argument('--out', required=True, type=Path)
-    parser.add_argument('--variant', choices=('v1', 'recalibrated', 'v2'), default='v1')
+    parser.add_argument('--variant', choices=('v1', 'recalibrated', 'v2', 'v2_warmup'), default='v1')
+    parser.add_argument('--v2_root', type=Path, default=EXPERIMENT / 'zs_joint_stage3_v2')
     parser.add_argument('--v1_root', type=Path, default=EXPERIMENT / 'zs_joint_stage3')
     parser.add_argument('--device', default='cuda:0')
     parser.add_argument('--warmup_epochs', type=int, default=2)
@@ -202,6 +203,10 @@ def main():
     dataset = args.target_dataset
     source_name, source = ('mvtec', mvtec) if dataset == 'visa' else ('visa', visa)
     v1_dir = args.v1_root.resolve() / f'{source_name}_source'
+    warmup = args.variant == 'v2_warmup'
+    v2_dir = args.v2_root.resolve() / f'{source_name}_source'
+    if warmup and out.is_relative_to(args.v2_root.resolve()):
+        parser.error('Use a separate output directory outside the V2 archive')
     if args.variant != 'v1' and (out == args.v1_root.resolve() or out.is_relative_to(args.v1_root.resolve())):
         parser.error('Choose a separate output directory outside the V1 archive')
     if args.variant != 'v1' and (args.warmup_epochs, args.joint_epochs, args.steps_per_epoch) != (2, 4, 300):
@@ -225,9 +230,10 @@ def main():
     else:
         manifest, test, archived_means, old_result, holdout, base_hash, source_hash, archive_inputs, mode, old_path = (
             _visa_source_reference(dataset, checkpoint))
-    _validate_files(source, manifest['train'] + manifest['val'])
-    _groups(source, manifest['train'] + manifest['val'])
-    _groups(source, manifest['val'], holdout)
+    if not warmup:
+        _validate_files(source, manifest['train'] + manifest['val'])
+        _groups(source, manifest['train'] + manifest['val'])
+        _groups(source, manifest['val'], holdout)
     require_masks = mode != 'image'
     _validate_files(target, test['eval'], require_masks=require_masks)
     if mode == 'pixel':
@@ -243,7 +249,7 @@ def main():
               'visualad_sha256': base_hash, 'holdout_classes': holdout, 'device': args.device,
               'settings': settings}
     if args.variant != 'v1':
-        v1_source, v1_results, v1_digest = _v1_reference(
+        v1_source, v1_results, v1_digest = _joint_reference(
             v1_dir, inputs, dataset, archive_inputs['target_manifest_sha256'], mode,
             require_weights=args.variant == 'recalibrated')
         if args.variant == 'recalibrated':
@@ -252,6 +258,14 @@ def main():
         else:
             inputs['protocol'] = 'joint_stage3_v2'
             settings.update(V2_SETTINGS)
+    if warmup:
+        v2_source, final, final_digest = _joint_reference(
+            v2_dir, inputs, dataset, archive_inputs['target_manifest_sha256'], mode, require_weights=True)
+        if final['inputs']['v1_results_sha256'] != v1_digest:
+            raise ValueError('V2 was measured against another V1 reference')
+        stats = v2_source['details']['before_recalibration']
+        inputs.update(protocol='joint_stage3_v2_warmup_stats', calibration_snapshot=stats,
+                      original_weights=v2_source['files'])
     out.mkdir(parents=True, exist_ok=True)
     _fixed_json(out / 'inputs.json', inputs)
     print(f'Verified {source_name} weights and {len(test["eval"])} {dataset} test entries', flush=True)
@@ -277,17 +291,24 @@ def main():
         model.save(staging / WEIGHTS)
         return details
 
-    run_source = out / 'source'
-    hashes = _stage(run_source, inputs, (WEIGHTS,), train)
+    run_source = (v2_dir if warmup else out) / 'source'
+    hashes = v2_source['files'] if warmup else _stage(run_source, inputs, (WEIGHTS,), train)
     result_inputs = {**inputs, 'weights': hashes, 'target_dataset': dataset, 'target_root': str(target),
                      'target_manifest_sha256': archive_inputs['target_manifest_sha256'],
                      'archived_results_sha256': _digest(old_path), 'metric_mode': mode}
     if args.variant != 'v1':
         result_inputs['v1_results_sha256'] = v1_digest
+    if warmup:
+        result_inputs['v2_results_sha256'] = final_digest
 
     def evaluate(staging):
         model = build_model()
         model.restore(run_source / WEIGHTS)
+        if warmup:
+            for key in ('calibration', 'structure_stats'):
+                if getattr(model, key) != v2_source['details'][key]:
+                    raise ValueError(f'V2 model and receipt disagree on {key}')
+                setattr(model, key, stats[key])
         if mode == 'image':
             results = _image_results(model, target, groups, CANDIDATE)
         else:
@@ -303,6 +324,9 @@ def main():
         if args.variant != 'v1':
             report['variant'] = args.variant
             _compare_v1(report, results, v1_results, CANDIDATE)
+        if warmup:
+            from zero_shot.calibration_study import compare
+            report['calibration_study'] = compare(results, final, CANDIDATE)
         _write(staging / 'results.json', results)
         _write(staging / 'comparison.json', report)
 
