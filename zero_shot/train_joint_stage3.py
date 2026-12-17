@@ -12,7 +12,7 @@ from zero_shot.evidence import PatchRelationHead, patch_score, resize_logits, st
 from zero_shot.region_relation import RegionRelationModel, region_clues
 from zero_shot.saf_boundary import _dataset, _load, _paired_datasets, _sample_pairs
 from zero_shot.saf_full_model import fused_image_score
-from zero_shot.shared_evidence import SharedEvidenceHead, propagate_base_map
+from zero_shot.shared_evidence import SharedEvidenceHead, TaskAdapterHead, propagate_base_map
 from zero_shot.structural_map import STRUCTURE_OPERATIONS, StructuralMapHead, structure_edit
 from zero_shot.train_evidence import _pixel_loss, _rank, _training_split
 from zero_shot.train_region_relation import _pairs, _source_pools
@@ -23,26 +23,41 @@ from zero_shot.train_shared_evidence import _background_term, _photometric_view
 class JointStage3Model(RegionRelationModel):
     """Use the existing F/G inference with randomly initialized task heads."""
 
-    def __init__(self, checkpoint, device):
+    def __init__(self, checkpoint, device, *, adapter_width=0, use_g=True):
         self.scorer = _load(checkpoint, device)
         self.arms = {'frozen': self.scorer.layer_transforms}
         self.config = {'patch_layers': [12, 18], 'patch_ratio': 0.01}
         self.dino = DINOExtractor(layers=self.scorer.features_list, device=device)
         self.evidence = PatchRelationHead(patch_dim=1024, layer_count=2)
-        self.head = SharedEvidenceHead(self.evidence.local_heads, StructuralMapHead([12, 18])).to(device)
+        stems = self.evidence.local_heads, StructuralMapHead([12, 18])
+        self.head = (TaskAdapterHead(*stems, adapter_width) if adapter_width else SharedEvidenceHead(*stems)).to(device)
         # The deployed local output lives entirely in the shared projection.
         self.evidence.local_heads = nn.ModuleList()
         self.evidence.to(device)
-        self._init_clue_projection()
+        self.components = ('head', 'evidence')
+        if use_g:
+            self._init_clue_projection()
+            self.components += ('clue_projection',)
+
+    @torch.no_grad()
+    def f_output(self, image, *, pixels):
+        feats, features, regions = self._dino_inputs(image)
+        logits = self.head(features)
+        _, z0, topk = next(self._z0(image, self.arms))
+        patch = standardize(float(patch_score(logits[0], self.config['patch_ratio'])[0]), self.calibration['patch'])
+        relation = standardize(float(self.evidence.relation_score(regions)[0]), self.calibration['relation'])
+        score = fused_image_score(topk, self.calibration['z0'], patch, relation)
+        amap = self.pixel_map_from_propagated(logits, propagate_base_map(z0, feats[-1])).numpy() if pixels else None
+        return score, amap
 
     def save(self, path):
         state = {name: {key: value.detach().cpu() for key, value in getattr(self, name).state_dict().items()}
-                 for name in ('head', 'evidence', 'clue_projection')}
+                 for name in self.components}
         torch.save({**state, 'calibration': self.calibration, 'structure_stats': self.structure_stats}, path)
 
     def restore(self, path):
         saved = torch.load(path, map_location='cpu')
-        for name in ('head', 'evidence', 'clue_projection'):
+        for name in self.components:
             getattr(self, name).load_state_dict(saved[name])
             getattr(self, name).requires_grad_(False).eval()
         self.calibration = saved['calibration']
@@ -79,8 +94,8 @@ def recalibrate(model, root, manifest, holdout, settings, expected_paths):
     paths = [row['img_path'] for row in normals]
     if not paths or paths != expected_paths or any(int(row['anomaly']) for row in normals):
         raise ValueError('Source calibration split differs from the saved training run')
-    for module in (model.head, model.evidence, model.clue_projection):
-        module.requires_grad_(False).eval()
+    for name in model.components:
+        getattr(model, name).requires_grad_(False).eval()
     before = {'calibration': model.calibration, 'structure_stats': model.structure_stats}
     _calibrate(model, root, normals)
     return {'calibration_paths': paths, 'before_recalibration': before,
@@ -119,7 +134,7 @@ def _joint_losses(model, relation_reader, images, masks, outputs, tokens, relati
         reference, features = zip(*samples)
         g_score = reader.training_scores(features)
         extra['g_rank'], extra['g_anchor'] = image_rank_loss(g_score, g_score.new_tensor(reference), **rank_options)
-    elif 'g_start_epoch' not in settings:  # V1 uses the current minibatch and relation weights.
+    elif 'hard_weight' not in settings:  # V1 uses the current minibatch and relation weights.
         clues = torch.cat([region_clues(l[None], s[None], z0, calibration, structure_stats)
                            for l, s, (_, z0, _) in zip(local.detach(), structure.detach(), base)])
         relation_reader.load_state_dict(model.evidence.state_dict())
@@ -147,8 +162,9 @@ def fit(model, root, manifest, holdout, settings):
     groups = {cls: normal + anomaly for cls, (normal, anomaly) in pairs.items()}
     datasets = _paired_datasets(model.scorer, root, groups)
     classes = sorted(datasets)
-    relation_reader = deepcopy(model.evidence).requires_grad_(False).eval()
-    v2 = 'g_start_epoch' in settings
+    use_g = 'clue_projection' in model.components
+    relation_reader = deepcopy(model.evidence).requires_grad_(False).eval() if use_g else None
+    v2 = 'hard_weight' in settings
     if v2:
         threshold = _hard_threshold(model, root, normals)
         pool_rng, hard_rng = random.Random(seed + 4), random.Random(seed + 5)
@@ -156,15 +172,17 @@ def fit(model, root, manifest, holdout, settings):
         reader = copy(model)
         reader.evidence = relation_reader
         reader.head = deepcopy(model.head).requires_grad_(False).eval()
-    optimizer = torch.optim.AdamW([
+    param_groups = [
         {'params': model.head.parameters(), 'lr': settings['head_lr']},
         {'params': model.evidence.parameters(), 'lr': settings['relation_lr']},
-        {'params': model.clue_projection.parameters(), 'lr': settings['projection_lr']},
-    ], weight_decay=0.01)
+    ]
+    if use_g:
+        param_groups.append({'params': model.clue_projection.parameters(), 'lr': settings['projection_lr']})
+    optimizer = torch.optim.AdamW(param_groups, weight_decay=0.01)
     history = []
     for epoch in range(settings['warmup_epochs'] + settings['joint_epochs']):
         joint = epoch >= settings['warmup_epochs']
-        g_active = epoch + 1 >= settings['g_start_epoch'] if v2 else joint
+        g_active = use_g and (epoch + 1 >= settings['g_start_epoch'] if v2 else joint)
         if v2 and epoch + 1 == settings['decay_epoch']:
             for group in optimizer.param_groups[:2]:
                 group['lr'] = settings['late_lr']
@@ -190,6 +208,10 @@ def fit(model, root, manifest, holdout, settings):
             features = [torch.cat(layer) for layer in zip(*(features for _, features, _ in extracted))]
             tokens = torch.cat([regions for _, _, regions in extracted])
             local, structure = model.head(features)
+            if epoch == step == 0 and isinstance(model.head, TaskAdapterHead):
+                with torch.no_grad():
+                    initial = SharedEvidenceHead.forward(model.head, features)
+                    torch.testing.assert_close((local, structure), initial)
             labels = masks[:, None].to(local)
             size = masks.shape[-2:]
             terms = {'structure_mask': focal_dice_loss(resize_logits(structure, size), labels)}
@@ -243,6 +265,11 @@ def fit(model, root, manifest, holdout, settings):
                 raise RuntimeError('Non-finite joint stage-3 loss')
             optimizer.zero_grad(set_to_none=True)
             loss.backward()
+            if epoch == step == 0 and isinstance(model.head, TaskAdapterHead):
+                for adapter in (model.head.local_adapter, model.head.structure_adapter):
+                    grad = adapter[-1].weight.grad
+                    if grad is None or not torch.isfinite(grad).all():
+                        raise RuntimeError('Missing or non-finite task adapter gradient')
             optimizer.step()
             for key, value in terms.items():
                 totals[key] = totals.get(key, 0.) + float(value.detach())

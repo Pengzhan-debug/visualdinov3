@@ -70,6 +70,33 @@ class SharedEvidenceHead(nn.Module):
         return self.local_logits(projected), self.structure_logits(torch.stack(projected).mean(0))
 
 
+class TaskAdapterHead(SharedEvidenceHead):
+    """Residual detail and context paths after the shared 12/18 projections."""
+
+    def __init__(self, old_local, old_structure, bottleneck):
+        super().__init__(old_local, old_structure)
+        width = self.projections[0].out_channels
+
+        def adapter(dilation):
+            block = nn.Sequential(
+                nn.Conv2d(width, bottleneck, 1), nn.GELU(),
+                nn.Conv2d(bottleneck, bottleneck, 3, padding=dilation, dilation=dilation,
+                          groups=bottleneck, padding_mode='replicate'), nn.GELU(),
+                nn.Conv2d(bottleneck, width, 1, bias=False))
+            nn.init.zeros_(block[-1].weight)
+            return block
+
+        self.local_adapter = adapter(1)
+        self.structure_adapter = adapter(2)
+
+    def forward(self, features):
+        projected = self.project(features)
+        local = [x + self.local_adapter(x - F.avg_pool2d(x, 3, 1, 1, count_include_pad=False))
+                 for x in projected]
+        shared = torch.stack(projected).mean(0)
+        return self.local_logits(local), self.structure_logits(shared + self.structure_adapter(shared))
+
+
 class FixedEvidence(NamedTuple):
     features: list
     donor: torch.Tensor

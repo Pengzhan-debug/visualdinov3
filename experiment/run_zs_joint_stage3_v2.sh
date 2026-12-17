@@ -21,7 +21,7 @@ if (( $# > 1 )) || [[ $# == 1 && $1 != --prepare_only ]]; then
 fi
 for variant in "${variants[@]}"; do
     case "$variant" in
-        recalibrated|v2|v2_warmup) ;;
+        recalibrated|v2|v2_warmup|v2_dual|v3) ;;
         *) echo "Unknown study: $variant" >&2; exit 2 ;;
     esac
     for dataset in "${targets[@]}"; do
@@ -30,10 +30,14 @@ for variant in "${variants[@]}"; do
         echo "=== $variant | $source -> $dataset ==="
         JOINT_RUN="$out_root/zs_joint_stage3_${variant}/${source}_source" \
         TARGET_DATASET="$dataset" bash experiment/run_zs_joint_stage3.sh \
-            --variant "$variant" --v1_root "$v1_root" --v2_root "${V2_ROOT:-$out_root/zs_joint_stage3_v2}" "$@"
+            --variant "$variant" --v1_root "$v1_root" --v2_root "${V2_ROOT:-$out_root/zs_joint_stage3_v2}" \
+            --warmup_root "${WARMUP_ROOT:-$out_root/zs_joint_stage3_v2_warmup}" "$@"
     done
     if [[ $variant == v2_warmup && $# == 0 ]]; then
         "${PYTHON_BIN:-/media/lenovo/sda7/conda/envs/visualad/bin/python}" -m zero_shot.calibration_study \
             --root "$out_root/zs_joint_stage3_v2_warmup" --targets "${targets[@]}"
+    elif [[ ( $variant == v2_dual || $variant == v3 ) && $# == 0 ]]; then
+        "${PYTHON_BIN:-/media/lenovo/sda7/conda/envs/visualad/bin/python}" -m zero_shot.dual_stage3 \
+            --root "$out_root/zs_joint_stage3_${variant}" --variant "$variant" --targets "${targets[@]}"
     fi
 done
