@@ -1,0 +1,73 @@
+{
+  "measured_on_same_target_manifest": true,
+  "metric_mode": "image",
+  "means": {
+    "G": {
+      "smp_auroc": 0.9321263989466755,
+      "smp_f1": 0.92459015893577,
+      "smp_ap": 0.9317838095943209
+    },
+    "F_joint": {
+      "smp_auroc": 0.9428571428571428,
+      "smp_f1": 0.914826493425151,
+      "smp_ap": 0.9418309989355995
+    },
+    "G_joint": {
+      "smp_auroc": 0.9302830809743252,
+      "smp_f1": 0.9096774143548387,
+      "smp_ap": 0.9323586990393179
+    },
+    "F_v1": {
+      "smp_auroc": 0.9375905200789995,
+      "smp_f1": 0.9190938461327385,
+      "smp_ap": 0.9381270921602631
+    },
+    "G_v1": {
+      "smp_auroc": 0.9194206714944042,
+      "smp_f1": 0.9079365029377677,
+      "smp_ap": 0.9259374287808368
+    }
+  },
+  "delta_pp": {
+    "G_joint_minus_G": {
+      "smp_auroc": -0.18433179723502668,
+      "smp_f1": -1.491274458093128,
+      "smp_ap": 0.057488944499695105
+    },
+    "G_joint_minus_F_joint": {
+      "smp_auroc": -1.2574061882817622,
+      "smp_f1": -0.5149079070312257,
+      "smp_ap": -0.9472299896281622
+    },
+    "F_joint_minus_F_v1": {
+      "smp_auroc": 0.5266622778143382,
+      "smp_f1": -0.42673527075874906,
+      "smp_ap": 0.3703906775336385
+    },
+    "G_joint_minus_G_v1": {
+      "smp_auroc": 1.086240947992101,
+      "smp_f1": 0.17409114170710005,
+      "smp_ap": 0.6421270258481049
+    }
+  },
+  "per_class_G_joint_minus_G_pp": {
+    "brainmri": {
+      "smp_auroc": -0.18433179723502668,
+      "smp_f1": -1.491274458093128,
+      "smp_ap": 0.057488944499695105
+    }
+  },
+  "pixel_maps_identical_F_joint_G_joint": null,
+  "matches_or_exceeds_G": {
+    "smp_auroc": false,
+    "smp_ap": true
+  },
+  "variant": "v2",
+  "per_class_G_joint_minus_G_v1_pp": {
+    "brainmri": {
+      "smp_auroc": 1.086240947992101,
+      "smp_f1": 0.17409114170710005,
+      "smp_ap": 0.6421270258481049
+    }
+  }
+}

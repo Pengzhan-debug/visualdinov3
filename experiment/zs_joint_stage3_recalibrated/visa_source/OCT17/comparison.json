@@ -1,0 +1,73 @@
+{
+  "measured_on_same_target_manifest": true,
+  "metric_mode": "image",
+  "means": {
+    "G": {
+      "smp_auroc": 0.9590186666666667,
+      "smp_f1": 0.938829782234078,
+      "smp_ap": 0.9864716276480141
+    },
+    "F_joint": {
+      "smp_auroc": 0.9594560000000001,
+      "smp_f1": 0.9423592443299026,
+      "smp_ap": 0.9862034493793868
+    },
+    "G_joint": {
+      "smp_auroc": 0.9607093333333333,
+      "smp_f1": 0.9432197678791115,
+      "smp_ap": 0.9866673011630278
+    },
+    "F_v1": {
+      "smp_auroc": 0.9593226666666668,
+      "smp_f1": 0.9401595694681205,
+      "smp_ap": 0.9863423975562895
+    },
+    "G_v1": {
+      "smp_auroc": 0.9597546666666668,
+      "smp_f1": 0.9373333283333334,
+      "smp_ap": 0.986587411197934
+    }
+  },
+  "delta_pp": {
+    "G_joint_minus_G": {
+      "smp_auroc": 0.1690666666666618,
+      "smp_f1": 0.4389985645033567,
+      "smp_ap": 0.019567351501370567
+    },
+    "G_joint_minus_F_joint": {
+      "smp_auroc": 0.12533333333332175,
+      "smp_f1": 0.0860523549208958,
+      "smp_ap": 0.046385178364105606
+    },
+    "F_joint_minus_F_v1": {
+      "smp_auroc": 0.013333333333331865,
+      "smp_f1": 0.2199674861782075,
+      "smp_ap": -0.01389481769027423
+    },
+    "G_joint_minus_G_v1": {
+      "smp_auroc": 0.09546666666665482,
+      "smp_f1": 0.5886439545778166,
+      "smp_ap": 0.007988996509378232
+    }
+  },
+  "per_class_G_joint_minus_G_pp": {
+    "oct": {
+      "smp_auroc": 0.1690666666666618,
+      "smp_f1": 0.4389985645033567,
+      "smp_ap": 0.019567351501370567
+    }
+  },
+  "pixel_maps_identical_F_joint_G_joint": null,
+  "matches_or_exceeds_G": {
+    "smp_auroc": true,
+    "smp_ap": true
+  },
+  "variant": "recalibrated",
+  "per_class_G_joint_minus_G_v1_pp": {
+    "oct": {
+      "smp_auroc": 0.09546666666665482,
+      "smp_f1": 0.5886439545778166,
+      "smp_ap": 0.007988996509378232
+    }
+  }
+}
