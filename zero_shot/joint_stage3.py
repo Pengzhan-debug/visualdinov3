@@ -188,7 +188,9 @@ def main():
     parser.add_argument('--archive', type=Path, default=DEFAULT_ARCHIVE)
     parser.add_argument('--checkpoint', type=Path, help='Override the path of the recorded source VisualAD weights')
     parser.add_argument('--out', required=True, type=Path)
-    parser.add_argument('--variant', choices=('v1', 'recalibrated', 'v2', 'v2_warmup', 'v2_dual', 'v3'), default='v1')
+    parser.add_argument('--variant', choices=('v1', 'recalibrated', 'v2', 'v2_warmup', 'v2_dual', 'v3',
+                                              'v3_bypass', 'v4'), default='v1')
+    parser.add_argument('--v3_root', type=Path, default=EXPERIMENT / 'zs_joint_stage3_v3')
     parser.add_argument('--warmup_root', type=Path, default=EXPERIMENT / 'zs_joint_stage3_v2_warmup')
     parser.add_argument('--v2_root', type=Path, default=EXPERIMENT / 'zs_joint_stage3_v2')
     parser.add_argument('--v1_root', type=Path, default=EXPERIMENT / 'zs_joint_stage3')
@@ -205,7 +207,12 @@ def main():
     source_name, source = ('mvtec', mvtec) if dataset == 'visa' else ('visa', visa)
     v1_dir = args.v1_root.resolve() / f'{source_name}_source'
     warmup = args.variant == 'v2_warmup'
-    dual = args.variant in ('v2_dual', 'v3')
+    bypass = args.variant == 'v3_bypass'
+    split_image = bypass or args.variant == 'v4'
+    dual = split_image or args.variant in ('v2_dual', 'v3')
+    v3_dir = args.v3_root.resolve() / f'{source_name}_source'
+    if split_image and out.is_relative_to(args.v3_root.resolve()):
+        parser.error('Use a separate output directory outside the V3 archive')
     reuse = warmup or args.variant == 'v2_dual'
     v2_dir = args.v2_root.resolve() / f'{source_name}_source'
     if (warmup or dual) and out.is_relative_to(args.v2_root.resolve()):
@@ -290,6 +297,18 @@ def main():
             for key in ('g_start_epoch', 'pool_per_label', 'hard_count', 'projection_lr'):
                 settings.pop(key)
             settings.update(adapter_width=16, use_g=False)
+    if split_image:
+        v3_source, v3_results, v3_digest = _joint_reference(
+            v3_dir, {**inputs, 'protocol': 'joint_stage3_v3'}, dataset,
+            archive_inputs['target_manifest_sha256'], mode, require_weights=bypass)
+        if (v3_results['inputs']['v2_results_sha256'] != final_digest
+                or v3_results['inputs']['warmup_results_sha256'] != digest
+                or v3_source['details']['calibration_paths'] != v2_source['details']['calibration_paths']):
+            raise ValueError('V3 reference uses a different control or source calibration set')
+        inputs.update(image_path='pre_adapter', pixel_path='adapted')
+        if bypass:
+            inputs.update(original_weights=v3_source['files'], patch_epoch=6,
+                          calibration_paths=v3_source['details']['calibration_paths'])
     out.mkdir(parents=True, exist_ok=True)
     _fixed_json(out / 'inputs.json', inputs)
     print(f'Verified {source_name} weights and {len(test["eval"])} {dataset} test entries', flush=True)
@@ -304,11 +323,23 @@ def main():
     def build_model():
         torch.manual_seed(settings['seed'])
         if dual:
-            return JointStage3Model(checkpoint, args.device, adapter_width=settings.get('adapter_width', 0), use_g=False)
+            return JointStage3Model(checkpoint, args.device, adapter_width=settings.get('adapter_width', 0),
+                                    use_g=False, split_image=split_image)
         return JointStage3Model(checkpoint, args.device)
 
     def train(staging):
         model = build_model()
+        if bypass:
+            model.restore(v3_dir / 'source' / WEIGHTS, bypass_v3=True)
+            original = v3_source['details']['deployed']
+            if model.calibration != original['calibration'] or model.structure_stats != original['structure_stats']:
+                raise ValueError('V3 calibration does not match its receipt')
+            details = recalibrate(model, source, manifest, holdout, settings, inputs['calibration_paths'])
+            model.calibration = {**original['calibration'], 'patch': details['calibration']['patch']}
+            model.structure_stats = original['structure_stats']
+            details['deployed'] = {'calibration': model.calibration, 'structure_stats': model.structure_stats}
+            model.save(staging / WEIGHTS)
+            return details
         if args.variant == 'recalibrated':
             model.restore(v1_dir / 'source' / WEIGHTS)
             details = recalibrate(model, source, manifest, holdout, settings, inputs['calibration_paths'])
@@ -334,6 +365,8 @@ def main():
         result_inputs['v2_results_sha256'] = final_digest
     if dual:
         result_inputs['warmup_results_sha256'] = digest
+    if split_image:
+        result_inputs['v3_results_sha256'] = v3_digest
 
     def evaluate(staging):
         model = build_model()
@@ -344,9 +377,12 @@ def main():
                     raise ValueError(f'V2 model and receipt disagree on {key}')
                 setattr(model, key, stats[key])
         if dual:
-            results = dual_stage3.evaluate(model, target, groups, staging, mode)
+            original_patch = v3_source['details']['deployed']['calibration']['patch'] if bypass else None
+            results = dual_stage3.evaluate(model, target, groups, staging, mode, original_patch=original_patch)
             results['inputs'] = result_inputs
             report = dual_stage3.comparison(results, early, final, archived_means['G'], groups, args.variant)
+            if split_image:
+                dual_stage3.compare_v3(report, results, v3_results, bypass)
             _write(staging / 'results.json', results)
             _write(staging / 'comparison.json', report)
             return

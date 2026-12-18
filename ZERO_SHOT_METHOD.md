@@ -1105,3 +1105,30 @@ bash experiment/run_zs_joint_stage3_v3.sh
 默认先验证 V2-F，再运行 V3。测试 VisA 使用 MVTec 训练，其他 12 个目标均使用 VisA 训练。仅执行一组可设 `STUDIES=v2_dual` 或 `STUDIES=v3`，指定目标集可设 `TARGETS="mvtec visa dagm btad"`。只检查输入可追加 `--prepare_only`。默认读取第 32、33 节归档，路径可通过 `V2_ROOT`、`WARMUP_ROOT` 指定。V2-F 重放还需原 V2 第三阶段权重。V3 可单独训练，比较时仍会读取 A、C 的归档输出。
 
 结果在 `experiment/zs_joint_stage3_v2_dual` 与 `experiment/zs_joint_stage3_v3` 中。完整汇总为 `summary.json`，部分目标为 `summary_subset.json`。每个目标的 `comparison.json` 同时给出相对第 33 节 A 图像指标与 C 像素指标组合及原分步 G 的百分点差。所有目标共用同一规则。校准时点依据已有目标集结果提出，因此这些对照属于探索性实验，后续应在未参与方案选择的新目标上验证。
+
+## 35. 局部适配器对图像评分的影响与 V4 分流训练
+
+先在保留 V3 权重的 GPU 机器运行以下命令。默认只做推理对照，两个源域各重算一次统计量，零次参数更新。
+
+```bash
+git pull --ff-only
+bash experiment/run_zs_joint_stage3_v4.sh
+```
+
+同一次前向计算保留适配后的局部图和结构图，图像评分改用适配前的共享投影与原局部读出。三个分数使用同一套 V3 权重。
+
+| 汇总列 | 图像局部峰值 | 局部峰值标准化 |
+|---|---|---|
+| V3 | 适配后 | 原第 2 轮 |
+| bypass_fixed_scale | 适配前 | 原第 2 轮 |
+| measured_F | 适配前 | 最终权重在相同源域预留正常图上重算 |
+
+仅替换局部 Top 1% 的均值和标准差。Z0、关系分数和两个像素分支仍用 V3 原参数。有掩码的数据集逐类校验热图哈希，任何不一致都报错。图像指标中 `bypass_only` 表示固定原尺度时绕过适配器的变化，`patch_recalibration_only` 表示随后校准的额外变化，`vs_V3` 是两者的合计，单位均为百分点。仅像素标注的目标用于热图回归检查。
+
+若需要验证训练时分流，单独运行下列命令。V4 沿用第 34 节的双校准和每源域 1800 步预算，局部排序和 F 图像排序、分差保护均使用适配前的局部输出。像素掩码、小缺陷覆盖和背景一致性继续使用适配后输出。共享投影与局部读出仍同时接收两个任务的梯度。首个联合批次检查图像排序损失不会向两个适配器传递梯度。V4 的像素热图允许变化。
+
+```bash
+STUDIES=v4 bash experiment/run_zs_joint_stage3_v4.sh
+```
+
+默认覆盖 13 个目标，只有测试 VisA 时使用 MVTec 训练。可设 `TARGETS="mvtec visa mpdd btad"` 进行小范围验证。可设 `V3_ROOT` 指向第 34 节的 V3 结果与权重根目录。两组分别写入 `experiment/zs_joint_stage3_v3_bypass` 和 `experiment/zs_joint_stage3_v4`，完整汇总为 `summary.json`，部分汇总为 `summary_subset.json`。同一数据集的 `comparison.json` 也保留相对 V2-F 和分步 G 的差值。预先固定全局方案，不对每个目标单独选择评分路径。

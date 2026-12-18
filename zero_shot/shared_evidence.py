@@ -89,12 +89,13 @@ class TaskAdapterHead(SharedEvidenceHead):
         self.local_adapter = adapter(1)
         self.structure_adapter = adapter(2)
 
-    def forward(self, features):
+    def forward(self, features, *, split_image=False):
         projected = self.project(features)
         local = [x + self.local_adapter(x - F.avg_pool2d(x, 3, 1, 1, count_include_pad=False))
                  for x in projected]
         shared = torch.stack(projected).mean(0)
-        return self.local_logits(local), self.structure_logits(shared + self.structure_adapter(shared))
+        maps = self.local_logits(local), self.structure_logits(shared + self.structure_adapter(shared))
+        return (*maps, self.local_logits(projected)) if split_image else maps
 
 
 class FixedEvidence(NamedTuple):

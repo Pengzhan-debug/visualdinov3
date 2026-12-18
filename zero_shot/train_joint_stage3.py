@@ -23,7 +23,10 @@ from zero_shot.train_shared_evidence import _background_term, _photometric_view
 class JointStage3Model(RegionRelationModel):
     """Use the existing F/G inference with randomly initialized task heads."""
 
-    def __init__(self, checkpoint, device, *, adapter_width=0, use_g=True):
+    def __init__(self, checkpoint, device, *, adapter_width=0, use_g=True, split_image=False):
+        if split_image and (not adapter_width or use_g):
+            raise ValueError('Split scoring requires an F-only adapter model')
+        self.split_image = split_image
         self.scorer = _load(checkpoint, device)
         self.arms = {'frozen': self.scorer.layer_transforms}
         self.config = {'patch_layers': [12, 18], 'patch_ratio': 0.01}
@@ -39,24 +42,37 @@ class JointStage3Model(RegionRelationModel):
             self._init_clue_projection()
             self.components += ('clue_projection',)
 
+    def task_outputs(self, features):
+        if self.split_image:
+            return self.head(features, split_image=True)
+        local, structure = self.head(features)
+        return local, structure, local
+
     @torch.no_grad()
-    def f_output(self, image, *, pixels):
+    def f_output(self, image, *, pixels, original_patch=None):
         feats, features, regions = self._dino_inputs(image)
-        logits = self.head(features)
+        local, structure, image_local = self.task_outputs(features)
         _, z0, topk = next(self._z0(image, self.arms))
-        patch = standardize(float(patch_score(logits[0], self.config['patch_ratio'])[0]), self.calibration['patch'])
+        peak = float(patch_score(image_local, self.config['patch_ratio'])[0])
+        patch = standardize(peak, self.calibration['patch'])
         relation = standardize(float(self.evidence.relation_score(regions)[0]), self.calibration['relation'])
         score = fused_image_score(topk, self.calibration['z0'], patch, relation)
-        amap = self.pixel_map_from_propagated(logits, propagate_base_map(z0, feats[-1])).numpy() if pixels else None
+        amap = self.pixel_map_from_propagated((local, structure), propagate_base_map(z0, feats[-1])).numpy() if pixels else None
+        if original_patch is not None:
+            raw = fused_image_score(topk, self.calibration['z0'], standardize(peak, original_patch), relation)
+            return score, amap, raw
         return score, amap
 
     def save(self, path):
         state = {name: {key: value.detach().cpu() for key, value in getattr(self, name).state_dict().items()}
                  for name in self.components}
-        torch.save({**state, 'calibration': self.calibration, 'structure_stats': self.structure_stats}, path)
+        torch.save({**state, 'calibration': self.calibration, 'structure_stats': self.structure_stats,
+                    'split_image': self.split_image}, path)
 
-    def restore(self, path):
+    def restore(self, path, *, bypass_v3=False):
         saved = torch.load(path, map_location='cpu')
+        if saved.get('split_image', False) != self.split_image and not (bypass_v3 and self.split_image):
+            raise ValueError('Checkpoint image scoring path mismatch')
         for name in self.components:
             getattr(self, name).load_state_dict(saved[name])
             getattr(self, name).requires_grad_(False).eval()
@@ -70,10 +86,10 @@ def _calibrate(model, root, entries):
     for item in _dataset(model.scorer, root, entries):
         image = item['img'].unsqueeze(0)
         _, features, tokens = model._dino_inputs(image)
-        local, structure = model.head(features)
+        local, structure, image_local = model.task_outputs(features)
         _, z0, score = next(model._z0(image, model.arms))
         samples['z0'].append(torch.tensor([score]))
-        samples['patch'].append(patch_score(local, model.config['patch_ratio']).cpu())
+        samples['patch'].append(patch_score(image_local, model.config['patch_ratio']).cpu())
         samples['pixel'].append(local.flatten().cpu())
         samples['relation'].append(model.evidence.relation_score(tokens).cpu())
         samples['structure'].append(resize_logits(structure, z0.shape)[0, 0, ::4, ::4].flatten().cpu())
@@ -112,7 +128,7 @@ def _hard_threshold(model, root, normals):
     return float(threshold)
 
 
-def _joint_losses(model, relation_reader, images, masks, outputs, tokens, relation, donors, settings, view_rng,
+def _joint_losses(model, relation_reader, images, masks, outputs, image_local, tokens, relation, donors, settings, view_rng,
                   *, base=None, background_teacher=None, g_batch=None):
     local, structure = outputs
     calibration = model.calibration
@@ -123,7 +139,7 @@ def _joint_losses(model, relation_reader, images, masks, outputs, tokens, relati
         propagated = [propagate_base_map(z0, donor) for (_, z0, _), donor in zip(base, donors)]
         topk = local.new_tensor([score for _, _, score in base])
 
-    patch = standardize(patch_score(local, model.config['patch_ratio']), calibration['patch'])
+    patch = standardize(patch_score(image_local, model.config['patch_ratio']), calibration['patch'])
     f_score = fused_image_score(topk, calibration['z0'], patch, standardize(relation, calibration['relation']))
     rank_options = {'margin': settings['image_margin'], 'keep_fraction': settings['keep_teacher_gap']}
     f_rank, f_anchor = image_rank_loss(f_score, standardize(topk, calibration['z0']), **rank_options)
@@ -207,7 +223,7 @@ def fit(model, root, manifest, holdout, settings):
             donors = [feats[-1] for feats, _, _ in extracted]
             features = [torch.cat(layer) for layer in zip(*(features for _, features, _ in extracted))]
             tokens = torch.cat([regions for _, _, regions in extracted])
-            local, structure = model.head(features)
+            local, structure, image_local = model.task_outputs(features)
             if epoch == step == 0 and isinstance(model.head, TaskAdapterHead):
                 with torch.no_grad():
                     initial = SharedEvidenceHead.forward(model.head, features)
@@ -222,7 +238,7 @@ def fit(model, root, manifest, holdout, settings):
                 dense = [_pixel_loss(logit[None], item, z0, threshold, settings['hard_weight'])
                          for logit, item, (_, z0, _) in zip(local, items, base)]
                 terms['local_mask'] = torch.stack([value for value in dense if value is not None]).mean()
-                peaks = patch_score(local, model.config['patch_ratio'])
+                peaks = patch_score(image_local, model.config['patch_ratio'])
                 terms['local_rank'] = _rank(peaks[0::2], peaks[1::2])
             else:
                 terms['local_mask'] = focal_dice_loss(resize_logits(local, size), labels)
@@ -245,7 +261,7 @@ def fit(model, root, manifest, holdout, settings):
                 g_batch = None
                 if v2 and g_active:
                     g_batch = reader, _pairs(pools, classes, settings['hard_count'], hard_rng)
-                extra = _joint_losses(model, relation_reader, images, masks, (local, structure), tokens,
+                extra = _joint_losses(model, relation_reader, images, masks, (local, structure), image_local, tokens,
                                       relation, donors, settings, view_rng, base=base,
                                       background_teacher=reader.head(features) if v2 else None, g_batch=g_batch)
                 g_loss = 0.
@@ -261,6 +277,14 @@ def fit(model, root, manifest, holdout, settings):
                         + settings['region_weight'] * extra['small_region']
                         + settings['background_weight'] * extra['background_consistency'])
                 terms.update(extra)
+                if model.split_image and epoch == settings['warmup_epochs'] and step == 0:
+                    rank = terms['local_rank'] + extra['f_rank'] + extra['f_anchor']
+                    grads = torch.autograd.grad(rank, (model.head.local_readouts[0].weight,
+                                                       model.head.local_adapter[-1].weight,
+                                                       model.head.structure_adapter[-1].weight),
+                                                allow_unused=True, retain_graph=True)
+                    if grads[0] is None or any(g is not None for g in grads[1:]):
+                        raise RuntimeError('Image ranking must bypass both pixel adapters')
             if not torch.isfinite(loss):
                 raise RuntimeError('Non-finite joint stage-3 loss')
             optimizer.zero_grad(set_to_none=True)

@@ -13,10 +13,36 @@ def dual_stats(details):
             'structure_stats': details['structure_stats']}
 
 
-def evaluate(model, root, groups, staging, mode):
+def evaluate(model, root, groups, staging, mode, *, original_patch=None):
+    if original_patch is None or mode == 'pixel':
+        return _evaluate(model, root, groups, staging, mode, model.f_output)
+
+    from zero_shot.metrics import sample_metrics, summarize
+    # Record the unchanged-scale score from the same forward pass, in evaluation order.
+    raw = []
+
+    def paired(image, *, pixels):
+        score, amap, unscaled = model.f_output(image, pixels=pixels, original_patch=original_patch)
+        raw.append(unscaled)
+        return score, amap
+
+    results = _evaluate(model, root, groups, staging, mode, paired)
+    scores = iter(raw)
+    for row in results['per_class'].values():
+        for item in row['diag']:
+            item['scores']['fixed_scale'] = next(scores)
+        values = sample_metrics([x['label'] for x in row['diag']], [x['scores']['fixed_scale'] for x in row['diag']])
+        row['metrics']['fixed_scale'] = {'smp_' + k: v for k, v in values.items()}
+    if next(scores, None) is not None:
+        raise ValueError('Unexpected extra bypass scores')
+    results['means']['fixed_scale'] = summarize([row['metrics']['fixed_scale'] for row in results['per_class'].values()])
+    return results
+
+
+def _evaluate(model, root, groups, staging, mode, output):
     if mode != 'image':
         def predict(image):
-            yield 'F', *model.f_output(image, pixels=True)
+            yield 'F', *output(image, pixels=True)
         results = model._evaluate_predictions(root, groups, staging, ('F',), predict, audit_fpr=False)
         if mode == 'pixel':
             for row in [results['means'], *(v['metrics'] for v in results['per_class'].values())]:
@@ -30,7 +56,7 @@ def evaluate(model, root, groups, staging, mode):
         diag = []
         images = _dataset(model.scorer, root, [{**r, 'mask_path': ''} for r in rows])
         for row, item in zip(rows, images):
-            score, _ = model.f_output(item['img'].unsqueeze(0), pixels=False)
+            score, _ = output(item['img'].unsqueeze(0), pixels=False)
             diag.append({'path': row['img_path'], 'label': row['anomaly'], 'scores': {'F': score}})
         values = sample_metrics([x['label'] for x in diag], [x['scores']['F'] for x in diag])
         per_class[cls] = {'diag': diag, 'metrics': {'F': {'smp_' + k: v for k, v in values.items()}}}
@@ -66,6 +92,31 @@ def comparison(results, early, final, split, groups, variant):
             'per_class_delta_pp_vs_V2_F_dual': by_class}
 
 
+def compare_v3(report, results, previous, bypass):
+    if results['per_class'].keys() != previous['per_class'].keys():
+        raise ValueError('V3 class mismatch')
+    by_class = {}
+    for cls, row in results['per_class'].items():
+        old = previous['per_class'][cls]
+        if ([(x['path'], x['label']) for x in row['diag']] !=
+                [(x['path'], x['label']) for x in old['diag']]):
+            raise ValueError(f'V3 sample mismatch for {cls}')
+        if bypass and 'px_auroc' in old['metrics']['F']:
+            if row['map_sha256']['F'] != old['map_sha256']['F']:
+                raise ValueError(f'Bypass changed V3 heatmaps for {cls}')
+        by_class[cls] = _delta(old['metrics']['F'], row['metrics']['F'])
+    report['per_class_delta_pp_vs_V3'] = by_class
+    baseline = previous['means']['F']
+    measured = results['means']['F']
+    report['means']['V3'] = baseline
+    report['delta_pp']['vs_V3'] = _delta(baseline, measured)
+    if bypass:
+        fixed = {**baseline, **results['means'].get('fixed_scale', {})}
+        report['means']['bypass_fixed_scale'] = fixed
+        report['delta_pp']['bypass_only'] = _delta(baseline, fixed)
+        report['delta_pp']['patch_recalibration_only'] = _delta(fixed, measured)
+
+
 def summarize(root, targets, variant):
     from zero_shot.joint_stage3 import _archived_json
     rows = {}
@@ -90,7 +141,7 @@ if __name__ == '__main__':
     from zero_shot.joint_stage3 import TARGETS
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, required=True)
-    parser.add_argument('--variant', choices=('v2_dual', 'v3'), required=True)
+    parser.add_argument('--variant', choices=('v2_dual', 'v3', 'v3_bypass', 'v4'), required=True)
     parser.add_argument('--targets', nargs='+', choices=TARGETS, required=True)
     args = parser.parse_args()
     name = 'summary.json' if set(args.targets) == set(TARGETS) else 'summary_subset.json'
