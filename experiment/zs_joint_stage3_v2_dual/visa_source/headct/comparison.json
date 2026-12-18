@@ -1,0 +1,39 @@
+{
+  "variant": "v2_dual",
+  "means": {
+    "split_G": {
+      "smp_auroc": 0.9266,
+      "smp_f1": 0.8543689270430767,
+      "smp_ap": 0.9076319793349122
+    },
+    "V2_F_dual": {
+      "smp_auroc": 0.9292,
+      "smp_f1": 0.8601036219495826,
+      "smp_ap": 0.9095672967166855
+    },
+    "measured_F": {
+      "smp_auroc": 0.9292,
+      "smp_f1": 0.8601036219495826,
+      "smp_ap": 0.9095672967166855
+    }
+  },
+  "delta_pp": {
+    "vs_V2_F_dual": {
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    },
+    "vs_split_G": {
+      "smp_auroc": 0.26000000000000467,
+      "smp_f1": 0.573469490650591,
+      "smp_ap": 0.1935317381773216
+    }
+  },
+  "per_class_delta_pp_vs_V2_F_dual": {
+    "headct": {
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    }
+  }
+}

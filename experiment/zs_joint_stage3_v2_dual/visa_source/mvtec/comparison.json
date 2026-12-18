@@ -1,0 +1,189 @@
+{
+  "variant": "v2_dual",
+  "means": {
+    "split_G": {
+      "px_auroc": 0.9225932034380168,
+      "px_f1": 0.48849706219323324,
+      "px_ap": 0.4915264661563541,
+      "px_aupro": 0.8832557615874276,
+      "smp_auroc": 0.9307173989287062,
+      "smp_f1": 0.9401151342783224,
+      "smp_ap": 0.9705168944486339
+    },
+    "V2_F_dual": {
+      "px_auroc": 0.9206581366245363,
+      "px_f1": 0.49033679100000616,
+      "px_ap": 0.49188426594959345,
+      "px_aupro": 0.8824763949840181,
+      "smp_auroc": 0.9247329295234066,
+      "smp_f1": 0.9343068551465699,
+      "smp_ap": 0.9675455372140784
+    },
+    "measured_F": {
+      "px_auroc": 0.9206581366245363,
+      "px_f1": 0.49033679100000616,
+      "px_ap": 0.49188426594959345,
+      "px_aupro": 0.8824763949840181,
+      "smp_auroc": 0.9247329295234066,
+      "smp_f1": 0.9343068551465699,
+      "smp_ap": 0.9675455372140784
+    }
+  },
+  "delta_pp": {
+    "vs_V2_F_dual": {
+      "px_auroc": 0.0,
+      "px_f1": 0.0,
+      "px_ap": 0.0,
+      "px_aupro": 0.0,
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    },
+    "vs_split_G": {
+      "px_auroc": -0.1935066813480435,
+      "px_f1": 0.18397288067729112,
+      "px_ap": 0.03577997932393551,
+      "px_aupro": -0.07793666034094926,
+      "smp_auroc": -0.598446940529962,
+      "smp_f1": -0.5808279131752525,
+      "smp_ap": -0.29713572345554384
+    }
+  },
+  "per_class_delta_pp_vs_V2_F_dual": {
+    "bottle": {
+      "px_auroc": 0.0,
+      "px_f1": 0.0,
+      "px_ap": 0.0,
+      "px_aupro": 0.0,
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    },
+    "cable": {
+      "px_auroc": 0.0,
+      "px_f1": 0.0,
+      "px_ap": 0.0,
+      "px_aupro": 0.0,
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    },
+    "capsule": {
+      "px_auroc": 0.0,
+      "px_f1": 0.0,
+      "px_ap": 0.0,
+      "px_aupro": 0.0,
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    },
+    "carpet": {
+      "px_auroc": 0.0,
+      "px_f1": 0.0,
+      "px_ap": 0.0,
+      "px_aupro": 0.0,
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    },
+    "grid": {
+      "px_auroc": 0.0,
+      "px_f1": 0.0,
+      "px_ap": 0.0,
+      "px_aupro": 0.0,
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    },
+    "hazelnut": {
+      "px_auroc": 0.0,
+      "px_f1": 0.0,
+      "px_ap": 0.0,
+      "px_aupro": 0.0,
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    },
+    "leather": {
+      "px_auroc": 0.0,
+      "px_f1": 0.0,
+      "px_ap": 0.0,
+      "px_aupro": 0.0,
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    },
+    "metal_nut": {
+      "px_auroc": 0.0,
+      "px_f1": 0.0,
+      "px_ap": 0.0,
+      "px_aupro": 0.0,
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    },
+    "pill": {
+      "px_auroc": 0.0,
+      "px_f1": 0.0,
+      "px_ap": 0.0,
+      "px_aupro": 0.0,
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    },
+    "screw": {
+      "px_auroc": 0.0,
+      "px_f1": 0.0,
+      "px_ap": 0.0,
+      "px_aupro": 0.0,
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    },
+    "tile": {
+      "px_auroc": 0.0,
+      "px_f1": 0.0,
+      "px_ap": 0.0,
+      "px_aupro": 0.0,
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    },
+    "toothbrush": {
+      "px_auroc": 0.0,
+      "px_f1": 0.0,
+      "px_ap": 0.0,
+      "px_aupro": 0.0,
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    },
+    "transistor": {
+      "px_auroc": 0.0,
+      "px_f1": 0.0,
+      "px_ap": 0.0,
+      "px_aupro": 0.0,
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    },
+    "wood": {
+      "px_auroc": 0.0,
+      "px_f1": 0.0,
+      "px_ap": 0.0,
+      "px_aupro": 0.0,
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    },
+    "zipper": {
+      "px_auroc": 0.0,
+      "px_f1": 0.0,
+      "px_ap": 0.0,
+      "px_aupro": 0.0,
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    }
+  }
+}

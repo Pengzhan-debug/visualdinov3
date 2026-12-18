@@ -1,0 +1,355 @@
+{
+  "inputs": {
+    "protocol": "joint_stage3_v3",
+    "source_dataset": "mvtec",
+    "source_root": "/media/lenovo/sda7/pz/data/mvtec",
+    "source_manifest_sha256": "bfcdbf64043e03f26dd3ec7db1d6d843a6da461f5619fb99fb37ef6be51a4450",
+    "visualad_sha256": "f3281d51d01f26ac934d6dccd44d413455caf105f8b2ef02cca20fec4d29b2c9",
+    "holdout_classes": [
+      "bottle",
+      "grid",
+      "transistor"
+    ],
+    "device": "cuda:0",
+    "settings": {
+      "seed": 42,
+      "pairs_per_step": 2,
+      "image_margin": 0.25,
+      "keep_teacher_gap": 0.5,
+      "anchor_weight": 0.5,
+      "region_margin": 0.5,
+      "background_fraction": 0.01,
+      "region_weight": 0.25,
+      "edit_grids": [
+        4,
+        6
+      ],
+      "min_edit_pixels": 64,
+      "edit_weight": 0.5,
+      "photometric_span": 0.1,
+      "background_weight": 0.1,
+      "calibration_per_class": 8,
+      "head_lr": 0.0003,
+      "relation_lr": 0.0003,
+      "warmup_epochs": 2,
+      "joint_epochs": 4,
+      "steps_per_epoch": 300,
+      "hard_weight": 3.0,
+      "local_rank_weight": 0.5,
+      "decay_epoch": 5,
+      "late_lr": 0.0001,
+      "adapter_width": 16,
+      "use_g": false
+    },
+    "image_epoch": 2,
+    "pixel_epoch": 6
+  },
+  "files": {
+    "joint_stage3.pth": "3c35e1f601dc285178bee385155b6cf7870b652af84b316b5de26f0ace7684ee"
+  },
+  "details": {
+    "epochs": [
+      {
+        "phase": "warmup",
+        "losses": {
+          "structure_mask": 0.6253588190178077,
+          "local_mask": 0.8664748672644297,
+          "local_rank": 0.26991472152469215,
+          "relation": 0.44560251036361476,
+          "structure_edit": 0.6142569383978844,
+          "relation_edit": 0.4612347250670185
+        },
+        "effective_edits": 300,
+        "g_active": false,
+        "head_lr": 0.0003,
+        "relation_lr": 0.0003,
+        "hard_pairs": 0
+      },
+      {
+        "phase": "warmup",
+        "losses": {
+          "structure_mask": 0.43109221316874025,
+          "local_mask": 0.6828783998886744,
+          "local_rank": 0.04874763552814882,
+          "relation": 0.18436554610463646,
+          "structure_edit": 0.4749860405549407,
+          "relation_edit": 0.25640053598455853
+        },
+        "effective_edits": 300,
+        "g_active": false,
+        "head_lr": 0.0003,
+        "relation_lr": 0.0003,
+        "hard_pairs": 0
+      },
+      {
+        "phase": "joint",
+        "losses": {
+          "structure_mask": 0.3651290979857246,
+          "local_mask": 0.4923975547403097,
+          "local_rank": 0.019743634660595418,
+          "relation": 0.13544691268869072,
+          "structure_edit": 0.4161543053761125,
+          "relation_edit": 0.2085358409222807,
+          "f_rank": 0.031629623842357735,
+          "f_anchor": 0.0,
+          "small_region": 2.6229339015483855,
+          "background_consistency": 0.12606639017365523
+        },
+        "effective_edits": 300,
+        "g_active": false,
+        "head_lr": 0.0003,
+        "relation_lr": 0.0003,
+        "hard_pairs": 0
+      },
+      {
+        "phase": "joint",
+        "losses": {
+          "structure_mask": 0.345994657886525,
+          "local_mask": 0.4232218016684055,
+          "local_rank": 0.012833283532827082,
+          "relation": 0.1034367903583481,
+          "structure_edit": 0.3927781942859292,
+          "relation_edit": 0.18963751253950265,
+          "f_rank": 0.02472355515272284,
+          "f_anchor": 0.0,
+          "small_region": 1.3967323407530785,
+          "background_consistency": 0.06859199447741654
+        },
+        "effective_edits": 300,
+        "g_active": false,
+        "head_lr": 0.0003,
+        "relation_lr": 0.0003,
+        "hard_pairs": 0
+      },
+      {
+        "phase": "joint",
+        "losses": {
+          "structure_mask": 0.30837543287624913,
+          "local_mask": 0.3742223572731018,
+          "local_rank": 0.03438937761090387,
+          "relation": 0.09054276351568485,
+          "structure_edit": 0.40438358929008245,
+          "relation_edit": 0.15317705402101287,
+          "f_rank": 0.02734371988880715,
+          "f_anchor": 0.0,
+          "small_region": 2.648074691941341,
+          "background_consistency": 0.04642340851171563
+        },
+        "effective_edits": 300,
+        "g_active": false,
+        "head_lr": 0.0001,
+        "relation_lr": 0.0001,
+        "hard_pairs": 0
+      },
+      {
+        "phase": "joint",
+        "losses": {
+          "structure_mask": 0.2777187147239844,
+          "local_mask": 0.35712622399131455,
+          "local_rank": 0.0109457697957571,
+          "relation": 0.07869421078331028,
+          "structure_edit": 0.3840441768243909,
+          "relation_edit": 0.1268094621538414,
+          "f_rank": 0.02290019533870994,
+          "f_anchor": 0.00036579132080078125,
+          "small_region": 1.6253845977783203,
+          "background_consistency": 0.014022066654191197
+        },
+        "effective_edits": 300,
+        "g_active": false,
+        "head_lr": 0.0001,
+        "relation_lr": 0.0001,
+        "hard_pairs": 0
+      }
+    ],
+    "calibration_paths": [
+      "cable/train/good/138.png",
+      "cable/train/good/048.png",
+      "cable/train/good/066.png",
+      "cable/test/good/019.png",
+      "cable/train/good/181.png",
+      "cable/train/good/061.png",
+      "cable/train/good/121.png",
+      "cable/train/good/200.png",
+      "capsule/test/good/006.png",
+      "capsule/train/good/096.png",
+      "capsule/train/good/193.png",
+      "capsule/train/good/170.png",
+      "capsule/train/good/007.png",
+      "capsule/train/good/147.png",
+      "capsule/train/good/118.png",
+      "capsule/train/good/182.png",
+      "carpet/train/good/212.png",
+      "carpet/train/good/211.png",
+      "carpet/train/good/095.png",
+      "carpet/train/good/248.png",
+      "carpet/train/good/190.png",
+      "carpet/test/good/025.png",
+      "carpet/train/good/141.png",
+      "carpet/train/good/231.png",
+      "hazelnut/train/good/312.png",
+      "hazelnut/train/good/347.png",
+      "hazelnut/train/good/233.png",
+      "hazelnut/train/good/109.png",
+      "hazelnut/train/good/299.png",
+      "hazelnut/test/good/009.png",
+      "hazelnut/train/good/212.png",
+      "hazelnut/train/good/011.png",
+      "leather/train/good/159.png",
+      "leather/train/good/203.png",
+      "leather/train/good/242.png",
+      "leather/test/good/008.png",
+      "leather/train/good/225.png",
+      "leather/train/good/200.png",
+      "leather/train/good/224.png",
+      "leather/train/good/164.png",
+      "metal_nut/train/good/111.png",
+      "metal_nut/train/good/035.png",
+      "metal_nut/train/good/128.png",
+      "metal_nut/train/good/003.png",
+      "metal_nut/train/good/072.png",
+      "metal_nut/train/good/008.png",
+      "metal_nut/train/good/165.png",
+      "metal_nut/train/good/059.png",
+      "pill/train/good/219.png",
+      "pill/train/good/147.png",
+      "pill/train/good/117.png",
+      "pill/train/good/133.png",
+      "pill/train/good/141.png",
+      "pill/test/good/005.png",
+      "pill/train/good/213.png",
+      "pill/train/good/182.png",
+      "screw/train/good/000.png",
+      "screw/train/good/172.png",
+      "screw/train/good/121.png",
+      "screw/train/good/239.png",
+      "screw/train/good/301.png",
+      "screw/train/good/305.png",
+      "screw/train/good/270.png",
+      "screw/train/good/200.png",
+      "tile/train/good/075.png",
+      "tile/train/good/138.png",
+      "tile/train/good/159.png",
+      "tile/train/good/079.png",
+      "tile/train/good/019.png",
+      "tile/train/good/046.png",
+      "tile/test/good/016.png",
+      "tile/train/good/181.png",
+      "toothbrush/train/good/015.png",
+      "toothbrush/train/good/039.png",
+      "toothbrush/train/good/048.png",
+      "toothbrush/train/good/057.png",
+      "toothbrush/train/good/024.png",
+      "toothbrush/train/good/052.png",
+      "toothbrush/test/good/010.png",
+      "toothbrush/train/good/046.png",
+      "wood/train/good/211.png",
+      "wood/train/good/072.png",
+      "wood/train/good/168.png",
+      "wood/train/good/246.png",
+      "wood/train/good/093.png",
+      "wood/train/good/064.png",
+      "wood/train/good/219.png",
+      "wood/train/good/131.png",
+      "zipper/train/good/126.png",
+      "zipper/train/good/218.png",
+      "zipper/train/good/132.png",
+      "zipper/train/good/188.png",
+      "zipper/train/good/186.png",
+      "zipper/train/good/086.png",
+      "zipper/train/good/006.png",
+      "zipper/test/good/011.png"
+    ],
+    "training_counts": {
+      "cable": 336,
+      "capsule": 316,
+      "carpet": 365,
+      "hazelnut": 471,
+      "leather": 337,
+      "metal_nut": 304,
+      "pill": 393,
+      "screw": 440,
+      "tile": 315,
+      "toothbrush": 86,
+      "wood": 302,
+      "zipper": 353
+    },
+    "calibration": {
+      "z0": {
+        "mean": -55.041595458984375,
+        "std": 21.90285873413086
+      },
+      "patch": {
+        "mean": -11.430792808532715,
+        "std": 5.3021016120910645
+      },
+      "pixel": {
+        "mean": -19.21959114074707,
+        "std": 4.547703266143799
+      },
+      "relation": {
+        "mean": -2.132039785385132,
+        "std": 5.8390960693359375
+      }
+    },
+    "structure_stats": {
+      "pixel": {
+        "mean": -11.031126976013184,
+        "std": 2.128856658935547
+      }
+    },
+    "source_hard_threshold": -59.971282958984375,
+    "before_recalibration": {
+      "calibration": {
+        "z0": {
+          "mean": -55.041595458984375,
+          "std": 21.90285873413086
+        },
+        "patch": {
+          "mean": -7.456817150115967,
+          "std": 5.213881969451904
+        },
+        "pixel": {
+          "mean": -16.333131790161133,
+          "std": 4.654688358306885
+        },
+        "relation": {
+          "mean": -3.936732530593872,
+          "std": 3.0477428436279297
+        }
+      },
+      "structure_stats": {
+        "pixel": {
+          "mean": -11.864392280578613,
+          "std": 3.3676021099090576
+        }
+      }
+    },
+    "deployed": {
+      "calibration": {
+        "z0": {
+          "mean": -55.041595458984375,
+          "std": 21.90285873413086
+        },
+        "patch": {
+          "mean": -7.456817150115967,
+          "std": 5.213881969451904
+        },
+        "pixel": {
+          "mean": -19.21959114074707,
+          "std": 4.547703266143799
+        },
+        "relation": {
+          "mean": -3.936732530593872,
+          "std": 3.0477428436279297
+        }
+      },
+      "structure_stats": {
+        "pixel": {
+          "mean": -11.031126976013184,
+          "std": 2.128856658935547
+        }
+      }
+    }
+  }
+}

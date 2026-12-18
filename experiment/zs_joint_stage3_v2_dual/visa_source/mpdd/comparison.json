@@ -1,0 +1,108 @@
+{
+  "variant": "v2_dual",
+  "means": {
+    "split_G": {
+      "px_auroc": 0.9663184310405444,
+      "px_f1": 0.3232944610132204,
+      "px_ap": 0.2838848840377645,
+      "px_aupro": 0.9030058236429426,
+      "smp_auroc": 0.6705781625290826,
+      "smp_f1": 0.7977410399454813,
+      "smp_ap": 0.7349696847407768
+    },
+    "V2_F_dual": {
+      "px_auroc": 0.9674869837524578,
+      "px_f1": 0.32478136185942436,
+      "px_ap": 0.28545512376621945,
+      "px_aupro": 0.9035752764203258,
+      "smp_auroc": 0.6675882865411099,
+      "smp_f1": 0.7860001795903466,
+      "smp_ap": 0.734342514212353
+    },
+    "measured_F": {
+      "px_auroc": 0.9674869837524578,
+      "px_f1": 0.32478136185942436,
+      "px_ap": 0.28545512376621945,
+      "px_aupro": 0.9035752764203258,
+      "smp_auroc": 0.6675882865411099,
+      "smp_f1": 0.7860001795903466,
+      "smp_ap": 0.734342514212353
+    }
+  },
+  "delta_pp": {
+    "vs_V2_F_dual": {
+      "px_auroc": 0.0,
+      "px_f1": 0.0,
+      "px_ap": 0.0,
+      "px_aupro": 0.0,
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    },
+    "vs_split_G": {
+      "px_auroc": 0.11685527119134065,
+      "px_f1": 0.14869008462039535,
+      "px_ap": 0.15702397284549363,
+      "px_aupro": 0.05694527773831837,
+      "smp_auroc": -0.29898759879727344,
+      "smp_f1": -1.1740860355134664,
+      "smp_ap": -0.06271705284238704
+    }
+  },
+  "per_class_delta_pp_vs_V2_F_dual": {
+    "bracket_black": {
+      "px_auroc": 0.0,
+      "px_f1": 0.0,
+      "px_ap": 0.0,
+      "px_aupro": 0.0,
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    },
+    "bracket_brown": {
+      "px_auroc": 0.0,
+      "px_f1": 0.0,
+      "px_ap": 0.0,
+      "px_aupro": 0.0,
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    },
+    "bracket_white": {
+      "px_auroc": 0.0,
+      "px_f1": 0.0,
+      "px_ap": 0.0,
+      "px_aupro": 0.0,
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    },
+    "connector": {
+      "px_auroc": 0.0,
+      "px_f1": 0.0,
+      "px_ap": 0.0,
+      "px_aupro": 0.0,
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    },
+    "metal_plate": {
+      "px_auroc": 0.0,
+      "px_f1": 0.0,
+      "px_ap": 0.0,
+      "px_aupro": 0.0,
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    },
+    "tubes": {
+      "px_auroc": 0.0,
+      "px_f1": 0.0,
+      "px_ap": 0.0,
+      "px_aupro": 0.0,
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    }
+  }
+}

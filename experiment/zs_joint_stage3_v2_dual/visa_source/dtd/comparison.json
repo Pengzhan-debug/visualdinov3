@@ -1,0 +1,162 @@
+{
+  "variant": "v2_dual",
+  "means": {
+    "split_G": {
+      "px_auroc": 0.9863496882546855,
+      "px_f1": 0.6815191953711736,
+      "px_ap": 0.7344433091181576,
+      "px_aupro": 0.9639505150595783,
+      "smp_auroc": 0.9844768165485251,
+      "smp_f1": 0.9775596504955931,
+      "smp_ap": 0.995034514040808
+    },
+    "V2_F_dual": {
+      "px_auroc": 0.982810010023186,
+      "px_f1": 0.6826407853090956,
+      "px_ap": 0.7309767149814609,
+      "px_aupro": 0.960601021537333,
+      "smp_auroc": 0.9759584731615923,
+      "smp_f1": 0.967433820837226,
+      "smp_ap": 0.992566858319803
+    },
+    "measured_F": {
+      "px_auroc": 0.982810010023186,
+      "px_f1": 0.6826407853090956,
+      "px_ap": 0.7309767149814609,
+      "px_aupro": 0.960601021537333,
+      "smp_auroc": 0.9759584731615923,
+      "smp_f1": 0.967433820837226,
+      "smp_ap": 0.992566858319803
+    }
+  },
+  "delta_pp": {
+    "vs_V2_F_dual": {
+      "px_auroc": 0.0,
+      "px_f1": 0.0,
+      "px_ap": 0.0,
+      "px_aupro": 0.0,
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    },
+    "vs_split_G": {
+      "px_auroc": -0.3539678231499477,
+      "px_f1": 0.11215899379219962,
+      "px_ap": -0.3466594136696699,
+      "px_aupro": -0.3349493522245339,
+      "smp_auroc": -0.8518343386932803,
+      "smp_f1": -1.012582965836717,
+      "smp_ap": -0.24676557210050465
+    }
+  },
+  "per_class_delta_pp_vs_V2_F_dual": {
+    "Blotchy_099": {
+      "px_auroc": 0.0,
+      "px_f1": 0.0,
+      "px_ap": 0.0,
+      "px_aupro": 0.0,
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    },
+    "Fibrous_183": {
+      "px_auroc": 0.0,
+      "px_f1": 0.0,
+      "px_ap": 0.0,
+      "px_aupro": 0.0,
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    },
+    "Marbled_078": {
+      "px_auroc": 0.0,
+      "px_f1": 0.0,
+      "px_ap": 0.0,
+      "px_aupro": 0.0,
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    },
+    "Matted_069": {
+      "px_auroc": 0.0,
+      "px_f1": 0.0,
+      "px_ap": 0.0,
+      "px_aupro": 0.0,
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    },
+    "Mesh_114": {
+      "px_auroc": 0.0,
+      "px_f1": 0.0,
+      "px_ap": 0.0,
+      "px_aupro": 0.0,
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    },
+    "Perforated_037": {
+      "px_auroc": 0.0,
+      "px_f1": 0.0,
+      "px_ap": 0.0,
+      "px_aupro": 0.0,
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    },
+    "Stratified_154": {
+      "px_auroc": 0.0,
+      "px_f1": 0.0,
+      "px_ap": 0.0,
+      "px_aupro": 0.0,
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    },
+    "Woven_001": {
+      "px_auroc": 0.0,
+      "px_f1": 0.0,
+      "px_ap": 0.0,
+      "px_aupro": 0.0,
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    },
+    "Woven_068": {
+      "px_auroc": 0.0,
+      "px_f1": 0.0,
+      "px_ap": 0.0,
+      "px_aupro": 0.0,
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    },
+    "Woven_104": {
+      "px_auroc": 0.0,
+      "px_f1": 0.0,
+      "px_ap": 0.0,
+      "px_aupro": 0.0,
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    },
+    "Woven_125": {
+      "px_auroc": 0.0,
+      "px_f1": 0.0,
+      "px_ap": 0.0,
+      "px_aupro": 0.0,
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    },
+    "Woven_127": {
+      "px_auroc": 0.0,
+      "px_f1": 0.0,
+      "px_ap": 0.0,
+      "px_aupro": 0.0,
+      "smp_auroc": 0.0,
+      "smp_f1": 0.0,
+      "smp_ap": 0.0
+    }
+  }
+}

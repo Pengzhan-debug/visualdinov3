@@ -1,0 +1,24 @@
+Verified mvtec weights and 2162 visa test entries
+Running source
+name ViT-L/14@336px
+Stage 3 epoch 1: {'phase': 'warmup', 'losses': {'structure_mask': 0.6253588190178077, 'local_mask': 0.8664748672644297, 'local_rank': 0.26991472152469215, 'relation': 0.44560251036361476, 'structure_edit': 0.6142569383978844, 'relation_edit': 0.4612347250670185}, 'effective_edits': 300, 'g_active': False, 'head_lr': 0.0003, 'relation_lr': 0.0003, 'hard_pairs': 0}
+Stage 3 epoch 2: {'phase': 'warmup', 'losses': {'structure_mask': 0.43109221316874025, 'local_mask': 0.6828783998886744, 'local_rank': 0.04874763552814882, 'relation': 0.18436554610463646, 'structure_edit': 0.4749860405549407, 'relation_edit': 0.25640053598455853}, 'effective_edits': 300, 'g_active': False, 'head_lr': 0.0003, 'relation_lr': 0.0003, 'hard_pairs': 0}
+Stage 3 epoch 3: {'phase': 'joint', 'losses': {'structure_mask': 0.3651290979857246, 'local_mask': 0.4923975547403097, 'local_rank': 0.019743634660595418, 'relation': 0.13544691268869072, 'structure_edit': 0.4161543053761125, 'relation_edit': 0.2085358409222807, 'f_rank': 0.031629623842357735, 'f_anchor': 0.0, 'small_region': 2.6229339015483855, 'background_consistency': 0.12606639017365523}, 'effective_edits': 300, 'g_active': False, 'head_lr': 0.0003, 'relation_lr': 0.0003, 'hard_pairs': 0}
+Stage 3 epoch 4: {'phase': 'joint', 'losses': {'structure_mask': 0.345994657886525, 'local_mask': 0.4232218016684055, 'local_rank': 0.012833283532827082, 'relation': 0.1034367903583481, 'structure_edit': 0.3927781942859292, 'relation_edit': 0.18963751253950265, 'f_rank': 0.02472355515272284, 'f_anchor': 0.0, 'small_region': 1.3967323407530785, 'background_consistency': 0.06859199447741654}, 'effective_edits': 300, 'g_active': False, 'head_lr': 0.0003, 'relation_lr': 0.0003, 'hard_pairs': 0}
+Stage 3 epoch 5: {'phase': 'joint', 'losses': {'structure_mask': 0.30837543287624913, 'local_mask': 0.3742223572731018, 'local_rank': 0.03438937761090387, 'relation': 0.09054276351568485, 'structure_edit': 0.40438358929008245, 'relation_edit': 0.15317705402101287, 'f_rank': 0.02734371988880715, 'f_anchor': 0.0, 'small_region': 2.648074691941341, 'background_consistency': 0.04642340851171563}, 'effective_edits': 300, 'g_active': False, 'head_lr': 0.0001, 'relation_lr': 0.0001, 'hard_pairs': 0}
+Stage 3 epoch 6: {'phase': 'joint', 'losses': {'structure_mask': 0.2777187147239844, 'local_mask': 0.35712622399131455, 'local_rank': 0.0109457697957571, 'relation': 0.07869421078331028, 'structure_edit': 0.3840441768243909, 'relation_edit': 0.1268094621538414, 'f_rank': 0.02290019533870994, 'f_anchor': 0.00036579132080078125, 'small_region': 1.6253845977783203, 'background_consistency': 0.014022066654191197}, 'effective_edits': 300, 'g_active': False, 'head_lr': 0.0001, 'relation_lr': 0.0001, 'hard_pairs': 0}
+Running visa
+name ViT-L/14@336px
+Full-model evaluation candle (200 images)
+Full-model evaluation capsules (160 images)
+Full-model evaluation cashew (150 images)
+Full-model evaluation chewinggum (150 images)
+Full-model evaluation fryum (150 images)
+Full-model evaluation macaroni1 (200 images)
+Full-model evaluation macaroni2 (200 images)
+Full-model evaluation pcb1 (200 images)
+Full-model evaluation pcb2 (200 images)
+Full-model evaluation pcb3 (201 images)
+Full-model evaluation pcb4 (201 images)
+Full-model evaluation pipe_fryum (150 images)
+Report: /media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_joint_stage3_v3/mvtec_source/visa/comparison.json

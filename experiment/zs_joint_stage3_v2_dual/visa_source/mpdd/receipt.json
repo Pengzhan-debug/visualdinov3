@@ -1,0 +1,94 @@
+{
+  "inputs": {
+    "protocol": "joint_stage3_v2_dual",
+    "source_dataset": "visa",
+    "source_root": "/media/lenovo/sda7/pz/data/visa",
+    "source_manifest_sha256": "1e2148fd1604a3e4b9c2f52e263e80ca83868242aab4036af211ade91fcafb89",
+    "visualad_sha256": "5a97de387c00984be6727dbb1d3c458f33acd4827bc0f57a67fd71fb058c26af",
+    "holdout_classes": [
+      "capsules",
+      "macaroni2",
+      "pcb2"
+    ],
+    "device": "cuda:0",
+    "settings": {
+      "seed": 42,
+      "pairs_per_step": 2,
+      "image_margin": 0.25,
+      "keep_teacher_gap": 0.5,
+      "anchor_weight": 0.5,
+      "region_margin": 0.5,
+      "background_fraction": 0.01,
+      "region_weight": 0.25,
+      "edit_grids": [
+        4,
+        6
+      ],
+      "min_edit_pixels": 64,
+      "edit_weight": 0.5,
+      "photometric_span": 0.1,
+      "background_weight": 0.1,
+      "calibration_per_class": 8,
+      "head_lr": 0.0003,
+      "relation_lr": 0.0003,
+      "projection_lr": 0.0001,
+      "warmup_epochs": 2,
+      "joint_epochs": 4,
+      "steps_per_epoch": 300,
+      "hard_weight": 3.0,
+      "local_rank_weight": 0.5,
+      "g_start_epoch": 4,
+      "decay_epoch": 5,
+      "late_lr": 0.0001,
+      "pool_per_label": 24,
+      "hard_count": 8
+    },
+    "image_epoch": 2,
+    "pixel_epoch": 6,
+    "calibration_snapshot": {
+      "calibration": {
+        "z0": {
+          "mean": -8.528067588806152,
+          "std": 4.530869483947754
+        },
+        "patch": {
+          "mean": -12.85105037689209,
+          "std": 2.1226015090942383
+        },
+        "pixel": {
+          "mean": -24.34113311767578,
+          "std": 4.045164108276367
+        },
+        "relation": {
+          "mean": -3.4021618366241455,
+          "std": 3.5453250408172607
+        }
+      },
+      "structure_stats": {
+        "pixel": {
+          "mean": -15.26909065246582,
+          "std": 2.886249542236328
+        }
+      }
+    },
+    "original_weights": {
+      "joint_stage3.pth": "ad641ea7f388a193a32efa0991997b041f0386862c7df0157b270994617c552c"
+    },
+    "weights": {
+      "joint_stage3.pth": "ad641ea7f388a193a32efa0991997b041f0386862c7df0157b270994617c552c"
+    },
+    "target_dataset": "mpdd",
+    "target_root": "/media/lenovo/sda7/pz/data/mpdd",
+    "target_manifest_sha256": "63cd2bfb6a9515371d32434fd90acd7e7e94149f11bdca9d1da4ec5ce4c972b8",
+    "archived_results_sha256": "e03dfabed7e7569d626bf47613900011795dd0e5a177e9252cfe6becbde52c4e",
+    "metric_mode": "joint",
+    "v1_results_sha256": "01d48d78f262da30e31fe2fc0fdeb7c95699de8f7794bd154796af483af1cbdf",
+    "v2_results_sha256": "7c0e8741d8ad6913f1206dfccd0aac0838b25ecda5ec2008afd413d3664a97d3",
+    "warmup_results_sha256": "b0d892f1db755f4e0e996ffb693d369457ff173c4bd0363b3ea8f2ae28a8f994"
+  },
+  "files": {
+    "results.json": "7032ef7c3e3028b24ff680229a9d1465bea825173d1a6a4533496a857bef3dfa",
+    "comparison.json": "f2a5ea6c436de91c0c2ff780ed1b9fc045953fe238664779a007ca8b341f4e9b"
+  },
+  "details": null
+}

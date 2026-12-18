@@ -1,0 +1,45 @@
+{
+  "protocol": "joint_stage3_v3",
+  "source_dataset": "visa",
+  "source_root": "/media/lenovo/sda7/pz/data/visa",
+  "source_manifest_sha256": "1e2148fd1604a3e4b9c2f52e263e80ca83868242aab4036af211ade91fcafb89",
+  "visualad_sha256": "5a97de387c00984be6727dbb1d3c458f33acd4827bc0f57a67fd71fb058c26af",
+  "holdout_classes": [
+    "capsules",
+    "macaroni2",
+    "pcb2"
+  ],
+  "device": "cuda:0",
+  "settings": {
+    "seed": 42,
+    "pairs_per_step": 2,
+    "image_margin": 0.25,
+    "keep_teacher_gap": 0.5,
+    "anchor_weight": 0.5,
+    "region_margin": 0.5,
+    "background_fraction": 0.01,
+    "region_weight": 0.25,
+    "edit_grids": [
+      4,
+      6
+    ],
+    "min_edit_pixels": 64,
+    "edit_weight": 0.5,
+    "photometric_span": 0.1,
+    "background_weight": 0.1,
+    "calibration_per_class": 8,
+    "head_lr": 0.0003,
+    "relation_lr": 0.0003,
+    "warmup_epochs": 2,
+    "joint_epochs": 4,
+    "steps_per_epoch": 300,
+    "hard_weight": 3.0,
+    "local_rank_weight": 0.5,
+    "decay_epoch": 5,
+    "late_lr": 0.0001,
+    "adapter_width": 16,
+    "use_g": false
+  },
+  "image_epoch": 2,
+  "pixel_epoch": 6
+}

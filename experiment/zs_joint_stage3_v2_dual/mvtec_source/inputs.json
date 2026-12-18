@@ -1,0 +1,76 @@
+{
+  "protocol": "joint_stage3_v2_dual",
+  "source_dataset": "mvtec",
+  "source_root": "/media/lenovo/sda7/pz/data/mvtec",
+  "source_manifest_sha256": "bfcdbf64043e03f26dd3ec7db1d6d843a6da461f5619fb99fb37ef6be51a4450",
+  "visualad_sha256": "f3281d51d01f26ac934d6dccd44d413455caf105f8b2ef02cca20fec4d29b2c9",
+  "holdout_classes": [
+    "bottle",
+    "grid",
+    "transistor"
+  ],
+  "device": "cuda:0",
+  "settings": {
+    "seed": 42,
+    "pairs_per_step": 2,
+    "image_margin": 0.25,
+    "keep_teacher_gap": 0.5,
+    "anchor_weight": 0.5,
+    "region_margin": 0.5,
+    "background_fraction": 0.01,
+    "region_weight": 0.25,
+    "edit_grids": [
+      4,
+      6
+    ],
+    "min_edit_pixels": 64,
+    "edit_weight": 0.5,
+    "photometric_span": 0.1,
+    "background_weight": 0.1,
+    "calibration_per_class": 8,
+    "head_lr": 0.0003,
+    "relation_lr": 0.0003,
+    "projection_lr": 0.0001,
+    "warmup_epochs": 2,
+    "joint_epochs": 4,
+    "steps_per_epoch": 300,
+    "hard_weight": 3.0,
+    "local_rank_weight": 0.5,
+    "g_start_epoch": 4,
+    "decay_epoch": 5,
+    "late_lr": 0.0001,
+    "pool_per_label": 24,
+    "hard_count": 8
+  },
+  "image_epoch": 2,
+  "pixel_epoch": 6,
+  "calibration_snapshot": {
+    "calibration": {
+      "z0": {
+        "mean": -55.041595458984375,
+        "std": 21.90285873413086
+      },
+      "patch": {
+        "mean": -6.432929992675781,
+        "std": 5.282008647918701
+      },
+      "pixel": {
+        "mean": -19.10776710510254,
+        "std": 4.771276950836182
+      },
+      "relation": {
+        "mean": -3.936732530593872,
+        "std": 3.0477428436279297
+      }
+    },
+    "structure_stats": {
+      "pixel": {
+        "mean": -11.172638893127441,
+        "std": 2.209069013595581
+      }
+    }
+  },
+  "original_weights": {
+    "joint_stage3.pth": "99e8e5484f91740eefcf8aeb318472cf877c1d4ad7ba45df6d1e21228eb1f000"
+  }
+}
