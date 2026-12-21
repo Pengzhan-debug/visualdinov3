@@ -31,7 +31,7 @@ for ((i=0; i<${#args[@]}; i++)); do
 done
 case "$variant" in
     v1) suffix= ;;
-    recalibrated|v2|v2_warmup|v2_dual|v3|v3_bypass|v4) suffix="_$variant" ;;
+    recalibrated|v2|v2_warmup|v2_dual|v3|v3_bypass|v4|v5|v5_proto|v5_shuffle) suffix="_$variant" ;;
     *) echo "Unknown study: $variant" >&2; exit 2 ;;
 esac
 JOINT_RUN=${JOINT_RUN:-${STUDY_ROOT:-experiment}/zs_joint_stage3${suffix}/${SOURCE_DATASET}_source}

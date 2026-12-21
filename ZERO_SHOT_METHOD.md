@@ -1139,3 +1139,29 @@ STUDIES=v4 bash experiment/run_zs_joint_stage3_v4.sh
 ```
 
 默认覆盖 13 个目标，只有测试 VisA 时使用 MVTec 训练。可设 `TARGETS="mvtec visa mpdd btad"` 进行小范围验证。可设 `V3_ROOT` 指向第 34 节的 V3 结果与权重根目录。两组分别写入 `experiment/zs_joint_stage3_v3_bypass` 和 `experiment/zs_joint_stage3_v4`，完整汇总为 `summary.json`，部分汇总为 `summary_subset.json`。同一数据集的 `comparison.json` 也保留相对 V2-F 和分步 G 的差值。预先固定全局方案，不对每个目标单独选择评分路径。
+
+## 36. V5 实验 · 冻结的图像条件锚点监督 DINOv3 共享特征
+
+默认模型仍为 V2-F。V5 待 GPU 验证。研究问题是同一幅图的正常和异常视觉锚点，能否让共享特征同时改善图像排序和缺陷定位。与之前的 SAF 原型间隔实验不同，本次不更新 SAF。相关工作 [CoMAS](https://arxiv.org/abs/2612.05319) 让两个分支共同更新文本锚点。本实验冻结已有视觉锚点，检验训练期辅助监督的作用。
+
+沿用前两阶段权重，第三阶段每个源域训练 6 × 300 步，前 2 轮沿用 V2 热身。第 3 至 6 轮复用计算 Z0 的 CLIP 前向结果。第 12、18 层各用一个无偏置线性层，将该层的正常与异常 SCA 锚点映射到同一 DINO 共享投影空间。每个位置计算 d = cos(P, A异常) − cos(P, A正常)。以面积插值得到缺陷占比 q，分别按 q 和 1−q 对 max(0, 0.2−d) 和 max(0, 0.2+d) 求加权平均，再对有效类别和两层取均值。总损失增加 0.1 倍该项。辅助梯度只进入临时投影和 DINO 共享投影。源域真实掩码提供监督，目标域不参与训练或校准。
+
+保留历史 V2 训练时独立的 G 投影及其采样日程。导出时只保留 F 和双校准统计，图像用本次第 2 轮统计，像素用第 6 轮统计。推理不增加参数。只有测试 VisA 时用 MVTec 训练，其余 12 个目标复用 VisA 训练的权重。
+
+| 组别 | 第三阶段的附加监督 | 目的 |
+|---|---|---|
+| V2-F | 无 | 已归档基线 |
+| v5 | 同图 SCA 锚点 | 主实验 |
+| v5_proto | 每层一对可学习的通用向量 | 检查单纯增加间隔监督的效果，参数量不同 |
+| v5_shuffle | 同批次随机错配整对锚点，原索引不保留 | 保持参数量一致，检验图像对应关系 |
+
+在原 GPU 环境中先运行主实验。正式运行前会自动检查微小缺陷梯度、两层索引和冻结边界。准备模式只检查清单、数据路径和历史记录。
+
+```bash
+bash experiment/run_zs_joint_stage3_v5.sh --prepare_only
+bash experiment/run_zs_joint_stage3_v5.sh
+# 主实验有收益后再运行对照
+STUDIES="v5_proto v5_shuffle" bash experiment/run_zs_joint_stage3_v5.sh
+```
+
+结果分别写入 `experiment/zs_joint_stage3_<组别>/`。检查源域 receipt 中第 3 至 6 轮的 anchor_margin，以及各目标 comparison.json 的 vs_V2_F_dual。完整 summary.json 按指标分别汇总 10 个适用数据集。预设目标为图像和像素 AUROC 宏均值同时超过 V2-F，像素 AP 和 AUPRO 不下降，同时报告 MVTec、VisA、MPDD 及医学各集变化。若错配组与主实验相近，不能将收益归因于同图条件信息。既有目标已用于研发比较，独立泛化结论需要新目标验证。

@@ -194,6 +194,16 @@ def fit(model, root, manifest, holdout, settings):
     ]
     if use_g:
         param_groups.append({'params': model.clue_projection.parameters(), 'lr': settings['projection_lr']})
+    guidance = None
+    if 'guidance_mode' in settings:
+        from zero_shot.anchor_guidance import AnchorGuidance
+        anchor_rng = random.Random(seed + 6)
+        # Construct on CPU without advancing the original training RNG.
+        with torch.random.fork_rng(devices=[]):
+            guidance = AnchorGuidance(model.scorer, model.head, model.config['patch_layers'],
+                                      settings['guidance_mode'], settings['guidance_margin'])
+        guidance.to(model.head.projections[0].weight)
+        param_groups.append({'params': guidance.parameters(), 'lr': settings['head_lr']})
     optimizer = torch.optim.AdamW(param_groups, weight_decay=0.01)
     history = []
     for epoch in range(settings['warmup_epochs'] + settings['joint_epochs']):
@@ -202,6 +212,8 @@ def fit(model, root, manifest, holdout, settings):
         if v2 and epoch + 1 == settings['decay_epoch']:
             for group in optimizer.param_groups[:2]:
                 group['lr'] = settings['late_lr']
+            if guidance is not None:
+                optimizer.param_groups[-1]['lr'] = settings['late_lr']
         if epoch == settings['warmup_epochs']:
             model.head.eval()
             model.evidence.eval()
@@ -223,7 +235,13 @@ def fit(model, root, manifest, holdout, settings):
             donors = [feats[-1] for feats, _, _ in extracted]
             features = [torch.cat(layer) for layer in zip(*(features for _, features, _ in extracted))]
             tokens = torch.cat([regions for _, _, regions in extracted])
-            local, structure, image_local = model.task_outputs(features)
+            guided = joint and guidance is not None
+            if guided:
+                projected = model.head.project(features)
+                image_local = local = model.head.local_logits(projected)
+                structure = model.head.structure_logits(torch.stack(projected).mean(0))
+            else:
+                local, structure, image_local = model.task_outputs(features)
             if epoch == step == 0 and isinstance(model.head, TaskAdapterHead):
                 with torch.no_grad():
                     initial = SharedEvidenceHead.forward(model.head, features)
@@ -234,7 +252,16 @@ def fit(model, root, manifest, holdout, settings):
             base = None
             if v2:
                 with torch.no_grad():
-                    base = [next(model._z0(image.unsqueeze(0), model.arms)) for image in images]
+                    base, anchors = [], []
+                    for image in images:
+                        batch = image.unsqueeze(0)
+                        encoded = model.scorer.encode_layers(batch)
+                        if guided:
+                            anchors.append(guidance.anchors(encoded))
+                        base.append(next(model._z0(batch, model.arms, encoded=encoded)))
+                        del encoded
+                if guided:
+                    terms['anchor_margin'] = guidance(projected, torch.cat(anchors), labels, anchor_rng)
                 dense = [_pixel_loss(logit[None], item, z0, threshold, settings['hard_weight'])
                          for logit, item, (_, z0, _) in zip(local, items, base)]
                 terms['local_mask'] = torch.stack([value for value in dense if value is not None]).mean()
@@ -258,6 +285,14 @@ def fit(model, root, manifest, holdout, settings):
             if v2:
                 loss = loss + settings['local_rank_weight'] * terms['local_rank']
             if joint:
+                if guided:
+                    aux = terms['anchor_margin']
+                    if step == 0:
+                        weights = [p.weight for p in model.head.projections] + [r.weight for r in guidance.readers]
+                        for grad in torch.autograd.grad(aux, weights, retain_graph=True):
+                            if not torch.isfinite(grad).all():
+                                raise RuntimeError('Non-finite anchor supervision gradient')
+                    loss = loss + settings['guidance_weight'] * aux
                 g_batch = None
                 if v2 and g_active:
                     g_batch = reader, _pairs(pools, classes, settings['hard_count'], hard_rng)

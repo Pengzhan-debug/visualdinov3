@@ -22,6 +22,7 @@ SETTINGS = {key: F_TRAINING[key] for key in ('seed', 'pairs_per_step', 'image_ma
 SETTINGS.update(calibration_per_class=8, head_lr=3e-4, relation_lr=3e-4, projection_lr=1e-4)
 V2_SETTINGS = dict(hard_weight=3., local_rank_weight=0.5, g_start_epoch=4, decay_epoch=5,
                    late_lr=1e-4, pool_per_label=24, hard_count=8)
+GUIDANCE = {'v5': 'matched', 'v5_proto': 'prototype', 'v5_shuffle': 'shuffled'}
 WEIGHTS = 'joint_stage3.pth'
 
 
@@ -189,7 +190,7 @@ def main():
     parser.add_argument('--checkpoint', type=Path, help='Override the path of the recorded source VisualAD weights')
     parser.add_argument('--out', required=True, type=Path)
     parser.add_argument('--variant', choices=('v1', 'recalibrated', 'v2', 'v2_warmup', 'v2_dual', 'v3',
-                                              'v3_bypass', 'v4'), default='v2_dual',
+                                              'v3_bypass', 'v4', *GUIDANCE), default='v2_dual',
                         help='Default: verified V2-F with warmup image and final pixel calibration')
     parser.add_argument('--v3_root', type=Path, default=EXPERIMENT / 'zs_joint_stage3_v3')
     parser.add_argument('--warmup_root', type=Path, default=EXPERIMENT / 'zs_joint_stage3_v2_warmup')
@@ -210,7 +211,8 @@ def main():
     warmup = args.variant == 'v2_warmup'
     bypass = args.variant == 'v3_bypass'
     split_image = bypass or args.variant == 'v4'
-    dual = split_image or args.variant in ('v2_dual', 'v3')
+    guided = args.variant in GUIDANCE
+    dual = guided or split_image or args.variant in ('v2_dual', 'v3')
     v3_dir = args.v3_root.resolve() / f'{source_name}_source'
     if split_image and out.is_relative_to(args.v3_root.resolve()):
         parser.error('Use a separate output directory outside the V3 archive')
@@ -294,6 +296,9 @@ def main():
         if reuse:
             stats = dual_stage3.dual_stats(v2_source['details'])
             inputs.update(calibration_snapshot=stats, original_weights=v2_source['files'])
+        elif guided:
+            settings.update(guidance_mode=GUIDANCE[args.variant], guidance_margin=0.2, guidance_weight=0.1)
+            inputs.update(train_g=True, deploy_g=False)
         else:
             for key in ('g_start_epoch', 'pool_per_label', 'hard_count', 'projection_lr'):
                 settings.pop(key)
@@ -321,15 +326,15 @@ def main():
     from zero_shot.region_relation import CANDIDATE
     from zero_shot.train_joint_stage3 import JointStage3Model, fit, recalibrate
 
-    def build_model():
+    def build_model(*, training=False):
         torch.manual_seed(settings['seed'])
         if dual:
             return JointStage3Model(checkpoint, args.device, adapter_width=settings.get('adapter_width', 0),
-                                    use_g=False, split_image=split_image)
+                                    use_g=guided and training, split_image=split_image)
         return JointStage3Model(checkpoint, args.device)
 
     def train(staging):
-        model = build_model()
+        model = build_model(training=True)
         if bypass:
             model.restore(v3_dir / 'source' / WEIGHTS, bypass_v3=True)
             original = v3_source['details']['deployed']
@@ -348,10 +353,13 @@ def main():
             details = fit(model, source, manifest, holdout, settings)
         if dual:
             if details['calibration_paths'] != v2_source['details']['calibration_paths']:
-                raise ValueError('V3 must use the same reserved source normals as V2')
+                raise ValueError('Dual calibration must use the same reserved source normals as V2')
             details['deployed'] = dual_stage3.dual_stats(details)
             model.calibration = details['deployed']['calibration']
             model.structure_stats = details['deployed']['structure_stats']
+        if guided:
+            # Match the archived V2 training schedule, export F only.
+            model.components = ('head', 'evidence')
         model.save(staging / WEIGHTS)
         return details
 

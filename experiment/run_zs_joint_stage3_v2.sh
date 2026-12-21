@@ -21,7 +21,7 @@ if (( $# > 1 )) || [[ $# == 1 && $1 != --prepare_only ]]; then
 fi
 for variant in "${variants[@]}"; do
     case "$variant" in
-        recalibrated|v2|v2_warmup|v2_dual|v3|v3_bypass|v4) ;;
+        recalibrated|v2|v2_warmup|v2_dual|v3|v3_bypass|v4|v5|v5_proto|v5_shuffle) ;;
         *) echo "Unknown study: $variant" >&2; exit 2 ;;
     esac
     for dataset in "${targets[@]}"; do
@@ -36,7 +36,7 @@ for variant in "${variants[@]}"; do
     if [[ $variant == v2_warmup && $# == 0 ]]; then
         "${PYTHON_BIN:-/media/lenovo/sda7/conda/envs/visualad/bin/python}" -m zero_shot.calibration_study \
             --root "$out_root/zs_joint_stage3_v2_warmup" --targets "${targets[@]}"
-    elif [[ ( $variant == v2_dual || $variant == v3 || $variant == v3_bypass || $variant == v4 ) && $# == 0 ]]; then
+    elif [[ ( $variant == v2_dual || $variant == v3 || $variant == v3_bypass || $variant == v4 || $variant == v5* ) && $# == 0 ]]; then
         "${PYTHON_BIN:-/media/lenovo/sda7/conda/envs/visualad/bin/python}" -m zero_shot.dual_stage3 \
             --root "$out_root/zs_joint_stage3_${variant}" --variant "$variant" --targets "${targets[@]}"
     fi

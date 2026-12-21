@@ -59,8 +59,9 @@ class FullModelArms:
             raise ValueError('Expected the deployed 12+18 structural map head')
         self.dino = DINOExtractor(layers=layers, device=device)
 
-    def _z0(self, image, arms):
-        encoded = self.scorer.encode_layers(image)
+    def _z0(self, image, arms, *, encoded=None):
+        if encoded is None:
+            encoded = self.scorer.encode_layers(image)
         for name, transforms in arms.items():
             layers = [amap[0].cpu() for _, amap, _ in self.scorer.layer_predictions(encoded, transforms)]
             z0 = self.scorer.z0(layers, mode='sum')
