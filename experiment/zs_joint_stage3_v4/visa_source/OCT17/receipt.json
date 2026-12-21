@@ -1,0 +1,66 @@
+{
+  "inputs": {
+    "protocol": "joint_stage3_v4",
+    "source_dataset": "visa",
+    "source_root": "/media/lenovo/sda7/pz/data/visa",
+    "source_manifest_sha256": "1e2148fd1604a3e4b9c2f52e263e80ca83868242aab4036af211ade91fcafb89",
+    "visualad_sha256": "5a97de387c00984be6727dbb1d3c458f33acd4827bc0f57a67fd71fb058c26af",
+    "holdout_classes": [
+      "capsules",
+      "macaroni2",
+      "pcb2"
+    ],
+    "device": "cuda:0",
+    "settings": {
+      "seed": 42,
+      "pairs_per_step": 2,
+      "image_margin": 0.25,
+      "keep_teacher_gap": 0.5,
+      "anchor_weight": 0.5,
+      "region_margin": 0.5,
+      "background_fraction": 0.01,
+      "region_weight": 0.25,
+      "edit_grids": [
+        4,
+        6
+      ],
+      "min_edit_pixels": 64,
+      "edit_weight": 0.5,
+      "photometric_span": 0.1,
+      "background_weight": 0.1,
+      "calibration_per_class": 8,
+      "head_lr": 0.0003,
+      "relation_lr": 0.0003,
+      "warmup_epochs": 2,
+      "joint_epochs": 4,
+      "steps_per_epoch": 300,
+      "hard_weight": 3.0,
+      "local_rank_weight": 0.5,
+      "decay_epoch": 5,
+      "late_lr": 0.0001,
+      "adapter_width": 16,
+      "use_g": false
+    },
+    "image_epoch": 2,
+    "pixel_epoch": 6,
+    "image_path": "pre_adapter",
+    "pixel_path": "adapted",
+    "weights": {
+      "joint_stage3.pth": "8e7fc5734ec81c2e1a77f84fcd6419383d406df0777b4a3ce54c67b976afb8ec"
+    },
+    "target_dataset": "OCT17",
+    "target_root": "/media/lenovo/sda7/pz/data/OCT17",
+    "target_manifest_sha256": "b466d8ca48a9415b83d56b5ffc71c1616233a907147c6fbfe75e37b7342fd41d",
+    "archived_results_sha256": "0d7e2e27652ed1d24274b5ecf6da62186730c61c750da9204431ad73f9b02dc0",
+    "metric_mode": "image",
+    "v1_results_sha256": "9f48c575e314f3e7d3576a204779bc2962bae7e74e3778ff174f57ffe545c181",
+    "v2_results_sha256": "528bc24739487f3476fbcd5d3fe41994190b72dcb4614d2420176bb5291eae11",
+    "warmup_results_sha256": "b58c4e59bd5aa515c58a13fd9f26ca54f268290f15a808fc6fde029dcbace2f4",
+    "v3_results_sha256": "4e5fd20cd3b28f0ddd04bace467a151d3a732d6bd4226dea2b86a0c502192392"
+  },
+  "files": {
+    "results.json": "7afe1fe5f7fddd583c521907aaef5ed4b6e3cdaa24f6736f650babe7a01cd368",
+    "comparison.json": "c25152a3db986963153923f50b54e4440453924fb5594ca25d8fe633a47f4e07"
+  },
+  "details": null
+}

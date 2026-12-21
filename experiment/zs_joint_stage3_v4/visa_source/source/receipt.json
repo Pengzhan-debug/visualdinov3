@@ -1,0 +1,330 @@
+{
+  "inputs": {
+    "protocol": "joint_stage3_v4",
+    "source_dataset": "visa",
+    "source_root": "/media/lenovo/sda7/pz/data/visa",
+    "source_manifest_sha256": "1e2148fd1604a3e4b9c2f52e263e80ca83868242aab4036af211ade91fcafb89",
+    "visualad_sha256": "5a97de387c00984be6727dbb1d3c458f33acd4827bc0f57a67fd71fb058c26af",
+    "holdout_classes": [
+      "capsules",
+      "macaroni2",
+      "pcb2"
+    ],
+    "device": "cuda:0",
+    "settings": {
+      "seed": 42,
+      "pairs_per_step": 2,
+      "image_margin": 0.25,
+      "keep_teacher_gap": 0.5,
+      "anchor_weight": 0.5,
+      "region_margin": 0.5,
+      "background_fraction": 0.01,
+      "region_weight": 0.25,
+      "edit_grids": [
+        4,
+        6
+      ],
+      "min_edit_pixels": 64,
+      "edit_weight": 0.5,
+      "photometric_span": 0.1,
+      "background_weight": 0.1,
+      "calibration_per_class": 8,
+      "head_lr": 0.0003,
+      "relation_lr": 0.0003,
+      "warmup_epochs": 2,
+      "joint_epochs": 4,
+      "steps_per_epoch": 300,
+      "hard_weight": 3.0,
+      "local_rank_weight": 0.5,
+      "decay_epoch": 5,
+      "late_lr": 0.0001,
+      "adapter_width": 16,
+      "use_g": false
+    },
+    "image_epoch": 2,
+    "pixel_epoch": 6,
+    "image_path": "pre_adapter",
+    "pixel_path": "adapted"
+  },
+  "files": {
+    "joint_stage3.pth": "8e7fc5734ec81c2e1a77f84fcd6419383d406df0777b4a3ce54c67b976afb8ec"
+  },
+  "details": {
+    "epochs": [
+      {
+        "phase": "warmup",
+        "losses": {
+          "structure_mask": 0.8296343803405761,
+          "local_mask": 0.9475153704484304,
+          "local_rank": 0.34377908759905645,
+          "relation": 0.49073280198693586,
+          "structure_edit": 0.5328151299556096,
+          "relation_edit": 0.32390801486790677
+        },
+        "effective_edits": 299,
+        "g_active": false,
+        "head_lr": 0.0003,
+        "relation_lr": 0.0003,
+        "hard_pairs": 0
+      },
+      {
+        "phase": "warmup",
+        "losses": {
+          "structure_mask": 0.6650434498985608,
+          "local_mask": 0.5246122312545777,
+          "local_rank": 0.07756148840165045,
+          "relation": 0.2869650647385667,
+          "structure_edit": 0.4047830680136879,
+          "relation_edit": 0.1738838310577853
+        },
+        "effective_edits": 300,
+        "g_active": false,
+        "head_lr": 0.0003,
+        "relation_lr": 0.0003,
+        "hard_pairs": 0
+      },
+      {
+        "phase": "joint",
+        "losses": {
+          "structure_mask": 0.6028897898147504,
+          "local_mask": 0.4780460648735364,
+          "local_rank": 0.053272756586553116,
+          "relation": 0.11679030026546149,
+          "structure_edit": 0.3595382722839713,
+          "relation_edit": 0.10283338172564291,
+          "f_rank": 0.05551536586580975,
+          "f_anchor": 0.0,
+          "small_region": 2.1480271340091712,
+          "background_consistency": 0.12385979595458291
+        },
+        "effective_edits": 297,
+        "g_active": false,
+        "head_lr": 0.0003,
+        "relation_lr": 0.0003,
+        "hard_pairs": 0
+      },
+      {
+        "phase": "joint",
+        "losses": {
+          "structure_mask": 0.5421266429622968,
+          "local_mask": 0.4278970152139664,
+          "local_rank": 0.026468236948256816,
+          "relation": 0.15243079985849667,
+          "structure_edit": 0.3353726910923918,
+          "relation_edit": 0.1033950405919583,
+          "f_rank": 0.04754228371593248,
+          "f_anchor": 0.0,
+          "small_region": 2.1772241637296976,
+          "background_consistency": 0.11450124276704932
+        },
+        "effective_edits": 300,
+        "g_active": false,
+        "head_lr": 0.0003,
+        "relation_lr": 0.0003,
+        "hard_pairs": 0
+      },
+      {
+        "phase": "joint",
+        "losses": {
+          "structure_mask": 0.5387061336139838,
+          "local_mask": 0.45585662811994554,
+          "local_rank": 0.029879299204524146,
+          "relation": 0.09099111536426288,
+          "structure_edit": 0.32866918250918387,
+          "relation_edit": 0.08145520247445256,
+          "f_rank": 0.048760465464624,
+          "f_anchor": 0.0,
+          "small_region": 2.2191313479319312,
+          "background_consistency": 0.0474718676150466
+        },
+        "effective_edits": 300,
+        "g_active": false,
+        "head_lr": 0.0001,
+        "relation_lr": 0.0001,
+        "hard_pairs": 0
+      },
+      {
+        "phase": "joint",
+        "losses": {
+          "structure_mask": 0.5224720617880424,
+          "local_mask": 0.4416396339734395,
+          "local_rank": 0.017516624390281434,
+          "relation": 0.08642981698393012,
+          "structure_edit": 0.3262973275159796,
+          "relation_edit": 0.08547553594899684,
+          "f_rank": 0.040628119539169345,
+          "f_anchor": 0.0,
+          "small_region": 2.076514451454083,
+          "background_consistency": 0.03243690831305381
+        },
+        "effective_edits": 300,
+        "g_active": false,
+        "head_lr": 0.0001,
+        "relation_lr": 0.0001,
+        "hard_pairs": 0
+      }
+    ],
+    "calibration_paths": [
+      "candle/Data/Images/Normal/0921.JPG",
+      "candle/Data/Images/Normal/0476.JPG",
+      "candle/Data/Images/Normal/0458.JPG",
+      "candle/Data/Images/Normal/0226.JPG",
+      "candle/Data/Images/Normal/0638.JPG",
+      "candle/Data/Images/Normal/0667.JPG",
+      "candle/Data/Images/Normal/0710.JPG",
+      "candle/Data/Images/Normal/0181.JPG",
+      "cashew/Data/Images/Normal/233.JPG",
+      "cashew/Data/Images/Normal/492.JPG",
+      "cashew/Data/Images/Normal/006.JPG",
+      "cashew/Data/Images/Normal/331.JPG",
+      "cashew/Data/Images/Normal/267.JPG",
+      "cashew/Data/Images/Normal/232.JPG",
+      "cashew/Data/Images/Normal/103.JPG",
+      "cashew/Data/Images/Normal/273.JPG",
+      "chewinggum/Data/Images/Normal/326.JPG",
+      "chewinggum/Data/Images/Normal/241.JPG",
+      "chewinggum/Data/Images/Normal/063.JPG",
+      "chewinggum/Data/Images/Normal/471.JPG",
+      "chewinggum/Data/Images/Normal/062.JPG",
+      "chewinggum/Data/Images/Normal/361.JPG",
+      "chewinggum/Data/Images/Normal/410.JPG",
+      "chewinggum/Data/Images/Normal/089.JPG",
+      "fryum/Data/Images/Normal/188.JPG",
+      "fryum/Data/Images/Normal/247.JPG",
+      "fryum/Data/Images/Normal/314.JPG",
+      "fryum/Data/Images/Normal/385.JPG",
+      "fryum/Data/Images/Normal/022.JPG",
+      "fryum/Data/Images/Normal/136.JPG",
+      "fryum/Data/Images/Normal/398.JPG",
+      "fryum/Data/Images/Normal/301.JPG",
+      "macaroni1/Data/Images/Normal/0145.JPG",
+      "macaroni1/Data/Images/Normal/0935.JPG",
+      "macaroni1/Data/Images/Normal/0766.JPG",
+      "macaroni1/Data/Images/Normal/0592.JPG",
+      "macaroni1/Data/Images/Normal/0975.JPG",
+      "macaroni1/Data/Images/Normal/0006.JPG",
+      "macaroni1/Data/Images/Normal/0827.JPG",
+      "macaroni1/Data/Images/Normal/0033.JPG",
+      "pcb1/Data/Images/Normal/0687.JPG",
+      "pcb1/Data/Images/Normal/0838.JPG",
+      "pcb1/Data/Images/Normal/0326.JPG",
+      "pcb1/Data/Images/Normal/0135.JPG",
+      "pcb1/Data/Images/Normal/0275.JPG",
+      "pcb1/Data/Images/Normal/0207.JPG",
+      "pcb1/Data/Images/Normal/0038.JPG",
+      "pcb1/Data/Images/Normal/0602.JPG",
+      "pcb3/Data/Images/Normal/0057.JPG",
+      "pcb3/Data/Images/Normal/0388.JPG",
+      "pcb3/Data/Images/Normal/0614.JPG",
+      "pcb3/Data/Images/Normal/0882.JPG",
+      "pcb3/Data/Images/Normal/0042.JPG",
+      "pcb3/Data/Images/Normal/0676.JPG",
+      "pcb3/Data/Images/Normal/0189.JPG",
+      "pcb3/Data/Images/Normal/0852.JPG",
+      "pcb4/Data/Images/Normal/0019.JPG",
+      "pcb4/Data/Images/Normal/0261.JPG",
+      "pcb4/Data/Images/Normal/0143.JPG",
+      "pcb4/Data/Images/Normal/0688.JPG",
+      "pcb4/Data/Images/Normal/0129.JPG",
+      "pcb4/Data/Images/Normal/0449.JPG",
+      "pcb4/Data/Images/Normal/0832.JPG",
+      "pcb4/Data/Images/Normal/0504.JPG",
+      "pipe_fryum/Data/Images/Normal/276.JPG",
+      "pipe_fryum/Data/Images/Normal/100.JPG",
+      "pipe_fryum/Data/Images/Normal/448.JPG",
+      "pipe_fryum/Data/Images/Normal/265.JPG",
+      "pipe_fryum/Data/Images/Normal/048.JPG",
+      "pipe_fryum/Data/Images/Normal/409.JPG",
+      "pipe_fryum/Data/Images/Normal/315.JPG",
+      "pipe_fryum/Data/Images/Normal/134.JPG"
+    ],
+    "training_counts": {
+      "candle": 1052,
+      "cashew": 562,
+      "chewinggum": 565,
+      "fryum": 562,
+      "macaroni1": 1052,
+      "pcb1": 1056,
+      "pcb3": 1058,
+      "pcb4": 1057,
+      "pipe_fryum": 562
+    },
+    "calibration": {
+      "z0": {
+        "mean": -8.528067588806152,
+        "std": 4.530869483947754
+      },
+      "patch": {
+        "mean": -11.9788179397583,
+        "std": 2.152421712875366
+      },
+      "pixel": {
+        "mean": -24.694021224975586,
+        "std": 4.040429592132568
+      },
+      "relation": {
+        "mean": -2.2189674377441406,
+        "std": 3.8786768913269043
+      }
+    },
+    "structure_stats": {
+      "pixel": {
+        "mean": -19.567455291748047,
+        "std": 4.247204303741455
+      }
+    },
+    "source_hard_threshold": -6.488216876983643,
+    "before_recalibration": {
+      "calibration": {
+        "z0": {
+          "mean": -8.528067588806152,
+          "std": 4.530869483947754
+        },
+        "patch": {
+          "mean": -10.786054611206055,
+          "std": 1.9601775407791138
+        },
+        "pixel": {
+          "mean": -23.887588500976562,
+          "std": 4.051506996154785
+        },
+        "relation": {
+          "mean": -3.4021618366241455,
+          "std": 3.5453250408172607
+        }
+      },
+      "structure_stats": {
+        "pixel": {
+          "mean": -16.054391860961914,
+          "std": 3.6777846813201904
+        }
+      }
+    },
+    "deployed": {
+      "calibration": {
+        "z0": {
+          "mean": -8.528067588806152,
+          "std": 4.530869483947754
+        },
+        "patch": {
+          "mean": -10.786054611206055,
+          "std": 1.9601775407791138
+        },
+        "pixel": {
+          "mean": -24.694021224975586,
+          "std": 4.040429592132568
+        },
+        "relation": {
+          "mean": -3.4021618366241455,
+          "std": 3.5453250408172607
+        }
+      },
+      "structure_stats": {
+        "pixel": {
+          "mean": -19.567455291748047,
+          "std": 4.247204303741455
+        }
+      }
+    }
+  }
+}
