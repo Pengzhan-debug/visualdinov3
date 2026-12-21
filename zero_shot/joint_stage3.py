@@ -189,7 +189,8 @@ def main():
     parser.add_argument('--checkpoint', type=Path, help='Override the path of the recorded source VisualAD weights')
     parser.add_argument('--out', required=True, type=Path)
     parser.add_argument('--variant', choices=('v1', 'recalibrated', 'v2', 'v2_warmup', 'v2_dual', 'v3',
-                                              'v3_bypass', 'v4'), default='v1')
+                                              'v3_bypass', 'v4'), default='v2_dual',
+                        help='Default: verified V2-F with warmup image and final pixel calibration')
     parser.add_argument('--v3_root', type=Path, default=EXPERIMENT / 'zs_joint_stage3_v3')
     parser.add_argument('--warmup_root', type=Path, default=EXPERIMENT / 'zs_joint_stage3_v2_warmup')
     parser.add_argument('--v2_root', type=Path, default=EXPERIMENT / 'zs_joint_stage3_v2')

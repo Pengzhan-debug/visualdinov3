@@ -20,13 +20,29 @@ else
         TARGET_ROOT=${TARGET_ROOT:-$DATA_ROOT/$TARGET_DATASET}
     fi
 fi
-JOINT_RUN=${JOINT_RUN:-experiment/zs_joint_stage3/${SOURCE_DATASET}_source}
+# Isolate explicit studies from the default V2-F and the original V1 archive.
+variant=v2_dual
+args=("$@")
+for ((i=0; i<${#args[@]}; i++)); do
+    case "${args[i]}" in
+        --variant) variant=${args[i+1]:?Missing variant} ;;
+        --variant=*) variant=${args[i]#*=} ;;
+    esac
+done
+case "$variant" in
+    v1) suffix= ;;
+    recalibrated|v2|v2_warmup|v2_dual|v3|v3_bypass|v4) suffix="_$variant" ;;
+    *) echo "Unknown study: $variant" >&2; exit 2 ;;
+esac
+JOINT_RUN=${JOINT_RUN:-${STUDY_ROOT:-experiment}/zs_joint_stage3${suffix}/${SOURCE_DATASET}_source}
 TRANSFER_DEVICE=${TRANSFER_DEVICE:-cuda:0}
 export PYTORCH_CUDA_ALLOC_CONF=${PYTORCH_CUDA_ALLOC_CONF:-expandable_segments:True}
 
 mkdir -p -- "$JOINT_RUN"
 "$PYTHON_BIN" -u -m zero_shot.joint_stage3 \
     --mvtec_root "$MVTEC_ROOT" --visa_root "$VISA_ROOT" --archive "$REVERSE_RUN" \
-    --target_root "$TARGET_ROOT" --out "$JOINT_RUN" --device "$TRANSFER_DEVICE" "$@" \
+    --target_root "$TARGET_ROOT" --out "$JOINT_RUN" --device "$TRANSFER_DEVICE" \
+    --v2_root "${V2_ROOT:-experiment/zs_joint_stage3_v2}" \
+    --warmup_root "${WARMUP_ROOT:-experiment/zs_joint_stage3_v2_warmup}" "$@" \
     --target_dataset "$TARGET_DATASET" \
     2>&1 | tee -a "$JOINT_RUN/queue.log"

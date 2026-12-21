@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Recalibrate archived joint weights, then train one V2 per source and reuse it.
+# Default to the verified V2-F dual-calibration evaluation. Other studies are opt-in.
 set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 
-read -r -a variants <<< "${STUDIES:-recalibrated v2}"
+read -r -a variants <<< "${STUDIES:-v2_dual}"
 read -r -a targets <<< "${TARGETS:-mvtec visa dagm dtd btad brain_mri headct mpdd sdd OCT17 clinicdb endo Kvasir}"
 v1_root=${V1_ROOT:-experiment/zs_joint_stage3}
 out_root=${STUDY_ROOT:-experiment}
@@ -30,8 +30,7 @@ for variant in "${variants[@]}"; do
         echo "=== $variant | $source -> $dataset ==="
         JOINT_RUN="$out_root/zs_joint_stage3_${variant}/${source}_source" \
         TARGET_DATASET="$dataset" bash experiment/run_zs_joint_stage3.sh \
-            --variant "$variant" --v1_root "$v1_root" --v2_root "${V2_ROOT:-$out_root/zs_joint_stage3_v2}" \
-            --warmup_root "${WARMUP_ROOT:-$out_root/zs_joint_stage3_v2_warmup}" \
+            --variant "$variant" --v1_root "$v1_root" \
             --v3_root "${V3_ROOT:-$out_root/zs_joint_stage3_v3}" "$@"
     done
     if [[ $variant == v2_warmup && $# == 0 ]]; then

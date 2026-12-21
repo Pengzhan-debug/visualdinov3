@@ -1,10 +1,17 @@
 # 无参考样本的跨域零样本异常检测方法（Bank-Free Zero-Shot AD）
 
-> 代码：`zero_shot/` 包　｜　实验协议：`ZERO_SHOT_EXPERIMENT_PLAN.md`　｜　数据：源域 VisA → 目标域 MVTec
->
-> 一句话：**不用任何目标域正常样本建库、也不用测试流跨图聚合**；只在源域缺陷掩码上训练两个轻量模块（局部校正头 + 跨边界传播门），把"哪些相邻 patch 可以共享异常证据"的先验迁移到目标域。每张目标图独立推理。
+## 当前主模型为 V2-F 双校准（v2_dual）
 
-当前模型 G 的像素定位分支见第 25 节，图像关系分支见第 27 节，跨域评估入口见第 28、29 节。前面的章节记录早期对照与迭代。
+复用第 32 节 V2 联合训练的最终权重。VisualAD 提供基础异常图，DINOv3 第 12、18 层共享投影用于局部证据和结构定位，第 24 层用于 4×4 区域关系建模和局部图传播。推理保留区域关系头，关闭 G 注入，不使用 V3 适配器和 V4 分流。图像评分使用第 2 轮源域正常图统计量，像素定位使用第 6 轮统计量。只有测试 VisA 时使用 MVTec 训练，其他目标统一使用 VisA 训练。每张目标图独立推理。
+
+```bash
+# 默认评估 13 个目标
+bash experiment/run_zs_joint_stage3_v2.sh
+# 单独评估 MVTec
+TARGET_DATASET=mvtec bash experiment/run_zs_joint_stage3.sh
+```
+
+需要 GPU 机器上保留的 V2 权重和第 33 节的对照记录。已通过校验的结果会直接复用。如需重新推理，可给批量命令设置新的 `STUDY_ROOT`，用 `V2_ROOT` 和 `WARMUP_ROOT` 指定非默认的源归档。默认汇总见 [V2-F 结果](experiment/zs_joint_stage3_v2_dual/summary.json)。图像和像素 AUROC 分别为 91.061% 和 93.059%。以下各节保留历史实验，V3 和 V4 仅作对照。
 
 ---
 
@@ -1019,9 +1026,9 @@ MVTEC_ROOT=/path/to/mvtec VISA_ROOT=/path/to/visa bash experiment/run_zs_mvtec_t
 
 ```bash
 git pull --ff-only
-TARGET_DATASET=visa bash experiment/run_zs_joint_stage3.sh   # MVTec → VisA
-TARGET_DATASET=mvtec bash experiment/run_zs_joint_stage3.sh  # VisA → MVTec
-TARGET_DATASET=btad bash experiment/run_zs_joint_stage3.sh   # 复用上一行的 VisA 联合权重
+TARGET_DATASET=visa bash experiment/run_zs_joint_stage3.sh --variant v1   # MVTec → VisA
+TARGET_DATASET=mvtec bash experiment/run_zs_joint_stage3.sh --variant v1  # VisA → MVTec
+TARGET_DATASET=btad bash experiment/run_zs_joint_stage3.sh --variant v1   # 复用上一行的 VisA 联合权重
 ```
 
 目标目录还可选 `mpdd`、`dagm`、`dtd`、`sdd`、`brain_mri`、`headct`、`OCT17`、`clinicdb`、`endo` 和 `Kvasir`。可设 `MVTEC_ROOT`、`VISA_ROOT`、`TARGET_ROOT`、`REVERSE_RUN` 和 `JOINT_RUN` 覆盖路径，以 `--checkpoint` 指定同一份源域权重的其他位置。`--prepare_only` 仅运行输入检查。默认输出按来源分到 `experiment/zs_joint_stage3/mvtec_source/` 和 `experiment/zs_joint_stage3/visa_source/`。`source/receipt.json` 记录每轮损失与校准，`<目标集>/comparison.json` 比较联合版 F/G 与归档结果。在含像素指标的测试中校验联合版 F/G 像素热图完全一致。
@@ -1048,10 +1055,10 @@ TARGET_DATASET=btad bash experiment/run_zs_joint_stage3.sh   # 复用上一行�
 
 ```bash
 git pull --ff-only
-bash experiment/run_zs_joint_stage3_v2.sh
+STUDIES="recalibrated v2" bash experiment/run_zs_joint_stage3_v2.sh
 ```
 
-默认先执行重新校准对照，再执行 V2，每组覆盖 13 个数据集。任一任务失败就停止，修复后重跑原命令会复用已经校验通过的阶段。可按需缩小范围。
+上述命令先执行重新校准对照，再执行 V2，每组覆盖 13 个数据集。任一任务失败就停止，修复后重跑原命令会复用已经校验通过的阶段。可按需缩小范围。
 
 ```bash
 # 仅检查输入、归档与所需权重
