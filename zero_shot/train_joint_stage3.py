@@ -14,6 +14,7 @@ from zero_shot.saf_boundary import _dataset, _load, _paired_datasets, _sample_pa
 from zero_shot.saf_full_model import fused_image_score
 from zero_shot.shared_evidence import SharedEvidenceHead, TaskAdapterHead, propagate_base_map
 from zero_shot.structural_map import STRUCTURE_OPERATIONS, StructuralMapHead, structure_edit
+from zero_shot.task_supervision import PrivateEvidenceHead, probe_gradients, region_losses, summarize_probes
 from zero_shot.train_evidence import _pixel_loss, _rank, _training_split
 from zero_shot.train_region_relation import _pairs, _source_pools
 from zero_shot.train_saf_full_model import image_rank_loss, small_region_loss
@@ -23,7 +24,7 @@ from zero_shot.train_shared_evidence import _background_term, _photometric_view
 class JointStage3Model(RegionRelationModel):
     """Use the existing F/G inference with randomly initialized task heads."""
 
-    def __init__(self, checkpoint, device, *, adapter_width=0, use_g=True, split_image=False):
+    def __init__(self, checkpoint, device, *, adapter_width=0, use_g=True, split_image=False, private_head=False):
         if split_image and (not adapter_width or use_g):
             raise ValueError('Split scoring requires an F-only adapter model')
         self.split_image = split_image
@@ -33,7 +34,10 @@ class JointStage3Model(RegionRelationModel):
         self.dino = DINOExtractor(layers=self.scorer.features_list, device=device)
         self.evidence = PatchRelationHead(patch_dim=1024, layer_count=2)
         stems = self.evidence.local_heads, StructuralMapHead([12, 18])
-        self.head = (TaskAdapterHead(*stems, adapter_width) if adapter_width else SharedEvidenceHead(*stems)).to(device)
+        if private_head and adapter_width:
+            raise ValueError('Private channels and V3 adapters are separate studies')
+        head = PrivateEvidenceHead if private_head else SharedEvidenceHead
+        self.head = (TaskAdapterHead(*stems, adapter_width) if adapter_width else head(*stems)).to(device)
         # The deployed local output lives entirely in the shared projection.
         self.evidence.local_heads = nn.ModuleList()
         self.evidence.to(device)
@@ -43,6 +47,8 @@ class JointStage3Model(RegionRelationModel):
             self.components += ('clue_projection',)
 
     def task_outputs(self, features):
+        if isinstance(self.head, PrivateEvidenceHead):
+            return self.head(features, with_image=True)
         if self.split_image:
             return self.head(features, split_image=True)
         local, structure = self.head(features)
@@ -226,6 +232,7 @@ def fit(model, root, manifest, holdout, settings):
                 pools = _source_pools(reader, datasets, {}, settings, pool_rng)
         model.head.train()
         model.evidence.train()
+        probes = []
         totals, effective_edits = {}, 0
         for step in range(settings['steps_per_epoch']):
             items = _sample_pairs(datasets, classes, pair_rng, settings['pairs_per_step'])
@@ -285,6 +292,10 @@ def fit(model, root, manifest, holdout, settings):
             if v2:
                 loss = loss + settings['local_rank_weight'] * terms['local_rank']
             if joint:
+                if settings.get('attention_weight', 0):
+                    attn, spatial = region_losses(model.evidence, tokens, image_local, labels)
+                    terms.update(query_region=attn, local_region=spatial)
+                    loss = loss + settings['attention_weight'] * (attn + spatial)
                 if guided:
                     aux = terms['anchor_margin']
                     if step == 0:
@@ -322,6 +333,8 @@ def fit(model, root, manifest, holdout, settings):
                         raise RuntimeError('Image ranking must bypass both pixel adapters')
             if not torch.isfinite(loss):
                 raise RuntimeError('Non-finite joint stage-3 loss')
+            if settings.get('probe_interval') and step % settings['probe_interval'] == 0:
+                probes.append(probe_gradients(model.head, terms, settings))
             optimizer.zero_grad(set_to_none=True)
             loss.backward()
             if epoch == step == 0 and isinstance(model.head, TaskAdapterHead):
@@ -338,6 +351,8 @@ def fit(model, root, manifest, holdout, settings):
             history[-1].update(g_active=g_active, head_lr=optimizer.param_groups[0]['lr'],
                                relation_lr=optimizer.param_groups[1]['lr'],
                                hard_pairs=settings['steps_per_epoch'] if g_active else 0)
+        if probes:
+            history[-1]['gradient_stats'] = summarize_probes(probes)
         print(f'Stage 3 epoch {epoch + 1}: {history[-1]}', flush=True)
     if not any(row['effective_edits'] for row in history):
         raise RuntimeError('Joint stage 3 did not produce usable structure edits')

@@ -23,6 +23,7 @@ SETTINGS.update(calibration_per_class=8, head_lr=3e-4, relation_lr=3e-4, project
 V2_SETTINGS = dict(hard_weight=3., local_rank_weight=0.5, g_start_epoch=4, decay_epoch=5,
                    late_lr=1e-4, pool_per_label=24, hard_count=8)
 GUIDANCE = {'v5': 'matched', 'v5_proto': 'prototype', 'v5_shuffle': 'shuffled'}
+V6 = ('v6_a', 'v6_b', 'v6_c', 'v6_bc')
 WEIGHTS = 'joint_stage3.pth'
 
 
@@ -190,7 +191,7 @@ def main():
     parser.add_argument('--checkpoint', type=Path, help='Override the path of the recorded source VisualAD weights')
     parser.add_argument('--out', required=True, type=Path)
     parser.add_argument('--variant', choices=('v1', 'recalibrated', 'v2', 'v2_warmup', 'v2_dual', 'v3',
-                                              'v3_bypass', 'v4', *GUIDANCE), default='v2_dual',
+                                              'v3_bypass', 'v4', *GUIDANCE, *V6), default='v2_dual',
                         help='Default: verified V2-F with warmup image and final pixel calibration')
     parser.add_argument('--v3_root', type=Path, default=EXPERIMENT / 'zs_joint_stage3_v3')
     parser.add_argument('--warmup_root', type=Path, default=EXPERIMENT / 'zs_joint_stage3_v2_warmup')
@@ -212,7 +213,8 @@ def main():
     bypass = args.variant == 'v3_bypass'
     split_image = bypass or args.variant == 'v4'
     guided = args.variant in GUIDANCE
-    dual = guided or split_image or args.variant in ('v2_dual', 'v3')
+    v6 = args.variant in V6
+    dual = v6 or guided or split_image or args.variant in ('v2_dual', 'v3')
     v3_dir = args.v3_root.resolve() / f'{source_name}_source'
     if split_image and out.is_relative_to(args.v3_root.resolve()):
         parser.error('Use a separate output directory outside the V3 archive')
@@ -296,6 +298,10 @@ def main():
         if reuse:
             stats = dual_stage3.dual_stats(v2_source['details'])
             inputs.update(calibration_snapshot=stats, original_weights=v2_source['files'])
+        elif v6:
+            settings.update(private_head=args.variant in ('v6_b', 'v6_bc'), probe_interval=10,
+                            attention_weight=0.05 if args.variant in ('v6_c', 'v6_bc') else 0.)
+            inputs.update(train_g=True, deploy_g=False)
         elif guided:
             settings.update(guidance_mode=GUIDANCE[args.variant], guidance_margin=0.2, guidance_weight=0.1)
             inputs.update(train_g=True, deploy_g=False)
@@ -330,7 +336,8 @@ def main():
         torch.manual_seed(settings['seed'])
         if dual:
             return JointStage3Model(checkpoint, args.device, adapter_width=settings.get('adapter_width', 0),
-                                    use_g=guided and training, split_image=split_image)
+                                    use_g=(guided or v6) and training, split_image=split_image,
+                                    private_head=settings.get('private_head', False))
         return JointStage3Model(checkpoint, args.device)
 
     def train(staging):
@@ -357,7 +364,7 @@ def main():
             details['deployed'] = dual_stage3.dual_stats(details)
             model.calibration = details['deployed']['calibration']
             model.structure_stats = details['deployed']['structure_stats']
-        if guided:
+        if guided or v6:
             # Match the archived V2 training schedule, export F only.
             model.components = ('head', 'evidence')
         model.save(staging / WEIGHTS)

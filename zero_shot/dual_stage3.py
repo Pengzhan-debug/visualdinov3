@@ -119,7 +119,7 @@ def compare_v3(report, results, previous, bypass):
 
 def summarize(root, targets, variant):
     from zero_shot.joint_stage3 import _archived_json
-    rows = {}
+    rows, diagnostics = {}, {}
     for target in targets:
         source = 'mvtec' if target == 'visa' else 'visa'
         directory = root / (source + '_source') / target
@@ -128,20 +128,42 @@ def summarize(root, targets, variant):
         if (report['variant'] != variant or receipt['inputs']['source_dataset'] != source
                 or receipt['inputs']['target_dataset'] != target):
             raise ValueError(f'Unexpected study in {directory}')
+        if variant.startswith('v6_'):
+            run = _read(directory.parent / 'source/receipt.json')
+            if (receipt['inputs']['weights'] != run['files']
+                    or run['inputs']['protocol'] != 'joint_stage3_' + variant):
+                raise ValueError('V6 source checkpoint mismatch')
+            diagnostics[source] = [e['gradient_stats'] for e in run['details']['epochs']]
+            control = root.parent / 'zs_joint_stage3_v6_a' / directory.parent.name / target
+            if variant != 'v6_a' and (control / 'receipt.json').is_file():
+                ref = _read(control / 'receipt.json')
+                fields = ('source_dataset', 'target_dataset', 'source_manifest_sha256',
+                          'target_manifest_sha256', 'visualad_sha256', 'metric_mode')
+                if (ref['inputs']['protocol'] != 'joint_stage3_v6_a' or
+                        any(ref['inputs'][k] != receipt['inputs'][k] for k in fields)):
+                    raise ValueError('V6-A reference protocol mismatch')
+                old = _archived_json(control / 'comparison.json', ref['files']['comparison.json'])
+                baseline = old['means']['measured_F']
+                report['means']['V6_A'] = baseline
+                report['delta_pp']['vs_V6_A'] = _delta(baseline, report['means']['measured_F'])
         rows[target] = {k: report[k] for k in ('means', 'delta_pp')}
     macro = {}
     for k in sorted({key for row in rows.values() for key in row['means']['measured_F']}):
         valid = [row['means'] for row in rows.values() if k in row['means']['measured_F']]
-        macro[k] = {'count': len(valid), 'percent': {arm: 100 * mean(v[arm][k] for v in valid) for arm in valid[0]}}
+        macro[k] = {'count': len(valid), 'percent': {arm: 100 * mean(v[arm][k] for v in valid) for arm in valid[0]
+                                                  if all(arm in row for row in valid)}}
         print(k, macro[k]['percent'])
-    return {'variant': variant, 'macro': macro, 'datasets': rows}
+    result = {'variant': variant, 'macro': macro, 'datasets': rows}
+    if diagnostics:
+        result['gradient_stats'] = diagnostics
+    return result
 
 
 if __name__ == '__main__':
-    from zero_shot.joint_stage3 import GUIDANCE, TARGETS
+    from zero_shot.joint_stage3 import GUIDANCE, TARGETS, V6
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, required=True)
-    parser.add_argument('--variant', choices=('v2_dual', 'v3', 'v3_bypass', 'v4', *GUIDANCE), required=True)
+    parser.add_argument('--variant', choices=('v2_dual', 'v3', 'v3_bypass', 'v4', *GUIDANCE, *V6), required=True)
     parser.add_argument('--targets', nargs='+', choices=TARGETS, required=True)
     args = parser.parse_args()
     name = 'summary.json' if set(args.targets) == set(TARGETS) else 'summary_subset.json'
