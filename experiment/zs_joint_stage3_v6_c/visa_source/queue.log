@@ -1,0 +1,729 @@
+Verified visa weights and 1725 mvtec test entries
+Running source
+name ViT-L/14@336px
+Stage 3 epoch 1: {'phase': 'warmup', 'losses': {'structure_mask': 0.8286336547633012, 'local_mask': 0.9495941960811615, 'local_rank': 0.34474587239616084, 'relation': 0.49073280198693586, 'structure_edit': 0.5321586138258377, 'relation_edit': 0.32390801486790677}, 'effective_edits': 299, 'g_active': False, 'head_lr': 0.0003, 'relation_lr': 0.0003, 'hard_pairs': 0, 'gradient_stats': {'12': {'samples': 30, 'valid': 30, 'mean_cosine': 0.025777170605336627, 'conflict_rate': 0.3333333333333333, 'image_norm': 0.298942054156214, 'pixel_norm': 1.1550176719824472}, '18': {'samples': 30, 'valid': 30, 'mean_cosine': 0.03370515016528467, 'conflict_rate': 0.3, 'image_norm': 0.3746508543069164, 'pixel_norm': 1.0140170286099115}}}
+Stage 3 epoch 2: {'phase': 'warmup', 'losses': {'structure_mask': 0.663580254962047, 'local_mask': 0.5525248854855697, 'local_rank': 0.08006471264907032, 'relation': 0.2869650647385667, 'structure_edit': 0.4048292342449228, 'relation_edit': 0.1738838310577853}, 'effective_edits': 300, 'g_active': False, 'head_lr': 0.0003, 'relation_lr': 0.0003, 'hard_pairs': 0, 'gradient_stats': {'12': {'samples': 30, 'valid': 30, 'mean_cosine': 0.07999282955812911, 'conflict_rate': 0.2, 'image_norm': 0.18057219254163404, 'pixel_norm': 1.0188657055298487}, '18': {'samples': 30, 'valid': 30, 'mean_cosine': 0.10078122080303728, 'conflict_rate': 0.23333333333333334, 'image_norm': 0.24083767492411426, 'pixel_norm': 0.9484326988458633}}}
+Stage 3 epoch 3: {'phase': 'joint', 'losses': {'structure_mask': 0.6017093850423892, 'local_mask': 0.4944349314272404, 'local_rank': 0.05496178936836448, 'relation': 0.12439816776083587, 'structure_edit': 0.3578924132386843, 'relation_edit': 0.10731114787724567, 'query_region': 2.089847735563914, 'local_region': 1.5390393260719901, 'f_rank': 0.0584482931465603, 'f_anchor': 0.0, 'small_region': 2.141542302443025, 'background_consistency': 0.14151043320370565}, 'effective_edits': 297, 'g_active': False, 'head_lr': 0.0003, 'relation_lr': 0.0003, 'hard_pairs': 0, 'gradient_stats': {'12': {'samples': 30, 'valid': 30, 'mean_cosine': 0.055145128238170096, 'conflict_rate': 0.13333333333333333, 'image_norm': 0.22327404779692492, 'pixel_norm': 1.188395615418752}, '18': {'samples': 30, 'valid': 30, 'mean_cosine': 0.06943459937271351, 'conflict_rate': 0.16666666666666666, 'image_norm': 0.304810323442022, 'pixel_norm': 1.1129347095886866}}}
+Stage 3 epoch 4: {'phase': 'joint', 'losses': {'structure_mask': 0.5363746726512909, 'local_mask': 0.4499650980035464, 'local_rank': 0.029398617232675506, 'relation': 0.15042599868845333, 'structure_edit': 0.33203393845508494, 'relation_edit': 0.1106060360683385, 'query_region': 1.8106910600264867, 'local_region': 1.3473268773539318, 'f_rank': 0.05071414208254244, 'f_anchor': 0.0, 'g_rank': 0.15433470694715667, 'g_anchor': 0.0, 'small_region': 2.1962068191853663, 'background_consistency': 0.10555457908854199}, 'effective_edits': 300, 'g_active': True, 'head_lr': 0.0003, 'relation_lr': 0.0003, 'hard_pairs': 300, 'gradient_stats': {'12': {'samples': 30, 'valid': 30, 'mean_cosine': 0.007846715817383181, 'conflict_rate': 0.4666666666666667, 'image_norm': 0.1850199176153789, 'pixel_norm': 1.2578441729148229}, '18': {'samples': 30, 'valid': 30, 'mean_cosine': 0.0370064500408868, 'conflict_rate': 0.3, 'image_norm': 0.2576254077566167, 'pixel_norm': 1.1541139860947927}}}
+Stage 3 epoch 5: {'phase': 'joint', 'losses': {'structure_mask': 0.5374236635615428, 'local_mask': 0.47917596975962323, 'local_rank': 0.03349583911221067, 'relation': 0.09990569796585938, 'structure_edit': 0.3235039852373302, 'relation_edit': 0.09358427587738909, 'query_region': 1.7439350308974584, 'local_region': 1.308248775115201, 'f_rank': 0.053782251360006514, 'f_anchor': 0.0, 'g_rank': 0.10102675071153279, 'g_anchor': 0.0, 'small_region': 2.2355088787401716, 'background_consistency': 0.04108268539547377}, 'effective_edits': 300, 'g_active': True, 'head_lr': 0.0001, 'relation_lr': 0.0001, 'hard_pairs': 300, 'gradient_stats': {'12': {'samples': 30, 'valid': 30, 'mean_cosine': 0.040409729004992796, 'conflict_rate': 0.3333333333333333, 'image_norm': 0.3324587108101696, 'pixel_norm': 1.116404229402542}, '18': {'samples': 30, 'valid': 30, 'mean_cosine': 0.06330015341906498, 'conflict_rate': 0.3333333333333333, 'image_norm': 0.4610338003219416, 'pixel_norm': 1.1023975024620691}}}
+Stage 3 epoch 6: {'phase': 'joint', 'losses': {'structure_mask': 0.5240523891399304, 'local_mask': 0.4635707679887613, 'local_rank': 0.02152892733811363, 'relation': 0.07403664448845795, 'structure_edit': 0.32250091155990956, 'relation_edit': 0.09056335115415658, 'query_region': 1.7130798492829005, 'local_region': 1.3358474654266708, 'f_rank': 0.04610341691163512, 'f_anchor': 0.0, 'g_rank': 0.156248138212278, 'g_anchor': 0.0, 'small_region': 2.1081998130329884, 'background_consistency': 0.030176265282740738}, 'effective_edits': 300, 'g_active': True, 'head_lr': 0.0001, 'relation_lr': 0.0001, 'hard_pairs': 300, 'gradient_stats': {'12': {'samples': 30, 'valid': 30, 'mean_cosine': 0.007350625633262098, 'conflict_rate': 0.5, 'image_norm': 0.1406537019337217, 'pixel_norm': 1.3518097539742788}, '18': {'samples': 30, 'valid': 30, 'mean_cosine': 0.032323985003555815, 'conflict_rate': 0.4, 'image_norm': 0.17549400664865972, 'pixel_norm': 1.2557073483864467}}}
+Running mvtec
+name ViT-L/14@336px
+Full-model evaluation bottle (83 images)
+Full-model evaluation cable (150 images)
+Full-model evaluation capsule (132 images)
+Full-model evaluation carpet (117 images)
+Full-model evaluation grid (78 images)
+Full-model evaluation hazelnut (110 images)
+Full-model evaluation leather (124 images)
+Full-model evaluation metal_nut (115 images)
+Full-model evaluation pill (167 images)
+Full-model evaluation screw (160 images)
+Full-model evaluation tile (117 images)
+Full-model evaluation toothbrush (42 images)
+Full-model evaluation transistor (100 images)
+Full-model evaluation wood (79 images)
+Full-model evaluation zipper (151 images)
+Report: /media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_joint_stage3_v6_c/visa_source/mvtec/comparison.json
+Verified visa weights and 4200 dagm test entries
+Reusing /media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_joint_stage3_v6_c/visa_source/source
+Running dagm
+name ViT-L/14@336px
+Full-model evaluation Class1 (300 images)
+Full-model evaluation Class10 (600 images)
+Full-model evaluation Class2 (300 images)
+Full-model evaluation Class3 (300 images)
+Full-model evaluation Class4 (300 images)
+Full-model evaluation Class5 (300 images)
+Full-model evaluation Class6 (300 images)
+Full-model evaluation Class7 (600 images)
+Full-model evaluation Class8 (600 images)
+Full-model evaluation Class9 (600 images)
+Report: /media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_joint_stage3_v6_c/visa_source/dagm/comparison.json
+Verified visa weights and 1304 dtd test entries
+Reusing /media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_joint_stage3_v6_c/visa_source/source
+Running dtd
+name ViT-L/14@336px
+Full-model evaluation Blotchy_099 (100 images)
+Full-model evaluation Fibrous_183 (100 images)
+Full-model evaluation Marbled_078 (100 images)
+Full-model evaluation Matted_069 (99 images)
+Full-model evaluation Mesh_114 (116 images)
+Full-model evaluation Perforated_037 (100 images)
+Full-model evaluation Stratified_154 (100 images)
+Full-model evaluation Woven_001 (100 images)
+Full-model evaluation Woven_068 (130 images)
+Full-model evaluation Woven_104 (100 images)
+Full-model evaluation Woven_125 (99 images)
+Full-model evaluation Woven_127 (160 images)
+Report: /media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_joint_stage3_v6_c/visa_source/dtd/comparison.json
+Verified visa weights and 741 btad test entries
+Reusing /media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_joint_stage3_v6_c/visa_source/source
+Running btad
+name ViT-L/14@336px
+Full-model evaluation 01 (70 images)
+Full-model evaluation 02 (230 images)
+Full-model evaluation 03 (441 images)
+Report: /media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_joint_stage3_v6_c/visa_source/btad/comparison.json
+Verified visa weights and 253 brain_mri test entries
+Reusing /media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_joint_stage3_v6_c/visa_source/source
+Running brain_mri
+name ViT-L/14@336px
+Report: /media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_joint_stage3_v6_c/visa_source/brain_mri/comparison.json
+Verified visa weights and 200 headct test entries
+Reusing /media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_joint_stage3_v6_c/visa_source/source
+Running headct
+name ViT-L/14@336px
+Report: /media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_joint_stage3_v6_c/visa_source/headct/comparison.json
+Verified visa weights and 458 mpdd test entries
+Reusing /media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_joint_stage3_v6_c/visa_source/source
+Running mpdd
+name ViT-L/14@336px
+Full-model evaluation bracket_black (79 images)
+Full-model evaluation bracket_brown (77 images)
+Full-model evaluation bracket_white (60 images)
+Full-model evaluation connector (44 images)
+Full-model evaluation metal_plate (97 images)
+Full-model evaluation tubes (101 images)
+Report: /media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_joint_stage3_v6_c/visa_source/mpdd/comparison.json
+Verified visa weights and 340 sdd test entries
+Reusing /media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_joint_stage3_v6_c/visa_source/source
+Running sdd
+name ViT-L/14@336px
+Full-model evaluation SDD (340 images)
+Report: /media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_joint_stage3_v6_c/visa_source/sdd/comparison.json
+Verified visa weights and 1000 OCT17 test entries
+Reusing /media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_joint_stage3_v6_c/visa_source/source
+Running OCT17
+name ViT-L/14@336px
+Report: /media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_joint_stage3_v6_c/visa_source/OCT17/comparison.json
+Verified visa weights and 612 clinicdb test entries
+Reusing /media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_joint_stage3_v6_c/visa_source/source
+Running clinicdb
+name ViT-L/14@336px
+[ WARN:0@25.728] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@26.328] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@26.509] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@26.689] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@26.867] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@27.048] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@27.239] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@27.424] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@27.602] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@27.784] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@27.966] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@28.152] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@28.333] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@28.515] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@28.696] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@28.878] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@29.060] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@29.241] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@29.423] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@29.604] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@29.785] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@29.967] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@30.149] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@30.330] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@30.511] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@30.693] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@30.875] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@31.066] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@31.262] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@31.444] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@31.626] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@31.807] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@31.989] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@32.172] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@32.354] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@32.536] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@32.718] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@32.900] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@33.083] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@33.266] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@33.448] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@33.629] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@33.811] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@33.993] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@34.174] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@34.357] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@34.539] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@34.723] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@34.916] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@35.103] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@35.291] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@35.474] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@35.656] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@35.841] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@36.024] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@36.206] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@36.387] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@36.568] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@36.752] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@36.935] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@37.118] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@37.300] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@37.482] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@37.665] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@37.846] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@38.027] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@38.210] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@38.392] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@38.574] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@38.758] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@38.940] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@39.123] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@39.305] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@39.486] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@39.668] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@39.849] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@40.030] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@40.213] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@40.395] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@40.577] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@40.759] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@40.940] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@41.122] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@41.313] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@41.510] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@41.696] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@41.884] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@42.072] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@42.253] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@42.435] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@42.617] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@42.800] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@42.983] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@43.164] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@43.346] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@43.529] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@43.714] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@43.905] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@44.088] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@44.271] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@44.461] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@44.645] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@44.827] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@45.009] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@45.192] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@45.376] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@45.559] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@45.742] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@45.924] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@46.107] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@46.289] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@46.475] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@46.657] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@46.844] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@47.025] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@47.206] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@47.389] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@47.572] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@47.757] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@47.939] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@48.122] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@48.304] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@48.486] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@48.671] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@48.855] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@49.038] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@49.220] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@49.403] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@49.585] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@49.768] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@49.952] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@50.135] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@50.319] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@50.501] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@50.683] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@50.865] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@51.047] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@51.231] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@51.413] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@51.596] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@51.780] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@51.963] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@52.145] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@52.328] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@52.511] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@52.694] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@52.877] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@53.060] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@53.242] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@53.426] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@53.610] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@53.794] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@53.978] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@54.161] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@54.344] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@54.527] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@54.711] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@54.896] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@55.080] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@55.263] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@55.446] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@55.629] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@55.814] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@55.999] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@56.181] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@56.364] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@56.547] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@56.732] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@56.917] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@57.101] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@57.291] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@57.476] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@57.660] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@57.845] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@58.030] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@58.215] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@58.398] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@58.581] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@58.764] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@58.948] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@59.132] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@59.316] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@59.498] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@59.680] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@59.863] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@60.047] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@60.232] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@60.415] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@60.598] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@60.781] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@60.963] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@61.148] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@61.332] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@61.517] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@61.702] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@61.894] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@62.085] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@62.272] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@62.463] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@62.647] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@62.830] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@63.014] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@63.198] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@63.379] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@63.562] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@63.747] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@63.931] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@64.114] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@64.296] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@64.478] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@64.661] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@64.843] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@65.026] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@65.209] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@65.393] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@65.576] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@65.759] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@65.943] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@66.126] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@66.309] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@66.492] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@66.676] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@66.860] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@67.044] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@67.229] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@67.414] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@67.598] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@67.781] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@67.966] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@68.152] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@68.339] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@68.523] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@68.707] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@68.893] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@69.078] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@69.262] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@69.447] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@69.632] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@69.817] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@70.002] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@70.186] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@70.373] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@70.557] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@70.741] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@70.925] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@71.117] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@71.301] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@71.493] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@71.682] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@71.867] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@72.052] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@72.238] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@72.423] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@72.608] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@72.797] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@72.981] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@73.165] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@73.350] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@73.535] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@73.719] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@73.902] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@74.086] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@74.277] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@74.461] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@74.646] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@74.831] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@75.016] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@75.202] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@75.396] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@75.581] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@75.766] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@75.952] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@76.147] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@76.336] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@76.519] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@76.703] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@76.891] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@77.086] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@77.274] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@77.457] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@77.644] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@77.829] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@78.015] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@78.200] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@78.384] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@78.570] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@78.754] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@78.939] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@79.124] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@79.308] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@79.493] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@79.676] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@79.859] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@80.044] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@80.229] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@80.413] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@80.597] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@80.789] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@80.975] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@81.159] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@81.352] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@81.539] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@81.730] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@81.929] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@82.116] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@82.299] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@82.485] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@82.671] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@82.857] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@83.041] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@83.241] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@83.429] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@83.613] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@83.795] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@83.980] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@84.168] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@84.353] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@84.536] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@84.729] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@84.913] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@85.097] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@85.282] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@85.469] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@85.653] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@85.837] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@86.030] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@86.221] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@86.407] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@86.592] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@86.778] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@86.965] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@87.150] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@87.335] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@87.520] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@87.705] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@87.892] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@88.083] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@88.271] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@88.455] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@88.640] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@88.832] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@89.019] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@89.204] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@89.390] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@89.574] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@89.760] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@89.945] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@90.131] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@90.315] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@90.500] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@90.686] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@90.872] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@91.057] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@91.241] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@91.427] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@91.613] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@91.798] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@91.983] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@92.169] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@92.354] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@92.540] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@92.726] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@92.911] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@93.097] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@93.282] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@93.468] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@93.654] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@93.839] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@94.024] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@94.210] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@94.395] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@94.581] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@94.767] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@94.953] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@95.137] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@95.322] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@95.508] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@95.693] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@95.878] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@96.065] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@96.251] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@96.436] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@96.631] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@96.818] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@97.004] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@97.189] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@97.374] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@97.561] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@97.747] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@97.933] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@98.119] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@98.312] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@98.498] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@98.684] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@98.869] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@99.055] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@99.241] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@99.426] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@99.619] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@99.808] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@99.992] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@100.176] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@100.364] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@100.549] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@100.733] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@100.916] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@101.102] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@101.287] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@101.472] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@101.655] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@101.846] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@102.031] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@102.216] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@102.402] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@102.587] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@102.772] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@102.958] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@103.143] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@103.328] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@103.523] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@103.709] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@103.894] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@104.079] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@104.265] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@104.452] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@104.638] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@104.825] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@105.011] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@105.196] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@105.385] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@105.585] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@105.776] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@105.964] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@106.148] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@106.335] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@106.520] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@106.706] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@106.890] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@107.075] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@107.261] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@107.447] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@107.632] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@107.817] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@108.003] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@108.189] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@108.373] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@108.559] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@108.747] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@108.932] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@109.117] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@109.302] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@109.489] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@109.674] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@109.860] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@110.045] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@110.229] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@110.413] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@110.598] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@110.785] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@110.970] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@111.155] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@111.341] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@111.525] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@111.710] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@111.897] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@112.084] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@112.269] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@112.454] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@112.639] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@112.826] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@113.011] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@113.197] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@113.384] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@113.569] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@113.755] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@113.942] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@114.127] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@114.312] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@114.496] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@114.681] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@114.866] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@115.051] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@115.237] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@115.423] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@115.607] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@115.793] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@115.978] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@116.162] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@116.346] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@116.529] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@116.722] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@116.908] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@117.094] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@117.280] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@117.465] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@117.650] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@117.835] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@118.021] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@118.206] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@118.391] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@118.576] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@118.762] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@118.946] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@119.131] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@119.315] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@119.500] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@119.684] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@119.867] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@120.052] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@120.244] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@120.428] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@120.613] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@120.797] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@120.983] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@121.167] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@121.351] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@121.536] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@121.720] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@121.903] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@122.087] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@122.272] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@122.458] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@122.643] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@122.828] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@123.013] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@123.199] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@123.383] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@123.568] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@123.754] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@123.940] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@124.124] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@124.308] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@124.495] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@124.682] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@124.869] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@125.053] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@125.237] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@125.432] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@125.617] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@125.803] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@125.987] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@126.172] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@126.356] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@126.540] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@126.724] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@126.909] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@127.094] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@127.280] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@127.465] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@127.649] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@127.835] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@128.020] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@128.207] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@128.392] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@128.578] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@128.770] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@128.958] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@129.143] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@129.327] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@129.513] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@129.705] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@129.896] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@130.090] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@130.274] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@130.458] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@130.646] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@130.834] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@131.021] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@131.205] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@131.399] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@131.584] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@131.777] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@131.961] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@132.146] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@132.332] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@132.519] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@132.705] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@132.891] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@133.078] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@133.263] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@133.450] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@133.636] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@133.822] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@134.007] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@134.193] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@134.380] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@134.565] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@134.750] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@134.937] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@135.122] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@135.314] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@135.515] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@135.702] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@135.901] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@136.091] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@136.278] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@136.464] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@136.649] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@136.837] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@137.020] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@137.205] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@137.392] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@137.578] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@137.764] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@137.951] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@138.144] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@138.333] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@138.518] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@138.704] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@138.898] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@139.085] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+[ WARN:0@139.271] global grfmt_tiff.cpp:123 TIFF_Warning TIFFReadDirectory: Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+Full-model evaluation ClinicDB (612 images)
+Report: /media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_joint_stage3_v6_c/visa_source/clinicdb/comparison.json
+Verified visa weights and 200 endo test entries
+Reusing /media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_joint_stage3_v6_c/visa_source/source
+Running endo
+name ViT-L/14@336px
+Full-model evaluation endo (200 images)
+Report: /media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_joint_stage3_v6_c/visa_source/endo/comparison.json
+Verified visa weights and 1000 Kvasir test entries
+Reusing /media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_joint_stage3_v6_c/visa_source/source
+Running Kvasir
+name ViT-L/14@336px
+Full-model evaluation colon (1000 images)
+Report: /media/lenovo/sda6/data/pz/visualad_dinov3/experiment/zs_joint_stage3_v6_c/visa_source/Kvasir/comparison.json

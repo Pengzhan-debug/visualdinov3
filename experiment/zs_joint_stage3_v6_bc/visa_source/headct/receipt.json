@@ -1,0 +1,70 @@
+{
+  "inputs": {
+    "protocol": "joint_stage3_v6_bc",
+    "source_dataset": "visa",
+    "source_root": "/media/lenovo/sda7/pz/data/visa",
+    "source_manifest_sha256": "1e2148fd1604a3e4b9c2f52e263e80ca83868242aab4036af211ade91fcafb89",
+    "visualad_sha256": "5a97de387c00984be6727dbb1d3c458f33acd4827bc0f57a67fd71fb058c26af",
+    "holdout_classes": [
+      "capsules",
+      "macaroni2",
+      "pcb2"
+    ],
+    "device": "cuda:0",
+    "settings": {
+      "seed": 42,
+      "pairs_per_step": 2,
+      "image_margin": 0.25,
+      "keep_teacher_gap": 0.5,
+      "anchor_weight": 0.5,
+      "region_margin": 0.5,
+      "background_fraction": 0.01,
+      "region_weight": 0.25,
+      "edit_grids": [
+        4,
+        6
+      ],
+      "min_edit_pixels": 64,
+      "edit_weight": 0.5,
+      "photometric_span": 0.1,
+      "background_weight": 0.1,
+      "calibration_per_class": 8,
+      "head_lr": 0.0003,
+      "relation_lr": 0.0003,
+      "projection_lr": 0.0001,
+      "warmup_epochs": 2,
+      "joint_epochs": 4,
+      "steps_per_epoch": 300,
+      "hard_weight": 3.0,
+      "local_rank_weight": 0.5,
+      "g_start_epoch": 4,
+      "decay_epoch": 5,
+      "late_lr": 0.0001,
+      "pool_per_label": 24,
+      "hard_count": 8,
+      "private_head": true,
+      "probe_interval": 10,
+      "attention_weight": 0.05
+    },
+    "image_epoch": 2,
+    "pixel_epoch": 6,
+    "train_g": true,
+    "deploy_g": false,
+    "weights": {
+      "joint_stage3.pth": "0f6e740db28abaef02be1bfd5e842c6616a46df314ac5310160b3609a0f5ebdd"
+    },
+    "target_dataset": "headct",
+    "target_root": "/media/lenovo/sda7/pz/data/headct",
+    "target_manifest_sha256": "381b4f98b4abd26ed1edc5fa2b9b1ae39425c440698fae873f68d5b35c0756aa",
+    "archived_results_sha256": "4ccd2883182315055e0726a0d79765f44abb3fb3f9802fc38d139b17f9b2bbb0",
+    "metric_mode": "image",
+    "v1_results_sha256": "80bde566eff698db1216df397d4ca07fbb78ae66725cd90c8d79ed9224038d26",
+    "v2_results_sha256": "f4f894fc745b8a1eaa5c1a3ec757238521157b53f26e895e136bef80d46d8616",
+    "warmup_results_sha256": "d35c4bb3729c31f67ce8c9079302847e04a3a0b9db16cbac3aa64896844a2b8d"
+  },
+  "files": {
+    "results.json": "7741e9b0ca0e5cf236d25958eda6c29b74b3e55466c9324084bd3c4bd853a9e6",
+    "comparison.json": "e28389316fa16ff5e2e0a08ceb91bc7820d36bcceb2a3d3ba3beaa3bc666cc70"
+  },
+  "details": null
+}
