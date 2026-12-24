@@ -7,6 +7,7 @@ import torch
 from torch import nn
 
 from zero_shot.correction import focal_dice_loss
+from zero_shot.cross_evidence import CrossEvidenceHead, cross_inputs
 from zero_shot.dino_extractor import DINOExtractor
 from zero_shot.evidence import PatchRelationHead, patch_score, resize_logits, standardize
 from zero_shot.region_relation import RegionRelationModel, region_clues
@@ -24,7 +25,7 @@ from zero_shot.train_shared_evidence import _background_term, _photometric_view
 class JointStage3Model(RegionRelationModel):
     """Use the existing F/G inference with randomly initialized task heads."""
 
-    def __init__(self, checkpoint, device, *, adapter_width=0, use_g=True, split_image=False, private_head=False):
+    def __init__(self, checkpoint, device, *, adapter_width=0, use_g=True, split_image=False, private_head=False, cross=False):
         if split_image and (not adapter_width or use_g):
             raise ValueError('Split scoring requires an F-only adapter model')
         self.split_image = split_image
@@ -37,7 +38,12 @@ class JointStage3Model(RegionRelationModel):
         if private_head and adapter_width:
             raise ValueError('Private channels and V3 adapters are separate studies')
         head = PrivateEvidenceHead if private_head else SharedEvidenceHead
-        self.head = (TaskAdapterHead(*stems, adapter_width) if adapter_width else head(*stems)).to(device)
+        if cross:
+            if private_head or adapter_width:
+                raise ValueError('V7 requires the V2 shared projection')
+            self.head = CrossEvidenceHead(*stems, self.scorer.feature_dim).to(device)
+        else:
+            self.head = (TaskAdapterHead(*stems, adapter_width) if adapter_width else head(*stems)).to(device)
         # The deployed local output lives entirely in the shared projection.
         self.evidence.local_heads = nn.ModuleList()
         self.evidence.to(device)
@@ -45,6 +51,16 @@ class JointStage3Model(RegionRelationModel):
         if use_g:
             self._init_clue_projection()
             self.components += ('clue_projection',)
+
+    def paired_inputs(self, image):
+        if isinstance(self.head, CrossEvidenceHead):
+            return cross_inputs(self, image)
+        return self._dino_inputs(image), next(self._z0(image, self.arms))
+
+    def view_inputs(self, image):
+        if isinstance(self.head, CrossEvidenceHead):
+            return cross_inputs(self, image)[0]
+        return self._dino_inputs(image)
 
     def task_outputs(self, features):
         if isinstance(self.head, PrivateEvidenceHead):
@@ -56,9 +72,8 @@ class JointStage3Model(RegionRelationModel):
 
     @torch.no_grad()
     def f_output(self, image, *, pixels, original_patch=None):
-        feats, features, regions = self._dino_inputs(image)
+        (feats, features, regions), (_, z0, topk) = self.paired_inputs(image)
         local, structure, image_local = self.task_outputs(features)
-        _, z0, topk = next(self._z0(image, self.arms))
         peak = float(patch_score(image_local, self.config['patch_ratio'])[0])
         patch = standardize(peak, self.calibration['patch'])
         relation = standardize(float(self.evidence.relation_score(regions)[0]), self.calibration['relation'])
@@ -91,9 +106,8 @@ def _calibrate(model, root, entries):
     samples = {key: [] for key in ('z0', 'patch', 'pixel', 'relation', 'structure')}
     for item in _dataset(model.scorer, root, entries):
         image = item['img'].unsqueeze(0)
-        _, features, tokens = model._dino_inputs(image)
+        (_, features, tokens), (_, z0, score) = model.paired_inputs(image)
         local, structure, image_local = model.task_outputs(features)
-        _, z0, score = next(model._z0(image, model.arms))
         samples['z0'].append(torch.tensor([score]))
         samples['patch'].append(patch_score(image_local, model.config['patch_ratio']).cpu())
         samples['pixel'].append(local.flatten().cpu())
@@ -171,7 +185,7 @@ def _joint_losses(model, relation_reader, images, masks, outputs, image_local, t
     teacher = background_teacher if background_teacher is not None else outputs
     for i in range(len(images) if background_teacher is not None else 1):
         view = _photometric_view(images[i], settings['photometric_span'], view_rng)
-        _, view_features, _ = model._dino_inputs(view.unsqueeze(0))
+        _, view_features, _ = model.view_inputs(view.unsqueeze(0))
         for after, before, stats in zip(model.head(view_features), teacher, (calibration['pixel'], structure_stats)):
             terms.append(_background_term(after, before[i:i+1].detach(), masks[i], stats))
     return {**extra, 'small_region': small, 'background_consistency': torch.stack(terms).mean()}
@@ -238,7 +252,11 @@ def fit(model, root, manifest, holdout, settings):
             items = _sample_pairs(datasets, classes, pair_rng, settings['pairs_per_step'])
             images = [item['img'] for item in items]
             masks = torch.stack([item['img_mask'][0] for item in items]) > 0.5
-            extracted = [model._dino_inputs(image.unsqueeze(0)) for image in images]
+            base = None
+            if isinstance(model.head, CrossEvidenceHead):
+                extracted, base = zip(*(cross_inputs(model, im.unsqueeze(0)) for im in images))
+            else:
+                extracted = [model._dino_inputs(image.unsqueeze(0)) for image in images]
             donors = [feats[-1] for feats, _, _ in extracted]
             features = [torch.cat(layer) for layer in zip(*(features for _, features, _ in extracted))]
             tokens = torch.cat([regions for _, _, regions in extracted])
@@ -249,6 +267,10 @@ def fit(model, root, manifest, holdout, settings):
                 structure = model.head.structure_logits(torch.stack(projected).mean(0))
             else:
                 local, structure, image_local = model.task_outputs(features)
+            if epoch == step == 0 and isinstance(model.head, CrossEvidenceHead):
+                with torch.no_grad():
+                    raw = SharedEvidenceHead.project(model.head, features[:2])
+                    torch.testing.assert_close(model.head.project(features), raw)
             if epoch == step == 0 and isinstance(model.head, TaskAdapterHead):
                 with torch.no_grad():
                     initial = SharedEvidenceHead.forward(model.head, features)
@@ -256,17 +278,17 @@ def fit(model, root, manifest, holdout, settings):
             labels = masks[:, None].to(local)
             size = masks.shape[-2:]
             terms = {'structure_mask': focal_dice_loss(resize_logits(structure, size), labels)}
-            base = None
             if v2:
                 with torch.no_grad():
-                    base, anchors = [], []
-                    for image in images:
-                        batch = image.unsqueeze(0)
-                        encoded = model.scorer.encode_layers(batch)
-                        if guided:
-                            anchors.append(guidance.anchors(encoded))
-                        base.append(next(model._z0(batch, model.arms, encoded=encoded)))
-                        del encoded
+                    if base is None:
+                        base, anchors = [], []
+                        for image in images:
+                            batch = image.unsqueeze(0)
+                            encoded = model.scorer.encode_layers(batch)
+                            if guided:
+                                anchors.append(guidance.anchors(encoded))
+                            base.append(next(model._z0(batch, model.arms, encoded=encoded)))
+                            del encoded
                 if guided:
                     terms['anchor_margin'] = guidance(projected, torch.cat(anchors), labels, anchor_rng)
                 dense = [_pixel_loss(logit[None], item, z0, threshold, settings['hard_weight'])
@@ -281,7 +303,7 @@ def fit(model, root, manifest, holdout, settings):
             image, mask = structure_edit(images[0], donors[0], edit_rng.choice(STRUCTURE_OPERATIONS),
                                          edit_rng, grid=edit_rng.choice(settings['edit_grids']))
             if mask.sum().item() >= settings['min_edit_pixels']:
-                _, edit_features, edit_tokens = model._dino_inputs(image.unsqueeze(0))
+                _, edit_features, edit_tokens = model.view_inputs(image.unsqueeze(0))
                 _, edited_structure = model.head(edit_features)
                 terms['structure_edit'] = focal_dice_loss(resize_logits(edited_structure, size), mask[None].to(local))
                 terms['relation_edit'] = _rank(relation[0:1], model.evidence.relation_score(edit_tokens))
@@ -342,6 +364,10 @@ def fit(model, root, manifest, holdout, settings):
                     grad = adapter[-1].weight.grad
                     if grad is None or not torch.isfinite(grad).all():
                         raise RuntimeError('Missing or non-finite task adapter gradient')
+            if isinstance(model.head, CrossEvidenceHead) and step == 0:
+                for block in model.head.cross:
+                    if any(p.grad is None or not torch.isfinite(p.grad).all() for p in block.parameters()):
+                        raise RuntimeError('Invalid cross-attention gradient')
             optimizer.step()
             for key, value in terms.items():
                 totals[key] = totals.get(key, 0.) + float(value.detach())
@@ -351,6 +377,8 @@ def fit(model, root, manifest, holdout, settings):
             history[-1].update(g_active=g_active, head_lr=optimizer.param_groups[0]['lr'],
                                relation_lr=optimizer.param_groups[1]['lr'],
                                hard_pairs=settings['steps_per_epoch'] if g_active else 0)
+        if isinstance(model.head, CrossEvidenceHead):
+            history[-1]['cross_gamma'] = [float(block.gamma.detach()) for block in model.head.cross]
         if probes:
             history[-1]['gradient_stats'] = summarize_probes(probes)
         print(f'Stage 3 epoch {epoch + 1}: {history[-1]}', flush=True)

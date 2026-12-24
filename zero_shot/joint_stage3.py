@@ -191,7 +191,7 @@ def main():
     parser.add_argument('--checkpoint', type=Path, help='Override the path of the recorded source VisualAD weights')
     parser.add_argument('--out', required=True, type=Path)
     parser.add_argument('--variant', choices=('v1', 'recalibrated', 'v2', 'v2_warmup', 'v2_dual', 'v3',
-                                              'v3_bypass', 'v4', *GUIDANCE, *V6), default='v2_dual',
+                                              'v3_bypass', 'v4', *GUIDANCE, *V6, 'v7_cross'), default='v2_dual',
                         help='Default: verified V2-F with warmup image and final pixel calibration')
     parser.add_argument('--v3_root', type=Path, default=EXPERIMENT / 'zs_joint_stage3_v3')
     parser.add_argument('--warmup_root', type=Path, default=EXPERIMENT / 'zs_joint_stage3_v2_warmup')
@@ -214,7 +214,8 @@ def main():
     split_image = bypass or args.variant == 'v4'
     guided = args.variant in GUIDANCE
     v6 = args.variant in V6
-    dual = v6 or guided or split_image or args.variant in ('v2_dual', 'v3')
+    cross = args.variant == 'v7_cross'
+    dual = cross or v6 or guided or split_image or args.variant in ('v2_dual', 'v3')
     v3_dir = args.v3_root.resolve() / f'{source_name}_source'
     if split_image and out.is_relative_to(args.v3_root.resolve()):
         parser.error('Use a separate output directory outside the V3 archive')
@@ -298,6 +299,10 @@ def main():
         if reuse:
             stats = dual_stage3.dual_stats(v2_source['details'])
             inputs.update(calibration_snapshot=stats, original_weights=v2_source['files'])
+        elif cross:
+            settings.update(cross_attention='saf_to_dino', cross_window=5, cross_heads=4,
+                            cross_dim=32, gamma_init=0.)
+            inputs.update(train_g=True, deploy_g=False)
         elif v6:
             settings.update(private_head=args.variant in ('v6_b', 'v6_bc'), probe_interval=10,
                             attention_weight=0.05 if args.variant in ('v6_c', 'v6_bc') else 0.)
@@ -336,7 +341,7 @@ def main():
         torch.manual_seed(settings['seed'])
         if dual:
             return JointStage3Model(checkpoint, args.device, adapter_width=settings.get('adapter_width', 0),
-                                    use_g=(guided or v6) and training, split_image=split_image,
+                                    use_g=(guided or v6 or cross) and training, cross=cross, split_image=split_image,
                                     private_head=settings.get('private_head', False))
         return JointStage3Model(checkpoint, args.device)
 
@@ -364,7 +369,7 @@ def main():
             details['deployed'] = dual_stage3.dual_stats(details)
             model.calibration = details['deployed']['calibration']
             model.structure_stats = details['deployed']['structure_stats']
-        if guided or v6:
+        if guided or v6 or cross:
             # Match the archived V2 training schedule, export F only.
             model.components = ('head', 'evidence')
         model.save(staging / WEIGHTS)

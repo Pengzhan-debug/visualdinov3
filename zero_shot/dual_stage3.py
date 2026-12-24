@@ -163,7 +163,7 @@ if __name__ == '__main__':
     from zero_shot.joint_stage3 import GUIDANCE, TARGETS, V6
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, required=True)
-    parser.add_argument('--variant', choices=('v2_dual', 'v3', 'v3_bypass', 'v4', *GUIDANCE, *V6), required=True)
+    parser.add_argument('--variant', choices=('v2_dual', 'v3', 'v3_bypass', 'v4', *GUIDANCE, *V6, 'v7_cross'), required=True)
     parser.add_argument('--targets', nargs='+', choices=TARGETS, required=True)
     args = parser.parse_args()
     name = 'summary.json' if set(args.targets) == set(TARGETS) else 'summary_subset.json'

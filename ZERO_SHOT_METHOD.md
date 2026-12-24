@@ -1201,3 +1201,18 @@ bash experiment/run_zs_joint_stage3_v6.sh
 准备模式检查文件和历史协议。正式运行先做 CUDA 小张量检查，然后按 A、B、C、BC 顺序执行。仅测试 VisA 时使用 MVTec 源，其余目标使用 VisA 源。每组两个源各 1800 步，完整四组共 14400 步、52 次目标评估。源域训练结果按组缓存。仅运行诊断对照可设 STUDIES=v6_a。缩小范围可设 TARGETS="mvtec visa mpdd"。完整输出位于 experiment/zs_joint_stage3_v6_*/summary.json，子集为 summary_subset.json。
 
 先看 A 与归档 V2-F 的差值，再看 B−A、C−A、BC−A，并检查 BC−B 和 BC−C。summary 的 gradient_stats 包含两源逐轮记录。有匹配的 A 时，datasets 下同时给出 vs_V6_A，macro 只在该指标全部适用目标都有对照时展示 V6_A。重点看图像和像素 AUROC 是否同时超过两份对照，像素 AP 与 AUPRO 是否持平或改善。逐集报告两种 AUROC 的共同提升数量，按工业和医学分别分析。单次运行仅用于筛选，微幅差异需多随机种子复验。
+
+## 38. V7 跨主干局部注意力实验（v7_cross）
+
+保留 V2-F 作为默认版本。V7 只改变第三阶段的中间特征交互，冻结两个主干和 VisualAD 的 SCA、SAF。第 12、18 层分别从同一张输入图像中提取 DINOv3 特征和经过 SAF 的 CLIP Patch。前者经原来的 128 维共享投影产生查询，后者去掉特殊令牌，双线性插值到 32×32 后提供键和值。每层独立使用 4 个注意力头，每头 8 维，查询只访问对应位置周围的 5×5 窗口，softmax 排除网格外的补齐位置。
+
+每个位置的输出为 H' = H + γ Wout softmax(QKᵀ/√8)V。每层独立学习一个标量 γ，初值为 0，初始输出与相同初始化的共享头一致。局部读出和结构读出均使用 H'。第 24 层关系头与图传播、原始 Z0、F 的图像评分和像素融合公式保持不变。沿用 V2 训练时的独立 G 投影，推理只使用 F。不开启 V5 损失、V6 私有通道或区域监督。
+
+使用源域原有前两阶段权重，重新训练第三阶段，每个源域 2 轮预热和 4 轮联合训练，每轮 300 步。图像和像素分别取本次第 2、6 轮源域统计量。真实图像的 Z0 与注意力共用同一次 CLIP 编码，光照增强和结构合成图会增加 CLIP 前向计算。推理也增加注意力参数和计算量。只有 VisA 测试使用 MVTec 源，其他目标复用 VisA 源。目标域逐图推理，不使用目标域样本库。
+
+```bash
+bash experiment/run_zs_joint_stage3_v7.sh --prepare_only
+bash experiment/run_zs_joint_stage3_v7.sh
+```
+
+正式运行先做 CUDA 小张量检查。可用 TARGETS="mvtec visa mpdd" 限定目标，后续完整运行复用相同配置的源域训练和已完成的评估。实验单独写入 experiment/zs_joint_stage3_v7_cross。每个源域 source/receipt.json 中 cross_gamma 按第 12、18 层顺序记录各轮残差系数。检查 summary.json 的 measured_F 与 V2_F_dual，逐目标查看 comparison.json。主目标是两项 AUROC 宏平均同时提升，并检查像素 AP、AUPRO 和七个工业集的双指标改善数量。单次实验不能确定收益来自语义互补还是额外参数，后续可做同参数量对照。

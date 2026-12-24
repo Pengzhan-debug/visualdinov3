@@ -51,13 +51,17 @@ class RegionRelationModel(SharedEvidenceModel):
 
     @torch.no_grad()
     def _image_evidence(self, image, *, reference=True):
-        feats, local, regions = self._dino_inputs(image)
+        if hasattr(self.head, 'cross'):
+            from zero_shot.cross_evidence import cross_inputs
+            (feats, local, regions), (_, z0, topk) = cross_inputs(self, image)
+        else:
+            feats, local, regions = self._dino_inputs(image)
+            _, z0, topk = next(self._z0(image, self.arms))
         if getattr(self.head, 'image_readouts', None) is not None:
             _, structure, image_local = self.head(local, with_image=True)
             logits = image_local, structure
         else:
             logits = self.head(local)
-        _, z0, topk = next(self._z0(image, self.arms))
         clues = region_clues(*logits, z0, self.calibration, self.structure_stats['pixel'])
         patch = standardize(float(patch_score(logits[0], self.config['patch_ratio'])[0]), self.calibration['patch'])
         relation = None
