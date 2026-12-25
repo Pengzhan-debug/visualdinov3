@@ -24,6 +24,7 @@ V2_SETTINGS = dict(hard_weight=3., local_rank_weight=0.5, g_start_epoch=4, decay
                    late_lr=1e-4, pool_per_label=24, hard_count=8)
 GUIDANCE = {'v5': 'matched', 'v5_proto': 'prototype', 'v5_shuffle': 'shuffled'}
 V6 = ('v6_a', 'v6_b', 'v6_c', 'v6_bc')
+V8 = ('v8_0', 'v8_a', 'v8_b')
 WEIGHTS = 'joint_stage3.pth'
 
 
@@ -191,7 +192,7 @@ def main():
     parser.add_argument('--checkpoint', type=Path, help='Override the path of the recorded source VisualAD weights')
     parser.add_argument('--out', required=True, type=Path)
     parser.add_argument('--variant', choices=('v1', 'recalibrated', 'v2', 'v2_warmup', 'v2_dual', 'v3',
-                                              'v3_bypass', 'v4', *GUIDANCE, *V6, 'v7_cross'), default='v2_dual',
+                                              'v3_bypass', 'v4', *GUIDANCE, *V6, 'v7_cross', *V8), default='v2_dual',
                         help='Default: verified V2-F with warmup image and final pixel calibration')
     parser.add_argument('--v3_root', type=Path, default=EXPERIMENT / 'zs_joint_stage3_v3')
     parser.add_argument('--warmup_root', type=Path, default=EXPERIMENT / 'zs_joint_stage3_v2_warmup')
@@ -215,11 +216,12 @@ def main():
     guided = args.variant in GUIDANCE
     v6 = args.variant in V6
     cross = args.variant == 'v7_cross'
-    dual = cross or v6 or guided or split_image or args.variant in ('v2_dual', 'v3')
+    v8 = args.variant in V8
+    dual = v8 or cross or v6 or guided or split_image or args.variant in ('v2_dual', 'v3')
     v3_dir = args.v3_root.resolve() / f'{source_name}_source'
     if split_image and out.is_relative_to(args.v3_root.resolve()):
         parser.error('Use a separate output directory outside the V3 archive')
-    reuse = warmup or args.variant == 'v2_dual'
+    reuse = warmup or args.variant in ('v2_dual', 'v8_0')
     v2_dir = args.v2_root.resolve() / f'{source_name}_source'
     if (warmup or dual) and out.is_relative_to(args.v2_root.resolve()):
         parser.error('Use a separate output directory outside the V2 archive')
@@ -296,9 +298,14 @@ def main():
                 or ref['calibration_snapshot'] != v2_source['details']['before_recalibration']):
             raise ValueError('Expected warmup F scores for the same V2 checkpoint and target')
         inputs.update(protocol='joint_stage3_' + args.variant, image_epoch=2, pixel_epoch=6)
+        if v8:
+            inputs.update(audit_per_class_label=8, audit_version=1)
         if reuse:
             stats = dual_stage3.dual_stats(v2_source['details'])
             inputs.update(calibration_snapshot=stats, original_weights=v2_source['files'])
+        elif v8:
+            settings.update(aug_weight=0.1, cf_weight=0.1 if args.variant == 'v8_b' else 0.)
+            inputs.update(train_g=True, deploy_g=False)
         elif cross:
             settings.update(cross_attention='saf_to_dino', cross_window=5, cross_heads=4,
                             cross_dim=32, gamma_init=0.)
@@ -341,7 +348,7 @@ def main():
         torch.manual_seed(settings['seed'])
         if dual:
             return JointStage3Model(checkpoint, args.device, adapter_width=settings.get('adapter_width', 0),
-                                    use_g=(guided or v6 or cross) and training, cross=cross, split_image=split_image,
+                                    use_g=(guided or v6 or cross or v8) and training, cross=cross, split_image=split_image,
                                     private_head=settings.get('private_head', False))
         return JointStage3Model(checkpoint, args.device)
 
@@ -369,7 +376,7 @@ def main():
             details['deployed'] = dual_stage3.dual_stats(details)
             model.calibration = details['deployed']['calibration']
             model.structure_stats = details['deployed']['structure_stats']
-        if guided or v6 or cross:
+        if guided or v6 or cross or v8:
             # Match the archived V2 training schedule, export F only.
             model.components = ('head', 'evidence')
         model.save(staging / WEIGHTS)
@@ -398,6 +405,12 @@ def main():
                     raise ValueError(f'V2 model and receipt disagree on {key}')
                 setattr(model, key, stats[key])
         if dual:
+            if v8:
+                from zero_shot.intervention_audit import audit
+                diagnostic = audit(model, target, groups, mode, settings, inputs['audit_per_class_label'])
+                _write(staging / 'audit.json', diagnostic)
+                if args.variant == 'v8_0':
+                    return
             original_patch = v3_source['details']['deployed']['calibration']['patch'] if bypass else None
             results = dual_stage3.evaluate(model, target, groups, staging, mode, original_patch=original_patch)
             results['inputs'] = result_inputs
@@ -428,8 +441,11 @@ def main():
         _write(staging / 'results.json', results)
         _write(staging / 'comparison.json', report)
 
-    _stage(out / dataset, result_inputs, ('results.json', 'comparison.json'), evaluate)
-    print(f'Report: {out / dataset / "comparison.json"}', flush=True)
+    files = () if args.variant == 'v8_0' else ('results.json', 'comparison.json')
+    if v8:
+        files += ('audit.json',)
+    _stage(out / dataset, result_inputs, files, evaluate)
+    print(f'Reports: {out / dataset} {files}', flush=True)
 
 
 if __name__ == '__main__':

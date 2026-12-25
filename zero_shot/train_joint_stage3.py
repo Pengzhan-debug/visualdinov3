@@ -193,6 +193,7 @@ def _joint_losses(model, relation_reader, images, masks, outputs, image_local, t
 
 def fit(model, root, manifest, holdout, settings):
     seed = settings['seed']
+    intervention_rng = random.Random(seed + 8)
     split_rng, pair_rng, edit_rng, view_rng = (random.Random(seed + offset) for offset in range(4))
     pairs, normals = _training_split(manifest, set(holdout), settings['calibration_per_class'], split_rng)
     groups = {cls: normal + anomaly for cls, (normal, anomaly) in pairs.items()}
@@ -248,6 +249,7 @@ def fit(model, root, manifest, holdout, settings):
         model.evidence.train()
         probes = []
         totals, effective_edits = {}, 0
+        paired_count, paired_totals = 0, {}
         for step in range(settings['steps_per_epoch']):
             items = _sample_pairs(datasets, classes, pair_rng, settings['pairs_per_step'])
             images = [item['img'] for item in items]
@@ -304,9 +306,10 @@ def fit(model, root, manifest, holdout, settings):
                                          edit_rng, grid=edit_rng.choice(settings['edit_grids']))
             if mask.sum().item() >= settings['min_edit_pixels']:
                 _, edit_features, edit_tokens = model.view_inputs(image.unsqueeze(0))
-                _, edited_structure = model.head(edit_features)
+                edited_local, edited_structure = model.head(edit_features)
                 terms['structure_edit'] = focal_dice_loss(resize_logits(edited_structure, size), mask[None].to(local))
-                terms['relation_edit'] = _rank(relation[0:1], model.evidence.relation_score(edit_tokens))
+                edited_relation = model.evidence.relation_score(edit_tokens)
+                terms['relation_edit'] = _rank(relation[0:1], edited_relation)
                 effective_edits += 1
             loss = (0.5 * (terms['local_mask'] + terms['structure_mask']) + 0.5 * terms['relation']
                     + settings['edit_weight'] * terms.get('structure_edit', 0.)
@@ -314,6 +317,16 @@ def fit(model, root, manifest, holdout, settings):
             if v2:
                 loss = loss + settings['local_rank_weight'] * terms['local_rank']
             if joint:
+                if 'cf_weight' in settings and 'relation_edit' in terms:
+                    from zero_shot.counterfactual import intervention_loss
+                    paired = intervention_loss(
+                        model, images[0], image, mask, (local[:1], relation[:1], base[0][2]),
+                        (edited_local, edited_relation), settings, intervention_rng)
+                    if paired is not None:
+                        loss = loss + paired[0]
+                        paired_count += 1
+                        for key, value in paired[1].items():
+                            paired_totals[key] = paired_totals.get(key, 0.) + float(value.detach())
                 if settings.get('attention_weight', 0):
                     attn, spatial = region_losses(model.evidence, tokens, image_local, labels)
                     terms.update(query_region=attn, local_region=spatial)
@@ -373,6 +386,11 @@ def fit(model, root, manifest, holdout, settings):
                 totals[key] = totals.get(key, 0.) + float(value.detach())
         losses = {key: value / settings['steps_per_epoch'] for key, value in totals.items()}
         history.append({'phase': 'joint' if joint else 'warmup', 'losses': losses, 'effective_edits': effective_edits})
+        if joint and 'cf_weight' in settings:
+            if not paired_count:
+                raise RuntimeError('No visible V8 edits in joint epoch')
+            history[-1]['intervention'] = dict(
+                {k: v / paired_count for k, v in paired_totals.items()}, count=paired_count)
         if v2:
             history[-1].update(g_active=g_active, head_lr=optimizer.param_groups[0]['lr'],
                                relation_lr=optimizer.param_groups[1]['lr'],
